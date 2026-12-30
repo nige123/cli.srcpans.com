@@ -44,7 +44,7 @@ is update($since, $latest, version => '2.0.0')<happened>, 'kept', 'a build newer
 ok $since.slurp.contains('2.0.0') && nothing-is-beside($since), '  as it was';
 
 sub stays-when(Str $what, $release, Str $says) {
-    my $file   = stand-in($scratch.add("$what/srcpans"), '1.0.0');
+    my $file   = stand-in($scratch.add("$what-here/srcpans"), '1.0.0');
     my $before = $file.slurp;
     my $why    = '';
     { update($file, $release); CATCH { default { $why = .message } } }

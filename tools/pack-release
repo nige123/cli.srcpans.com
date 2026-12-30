@@ -14,7 +14,7 @@ mkdir -p "$place/srcpans-$version"
 git archive HEAD | tar x -C "$place/srcpans-$version"
 place=$(cd "$place" && pwd)
 cd "$place/srcpans-$version"
-fez checkbuild
+fez review
 elsewhere=$(mktemp -d)
 trap 'rm -rf "$elsewhere"' EXIT
 HOME="$elsewhere" zef install --/depends --/test-depends --install-to="inst#$elsewhere/raku" . >"$elsewhere/said" 2>&1 || { cat "$elsewhere/said" >&2; exit 1; }
