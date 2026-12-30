@@ -1,0 +1,24 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Where each part's sentences are kept.  A part is read the first time it
+# speaks, so a command loads the words it says and no others.  Each module is
+# named in full, because a compiled srcpans carries only what it can see named.
+use v6.d;
+
+unit module SRCPANS::Words::Catalogues;
+
+constant PARTS is export = <actions arguments catalogue change checks project provider screens>;
+
+#| The sentences of a part, by key; none where there is no such part.
+sub sentences-of(Str $part --> Hash) is export {
+    given $part {
+        when 'actions'   { require SRCPANS::Words::EN::Actions <&actions-in-english>; actions-in-english() }
+        when 'arguments' { require SRCPANS::Words::EN::Arguments <&arguments-in-english>; arguments-in-english() }
+        when 'catalogue' { require SRCPANS::Words::EN::Catalogue <&catalogue-in-english>; catalogue-in-english() }
+        when 'change'    { require SRCPANS::Words::EN::Change <&change-in-english>; change-in-english() }
+        when 'checks'    { require SRCPANS::Words::EN::Checks <&checks-in-english>; checks-in-english() }
+        when 'project'   { require SRCPANS::Words::EN::Project <&project-in-english>; project-in-english() }
+        when 'provider'  { require SRCPANS::Words::EN::Provider <&provider-in-english>; provider-in-english() }
+        when 'screens'   { require SRCPANS::Words::EN::Screens <&screens-in-english>; screens-in-english() }
+        default          { %() }
+    }
+}

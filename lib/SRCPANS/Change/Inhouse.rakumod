@@ -10,6 +10,7 @@ use SRCPANS::Contract;
 use SRCPANS::Provider::Adapter;
 use SRCPANS::Provider::Local;
 use SRCPANS::Rights;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Change::Inhouse;
 
@@ -17,7 +18,7 @@ unit module SRCPANS::Change::Inhouse;
 #|   source  code somebody wrote for this; without it, a reviewed native way
 #|   adapts  the code is worked from the upstream source, which needs leave
 sub bring-home($project, $catalogue, Str $name, Str :$module, Str :$source, Bool :$adapts --> Hash) is export {
-    my $binding  = $project.binding($name) // stop-with('UNKNOWN_BINDING', "$name is not in use here yet. Plan it first.");
+    my $binding  = $project.binding($name) // stop-with('UNKNOWN_BINDING', phrase('change.is-not-in-use', :$name));
     my %upstream = $binding<provider>;
     check-permission('adapt', { title => %upstream<title>, id => %upstream<id>, rights => $binding<rights> }, $project.policy) if $adapts;
 
@@ -25,7 +26,7 @@ sub bring-home($project, $catalogue, Str $name, Str :$module, Str :$source, Bool
     my %native = $adapts || $source ?? {} !! native-way($catalogue, $binding);
     my $text   = $source // written-out(%native, $home, $name);
     my $file   = "lib/{$home.subst('::', '/', :g)}.rakumod";
-    my %provider = id => 'local', title => "$home, this project's own", package => $file, version => digest-of-text($text).substr(0, 12), language => 'raku',
+    my %provider = id => 'local', title => phrase('change.this-project-own', :$home), package => $file, version => digest-of-text($text).substr(0, 12), language => 'raku',
                    adapter => 'raku-local', adapter_identity => adapter-identity('raku-local'), kind => 'local',
                    :$file, module => $home, routine => routine-name($text, $name), digest => digest-of-text($text);
     lay-out-candidate($project, plan-from($project, $name, $binding, %native, :$adapts), %provider, code => { $file => $text });
@@ -36,7 +37,7 @@ sub native-way($catalogue, %binding --> Hash) {
     my %recipe = $catalogue.wanted-recipe(%binding<recipe>);
     my @ids    = (%recipe<targets><raku> // []).list;
     @ids.map({ $catalogue.provider($_) }).first(*<template>)
-        // stop-with('NO_TARGET_MIX', "There is no reviewed Raku way to do {%binding<recipe>} yet. Offer one with --candidate FILE.", target => 'raku');
+        // stop-with('NO_TARGET_MIX', phrase('change.there-is-no-reviewed-raku', recipe => %binding<recipe>), target => 'raku');
 }
 
 sub written-out(%native, Str $module, Str $name --> Str) {
@@ -55,7 +56,10 @@ sub routine-name(Str $text, Str $name --> Str) {
 #| terms and notice of what it came from.
 sub plan-from($project, Str $name, %binding, %native, Bool :$adapts --> Hash) {
     my %intent  = governing-intent($project.folder);
-    my $promise = promise-named(%intent, %binding<promise><consumer>) // stop-with('PROMISE_REQUIRED', "{%binding<promise><consumer>} is no longer one of this project's promises.");
+    my $promise = promise-named(%intent, %binding<promise><consumer>) // stop-with(
+        'PROMISE_REQUIRED',
+        phrase('change.is-no-longer-one', consumer => %binding<promise><consumer>),
+    );
     my %rights  = $adapts ?? %binding<rights> !! %native<rights> // own-rights(%binding<rights>);
     %(
         binding => $name,
@@ -73,6 +77,6 @@ sub what-it-replaces(%binding) {
 }
 
 sub own-rights(%like --> Hash) {
-    %( licence => "The project's own", licence_url => 'see the project', notice => "Written for this project. Nothing was copied from the package it replaces, as declared by whoever offered it.",
-       basis => 'Declared when the candidate was offered; a reviewer should confirm it.', actions => %like<actions>.keys.map({ $_ => 'allowed' }).hash );
+    %( licence => phrase('change.the-project-own'), licence_url => phrase('change.see-the-project'), notice => phrase('change.written-for-this-project-nothing'),
+       basis => phrase('change.declared-when-the-candidate'), actions => %like<actions>.keys.map({ $_ => 'allowed' }).hash );
 }

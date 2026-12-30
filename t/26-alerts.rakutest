@@ -30,7 +30,10 @@ is stands(%in-use, listed('flaw', checked_at => '2026-12-20T06:00:00Z')), 'flaw'
 is stands(%in-use, listed(watches => ('versions',))), 'versions-only', 'where nobody lists flaws, it does not say clear';
 is stands(%in-use, { watched => [], alerts => [] }), 'not-watched', 'and a package nobody watches is said to be so';
 is stands(%at-home, listed('flaw')), 'flaw', 'code brought home still hears about what it replaced';
-is stands({ bindings => { own => { provider => { id => 'local', kind => 'local' } } } }, listed('flaw')), 'not-watched', '  and code that replaced nothing hears nothing false';
+is stands(
+    { bindings => { own => { provider => { id => 'local', kind => 'local' } } } },
+    listed('flaw'),
+), 'not-watched', '  and code that replaced nothing hears nothing false';
 nok standing-against(%in-use, listed('flaw'), :$now)[0]<alerts>[0]<words>.contains("\e"), 'nothing in somebody else\'s words can drive the terminal';
 
 done-testing;

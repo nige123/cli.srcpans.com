@@ -7,6 +7,7 @@ use SRCPANS::Provider::Native;
 use SRCPANS::Provider::Local;
 use SRCPANS::Provider::Worker;
 use SRCPANS::Provider::Runtime;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Provider::Adapter;
 
@@ -23,7 +24,7 @@ my constant %ADAPTERS = %(
 );
 
 sub adapter-named(Str $name --> Hash) is export {
-    %ADAPTERS{$name} // stop-with('UNSUPPORTED_CONTRACT', "This srcpans has no adapter called $name.");
+    %ADAPTERS{$name} // stop-with('UNSUPPORTED_CONTRACT', phrase('provider.this-srcpans-has-no-adapter', :$name));
 }
 
 #| What exactly does the joining: the adapter, its version, and for a
@@ -82,6 +83,6 @@ sub one-answer(&routine, @inputs --> Hash) {
 #| The queue is handed in, so a trial can hand in one that records and does
 #| nothing.  Without one, nothing is queued.
 sub queueing-with($queue --> Callable) {
-    stop-with('LIVE_EFFECT', 'This operation queues work, so it must be given the queue to use.') without $queue;
+    stop-with('LIVE_EFFECT', phrase('provider.this-operation-queues-work')) without $queue;
     -> Str $task, %payload, Str $key { $queue.add($task, %payload, $key) }
 }

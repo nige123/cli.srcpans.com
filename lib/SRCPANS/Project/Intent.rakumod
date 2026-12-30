@@ -7,6 +7,7 @@ use SRCPANS::Failure;
 use SRCPANS::Document;
 use SRCPANS::Provider::Worker;
 use SRCPANS::Home;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Project::Intent;
 
@@ -14,11 +15,15 @@ unit module SRCPANS::Project::Intent;
 sub governing-intent(IO::Path $project --> Hash) is export {
     my %found = ask-iz4($project, <discover --json>, schema => 'iz4-discover/3');
     unless %found<present> {
-        stop-with('IZ4_REQUIRED', 'This project has not said what it is for. Start its IZ4 before it adopts anything.',
+        stop-with('IZ4_REQUIRED', phrase('project.this-project-has-not-said'),
             next => { action => 'init', human_input => ['purpose', 'people'] });
     }
     unless %found<valid> {
-        stop-with('IZ4_INVALID', "{%found<file>} cannot be read: {(%found<errors>.list.head // 'see iz4 check').&in-a-line}", file => %found<file>);
+        stop-with(
+            'IZ4_INVALID',
+            phrase('project.cannot-be-read', file => %found<file>, why => ((%found<errors>.list.head // 'see iz4 check').&in-a-line)),
+            file => %found<file>,
+        );
     }
     %found;
 }
@@ -39,11 +44,11 @@ sub own-promises(%intent --> List) is export {
 sub gate-on(IO::Path $tree --> Hash) is export {
     my @command = |around-the-gate($tree), 'iz4', <gate --staged --json --enforce>.Slip;
     my %ended   = run-bounded(@command, '', seconds => patience(), cwd => $tree, env => gate-environment($tree));
-    return unassessed("the linked tests took longer than {patience()} seconds") if %ended<timed-out>;
+    return unassessed(phrase('project.the-linked-tests-took-longer', seconds => patience())) if %ended<timed-out>;
 
     my $gate = try read-json(%ended<out>, what => "iz4's answer");
-    return unassessed('iz4 gave no answer that could be read') unless is-a-gate-answer($gate);
-    return unassessed("iz4's answer and its exit code disagree") if $gate<exit_code> != %ended<exit>;
+    return unassessed(phrase('project.iz4-gave-no-answer')) unless is-a-gate-answer($gate);
+    return unassessed(phrase('project.iz4-answer-and-its-exit')) if $gate<exit_code> != %ended<exit>;
     $gate;
 }
 
@@ -81,13 +86,17 @@ sub gate-environment(IO::Path $tree --> Hash) {
 }
 
 sub ask-iz4(IO::Path $project, @words, Str :$schema! --> Hash) {
-    stop-with('TOOL_UNAVAILABLE', 'The iz4 tool is not installed here. Get it from https://iz4.you and try again.') without on-path('iz4');
+    stop-with('TOOL_UNAVAILABLE', phrase('project.the-iz4-tool')) without on-path('iz4');
     my %ended = run-bounded(['iz4', |@words], '', seconds => IZ4-SECONDS, cwd => $project);
-    stop-with('UNASSESSED', "iz4 {@words[0]} took too long to answer.") if %ended<timed-out>;
+    stop-with('UNASSESSED', phrase('project.iz4-took-too-long', command => @words[0])) if %ended<timed-out>;
 
     my $answer = try read-json(%ended<out>, what => "iz4's answer");
-    stop-with('TOOL_UNAVAILABLE', "iz4 {@words[0]} gave no answer that could be read.", log => %ended<err>.substr(0, 300)) unless $answer ~~ Associative;
+    stop-with(
+        'TOOL_UNAVAILABLE',
+        phrase('project.iz4-gave-no-answer-that-could-be-read', command => @words[0]),
+        log => %ended<err>.substr(0, 300),
+    ) unless $answer ~~ Associative;
     return $answer if ($answer<schema> // '') eq $schema;
-    stop-with('IZ4_INVALID', "iz4 could not read this project's IZ4: {$answer<error><message> // 'run iz4 check'}.") if $answer<error>;
-    stop-with('UNSUPPORTED_CONTRACT', "This srcpans reads $schema; this iz4 speaks {$answer<schema> // 'something else'}.");
+    stop-with('IZ4_INVALID', phrase('project.iz4-could-not-read', message => ($answer<error><message> // 'run iz4 check'))) if $answer<error>;
+    stop-with('UNSUPPORTED_CONTRACT', phrase('project.iz4-speaks-another-form', :$schema, theirs => ($answer<schema> // 'something else')));
 }

@@ -4,6 +4,7 @@
 use v6.d;
 use SRCPANS::Settings;
 use SRCPANS::Provider::Adapter;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Catalogue::Standing;
 
@@ -48,11 +49,11 @@ sub standing-in-words(Str $standing, Str $language --> Str) is export {
 
 sub reason-for(Str $standing, %evidence, DateTime $now --> Str) is export {
     given $standing {
-        when 'native' | 'bridged' { "{%evidence<passed>} checks passed on {%evidence<ran_at>.substr(0, 10)}" }
-        when 'none'               { 'the registry has no tested implementation here' }
+        when 'native' | 'bridged' { phrase('catalogue.checks-passed-on', passed => %evidence<passed>, ran-at => %evidence<ran_at>.substr(0, 10)) }
+        when 'none'               { phrase('catalogue.the-registry-has-no-tested') }
         default {
             return "a check failed: {%evidence<discrepancy> // 'see the evidence'}" if %evidence<outcome> eq 'fail';
-            is-recent(%evidence, $now) ?? 'what was checked is not what is offered now' !! "last checked on {%evidence<ran_at>.substr(0, 10)}";
+            is-recent(%evidence, $now) ?? phrase('catalogue.what-was-checked') !! phrase('catalogue.last-checked-on', ran-at => %evidence<ran_at>.substr(0, 10));
         }
     }
 }

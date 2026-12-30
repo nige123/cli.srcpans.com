@@ -16,7 +16,11 @@ my $kept     = $*HOME.add('.local/share/srcpans-dev/py-site');
 
 my $batch = SRCPANS::Contract.from-record(%(
     id => 'batch-orders', version => 1,
-    inputs => [{ name => 'items', type => 'strings', error => 'INVALID_ITEM' }, { name => 'size', type => 'positive-integer', error => 'INVALID_SIZE' }],
+    inputs => [{ name => 'items', type => 'strings', error => 'INVALID_ITEM' }, {
+        name  => 'size',
+        type  => 'positive-integer',
+        error => 'INVALID_SIZE',
+    }],
     output => { name => 'groups', type => 'groups' },
     guarantees => <every-item-once-in-order full-groups-but-the-last>,
 ));

@@ -3,6 +3,7 @@
 use v6.d;
 use SRCPANS::Failure;
 use SRCPANS::CLI::Commands;
+use SRCPANS::Words::Dictionary;
 
 unit class SRCPANS::CLI::Arguments;
 
@@ -30,7 +31,7 @@ method read(@typed) {
 
 sub value-for(Str $name, @left --> Str) {
     return @left.shift if @left and not @left[0].starts-with('--');
-    stop-with('INVALID_ARGUMENT', "--$name needs a value after it.");
+    stop-with('INVALID_ARGUMENT', phrase('arguments.needs-a-value-after-it', :$name));
 }
 
 #| How this answer is wanted, worked out before anything can go wrong.
@@ -41,20 +42,23 @@ sub answer-form(@typed --> Str) is export {
 }
 
 method !check-flags() {
-    stop-with('INVALID_ARGUMENT', 'Ask for --json or --brief, not both.') if %!flags<json> and %!flags<brief>;
+    stop-with('INVALID_ARGUMENT', phrase('arguments.ask-for-json-or-brief')) if %!flags<json> and %!flags<brief>;
     my $command = $!command.defined ?? command-named($!command) !! Nil;
     my @known   = |COMMON-FLAGS, |($command ?? $command<flags>.list !! ());
     my $strange = %!flags.keys.sort.first({ $_ ne any(@known) });
-    stop-with('INVALID_ARGUMENT', "{$!command // 'srcpans'} has no --$strange. See: srcpans help {$!command // ''}".trim) with $strange;
+    stop-with(
+        'INVALID_ARGUMENT',
+        phrase('arguments.no-such-flag', command => ($!command // 'srcpans'), :$strange, topic => ($!command // '')).trim,
+    ) with $strange;
 }
 
 #| A word the command cannot do without.
 method word(Str $what --> Str) {
-    @!words[0] // stop-with('INVALID_ARGUMENT', "Which {$what}? {command-named($!command)<usage>}");
+    @!words[0] // stop-with('INVALID_ARGUMENT', phrase('arguments.which-one', :$what, usage => command-named($!command)<usage>));
 }
 
 method flag(Str $name) { %!flags{$name} }
 
 method needed-flag(Str $name --> Str) {
-    %!flags{$name} // stop-with('INVALID_ARGUMENT', "$!command needs --$name. {command-named($!command)<usage>}");
+    %!flags{$name} // stop-with('INVALID_ARGUMENT', phrase('arguments.needs-a-flag', :$!command, :$name, usage => command-named($!command)<usage>));
 }

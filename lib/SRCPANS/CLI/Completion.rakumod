@@ -3,6 +3,7 @@
 use v6.d;
 use SRCPANS::Failure;
 use SRCPANS::CLI::Commands;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::CLI::Completion;
 
@@ -10,7 +11,7 @@ sub completion-for(Str $shell --> Str) is export {
     given $shell {
         when 'bash' { bash() }
         when 'zsh'  { "autoload -Uz bashcompinit && bashcompinit\n" ~ bash() }
-        default     { stop-with('INVALID_ARGUMENT', "There is completion for bash and zsh, not $shell.") }
+        default     { stop-with('INVALID_ARGUMENT', phrase('arguments.there-is-completion-for-bash', :$shell)) }
     }
 }
 

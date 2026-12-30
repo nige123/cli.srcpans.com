@@ -6,18 +6,22 @@ use SRCPANS::Failure;
 use SRCPANS::Document;
 use SRCPANS::Home;
 use SRCPANS::Change::Prepare;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Change::Review;
 
 sub review-candidate($project, Str $name --> Hash) is export {
     my ($work, $candidate) = current-candidate($project, $name);
     my $evidence = $work.kept('evidence');
-    without $evidence { stop-with('UNASSESSED', "Nothing has tested this candidate for $name yet. Run: srcpans test $name") }
-    stop-with('UNASSESSED', "The candidate changed after it was tested. Run: srcpans test $name") if $evidence<candidate> ne digest-of($candidate);
+    without $evidence { stop-with('UNASSESSED', phrase('change.nothing-has-tested-this-candidate', :$name)) }
+    stop-with('UNASSESSED', phrase('change.the-candidate-changed', :$name)) if $evidence<candidate> ne digest-of($candidate);
 
     my %change = change-from($candidate, $evidence, $work.patch);
     if $evidence<outcome> eq 'pass' {
-        write-json(private-folder('changes').add("%change<id>.json"), { change => %change, candidate => $candidate, evidence => $evidence, project => $project.key, folder => $work.folder.Str });
+        write-json(
+            private-folder('changes').add("%change<id>.json"),
+            { change => %change, candidate => $candidate, evidence => $evidence, project => $project.key, folder => $work.folder.Str },
+        );
     }
     %change;
 }
@@ -31,10 +35,10 @@ sub change-from($candidate, $evidence, Str $patch --> Hash) {
 
 #| A reviewed change by its ID, or by enough of it to be the only one.
 sub kept-change($project, Str $id --> Hash) is export {
-    stop-with('INVALID_ARGUMENT', 'A change ID is letters a to f and digits, at least 8 of them.') unless $id ~~ / ^ <[0..9 a..f]> ** 8..64 $ /;
+    stop-with('INVALID_ARGUMENT', phrase('change.a-change-id-is-letters')) unless $id ~~ / ^ <[0..9 a..f]> ** 8..64 $ /;
     my @found = private-folder('changes').dir(test => { .starts-with($id) and .ends-with('.json') }).map({ read-json-file($_) }).grep(*<project> eq $project.key);
-    stop-with('UNKNOWN_CHANGE', "There is no reviewed change $id for this project.") unless @found;
-    stop-with('INVALID_ARGUMENT', "More than one change starts with $id. Give more of it.") if @found > 1;
+    stop-with('UNKNOWN_CHANGE', phrase('change.there-is-no-reviewed-change', :$id)) unless @found;
+    stop-with('INVALID_ARGUMENT', phrase('change.more-than-one-change-starts', :$id)) if @found > 1;
     @found[0];
 }
 

@@ -8,6 +8,7 @@ use SRCPANS::Project;
 use SRCPANS::Project::Intent;
 use SRCPANS::Provider::Adapter;
 use SRCPANS::Rights;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Change::Plan;
 
@@ -51,15 +52,15 @@ sub keep-plan(%plan --> Hash) is export {
 #| A plan by its ID.  Its ID is the digest of its words, so an edited plan
 #| is no longer that plan.
 sub kept-plan(Str $id --> Hash) is export {
-    stop-with('INVALID_ARGUMENT', 'A plan ID is the 64 characters plan gave you.') unless $id ~~ / ^ <[0..9 a..f]> ** 64 $ /;
+    stop-with('INVALID_ARGUMENT', phrase('change.a-plan-id')) unless $id ~~ / ^ <[0..9 a..f]> ** 64 $ /;
     my $file = private-folder('plans').add("$id.json");
-    stop-with('INVALID_ARGUMENT', "There is no plan $id here. Plan again.") unless $file.f;
+    stop-with('INVALID_ARGUMENT', phrase('change.there-is-no-plan', :$id)) unless $file.f;
     checked-plan(read-json-file($file));
 }
 
 sub checked-plan(%plan --> Hash) is export {
     my $id = digest-of(%plan.grep({ .key ne 'id' }).hash);
-    stop-with('INVALID_DOCUMENT', 'This plan was changed after it was made. Plan again.') if $id ne (%plan<id> // '');
+    stop-with('INVALID_DOCUMENT', phrase('change.this-plan-was-changed')) if $id ne (%plan<id> // '');
     %plan;
 }
 
@@ -72,7 +73,7 @@ sub choose-mix($catalogue, %recipe, Str $target, $from --> Hash) {
     return %( |$usable, alternatives => @ways.grep({ .<provider> ne $usable<provider> }).Array ) with $usable;
 
     my @working = $catalogue.pans(%recipe).grep({ .<standing> eq 'native' | 'bridged' }).map(*<target>);
-    stop-with('NO_TARGET_MIX', "No tested mix of {%recipe<slug>} works in $target yet.", :$target, works_in => @working.Array,
+    stop-with('NO_TARGET_MIX', phrase('change.no-tested-mix-of-works', slug => %recipe<slug>, :$target), :$target, works_in => @working.Array,
         untested => @ways.map(*<provider>).Array);
 }
 
@@ -82,13 +83,18 @@ sub map-promise($project, %intent, %recipe, Str $name, $asked --> Hash) {
     my $id = $asked // $project.manifest<operations>{$name}<promise>;
     my @own = own-promises(%intent).map({ %( id => .<id>, summary => .<summary> ) });
     without $id {
-        stop-with('PROMISE_REQUIRED', "Which of this project's promises must {%recipe<slug>} keep? Name it with --promise.",
+        stop-with('PROMISE_REQUIRED', phrase('change.which-of-this-project-promises', slug => %recipe<slug>),
             promises => @own.Array, suggestion => %recipe<promise>, next => { action => 'choose-promise', human_input => ['promise'] });
     }
     my $promise = promise-named(%intent, $id)
-        // stop-with('PROMISE_REQUIRED', "$id is not one of this project's own promises.", promises => @own.Array, suggestion => %recipe<promise>);
+        // stop-with('PROMISE_REQUIRED', phrase('change.is-not-one', :$id), promises => @own.Array, suggestion => %recipe<promise>);
     unless $project.tests-naming($id) {
-        stop-with('TEST_REQUIRED', "Nothing tests $id yet. Write a test that names it: iz4 test $id", promise => $id, next => { action => 'write-test', promise => $id });
+        stop-with(
+            'TEST_REQUIRED',
+            phrase('change.nothing-tests-yet-write', :$id),
+            promise => $id,
+            next    => { action => 'write-test', promise => $id },
+        );
     }
     %( consumer => $id, consumer_digest => $promise<digest>, publisher => %recipe<promise><id>, publisher_digest => %recipe<promise><digest> );
 }

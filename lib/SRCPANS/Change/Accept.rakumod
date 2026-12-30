@@ -13,6 +13,7 @@ use SRCPANS::Change::Prepare;
 use SRCPANS::Change::Review;
 use SRCPANS::Change::Workspace;
 use SRCPANS::Rights;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Change::Accept;
 
@@ -36,35 +37,40 @@ sub one-at-a-time($project, &work) {
 
 sub check-still-true($project, $catalogue, %kept) {
     my %change = %kept<change>;
-    stale('the reviewed change was altered') unless is-unaltered(%kept);
+    stale(phrase('change.the-reviewed-change-was-altered')) unless is-unaltered(%kept);
 
     my %now = $project.picture(promise => %change<proposed><promise><consumer>);
     my $moved = %now.keys.sort.first({ canonical(%now{$_}) ne canonical(%change<base>{$_}) });
-    stale("the project's $moved changed after the review") with $moved;
+    stale(phrase('change.the-project-changed', :$moved)) with $moved;
     check-provider-is-as-reviewed($catalogue, %change<proposed>, $project);
 }
 
 sub check-provider-is-as-reviewed($catalogue, %proposed, $project) {
     my %provider = %proposed<provider>;
-    stale('the adapter changed after the review') if adapter-identity(%provider<adapter>) ne %provider<adapter_identity>;
+    stale(phrase('change.the-adapter-changed')) if adapter-identity(%provider<adapter>) ne %provider<adapter_identity>;
     return if %provider<kind> eq 'local';
 
     my $listed = $catalogue.provider(%provider<id>);
-    stale("{%provider<title>} is no longer in the catalogue") without $listed;
-    stale("{%provider<title>} changed after the review") if $listed<version> ne %provider<version> or canonical($listed<artefact> // {}) ne canonical(%provider<artefact> // {});
-    stale("the permissions for {%provider<title>} changed after the review") if canonical($listed<rights>) ne canonical(%proposed<rights>);
-    stale("this project no longer permits running {%provider<title>}") unless may('run', %proposed<rights>, $project.policy);
+    stale(phrase('change.is-no-longer', title => %provider<title>)) without $listed;
+    stale(phrase('change.changed-after-the-review', title => %provider<title>)) unless is-the-same-release($listed, %provider);
+    stale(phrase('change.the-permissions-for-changed', title => %provider<title>)) if canonical($listed<rights>) ne canonical(%proposed<rights>);
+    stale(phrase('change.this-project-no-longer-permits', title => %provider<title>)) unless may('run', %proposed<rights>, $project.policy);
     kept-artefact(%provider<artefact>) if %provider<artefact>;
 }
 
 sub stale(Str $why) {
-    stop-with('STALE_REVIEW', "The approval no longer fits: $why. Test and review it again.", next => { action => 'test' });
+    stop-with('STALE_REVIEW', phrase('change.the-approval-no-longer-fits', :$why), next => { action => 'test' });
 }
 
 #| The IZ4 is the one that was tested, so what iz4 said of it then still holds.
 sub check-promise-is-established(@checks, Str $promise) {
     return if (@checks.first(*<name> eq 'promise')<stage> // '') eq 'established';
-    stop-with('PROMISE_EXPLORING', "$promise is still being explored. A person agrees its words with: iz4 establish $promise", promise => $promise, next => { action => 'establish-promise', :$promise });
+    stop-with(
+        'PROMISE_EXPLORING',
+        phrase('change.is-still-being-explored', :$promise),
+        promise => $promise,
+        next    => { action => 'establish-promise', :$promise },
+    );
 }
 
 sub put-into-use($project, %kept, Str $reviewer --> Hash) {
@@ -91,8 +97,8 @@ sub write-all-or-none($project, %contents) {
     CATCH {
         default {
             my @stuck = @written.grep(-> $name { not put-back($project.folder.add($name), %before{$name}) });
-            stop-with('TOOL_UNAVAILABLE', "The change could not be written, and {@stuck.join(', ')} could not be put back. Restore from Git: git checkout -- {@stuck.join(' ')}") if @stuck;
-            stop-with('TOOL_UNAVAILABLE', 'The change could not be written, so everything is as it was. Check that the project folder can be written to, then accept it again.');
+            stop-with('TOOL_UNAVAILABLE', phrase('change.the-change', stuck => @stuck.join(', '), paths => @stuck.join(' '))) if @stuck;
+            stop-with('TOOL_UNAVAILABLE', phrase('change.the-change-could-not-be-written'));
         }
     }
 }
@@ -114,16 +120,19 @@ sub put-back(IO::Path $file, $before --> Bool) {
 #| reviewed and approved like any other change.
 sub prepare-rollback($project, Str $id --> Hash) is export {
     my %change   = kept-change($project, $id)<change>;
-    my $previous = %change<previous> // stop-with('INVALID_ARGUMENT', "{%change<binding>} was new in that change, so there is nothing before it to go back to.");
+    my $previous = %change<previous> // stop-with('INVALID_ARGUMENT', phrase('change.was-new-in-that-change', binding => %change<binding>));
     my $name     = %change<binding>;
     unless canonical($project.binding($name) // {}) eq canonical(%change<proposed>) {
-        stop-with('STALE_REVIEW', "$name has changed again since then. Roll back the latest change first.");
+        stop-with('STALE_REVIEW', phrase('change.has-changed-again-since-then', :$name));
     }
     check-permission('run', %( |$previous<provider>, rights => $previous<rights> ), $project.policy);
     kept-artefact($previous<provider><artefact>) if $previous<provider><artefact>;
 
     my %intent  = governing-intent($project.folder);
-    my $promise = promise-named(%intent, $previous<promise><consumer>) // stop-with('PROMISE_REQUIRED', "{$previous<promise><consumer>} is no longer one of this project's promises.");
+    my $promise = promise-named(%intent, $previous<promise><consumer>) // stop-with(
+        'PROMISE_REQUIRED',
+        phrase('change.is-no-longer-one', consumer => $previous<promise><consumer>),
+    );
     my %binding = |$previous, promise => %( |$previous<promise>, consumer_digest => $promise<digest> );
     my %lock    = $project.lock;
     %lock<bindings>{$name} = %binding;
@@ -135,6 +144,11 @@ sub earlier-code($project, %provider --> Hash) {
     return {} unless %provider<file>;
     my $kept = private-folder('changes').dir(test => *.ends-with('.json')).map({ read-json-file($_) })
         .first({ .<project> eq $project.key and digest-of-text(.<candidate><contents>{%provider<file>} // '') eq %provider<digest> });
-    stop-with('ARTEFACT_MISSING', "The earlier {%provider<file>} is not kept on this machine. Bring it back from Git.") without $kept;
+    stop-with('ARTEFACT_MISSING', phrase('change.the-earlier-is-not-kept', file => %provider<file>)) without $kept;
     %( %provider<file> => $kept<candidate><contents>{%provider<file>} );
+}
+
+sub is-the-same-release($listed, %provider --> Bool) {
+    return False unless $listed<version> eq %provider<version>;
+    canonical($listed<artefact> // {}) eq canonical(%provider<artefact> // {});
 }

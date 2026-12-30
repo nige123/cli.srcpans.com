@@ -10,6 +10,7 @@ use SRCPANS::Contract;
 use SRCPANS::Home;
 use SRCPANS::Catalogue::Standing;
 use SRCPANS::Catalogue::Search;
+use SRCPANS::Words::Dictionary;
 
 unit class SRCPANS::Catalogue;
 
@@ -29,10 +30,10 @@ method load(IO() :$from, *%rest) {
 
 method from-index(%index, *%rest) {
     unless (%index<schema> // '') eq 'srcpans.index/1' {
-        stop-with('UNSUPPORTED_CONTRACT', "This srcpans cannot read an index written as {%index<schema> // 'nothing'}.");
+        stop-with('UNSUPPORTED_CONTRACT', phrase('catalogue.this-srcpans-cannot-read', schema => (%index<schema> // 'nothing')));
     }
     unless %index<revision> eq revision-of(%index) {
-        stop-with('INVALID_DOCUMENT', 'The index does not match its own revision. Refresh it: srcpans refresh');
+        stop-with('INVALID_DOCUMENT', phrase('catalogue.the-index-does-not-match'));
     }
     self.new(:%index, |%rest);
 }
@@ -64,7 +65,7 @@ method recipe(Str $selector) {
 
 method wanted-recipe(Str $selector) {
     self.recipe($selector)
-        // stop-with('UNKNOWN_RECIPE', "There is no recipe called $selector. Look for one: srcpans find \"what you want to do\"", recipe => $selector);
+        // stop-with('UNKNOWN_RECIPE', phrase('catalogue.there-is-no-recipe-called', :$selector), recipe => $selector);
 }
 
 method contract-of(%recipe --> SRCPANS::Contract) {

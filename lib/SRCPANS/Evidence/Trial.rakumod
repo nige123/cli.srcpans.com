@@ -8,6 +8,7 @@ use SRCPANS::Document;
 use SRCPANS::Contract;
 use SRCPANS::Provider::Adapter;
 use SRCPANS::Evidence::Cases;
+use SRCPANS::Words::Dictionary;
 
 unit class SRCPANS::Evidence::Trial;
 
@@ -20,7 +21,7 @@ has IO::Path $.artefact;
 #| Run every check there is and list each with its outcome.
 method checks(:$reference --> List) {
     if $!contract.effects {
-        stop-with('LIVE_EFFECT', "{$!contract.selector} does something to the world, so it is never tried directly. Try it with a stand-in.");
+        stop-with('LIVE_EFFECT', phrase('checks.does-something-to-the-world', operation => $!contract.selector));
     }
     (self!conformance, self!refusals, self!guarantees, |self!comparison($reference)).List;
 }
@@ -30,7 +31,7 @@ method !answers(@many) { answers-from(%!provider, @many, |(project => $_ with $!
 #| The recipe's own examples, whose answers were worked out independently.
 method !conformance(--> Hash) {
     my @cases = (%!cases<cases> // []).list;
-    return omitted('conformance', 'this recipe has no cases that can be run here') unless @cases;
+    return omitted('conformance', phrase('checks.this-recipe-has-no-cases')) unless @cases;
     my @answers = self!answers(@cases.map(*<inputs>).Array);
     my @wrong   = (@cases Z @answers).grep(-> ($case, $answer) { not same($answer<result>, $case<expected>) });
     outcome-of('conformance', +@cases, +@wrong, discrepancy => @wrong ?? self!discrepancy(|@wrong.head) !! Nil);
@@ -40,9 +41,14 @@ method !conformance(--> Hash) {
 #| it can tell.
 method !refusals(--> Hash) {
     my @invalid = (%!cases<invalid> // []).list;
-    return omitted('refusals', 'this recipe lists no invalid inputs', :!required) unless @invalid;
+    return omitted('refusals', phrase('checks.this-recipe-lists-no-invalid'), :!required) unless @invalid;
     my @wrong = @invalid.grep({ self!code-for(.<inputs>) ne .<error> });
-    outcome-of('refusals', +@invalid, +@wrong, discrepancy => @wrong ?? %( words => "“{@wrong[0]<id>}” was not refused as {@wrong[0]<error>}" ) !! Nil);
+    outcome-of(
+        'refusals',
+        +@invalid,
+        +@wrong,
+        discrepancy => @wrong ?? %( words => phrase('checks.was-not-refused-as', id => @wrong[0]<id>, error => @wrong[0]<error>) ) !! Nil,
+    );
 }
 
 method !code-for(@inputs --> Str) {
@@ -53,16 +59,22 @@ method !code-for(@inputs --> Str) {
 
 method !guarantees(--> Hash) {
     my @many = made-up-inputs($!contract);
-    return omitted('guarantees', 'this contract names no guarantee to try', :!required) unless @many;
+    return omitted('guarantees', phrase('checks.this-contract-names-no-guarantee'), :!required) unless @many;
     my @answers = self!answers(@many);
     my @wrong   = (@many Z @answers).grep(-> ($inputs, $answer) { broken($!contract, $inputs, $answer) });
-    outcome-of('guarantees', +@many, +@wrong, seed => RANDOM-SEED, discrepancy => @wrong ?? self!discrepancy(%( inputs => @wrong[0][0], id => 'made up' ), @wrong[0][1]) !! Nil);
+    outcome-of(
+        'guarantees',
+        +@many,
+        +@wrong,
+        seed        => RANDOM-SEED,
+        discrepancy => @wrong ?? self!discrepancy(%( inputs => @wrong[0][0], id => 'made up' ), @wrong[0][1]) !! Nil,
+    );
 }
 
 #| Side by side with what is in use, or the recipe's reference.  Where they
 #| differ and only the other breaks the promise, that is a defect fixed.
 method !comparison($reference --> List) {
-    without $reference { return (omitted('comparison', 'there is nothing to compare with yet', :!required),) }
+    without $reference { return (omitted('comparison', phrase('checks.there-is-nothing-to-compare'), :!required),) }
     return (omitted('comparison', $reference<unavailable>, :!required),) if $reference<unavailable>;
 
     my @many   = |(%!cases<cases> // []).map(*<inputs>), |made-up-inputs($!contract);
@@ -89,7 +101,7 @@ method !discrepancy(%case, %answer --> Hash) {
     my $broken = %answer<result>.defined ?? $!contract.broken-guarantees(%case<inputs>, %answer<result>)[0] !! Nil;
     %(
         case => %case<id>, inputs => %case<inputs>, expected => %case<expected> // Nil, got => %answer<result> // %answer<message>,
-        words => $broken<words> // %answer<message> // 'the answer is not the one expected',
+        words => $broken<words> // %answer<message> // phrase('checks.the-answer'),
     );
 }
 

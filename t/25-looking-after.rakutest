@@ -32,7 +32,15 @@ $new.srcpans('init');
 ok $new.folder.add('CLAUDE.md').l && reads('AGENTS.md') eq @before[0], 'where one file is a link to the other, one part serves both';
 is $new.srcpans('init', '--purpose', 'Only this')<code>, 'IZ4_REQUIRED', 'half of what a project is for is not enough';
 nok $new.folder.add('IZ4').e, '  and nothing is made up for them';
-is $new.srcpans('init', '--purpose', 'Send every order out.', '--people', 'People waiting for orders.', '--namespace', 'new.example')<code>, 'INITIALISED', 'once they have, it is written down';
+is $new.srcpans(
+    'init',
+    '--purpose',
+    'Send every order out.',
+    '--people',
+    'People waiting for orders.',
+    '--namespace',
+    'new.example',
+)<code>, 'INITIALISED', 'once they have, it is written down';
 my $words = $new.folder.add('IZ4').slurp;
 ok $words.contains('Send every order out.'), '  in their words';
 ok reads('AGENTS.md').contains(CHECK-FIRST), '  and iz4 and srcpans share AGENTS.md';

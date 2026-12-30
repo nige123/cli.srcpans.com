@@ -5,6 +5,7 @@
 use v6.d;
 use SRCPANS::Failure;
 use SRCPANS::Settings;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Project::Alerts;
 
@@ -12,7 +13,7 @@ unit module SRCPANS::Project::Alerts;
 #| like good news.  contracts/v1/alerts.schema.json has the whole shape.
 sub must-be-an-alert-list(%list) is export {
     return if (%list<schema> // '') eq 'srcpans.alerts/1' and all(%list<watched alerts>.map({ $_ ~~ Positional }));
-    stop-with('INVALID_DOCUMENT', 'What the site sent is not a list of alerts, so nothing is known about what you use.');
+    stop-with('INVALID_DOCUMENT', phrase('project.what-the-site-sent'));
 }
 
 #| How each operation in use stands against the public list.
@@ -25,7 +26,7 @@ sub standing-against(%lock, %list, DateTime :$now = DateTime.now --> List) is ex
 sub operation-standing(Str $name, %binding, %watched, %alerts, DateTime $now --> Hash) {
     my %original = original-of(%binding);
     my @alerts   = (%alerts{%original<package> // ''} // []).map(&in-plain-text);
-    %( :$name, is-ours => %binding<provider><kind> eq 'local', title => %original<title> // 'your own code', version => %original<version> // '',
+    %( :$name, is-ours => %binding<provider><kind> eq 'local', title => %original<title> // phrase('project.your-own-code'), version => %original<version> // '',
        alerts => @alerts.Array, standing => standing-of(@alerts, %watched{%original<package> // ''}, $now) );
 }
 

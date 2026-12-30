@@ -10,7 +10,7 @@ made=$(realpath -m "${1:-dist/srcpans}")
 staged=$(mktemp -d)
 trap 'rm -rf "$staged"' EXIT
 cp -r bin lib rakupp resources META6.json "$staged"
-for file in SRCPANS/Settings.rakumod SRCPANS/Failure.rakumod SRCPANS/Provider/Native.rakumod; do
+for file in $(sed -n '/^my constant NATIVE-FILES/,/^>;/{/^ /p}' lib/SRCPANS/Provider/Runtime.rakumod); do
     mkdir -p "$staged/resources/workers/native/$(dirname "$file")"
     cp "lib/$file" "$staged/resources/workers/native/$file"
     sed -i "s#^  \"resources\": \[#&\n    \"workers/native/$file\",#" "$staged/META6.json"

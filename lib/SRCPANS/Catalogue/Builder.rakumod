@@ -10,6 +10,7 @@ use SRCPANS::Catalogue;
 use SRCPANS::Catalogue::Standing;
 use SRCPANS::Provider::Adapter;
 use SRCPANS::Rights;
+use SRCPANS::Words::Dictionary;
 
 unit class SRCPANS::Catalogue::Builder;
 
@@ -36,7 +37,10 @@ method !documents(Str $folder, Str $schema, Str :$key = 'slug' --> Hash) {
     my %found;
     for $!source.add($folder).dir(test => *.ends-with('.json')).sort -> $file {
         my %document = check-against(%schema, read-json-file($file), what => $file.basename);
-        stop-with('INVALID_DOCUMENT', "{$file.basename} is about {%document{$key}}: the names should match.") if %document{$key} ne $file.extension('').basename;
+        stop-with(
+            'INVALID_DOCUMENT',
+            phrase('catalogue.is-about-the-names-should', file => $file.basename, named => %document{$key}),
+        ) if %document{$key} ne $file.extension('').basename;
         %found{%document{$key}} = %document;
     }
     %found;
@@ -46,7 +50,10 @@ method !recipes(--> Hash) {
     my %schema = self!schema('recipe');
     $!source.add('recipes').dir(test => none(<. ..>)).grep(*.d).sort.map(-> $folder {
         my %recipe = check-against(%schema, read-json-file($folder.add('recipe.json')), what => $folder.basename);
-        stop-with('INVALID_DOCUMENT', "{$folder.basename} is about {%recipe<slug>}: the names should match.") if %recipe<slug> ne $folder.basename;
+        stop-with(
+            'INVALID_DOCUMENT',
+            phrase('catalogue.is-about-the-names-should-match', folder => $folder.basename, slug => %recipe<slug>),
+        ) if %recipe<slug> ne $folder.basename;
         my $suite = $folder.add('conformance.json');
         %recipe<promise> = &!read-promise($folder.add('IZ4'));
         %recipe<iz4>     = $folder.add('IZ4').slurp;
@@ -78,10 +85,10 @@ sub check-links(%recipes, %ingredients, %providers) {
 
 sub check-ingredient(Str $slug, %recipe, %ingredients) {
     return if %ingredients{$slug};
-    stop-with('INVALID_DOCUMENT', "{%recipe<slug>} uses $slug, which is not an ingredient here.");
+    stop-with('INVALID_DOCUMENT', phrase('catalogue.uses-which', slug => %recipe<slug>, ingredient => $slug));
 }
 
 sub check-provider(Str $id, %recipe, %providers) {
-    my %provider = %providers{$id} // stop-with('INVALID_DOCUMENT', "{%recipe<slug>} names a provider, $id, that is not here.");
-    stop-with('INVALID_DOCUMENT', "$id uses an adapter for tests only.") if is-for-tests-only(%provider<adapter>);
+    my %provider = %providers{$id} // stop-with('INVALID_DOCUMENT', phrase('catalogue.names-a-provider', slug => %recipe<slug>, :$id));
+    stop-with('INVALID_DOCUMENT', phrase('catalogue.uses-an-adapter-for-tests', :$id)) if is-for-tests-only(%provider<adapter>);
 }

@@ -4,6 +4,7 @@
 # needs none of them.
 use v6.d;
 use SRCPANS::Failure;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Provider::Native;
 
@@ -26,7 +27,7 @@ sub read-csv(Str $text) is export {
 
     my $diagnosis = $csv.error_diag;
     return @records if $csv.eof and $diagnosis[0] == END-OF-DATA;
-    stop-with('INVALID_CSV', "The text is not well-formed CSV: {$diagnosis[1]}.");
+    stop-with('INVALID_CSV', phrase('provider.the-text-is-not-well', why => $diagnosis[1]));
 }
 
 #| Text::CSV reads handles, so the text goes through one that reads memory.
@@ -43,7 +44,7 @@ sub lines-of-text(Str $text) {
 }
 
 sub render-cro-template(Str $template, %view --> Str) is export {
-    stop-with('INVALID_TEMPLATE', 'A template is named, never given as a path.')
+    stop-with('INVALID_TEMPLATE', phrase('provider.a-template-is-named-never'))
         unless $template ~~ / ^ <[a..z 0..9 -]>+ [ '/' <[a..z 0..9 -]>+ ]? $ /;
     exported-by('Cro::WebApp::Template', '&render-template')("$template.crotmp", %view).Str;
 }
@@ -52,13 +53,13 @@ sub render-cro-template(Str $template, %view --> Str) is export {
 sub needed-distribution(Str $name) {
     my $loaded = try (require ::($name));
     return $loaded unless $!;
-    stop-with('RUNTIME_MISSING', "This operation needs the Raku distribution $name, which is not installed here.", distribution => $name);
+    stop-with('RUNTIME_MISSING', phrase('provider.this-operation-needs-the-raku', :$name), distribution => $name);
 }
 
 #| One routine a module exports.  Not every module has a package of its own
 #| name to look in, so this asks the loaded unit itself.
 sub exported-by(Str $module, Str $routine) {
     my $unit = try $*REPO.need(CompUnit::DependencySpecification.new(short-name => $module));
-    stop-with('RUNTIME_MISSING', "This operation needs the Raku distribution $module, which is not installed here.", distribution => $module) without $unit;
+    stop-with('RUNTIME_MISSING', phrase('provider.this-operation-needs-the-raku-distribution', :$module), distribution => $module) without $unit;
     $unit.handle.export-package<DEFAULT>.WHO{$routine};
 }

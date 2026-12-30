@@ -12,6 +12,7 @@ use SRCPANS::CLI::Completion;
 use SRCPANS::CLI::Dress;
 use SRCPANS::CLI::Screens;
 use SRCPANS::CLI::Welcome;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::CLI;
 
@@ -19,7 +20,11 @@ sub run-srcpans(@typed --> Int) is export {
     my $form = answer-form(@typed);
     CATCH {
         when X::SRCPANS { return say-trouble($_, $form, @typed) }
-        default         { return say-trouble(X::SRCPANS.new(code => 'INTERNAL_ERROR', message => "Something went wrong inside srcpans, and nothing was changed: {.message}"), $form, @typed) }
+        default         { return say-trouble(
+            X::SRCPANS.new(code => 'INTERNAL_ERROR', message => phrase('arguments.something-went-wrong-inside-srcpans', message => .message)),
+            $form,
+            @typed,
+        ) }
     }
     my $asked = SRCPANS::CLI::Arguments.read(@typed);
     %*ENV<SRCPANS_COLOR> = '0' if $asked.flag('plain');
@@ -52,7 +57,10 @@ sub answer($asked, Str $form --> Int) {
 sub must-be-a-command(Str $name) {
     return if command-named($name);
     my $near = nearest-command($name);
-    stop-with('INVALID_ARGUMENT', "There is no command called $name. {$near ?? "Did you mean: srcpans $near" !! 'See them all: srcpans help'}");
+    stop-with(
+        'INVALID_ARGUMENT',
+        phrase('arguments.there-is-no-command-called', :$name, near => ($near ?? "Did you mean: srcpans $near" !! 'See them all: srcpans help')),
+    );
 }
 
 sub say-result(%result, Str $form, Str $command) {
@@ -67,7 +75,11 @@ sub say-result(%result, Str $form, Str $command) {
 #| One record a line, tab between fields: the code, what it is about, its
 #| ID if it has one, and the sentence.  docs/cli.md pins this order.
 sub brief-record(%r --> Str) {
-    return %r<recipes>.map({ (.<recipe>, .<pans>.map({ "{.<target>}={.<standing>}" }).join(','), .<title>).join("\t") }).join("\n") if %r<recipes> ~~ Positional;
+    return %r<recipes>.map({ (
+        .<recipe>,
+        .<pans>.map({ "{.<target>}={.<standing>}" }).join(','),
+        .<title>,
+    ).join("\t") }).join("\n") if %r<recipes> ~~ Positional;
     return %r<prompt> if %r<prompt>;
     (%r<code>, %r<binding> // %r<recipe> // '', %r<change> // %r<id> // '', %r<message>).map({ .Str.trans("\t\n" => '  ') }).join("\t");
 }

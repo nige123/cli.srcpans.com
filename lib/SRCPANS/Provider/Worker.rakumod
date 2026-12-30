@@ -7,6 +7,7 @@ use JSON::Fast;
 use SRCPANS::Settings;
 use SRCPANS::Failure;
 use SRCPANS::Document;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Provider::Worker;
 
@@ -26,7 +27,7 @@ sub worker-digest(Str $language --> Str) is export { digest-of-file(worker-file(
 
 sub program-for(Str $language --> IO::Path) is export {
     on-path(%WORKERS{$language}<program>)
-        // stop-with('RUNTIME_MISSING', "This operation runs on $language, which is not installed here.", runtime => $language);
+        // stop-with('RUNTIME_MISSING', phrase('provider.this-operation-runs-on-which', :$language), runtime => $language);
 }
 
 sub on-path(Str $program) is export {
@@ -37,12 +38,12 @@ sub sandbox-program() is export { on-path('bwrap') }
 
 #| What is recorded beside a result: a check inside the sandbox is not the
 #| same evidence as one outside it.
-sub isolation(--> Str) is export { sandbox-program() ?? 'bwrap, no network' !! 'separate process only' }
+sub isolation(--> Str) is export { sandbox-program() ?? 'bwrap, no network' !! phrase('provider.separate-process-only') }
 
 #| Ask a worker one question and take its one answer.
 sub ask-worker(Str $language, Str $operation, @inputs, IO::Path :$code) is export {
     my $answer = ask-worker-many($language, $operation, [@inputs,], :$code)[0];
-    stop-with($answer<error>, $answer<message> // 'The worker refused.') if $answer<error>;
+    stop-with($answer<error>, $answer<message> // phrase('provider.the-worker-refused')) if $answer<error>;
     $answer<result>;
 }
 
@@ -55,22 +56,26 @@ sub ask-worker-many(Str $language, Str $operation, @many, IO::Path :$code --> Li
     my $question = to-json({ :$operation, :@many }, :!pretty);
     my %ended    = run-bounded(@command, $question, seconds => WORKER-SECONDS, env => worker-environment());
     my @answers  = read-answer($language, %ended)<answers>.list;
-    stop-with('ADAPTER_FAILED', "The $language worker did not answer every question.") if @answers != @many;
+    stop-with('ADAPTER_FAILED', phrase('provider.the-worker-did-not-answer', :$language)) if @answers != @many;
     @answers.List;
 }
 
 sub read-answer(Str $language, %ended) {
-    stop-with('UNASSESSED', "The $language worker took longer than {WORKER-SECONDS} seconds.") if %ended<timed-out>;
-    stop-with('ADAPTER_FAILED', "The $language worker gave back too much.") if %ended<flooded>;
-    stop-with('ADAPTER_FAILED', "The $language worker stopped with an error: {first-words(%ended<err>)}", log => %ended<err>.substr(0, 2000)) if %ended<exit>;
+    stop-with('UNASSESSED', phrase('provider.the-worker-took-longer-than', :$language, seconds => WORKER-SECONDS)) if %ended<timed-out>;
+    stop-with('ADAPTER_FAILED', phrase('provider.the-worker-gave-back-too', :$language)) if %ended<flooded>;
+    stop-with(
+        'ADAPTER_FAILED',
+        phrase('provider.the-worker-stopped', :$language, why => first-words(%ended<err>)),
+        log => %ended<err>.substr(0, 2000),
+    ) if %ended<exit>;
 
-    my $answer = try read-json(%ended<out>, what => "the $language worker's answer");
-    stop-with('ADAPTER_FAILED', "The $language worker's answer could not be read.") unless $answer ~~ Associative;
+    my $answer = try read-json(%ended<out>, what => phrase('provider.the-worker-answer-by-name-too', :$language));
+    stop-with('ADAPTER_FAILED', phrase('provider.the-worker-answer-by-name', :$language)) unless $answer ~~ Associative;
     $answer;
 }
 
 #| The first line of an error that says something.
-sub first-words(Str $said --> Str) { $said.lines.first({ .trim and not .contains('SORRY' | 'Earlier failure') }) // 'it did not say why' }
+sub first-words(Str $said --> Str) { $said.lines.first({ .trim and not .contains('SORRY' | 'Earlier failure') }) // phrase('provider.it-did-not-say-why') }
 
 #| Run a command with its input, for so long and so much output.
 sub run-bounded(@command, Str $input, Int :$seconds!, :$cwd = $*CWD, :%env = clean-environment() --> Hash) is export {

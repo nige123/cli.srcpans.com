@@ -6,6 +6,7 @@ use JSON::Fast;
 use Digest::SHA256::Native;
 use SRCPANS::Settings;
 use SRCPANS::Failure;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Document;
 
@@ -25,20 +26,20 @@ sub pretty-json($value --> Str) is export { to-json($value, :pretty, :sorted-key
 #| Read untrusted JSON.  A document that says a key twice, nests without
 #| end or is too large is refused before anything reads its meaning.
 sub read-json(Str $text, Str :$what = 'this document') is export {
-    refuse($what, 'it is too large') if $text.encode.bytes > MAX-DOCUMENT-BYTES;
+    refuse($what, phrase('checks.it-is-too-large')) if $text.encode.bytes > MAX-DOCUMENT-BYTES;
 
     my $keys-written = check-shape($text, $what);
     my $value = try from-json($text);
-    refuse($what, 'it is not JSON') if $!;
-    refuse($what, 'it says the same key twice') if keys-in($value) != $keys-written;
+    refuse($what, phrase('checks.it-is-not-json')) if $!;
+    refuse($what, phrase('checks.it-says-the-same-key')) if keys-in($value) != $keys-written;
     $value;
 }
 
 sub read-json-file(IO() $file) is export {
-    refuse($file.basename, 'there is no such file') unless $file.f;
-    refuse($file.basename, 'it is too large') if $file.s > MAX-DOCUMENT-BYTES;
+    refuse($file.basename, phrase('checks.there-is-no-such-file')) unless $file.f;
+    refuse($file.basename, phrase('checks.it-is-too-large')) if $file.s > MAX-DOCUMENT-BYTES;
     my $text = try $file.slurp;
-    refuse($file.basename, 'it is not UTF-8 text') without $text;
+    refuse($file.basename, phrase('checks.it-is-not-utf-8')) without $text;
     read-json($text, what => $file.basename);
 }
 
@@ -57,7 +58,7 @@ sub write-json(IO() $file, $value) is export {
 }
 
 sub refuse(Str $what, Str $why) {
-    stop-with('INVALID_DOCUMENT', "$what cannot be used: $why.");
+    stop-with('INVALID_DOCUMENT', phrase('checks.cannot-be-used', :$what, :$why));
 }
 
 #| Walk the marks of a document once: how deep it goes, and how many keys
@@ -67,7 +68,7 @@ sub check-shape(Str $text, Str $what --> Int) {
     my $keys  = 0;
     for $text.comb(/ '"' [ <-["\\]>+ | '\\' . ]* '"' [ \s* ':' ]? | <[\[\]{}]> /) -> $mark {
         given $mark {
-            when '{' | '['            { refuse($what, 'it nests too deeply') if ++$depth > MAX-NESTING }
+            when '{' | '['            { refuse($what, phrase('checks.it-nests-too-deeply')) if ++$depth > MAX-NESTING }
             when '}' | ']'            { $depth-- }
             when *.ends-with(':')     { $keys++ }
         }

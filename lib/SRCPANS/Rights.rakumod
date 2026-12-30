@@ -4,6 +4,7 @@
 # recorded permission: running a package is not leave to rewrite it.
 use v6.d;
 use SRCPANS::Failure;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Rights;
 
@@ -35,13 +36,18 @@ sub permissive-choice(Str $expression --> Str) is export {
 sub licence-faults(%provider --> List) is export {
     my @all = { name => %provider<package>, licence => %provider<rights><licence> }, |(%provider<dependencies> // []).list;
     @all.grep({ not permissive-choice(.<licence> // '').defined })
-        .map({ "{.<name>} is under {.<licence> || 'no known licence'}, which is not on the permissive list" }).List;
+        .map({ phrase('checks.is-under-which', name => .<name>, licence => (.<licence> || 'no known licence')) }).List;
 }
 
 sub check-permissive(%provider) is export {
     my @faults = licence-faults(%provider);
     return unless @faults;
-    stop-with('RIGHTS_UNCLEARED', "{@faults[0]}. Only permissively licensed software can be an ingredient.", action => 'use', licence => %provider<rights><licence>);
+    stop-with(
+        'RIGHTS_UNCLEARED',
+        phrase('checks.only-permissively-licensed-software-can', fault => @faults[0]),
+        action  => 'use',
+        licence => %provider<rights><licence>,
+    );
 }
 
 #| May this be done with this package, here?  A project may refuse more
@@ -54,8 +60,8 @@ sub may(Str $action, %rights, %policy --> Bool) is export {
 sub check-permission(Str $action, %provider, %policy = {}) is export {
     return if may($action, %provider<rights>, %policy);
     my $recorded = %provider<rights><actions>{$action} // 'unknown';
-    my $why = $recorded eq 'allowed' ?? 'this project refuses it' !! "the recorded permission is “$recorded”";
-    stop-with('RIGHTS_UNCLEARED', "{%provider<title>} may not be used that way: $action needs permission, and $why.", :$action, provider => %provider<id>);
+    my $why = $recorded eq 'allowed' ?? phrase('checks.this-project-refuses-it') !! phrase('checks.the-recorded-permission-is', :$recorded);
+    stop-with('RIGHTS_UNCLEARED', phrase('checks.may-not-be-used', title => %provider<title>, :$action, :$why), :$action, provider => %provider<id>);
 }
 
 #| The credit and notices that travel with a provider's work.

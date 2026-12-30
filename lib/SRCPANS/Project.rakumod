@@ -5,13 +5,14 @@ use v6.d;
 use SRCPANS::Failure;
 use SRCPANS::Document;
 use SRCPANS::Provider::Worker;
+use SRCPANS::Words::Dictionary;
 
 unit class SRCPANS::Project;
 
 has IO::Path $.folder is required;
 
 method at(IO() $folder) {
-    stop-with('INVALID_ARGUMENT', "There is no folder at $folder.") unless $folder.d;
+    stop-with('INVALID_ARGUMENT', phrase('project.there-is-no-folder-at', :$folder)) unless $folder.d;
     self.new(folder => $folder.resolve);
 }
 
@@ -42,7 +43,7 @@ method !test-files(--> List) {
 #| Every file Git tracks or would track here, by its path in the project.
 method files(--> List) {
     my %listed = git($!folder, <ls-files -co --exclude-standard -z>);
-    stop-with('INVALID_ARGUMENT', "$!folder is not a Git repository. Start one with: git init") if %listed<exit>;
+    stop-with('INVALID_ARGUMENT', phrase('project.is-not-a-git-repository', :$!folder)) if %listed<exit>;
     %listed<out>.split("\0", :skip-empty).grep({ $!folder.add($_).f }).unique.sort.List;
 }
 

@@ -10,6 +10,16 @@ and every source file in the repo is named here.
 | To change | Go to | Its tests | Changes with it |
 |---|---|---|---|
 | what srcpans says about itself, and the prompt for an AI | `lib/SRCPANS/Words.rakumod` | `t/30-screens.rakutest` | the website and `README.md` use the same words |
+| `lib/SRCPANS/Words/Dictionary.rakumod` | A sentence, asked for by its key. |
+| `lib/SRCPANS/Words/Catalogues.rakumod` | Where each part's sentences are kept. |
+| `lib/SRCPANS/Words/EN/Actions.rakumod` | In English: what each command did or could not do. |
+| `lib/SRCPANS/Words/EN/Arguments.rakumod` | In English: what was typed. |
+| `lib/SRCPANS/Words/EN/Catalogue.rakumod` | In English: recipes and the index. |
+| `lib/SRCPANS/Words/EN/Change.rakumod` | In English: planning, testing and approving. |
+| `lib/SRCPANS/Words/EN/Checks.rakumod` | In English: documents, contracts, trials and permissions. |
+| `lib/SRCPANS/Words/EN/Project.rakumod` | In English: a project, its IZ4, agents and alerts. |
+| `lib/SRCPANS/Words/EN/Provider.rakumod` | In English: running and fetching software. |
+| `lib/SRCPANS/Words/EN/Screens.rakumod` | In English: the lines of the screens. |
 | the opening scene, its bits and its pace | `lib/SRCPANS/CLI/Welcome/Scene.rakumod` | `t/30-screens.rakutest` | |
 | a command's name, help, flags or completion | `lib/SRCPANS/CLI/Commands.rakumod` | `t/30-screens.rakutest` | `docs/cli.md` |
 | what a command does | `lib/SRCPANS/CLI/Actions.rakumod` | `t/20-agent-cases.rakutest` | `contracts/v1/result.schema.json` |

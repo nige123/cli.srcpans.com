@@ -1,0 +1,38 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Every sentence the code asks for is in the dictionary, is given what it
+# needs, and is still wanted.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use SRCPANS::Words::Catalogues;
+use SRCPANS::Words::Dictionary;
+use SRCPANS::Project::Agents;
+
+sub modules-in(IO::Path $folder --> List) {
+    $folder.dir.sort.map({ .d ?? |modules-in($_) !! $_ }).grep(*.extension eq 'rakumod').List;
+}
+
+my $lib   = $repo.add('lib/SRCPANS');
+my @code  = modules-in($lib).grep({ not .Str.contains('/Words/') });
+my $text  = @code.map(*.slurp).join("\n");
+my @known = PARTS.map(-> $part { |sentences-of($part).keys.map({ "$part.$_" }) }).sort;
+my @asked = $text.match(/ "'" ( @(PARTS) '.' <[a..z]> <[a..z 0..9 \-]>+ ) "'" /, :g).map({ ~.[0] }).unique.sort;
+
+ok @known.elems > 200, "the dictionary holds {@known.elems} sentences";
+is (@asked (-) @known).keys.grep(* ne 'project.json' | 'provider.json').sort.join(', '), '', 'every key the code uses has words';
+is (@known (-) @asked).keys.sort.join(', '), '', 'every sentence is still said somewhere';
+
+my @unfilled = gather for $text.lines -> $line {
+    for $line.match(/ "phrase('" (<-[']>+) "'" (.*) /, :g) -> $use {
+        take "$use[0]: $_" for slots-at(~$use[0]).grep({ not $use[1].contains($_) });
+    }
+}
+is @unfilled.join(', '), '', 'every slot is given something';
+
+is phrase('catalogue.there-is-no-recipe-called', selector => '{selector}').comb('{selector}').elems, 1, 'what a person typed is never read as a slot';
+dies-ok { phrase('catalogue.nobody-wrote-this') }, 'a missing sentence is said plainly';
+nok instructions().contains("phrase('"), 'what agents are told is words, not code';
+my @buried = @code.map({ |.slurp.lines.grep(/ 'stop-with(' "'" <[A..Z_]>+ "'," \s* <['"]> /) });
+is @buried.join("\n"), '', 'no failure keeps its sentence in the code';
+done-testing;

@@ -15,7 +15,10 @@ my @recipes  = adoption-ranking(%board<events>, now => DateTime.new(%board<as_of
 my %contract = from-json($repo.add('catalogue/ingredients/batch-orders.json').slurp)<contract>;
 
 sub pages-by(Str $adapter) {
-    operation-from({ :%contract, provider => { id => $adapter, :$adapter, adapter_identity => adapter-identity($adapter) } }, project => $repo)(@recipes, 3);
+    operation-from(
+        { :%contract, provider => { id => $adapter, :$adapter, adapter_identity => adapter-identity($adapter) } },
+        project => $repo,
+    )(@recipes, 3);
 }
 
 is @recipes.elems, 7, 'seven recipes qualify';

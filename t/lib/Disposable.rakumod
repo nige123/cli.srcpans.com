@@ -48,7 +48,15 @@ method start-from-template(Str $namespace, Str $promise) {
 method say-what-it-is-for(Str $namespace, Str $promise) {
     self.shell('iz4', 'init', '--for-what=Send every order out.', '--for-who=People waiting for their orders.', "--namespace=$namespace");
     self.shell('git', 'config', 'core.hooksPath', '/dev/null');
-    self.shell('iz4', 'add', 'promise', 'Every order leaves exactly once and in order, including the last few.', '--when=orders are split into batches', '--protects=the person whose order is last', "--name=$promise");
+    self.shell(
+        'iz4',
+        'add',
+        'promise',
+        'Every order leaves exactly once and in order, including the last few.',
+        '--when=orders are split into batches',
+        '--protects=the person whose order is last',
+        "--name=$promise",
+    );
     self.shell('iz4', 'establish', $promise);
 }
 
@@ -97,7 +105,13 @@ method shell(*@command) {
 #| Git tells a hook's children which repository they are in.  A throwaway
 #| project must never take that for its own.
 method environment(*%more --> Hash) {
-    %( |%*ENV.grep({ not .key.starts-with('GIT_') }).hash, RAKULIB => "file#{$!repo},{%*ENV<RAKULIB> // ''}", SRCPANS_HOME => $.home.Str, SRCPANS_REVIEWERS => $.reviewers.Str, |%more );
+    %(
+        |%*ENV.grep({ not .key.starts-with('GIT_') }).hash,
+        RAKULIB           => "file#{$!repo},{%*ENV<RAKULIB> // ''}",
+        SRCPANS_HOME      => $.home.Str,
+        SRCPANS_REVIEWERS => $.reviewers.Str,
+        |%more,
+    );
 }
 
 #| Run the real command as a program would, from another folder.

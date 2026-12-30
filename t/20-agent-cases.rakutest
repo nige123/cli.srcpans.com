@@ -31,5 +31,8 @@ $slow.srcpans('prepare', 'order-batches', '--plan', $slow.srcpans(|@plan)<docume
 meets 'incomplete', $slow, 'test', 'order-batches', env => { SRCPANS_GATE_SECONDS => '4' };
 
 met-exactly <public-search absent-intent broken-intent missing-mix no-mapping unlinked incomplete>;
-is-deeply (|<public-search absent-intent broken-intent missing-mix no-mapping unlinked incomplete>, |<read-only pass no-approval drift baseline offline-call comparison no-copy>).sort.List, every-case(), 'with t/22-agent-decisions.rakutest, that is every one of them';
+is-deeply (
+    |<public-search absent-intent broken-intent missing-mix no-mapping unlinked incomplete>,
+    |<read-only pass no-approval drift baseline offline-call comparison no-copy>,
+).sort.List, every-case(), 'with t/22-agent-decisions.rakutest, that is every one of them';
 done-testing;

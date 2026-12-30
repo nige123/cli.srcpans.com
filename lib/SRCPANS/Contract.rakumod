@@ -4,6 +4,7 @@
 use v6.d;
 use SRCPANS::Settings;
 use SRCPANS::Failure;
+use SRCPANS::Words::Dictionary;
 
 unit class SRCPANS::Contract;
 
@@ -30,7 +31,7 @@ method selector(--> Str) { $!id ~ "\@" ~ $!version }
 #| The arguments as plain values, or a refusal before any provider is called.
 method take-inputs(@given --> List) {
     if @given != @!inputs {
-        stop-with('INVALID_ARGUMENT', "{self.selector} takes {@!inputs.map(*<name>).join(', ')}.");
+        stop-with('INVALID_ARGUMENT', phrase('checks.takes-these-inputs', operation => self.selector, inputs => @!inputs.map(*<name>).join(', ')));
     }
     (@!inputs Z @given).map(-> (%port, $value) {
         plain(%port<type>, $value)
@@ -41,7 +42,7 @@ method take-inputs(@given --> List) {
 #| What the provider gave back, as plain values and in the agreed shape.
 method take-output($given) {
     plain(%!output<type>, $given)
-        // stop-with('ADAPTER_FAILED', "{self.selector} gave back something that is not {in-words(%!output<type>)}.");
+        // stop-with('ADAPTER_FAILED', phrase('checks.gave-back-something', operation => self.selector, type => in-words(%!output<type>)));
 }
 
 #| The guarantees this result breaks, each with what a person needs to see.
@@ -51,10 +52,10 @@ method broken-guarantees(@inputs, $output --> List) {
 
 sub in-words(Str $type --> Str) {
     given $type {
-        when 'strings'          { 'a finite list of strings' }
-        when 'positive-integer' { 'a whole number of 1 or more' }
-        when 'groups'           { 'a list of non-empty lists of strings' }
-        when 'records'          { 'a list of lists of strings' }
+        when 'strings'          { phrase('checks.a-finite-list-of-strings') }
+        when 'positive-integer' { phrase('checks.a-whole-number-of-1') }
+        when 'groups'           { phrase('checks.a-list-of-non-empty') }
+        when 'records'          { phrase('checks.a-list-of-lists') }
         when 'text'             { 'text' }
         when 'map'              { 'named values' }
         default                 { $type }
@@ -75,7 +76,7 @@ multi plain('groups', $v) {
     $groups.first(*.elems == 0).defined ?? Nil !! $groups;
 }
 
-multi plain($type, $) { stop-with('UNSUPPORTED_CONTRACT', "This srcpans does not know the type $type.") }
+multi plain($type, $) { stop-with('UNSUPPORTED_CONTRACT', phrase('checks.this-srcpans-does-not-know', :$type)) }
 
 #| True and "3" both act like numbers in Raku; neither is a size.
 sub is-whole-number($v --> Bool) { $v ~~ Int:D and $v !~~ Bool and $v !~~ Str }
@@ -116,7 +117,7 @@ multi guarantee('every-item-once-in-order', @in, @groups) {
         found     => @found[$at] // Nil,
         words     => $at < @wanted
             ?? "item {$at + 1}, “{@wanted[$at]}”, is {$at < @found ?? "not where it belongs: “{@found[$at]}” is there" !! 'missing'}"
-            !! "there is an extra item, “{@found[$at]}”",
+            !! phrase('checks.there-is-an-extra-item', found => @found[$at]),
     );
 }
 
@@ -124,7 +125,11 @@ multi guarantee('full-groups-but-the-last', @in, @groups) {
     my $short = @groups.head(max(0, @groups - 1)).first({ .elems != @in[1] }, :k);
     $short //= @groups.end if @groups and @groups.tail.elems > @in[1];
     return Nil without $short;
-    %( guarantee => 'full-groups-but-the-last', position => $short + 1, words => "group {$short + 1} has {@groups[$short].elems} items, not {@in[1]}" );
+    %(
+        guarantee => 'full-groups-but-the-last',
+        position  => $short + 1,
+        words     => phrase('checks.group-has-items-not', group => $short + 1, held => @groups[$short].elems, size => @in[1]),
+    );
 }
 
-multi guarantee($name, @, $) { stop-with('UNSUPPORTED_CONTRACT', "This srcpans does not know the guarantee $name.") }
+multi guarantee($name, @, $) { stop-with('UNSUPPORTED_CONTRACT', phrase('checks.this-srcpans-does-not-know-the-guarantee', :$name)) }

@@ -19,3 +19,12 @@
   lock. `srcpans status` finds a promise that was reworded.
 - **Raku normalises text.** Two spellings of the same accented letter become
   one when a string enters Raku, so providers cannot be told apart by it.
+- **Raku++ for speed, Rakudo for trials.** The command prefers the compiled
+  file. A trial of Raku code still runs in Rakudo where it is installed, and
+  the record names the Raku that ran it: a fault in one compiler must not be
+  put down to somebody's software. (Owner, 30 December 2026.)
+- **`tools/build-binary` builds without `--standalone`.** One module loads
+  code from the adopter's own project, by a name only known when it runs, and
+  that switch refuses it. The tool fails if anything else is left out.
+- **Every sentence is in a dictionary.** Commands to type are not sentences,
+  and stay where they are used.

@@ -13,6 +13,7 @@ use SRCPANS::Provider::Worker;
 use SRCPANS::Provider::Runtime;
 use SRCPANS::Change::Prepare;
 use SRCPANS::Evidence::Trial;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Change::Examine;
 
@@ -46,8 +47,15 @@ sub provider-checks($project, $catalogue, $work, $candidate, $against --> List) 
 
 sub published-evidence($catalogue, %recipe, %provider --> Hash) {
     my %mix = $catalogue.working-way(%recipe, %provider<id>);
-    return omitted('published-evidence', "the catalogue has no current pass for {%provider<id>}") unless %mix<evidence>;
-    %( name => 'published-evidence', required => True, outcome => 'pass', passed => %mix<evidence><passed>, failed => 0, ran_at => %mix<evidence><ran_at> );
+    return omitted('published-evidence', phrase('change.the-catalogue-has-no-current', id => %provider<id>)) unless %mix<evidence>;
+    %(
+        name     => 'published-evidence',
+        required => True,
+        outcome  => 'pass',
+        passed   => %mix<evidence><passed>,
+        failed   => 0,
+        ran_at   => %mix<evidence><ran_at>,
+    );
 }
 
 #| What to compare with: what is in use, else the recipe's reference.
@@ -66,16 +74,16 @@ sub reference-for($project, $catalogue, %recipe, $candidate, Str $against) {
 
 #| The project's own words on it: iz4 runs the tests that name the promise.
 sub promise-check($work, Str $promise --> Hash) {
-    return omitted('promise', 'the candidate folder is not what was staged') unless $work.is-as-staged;
+    return omitted('promise', phrase('change.the-candidate-folder')) unless $work.is-as-staged;
     my %gate = gate-on($work.tree);
     my @runs = (%gate<checks> // []).grep({ $promise eq any(.<invariants>.list) });
-    return omitted('promise', %gate<reason> // "iz4 ran no test that names $promise") unless @runs;
+    return omitted('promise', %gate<reason> // phrase('change.iz4-ran-no-test', :$promise)) unless @runs;
 
     my @bad = @runs.grep(*<outcome> ne 'passed');
     my $outcome = @bad ?? (@bad.first(*<outcome> eq 'failed') ?? 'fail' !! 'unassessed') !! 'pass';
     %( name => 'promise', required => True, :$outcome, passed => @runs - @bad, failed => +@bad.grep(*<outcome> eq 'failed'),
        :$promise, tests => @runs.map(*<file>).Array, stage => stage-from(%gate<protection>{$promise}), gate => %gate<outcome>, proposal => %gate<proposal_digest>,
-       |(discrepancy => { words => "{@bad[0]<file>} does not pass with this candidate", log => @bad[0]<detail> } if @bad) );
+       |(discrepancy => { words => phrase('change.does-not-pass', file => @bad[0]<file>), log => @bad[0]<detail> } if @bad) );
 }
 
 #| iz4's gate calls an established promise solid.  Nothing else decides it.

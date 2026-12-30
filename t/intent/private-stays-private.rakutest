@@ -31,7 +31,12 @@ my $project = Disposable.make(:$repo);
 LEAVE $project.remove;
 my $trace   = $project.root.add('trace');
 my @watched = |(on-path('strace') ?? ('strace', '-f', '-qq', '-e', 'trace=connect', '-o', $trace.Str) !! ());
-my %ran = run-bounded([|@watched, |srcpans-command($repo), 'find', 'PRIVATE CANARY 99', '--json', '--project', $project.folder.Str], '', seconds => 60, env => $project.environment);
+my %ran = run-bounded(
+    [|@watched, |srcpans-command($repo), 'find', 'PRIVATE CANARY 99', '--json', '--project', $project.folder.Str],
+    '',
+    seconds => 60,
+    env     => $project.environment,
+);
 is from-json(%ran<out>)<code>, 'FOUND', 'a search in a private project works';
 is ($trace.f ?? +$trace.lines.grep(/ 'AF_INET' /) !! 0), 0, '  and asks nobody else anything';
 

@@ -4,6 +4,7 @@
 use v6.d;
 use SRCPANS::Failure;
 use SRCPANS::Document;
+use SRCPANS::Words::Dictionary;
 
 unit class SRCPANS::Mix;
 
@@ -14,7 +15,10 @@ has @.steps is required;
 submethod TWEAK() {
     for @!steps.rotor(2 => -1) -> ($before, $after) {
         next if $before<gives> eq $after<takes>;
-        stop-with('INVALID_COMPOSITION', "{$before<id>} gives {$before<gives>}, and {$after<id>} takes {$after<takes>}. Nothing joins them without changing what they mean.");
+        stop-with(
+            'INVALID_COMPOSITION',
+            phrase('checks.nothing-joins-these-steps', id => $before<id>, gives => $before<gives>, next => $after<id>, takes => $after<takes>),
+        );
     }
 }
 
@@ -40,7 +44,7 @@ sub first-difference(@expected, @got --> Hash) {
         my $field = (^@fields).first({ canonical(@fields[$_]) ne canonical(@got[$row][$_]) });
         return difference-at($row, $field, @fields[$field], @got[$row][$field]) with $field;
     }
-    %( words => 'the mix gave a different number of records' );
+    %( words => phrase('checks.the-mix-gave-a-different') );
 }
 
 sub difference-at(Int $row, Int $field, $wanted, $found --> Hash) {
@@ -49,7 +53,7 @@ sub difference-at(Int $row, Int $field, $wanted, $found --> Hash) {
         field  => $field + 1,
         wanted => $wanted,
         found  => $found,
-        words  => "row {$row + 1}, field {$field + 1}: “$wanted” became {$found // 'nothing'}",
+        words  => phrase('checks.row-field-became', row => $row + 1, field => $field + 1, :$wanted, found => ($found // 'nothing')),
         repair => { step => 'fields', field => $field, treat => 'text' },
     );
 }

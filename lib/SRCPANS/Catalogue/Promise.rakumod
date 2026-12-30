@@ -5,12 +5,13 @@ use SRCPANS::Document;
 use SRCPANS::Failure;
 use SRCPANS::Project::Intent;
 use SRCPANS::Home;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Catalogue::Promise;
 
 #| The file is read in a folder of its own, so no other IZ4 can answer for it.
 sub read-promise(IO::Path $file --> Hash) is export {
-    stop-with('INVALID_DOCUMENT', "{$file.parent.basename} has no IZ4 of its own.") unless $file.f;
+    stop-with('INVALID_DOCUMENT', phrase('catalogue.has-no-iz4', file => $file.parent.basename)) unless $file.f;
     my $alone = private-folder('reading').add("{$*PID}-{(^1_000_000_000).pick}");
     $alone.mkdir;
     LEAVE { .unlink for $alone.dir; $alone.rmdir }
@@ -18,7 +19,7 @@ sub read-promise(IO::Path $file --> Hash) is export {
 
     my %intent   = governing-intent($alone);
     my @promises = own-promises(%intent);
-    stop-with('INVALID_DOCUMENT', "{$file.parent.basename} should make one promise.") unless @promises == 1;
+    stop-with('INVALID_DOCUMENT', phrase('catalogue.should-make-one-promise', file => $file.parent.basename)) unless @promises == 1;
     my %card = card-in($file.slurp, @promises[0]<id>);
     %( id => @promises[0]<id>, always => @promises[0]<summary>, when => @promises[0]<when>, protects => %card<protects>,
        digest => @promises[0]<digest>, sha256 => %intent<sha256> );

@@ -10,13 +10,14 @@ use SRCPANS::Provider::Adapter;
 use SRCPANS::Provider::Artefact;
 use SRCPANS::Change::Workspace;
 use SRCPANS::Rights;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Change::Prepare;
 
 #| The candidate a plan describes.
 sub prepare-plan($project, %plan, Bool :$offline --> Hash) is export {
     my %picture = $project.picture(promise => %plan<promise><consumer>);
-    stop-with('STALE_REVIEW', 'The project changed since this was planned. Plan it again.') unless canonical(%picture) eq canonical(%plan<base>);
+    stop-with('STALE_REVIEW', phrase('change.the-project-changed-since')) unless canonical(%picture) eq canonical(%plan<base>);
 
     my %provider = selected-provider(%plan);
     check-permission('run', { title => %provider<title>, id => %provider<id>, rights => %plan<rights> }, $project.policy);
@@ -26,7 +27,10 @@ sub prepare-plan($project, %plan, Bool :$offline --> Hash) is export {
 
 sub selected-provider(%plan --> Hash) {
     my %s = %plan<selected>;
-    %( id => %s<provider>, |(%s<title package version language adapter adapter_identity kind artefact file module routine digest>:p).grep(*.value.defined) );
+    %(
+        id => %s<provider>,
+        |(%s<title package version language adapter adapter_identity kind artefact file module routine digest>:p).grep(*.value.defined),
+    );
 }
 
 #| Write the proposed lock and manifest, and any code of the project's own.
@@ -59,6 +63,6 @@ sub keep-candidate($project, Str $name, %files, %binding, %plan --> Hash) is exp
 sub current-candidate($project, Str $name) is export {
     my $work = SRCPANS::Change::Workspace.for-operation($project, $name);
     my $kept = $work.kept('candidate')
-        // stop-with('UNKNOWN_CHANGE', "Nothing is prepared for $name. Start with: srcpans plan");
+        // stop-with('UNKNOWN_CHANGE', phrase('change.nothing-is-prepared-for-start', :$name));
     $work, $kept;
 }

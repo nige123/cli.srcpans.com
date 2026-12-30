@@ -8,11 +8,20 @@ use SRCPANS::Failure;
 use SRCPANS::Home;
 use SRCPANS::Document;
 use SRCPANS::Provider::Worker;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Provider::Runtime;
 
 #| What the worker needs to run the native adapters in Rakudo.
-my constant NATIVE-FILES = <SRCPANS/Settings.rakumod SRCPANS/Failure.rakumod SRCPANS/Provider/Native.rakumod>;
+#| tools/build-binary reads this list to put the same files in the binary.
+my constant NATIVE-FILES = <
+    SRCPANS/Settings.rakumod
+    SRCPANS/Failure.rakumod
+    SRCPANS/Words/Catalogues.rakumod
+    SRCPANS/Words/Dictionary.rakumod
+    SRCPANS/Words/EN/Provider.rakumod
+    SRCPANS/Provider/Native.rakumod
+>;
 
 #| Adapters that need nothing but Raku, so either compiler can run them.
 my constant PLAIN-RAKU = <raku-batch raku-rotor>;
@@ -32,7 +41,7 @@ sub is-tried-in-rakudo(Str $adapter --> Bool) is export {
     return False without %NATIVE-ROUTINES{$adapter};
     return True if on-path('raku');
     return False if $adapter eq any(PLAIN-RAKU);
-    stop-with('RUNTIME_MISSING', 'This operation runs on Rakudo, which is not installed here.', runtime => 'raku');
+    stop-with('RUNTIME_MISSING', phrase('provider.this-operation-runs-on-rakudo'), runtime => 'raku');
 }
 
 sub answers-from-rakudo(Str $adapter, @many --> List) is export {

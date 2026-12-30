@@ -5,6 +5,7 @@ use v6.d;
 use SRCPANS::Document;
 use SRCPANS::Failure;
 use SRCPANS::Words;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Project::Agents;
 
@@ -49,7 +50,7 @@ sub outside-our-part(Str $text --> Str) {
 sub check-marks(Str $text, Str $name) {
     my ($starts, $ends) = $text.comb(OUR-START).elems, $text.comb(OUR-END).elems;
     return if $starts == $ends and $starts <= 1 and ($text.index(OUR-START) // 0) <= ($text.index(OUR-END) // 0);
-    stop-with('INVALID_DOCUMENT', "The srcpans marks in $name are not one whole pair. Remove what is left of them and run srcpans init again.");
+    stop-with('INVALID_DOCUMENT', phrase('project.the-srcpans-marks', :$name));
 }
 
 sub text-of(IO::Path $file --> Str) { $file.f ?? $file.slurp !! '' }
@@ -59,11 +60,12 @@ sub real-file(IO::Path $folder, Str $name --> IO::Path) {
     my $file = $folder.add($name);
     return $file unless $file.l;
     my $real = $file.resolve;
-    stop-with('INVALID_DOCUMENT', "$name is a link to a file outside this project.") unless $real.Str.starts-with($folder.resolve.Str ~ '/');
+    stop-with('INVALID_DOCUMENT', phrase('project.is-a-link', :$name)) unless $real.Str.starts-with($folder.resolve.Str ~ '/');
     $real;
 }
 
-sub instructions(--> Str) {
+#| What the marked part of AGENTS.md says.
+sub instructions(--> Str) is export {
     qq:to/WORDS/.trim-trailing;
     ## Check srcpans first
 

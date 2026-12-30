@@ -3,6 +3,7 @@
 use v6.d;
 use SRCPANS::Settings;
 use SRCPANS::Failure;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Catalogue::Search;
 
@@ -10,17 +11,17 @@ my constant SMALL-WORDS = set <a an the to of for in on with without and or my m
 
 #| Where a word can match, what it is worth there, and how that is said.
 my constant FIELDS = (
-    { field => 'slug',     worth => 10, words => 'its name' },
-    { field => 'terms',    worth => 6,  words => 'what people call it' },
-    { field => 'title',    worth => 5,  words => 'its title' },
-    { field => 'problem',  worth => 3,  words => 'the problem it solves' },
-    { field => 'promise',  worth => 3,  words => 'its promise' },
-    { field => 'examples', worth => 2,  words => 'its example' },
-    { field => 'packages', worth => 6,  words => 'a package it can use' },
+    { field => 'slug',     worth => 10, words => 'catalogue.its-name' },
+    { field => 'terms',    worth => 6,  words => 'catalogue.what-people-call-it' },
+    { field => 'title',    worth => 5,  words => 'catalogue.its-title' },
+    { field => 'problem',  worth => 3,  words => 'catalogue.the-problem-it-solves' },
+    { field => 'promise',  worth => 3,  words => 'catalogue.its-promise' },
+    { field => 'examples', worth => 2,  words => 'catalogue.its-example' },
+    { field => 'packages', worth => 6,  words => 'catalogue.a-package-it-can-use' },
 );
 
 sub search-recipes($catalogue, Str $query, Str :$target, Str :$from, Bool :$all --> List) is export {
-    stop-with('INVALID_ARGUMENT', "A search is at most {MAX-QUERY-LENGTH} characters.") if $query.chars > MAX-QUERY-LENGTH;
+    stop-with('INVALID_ARGUMENT', phrase('catalogue.a-search-is-at-most', most => MAX-QUERY-LENGTH)) if $query.chars > MAX-QUERY-LENGTH;
     my @words = words-in($query);
     my @found = $catalogue.recipes.map({ judged($catalogue, $_, $query, @words, $target) });
     @found   .= grep({ .<score> > 0 }) if @words;
@@ -42,13 +43,13 @@ sub judged($catalogue, %recipe, Str $query, @words, $target --> Hash) {
     my %text = searchable-text($catalogue, %recipe);
     my @hits = FIELDS.map(-> %f {
         my $matched = +(@words ∩ words-in(%text{%f<field>}));
-        $matched ?? { words => %f<words>, score => %f<worth> * $matched } !! Empty;
+        $matched ?? { words => phrase(%f<words>), score => %f<worth> * $matched } !! Empty;
     });
-    my $phrase = $query.trim.lc;
-    @hits.push({ words => 'your exact words', score => 25 }) if $phrase.chars > 3 and %text<terms title problem>.join("\n").lc.contains($phrase);
+    my $exactly = $query.trim.lc;
+    @hits.push({ words => phrase('catalogue.your-exact-words'), score => 25 }) if $exactly.chars > 3 and %text<terms title problem>.join("\n").lc.contains($exactly);
 
     my $works = $target.defined && $catalogue.mix(%recipe, $target)<standing> eq 'native' | 'bridged';
-    @hits.push({ words => "it works in %LANGUAGE-NAMES{$target}", score => 1 }) if @hits and $works;
+    @hits.push({ words => phrase('catalogue.it-works-in', language => %LANGUAGE-NAMES{$target}), score => 1 }) if @hits and $works;
     %( :%recipe, score => @hits.map(*<score>).sum, why => @hits.sort(-*<score>).map(*<words>).head(3).Array );
 }
 

@@ -6,6 +6,7 @@ use v6.d;
 use SRCPANS::Words;
 use SRCPANS::CLI::Dress;
 use SRCPANS::CLI::Welcome::Scene;
+use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::CLI::Welcome;
 
@@ -30,8 +31,8 @@ sub words-below(--> List) {
     (
         '', |folded(INTRODUCTION), '',
         |table((
-            ['srcpans find "keep the last short batch"', 'has somebody cooked this already?'],
-            ['srcpans status',                           'what this project uses, and why'],
+            ['srcpans find "keep the last short batch"', phrase('screens.has-somebody-cooked-this-already')],
+            ['srcpans status',                           phrase('screens.what-this-project-uses')],
             ['srcpans prompt',                           CALL-TO-ACTION],
             ['srcpans help',                             'every command'],
         )),

@@ -65,6 +65,16 @@ srcpans
 You also need [iz4](https://iz4.you) and Git. `bwrap` is recommended: with it,
 code you are trying out has no network and cannot write outside its folder.
 
+For speed, compile it with [Raku++](https://github.com/ash/rakupp) into one
+file that starts in about a twentieth of a second and needs no Raku to run:
+
+```sh
+tools/build-binary            # makes dist/srcpans
+```
+
+It says the same as the Raku version, word for word. When it tries Raku code
+for your project it does so in Rakudo, because that is where your project runs.
+
 ## Your first recipe
 
 ```sh
