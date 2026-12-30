@@ -11,9 +11,10 @@ use SRCPANS::Words::Dictionary;
 unit module SRCPANS::CLI::Welcome;
 
 my constant FRAME-SECONDS = 0.055;
+my constant ROOM-AROUND   = 5;            # rows for the title above the scene. The words may scroll it up: a plain window has 24
 
 sub welcome() is export {
-    my $has-room = is-on-a-terminal() && speaks-utf8() && terminal-size()[0] >= SCENE-WIDTH && terminal-size()[1] >= SCENE-HEIGHT + 15;
+    my $has-room = is-on-a-terminal() && speaks-utf8() && terminal-size()[0] >= SCENE-WIDTH && terminal-size()[1] >= SCENE-HEIGHT + ROOM-AROUND;
     show-screen(welcome-screen(pans => not $has-room)) unless $has-room;
     return unless $has-room;
 
