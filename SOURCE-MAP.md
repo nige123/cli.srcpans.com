@@ -20,7 +20,7 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Words/EN/Project.rakumod` | In English: a project, its IZ4, agents and alerts. |
 | `lib/SRCPANS/Words/EN/Provider.rakumod` | In English: running and fetching software. |
 | `lib/SRCPANS/Words/EN/Screens.rakumod` | In English: the lines of the screens. |
-| the opening scene, its bits and its pace | `lib/SRCPANS/CLI/Welcome/Scene.rakumod` | `t/30-screens.rakutest` | |
+| the opening scene, its pans, its pace and how it fills a window | `lib/SRCPANS/CLI/Welcome/Scene.rakumod` | `t/30-screens.rakutest` | |
 | a command's name, help, flags or completion | `lib/SRCPANS/CLI/Commands.rakumod` | `t/30-screens.rakutest` | `docs/cli.md` |
 | what a command does | `lib/SRCPANS/CLI/Actions.rakumod` | `t/20-agent-cases.rakutest` | `contracts/v1/result.schema.json` |
 | how a result looks to a person | `lib/SRCPANS/CLI/Screens.rakumod` | `t/30-screens.rakutest` | |

@@ -14,22 +14,26 @@ my constant FRAME-SECONDS = 0.055;
 my constant ROOM-AROUND   = 13;           # rows for the title, the words and the prompt: an ordinary window has 24
 
 sub welcome() is export {
-    my $has-room = is-on-a-terminal() && speaks-utf8() && terminal-size()[0] >= SCENE-WIDTH && terminal-size()[1] >= SCENE-HEIGHT + ROOM-AROUND;
-    show-screen(welcome-screen(pans => not $has-room)) unless $has-room;
-    return unless $has-room;
+    my ($width, $height) = terminal-size();
+    my $has-room = is-on-a-terminal() && speaks-utf8() && $width >= SCENE-WIDTH && $height >= SCENE-HEIGHT + ROOM-AROUND;
+    return show-screen(welcome-screen()) unless $has-room;
 
-    clear-the-screen();
-    print bold(paint(BRAND, 211) ~ " srcpans: {STRAPLINE}"), "\n";
-    may-move() ?? play-scene() !! draw(LAST-FRAME);
-    print words-below().join("\n"), "\n\n";
+    my $scene = SRCPANS::CLI::Welcome::Scene.new(:$width, height => $height - ROOM-AROUND);
+    clear-the-screen($height);
+    print bold(paint(BRAND, 211) ~ " srcpans: {STRAPLINE}"), go-to($scene.height + 2), words-below().join("\n");
+    may-move() ?? play($scene) !! draw($scene, LAST-FRAME);
+    print go-to($height);
 }
 
 #| An empty screen to play on.  What was there scrolls up and is not lost.
-sub clear-the-screen() { print "\n" x terminal-size()[1], "\e[H\e[J" }
+sub clear-the-screen(Int $height) { print "\n" x $height, "\e[H\e[J" }
+
+#| The start of a row, counted from 1.
+sub go-to(Int $row --> Str) { "\e[$row;1H" }
 
 #| The whole screen in plain words, for a pipe or a small window.
-sub welcome-screen(Bool :$pans = True --> List) is export {
-    ("{BRAND} srcpans: {STRAPLINE}", |('', |logo-lines(), '', '  Raku  Perl  Python  JavaScript  Ruby' if $pans), |words-below()).List;
+sub welcome-screen(--> List) is export {
+    ("{BRAND} srcpans: {STRAPLINE}", |('', |logo-lines(), '', '  Raku  Perl  Python  JavaScript  Ruby'), |words-below()).List;
 }
 
 sub words-below(--> List) {
@@ -48,27 +52,33 @@ sub words-below(--> List) {
 sub may-move(--> Bool) { (%*ENV<SRCPANS_MOTION> // '1') ne '0' and $*OUT.t and $*IN.t }
 
 #| Draw each frame over the last, until it ends or a key is pressed.
-sub play-scene() {
+sub play($scene) {
     my $was = qx{stty -g </dev/tty 2>/dev/null}.trim;
-    return draw(LAST-FRAME) unless $was;
+    return draw($scene, LAST-FRAME) unless $was;
     LEAVE { print "\e[?25h"; run <stty -F /dev/tty>, $was if $was }
-    my $interrupted = signal(SIGINT).tap({ print "\e[?25h\n"; run <stty -F /dev/tty>, $was; exit 130 });
+    my $interrupted = signal(SIGINT).tap({ print go-to($scene.height + ROOM-AROUND), "\e[?25h"; run <stty -F /dev/tty>, $was; exit 130 });
     LEAVE { .close with $interrupted }
     run <stty -F /dev/tty -icanon -echo min 0 time 0>;
     print "\e[?25l";
+    draw-until-it-ends($scene);
+}
 
-    for 0 .. LAST-FRAME -> $number {
-        draw($number);
-        last if $number == LAST-FRAME;
-        sleep FRAME-SECONDS;
-        print "\e[{SCENE-HEIGHT}A";
-        next unless a-key-was-pressed();
-        draw(LAST-FRAME);
-        last;
+#| The clock says which frame it is, so a large window drops a few and takes
+#| no longer than a small one.
+sub draw-until-it-ends($scene) {
+    my $began = now;
+    loop {
+        my $number = min(LAST-FRAME, ((now - $began) / FRAME-SECONDS).Int);
+        draw($scene, $number);
+        return if $number == LAST-FRAME;
+        return draw($scene, LAST-FRAME) if a-key-was-pressed();
+        sleep max(0, $began + ($number + 1) * FRAME-SECONDS - now);
     }
 }
 
-sub draw(Int $number) { print frame-lines($number).map({ "\r\e[2K$_\n" }).join }
+sub draw($scene, Int $number) {
+    print go-to(2), $scene.lines($number).map({ "$_\e[K" }).join("\r\n");
+}
 
 sub a-key-was-pressed(--> Bool) {
     my $keys = open('/dev/tty', :r, :bin);

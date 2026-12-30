@@ -2,21 +2,23 @@
 # The opening scene: a curtain of noughts and ones falls into saucepans of
 # different sizes, one for each language, and fills them with dots.  Then the
 # pans share what they made, and their lids go on.  Each frame is worked out
-# from its number alone, so a test can look at any moment of it.
+# from its number alone, so a test can look at any moment of it.  The scene
+# fills the window it is given: the pans are as wide and deep as fits.
 use v6.d;
 use SRCPANS::Settings;
 use SRCPANS::CLI::Dress;
 
-unit module SRCPANS::CLI::Welcome::Scene;
+unit class SRCPANS::CLI::Welcome::Scene;
 
-constant SCENE-WIDTH  is export = 76;
-constant SCENE-HEIGHT is export = 11;            # the pans stand on the last row
+constant SCENE-WIDTH  is export = 76;            # the smallest it can be
+constant SCENE-HEIGHT is export = 11;
 constant FALLING      is export = 34;            # frames of curtain
 constant SHARING      is export = 40;            # frames of passing round
 constant CLOSING      is export = 12;            # frames of lids going on
 constant LAST-FRAME   is export = FALLING + SHARING + CLOSING;
 
-#| Each language's pan: how wide it is inside, and how tall it stands.
+#| Each language's pan in the smallest scene: how wide it is inside, and how
+#| tall it stands.  A larger scene stretches them all alike.
 my constant SIZES = %(
     raku       => %( inside => 10, tall => 6 ),
     perl       => %( inside => 6,  tall => 4 ),
@@ -24,13 +26,13 @@ my constant SIZES = %(
     javascript => %( inside => 10, tall => 5 ),
     ruby       => %( inside => 6,  tall => 4 ),
 );
+my constant ALL-INSIDE = SIZES.values.map(*<inside>).sum;
 
-my constant AROUND = 7;                          # two sides, two handles and a gap
-my constant WALL   = 2;                          # how far in from its handle a pan's side is
-my constant KNOB   = 35;                         # IZ4's green, as on the lid of the logo
-my constant DROP   = 7;                          # frames one lid takes to come down
-my constant TRAIL  = 5;
-my constant FLIGHT = 10;                         # frames an ingredient is in the air
+my constant KNOB    = 35;                        # IZ4's green, as on the lid of the logo
+my constant DROP    = 7;                         # frames one lid takes to come down
+my constant TRAIL   = 5;                         # rows behind the head of a strand
+my constant FLIGHT  = 10;                        # frames an ingredient is in the air
+my constant LONGEST = 5;                         # a handle grows no longer than this
 
 #| What is passed round, from one pan to another.  Each leaves in turn.
 my constant GIFTS = (
@@ -42,119 +44,144 @@ my constant GIFTS = (
     { from => 4, to => 1, bit => 'test'   },
 );
 
+has Int $.width  = SCENE-WIDTH;
+has Int $.height = SCENE-HEIGHT;                 # the pans stand on the last row
+has $!taller;                                    # than the smallest scene, as a ratio
+has Int $!wall;                                  # how far in from its handle a pan's side is
+has Int $!trail;
+has @!inside;                                    # one of each for every pan
+has @!rim;
+has @!left;
+has @!enamel;
+
+submethod TWEAK() {
+    $!taller = $!height / SCENE-HEIGHT;
+    $!trail  = (TRAIL * $!taller).round.Int;
+    $!wall   = 1 + min(LONGEST, max(1, ($!width / SCENE-WIDTH).round.Int));
+    my $around = 2 * $!wall + 3;                 # two handles, two sides and a gap
+    my $wider  = ($!width - 1 - $around * PANS) / ALL-INSIDE;
+    @!inside = PANS.map({ max(SIZES{$_}<inside>, (SIZES{$_}<inside> * $wider).Int) });
+    @!rim    = PANS.map({ $!height - (SIZES{$_}<tall> * $!taller).round.Int });
+    @!enamel = PANS.map({ %ENAMEL{$_} });
+    @!left   = (^PANS).map(-> $pan { (@!inside.head($pan).sum + $around * $pan).Int });
+}
+
 #| One frame: rows of cells, each a character and a colour (0 is none).
-sub frame(Int $number --> List) is export {
-    my @rows = [[' ', 0] xx SCENE-WIDTH] xx SCENE-HEIGHT;
-    draw-curtain(@rows, $number) if $number < FALLING + TRAIL;
-    draw-pans(@rows, $number);
-    draw-gifts(@rows, $number - FALLING) if $number >= FALLING;
-    draw-lids(@rows, $number - FALLING - SHARING);
+method frame(Int $number --> List) {
+    my @rows = (^$!height).map({ [[' ', 0] xx $!width] });
+    self!draw-curtain(@rows, $number) if $number < FALLING + TRAIL;
+    self!draw-pan(@rows, $_, min(1, $number / FALLING)) for ^PANS;
+    self!draw-gifts(@rows, $number - FALLING) if $number >= FALLING;
+    self!draw-lids(@rows, $number - FALLING - SHARING);
     @rows.List;
 }
 
-#| Columns above each pan, each falling at its own time and in its colour.
-sub draw-curtain(@rows, Int $number) {
-    draw-shower(@rows, $_, $number) for ^PANS;
+#| A frame as lines, with colour only where it is wanted.
+method lines(Int $number --> List) { self.frame($number).map({ in-colour($_) }).List }
+
+#| Neighbours of one colour are painted together, so that a large window
+#| does not get a colour for every cell.
+sub in-colour(@row --> Str) {
+    my ($line, $run, $colour) = '', '', 0;
+    for @row -> $cell {
+        if $cell[1] != $colour {
+            $line ~= $colour ?? paint($run, $colour) !! $run;
+            ($run, $colour) = '', $cell[1];
+        }
+        $run ~= $cell[0];
+    }
+    $line ~ ($colour ?? paint($run, $colour) !! $run.trim-trailing);
 }
 
-sub draw-shower(@rows, Int $pan, Int $number) {
-    for 0, 2 ...^ * >= inside-of($pan) -> $across {
-        my $head = $number - ($across * 7 + $pan * 5) % 17;
-        draw-strand(@rows, $pan, $across, $head);
-        draw-strand(@rows, $pan, $across, $head - rim-of($pan) - TRAIL);
+#| Columns above each pan, each falling at its own time and in its colour.
+method !draw-curtain(@rows, Int $number) {
+    for ^PANS -> $pan { self!draw-shower(@rows, $pan, $number) }
+}
+
+method !draw-shower(@rows, Int $pan, Int $number) {
+    for 0, 2 ...^ * >= @!inside[$pan] -> $across {
+        my $head = (($number - ($across * 7 + $pan * 5) % 17) * $!taller).Int;
+        self!draw-strand(@rows, $pan, $across, $head);
+        self!draw-strand(@rows, $pan, $across, $head - @!rim[$pan] - $!trail);
     }
 }
 
 #| The head is bright and its trail fades, until the pan takes it.
-sub draw-strand(@rows, Int $pan, Int $across, Int $head) {
-    my $column = pan-left($pan) + WALL + 1 + $across;
-    for ^TRAIL -> $behind {
+method !draw-strand(@rows, Int $pan, Int $across, Int $head) {
+    my $column = @!left[$pan] + $!wall + 1 + $across;
+    for ^$!trail -> $behind {
         my $row = $head - $behind;
-        next unless 0 <= $row < rim-of($pan);
-        @rows[$row][$column] = [digit-at($row, $column), $behind == 0 ?? 231 !! $behind < 3 ?? enamel-of($pan) !! 240];
+        next unless 0 <= $row < @!rim[$pan];
+        @rows[$row][$column] = [digit-at($row, $column), $behind == 0 ?? 231 !! $behind < $!trail / 2 ?? @!enamel[$pan] !! 240];
     }
 }
 
 #| A nought or a one: no pattern to see, and the same one every time.
 sub digit-at(Int $row, Int $column --> Str) { ~((($column * 7919 + $row * 104729) +^ (($column + 3) * ($row + 5) * 613)) div 16 % 2) }
 
-sub draw-pans(@rows, Int $number) {
-    draw-pan(@rows, $_, min(1, $number / FALLING)) for ^PANS;
-}
-
 #| An open pan with < and > for handles, and as much in it as has fallen so far.
-sub draw-pan(@rows, Int $pan, $full) {
-    my ($left, $rim, $inside, $enamel) = pan-left($pan), rim-of($pan), inside-of($pan), enamel-of($pan);
+method !draw-pan(@rows, Int $pan, $full) {
+    my ($left, $rim, $inside, $enamel) = @!left[$pan], @!rim[$pan], @!inside[$pan], @!enamel[$pan];
     my $name = %LANGUAGE-NAMES{PANS[$pan]};
     my $room = ($inside - $name.chars) div 2;
+    my $grip = '═' x ($!wall - 1);
 
-    draw-contents(@rows, $pan, $full);
-    write-at(@rows, $rim,     $left + WALL, '┐' ~ ' ' x $inside ~ '┌', $enamel);
-    write-at(@rows, $rim + 1, $left,        '<═╡' ~ ' ' x $room ~ $name ~ ' ' x ($inside - $room - $name.chars) ~ '╞═>', $enamel);
-    write-at(@rows, SCENE-HEIGHT - 1, $left + WALL, '╰' ~ '─' x $inside ~ '╯', $enamel);
+    self!draw-contents(@rows, $pan, $full);
+    self!write-at(@rows, $rim,     $left + $!wall, '┐' ~ ' ' x $inside ~ '┌', $enamel);
+    self!write-at(@rows, $rim + 1, $left,          '<' ~ $grip ~ '╡' ~ ' ' x $room ~ $name ~ ' ' x ($inside - $room - $name.chars) ~ '╞' ~ $grip ~ '>', $enamel);
+    self!write-at(@rows, $!height - 1, $left + $!wall, '╰' ~ '─' x $inside ~ '╯', $enamel);
 }
 
 #| The rows below the name fill with dots, from the bottom up.
-sub draw-contents(@rows, Int $pan, $full) {
-    my @inside = (rim-of($pan) + 2 ..^ SCENE-HEIGHT - 1).reverse;
-    my $level  = (@inside * inside-of($pan) * $full).Int;
-    for @inside.kv -> $up, $row {
-        my $here = max(0, min(inside-of($pan), $level - $up * inside-of($pan)));
-        my $dots = '•' x $here ~ ' ' x (inside-of($pan) - $here);
-        write-at(@rows, $row, pan-left($pan) + WALL, "│$dots│", enamel-of($pan));
+method !draw-contents(@rows, Int $pan, $full) {
+    my $inside = @!inside[$pan];
+    my @below  = (@!rim[$pan] + 2 ..^ $!height - 1).reverse;
+    my $level  = (@below * $inside * $full).Int;
+    for @below.kv -> $up, $row {
+        my $here = max(0, min($inside, $level - $up * $inside));
+        self!write-at(@rows, $row, @!left[$pan] + $!wall, '│' ~ '•' x $here ~ ' ' x ($inside - $here) ~ '│', @!enamel[$pan]);
     }
 }
 
 #| The lids come down one after another, each until it meets its pan.
-sub draw-lids(@rows, Int $since) {
+method !draw-lids(@rows, Int $since) {
     for ^PANS -> $pan {
         my $time = $since - $pan;
         next unless $time > 0;
-        draw-lid(@rows, $pan, (rim-of($pan) * min(1, $time / DROP)).Int);
+        self!draw-lid(@rows, $pan, (@!rim[$pan] * min(1, $time / DROP)).Int);
     }
 }
 
-sub draw-lid(@rows, Int $pan, Int $row) {
-    my $left  = pan-left($pan) + WALL;
-    my $half  = (inside-of($pan) - 1) div 2;
-    my $right = inside-of($pan) - $half - 1;
-    write-at(@rows, $row,     $left, '╭' ~ '─' x $half ~ '┴' ~ '─' x $right ~ '╮', enamel-of($pan));
-    write-at(@rows, $row - 1, $left + $half + 1, '◆', KNOB);
+method !draw-lid(@rows, Int $pan, Int $row) {
+    my $left  = @!left[$pan] + $!wall;
+    my $half  = (@!inside[$pan] - 1) div 2;
+    my $right = @!inside[$pan] - $half - 1;
+    self!write-at(@rows, $row,     $left, '╭' ~ '─' x $half ~ '┴' ~ '─' x $right ~ '╮', @!enamel[$pan]);
+    self!write-at(@rows, $row - 1, $left + $half + 1, '◆', KNOB);
 }
 
 #| Each gift rises from one pan and lands in another, along an arc.
-sub draw-gifts(@rows, Int $since) {
+method !draw-gifts(@rows, Int $since) {
     for GIFTS.kv -> $turn, %gift {
         my $time = $since - $turn * 5;
         next unless 0 <= $time <= FLIGHT;
-        my $share  = $time / FLIGHT;
-        my $start  = middle-of(%gift<from>);
-        my $column = $start + (middle-of(%gift<to>) - $start) * $share - %gift<bit>.chars / 2;
-        my $leaves = rim-of(%gift<from>) - 1;
-        my $lands  = rim-of(%gift<to>) - 1;
-        my $row    = $leaves + ($lands - $leaves) * $share - 4 * 4 * $share * (1 - $share);
-        write-at(@rows, $row.round.Int, $column.round.Int, %gift<bit>, $share < 0.5 ?? enamel-of(%gift<from>) !! enamel-of(%gift<to>));
+        self!draw-gift(@rows, %gift, $time / FLIGHT);
     }
 }
 
-sub inside-of(Int $pan --> Int) { SIZES{PANS[$pan]}<inside> }
-sub rim-of(Int $pan --> Int)    { SCENE-HEIGHT - SIZES{PANS[$pan]}<tall> }
-sub pan-left(Int $pan --> Int)  { (^$pan).map({ inside-of($_) + AROUND }).sum.Int }
-sub middle-of(Int $pan --> Int) { pan-left($pan) + (inside-of($pan) + AROUND) div 2 }
-sub enamel-of(Int $pan --> Int) { %ENAMEL{PANS[$pan]} }
+method !draw-gift(@rows, %gift, $share) {
+    my ($from, $to) = %gift<from to>;
+    my $column = self!middle-of($from) + (self!middle-of($to) - self!middle-of($from)) * $share - %gift<bit>.chars / 2;
+    my $climb  = 4 * $!taller * 4 * $share * (1 - $share);
+    my $row    = @!rim[$from] - 1 + (@!rim[$to] - @!rim[$from]) * $share - $climb;
+    self!write-at(@rows, max(0, $row.round.Int), $column.round.Int, %gift<bit>, $share < 0.5 ?? @!enamel[$from] !! @!enamel[$to]);
+}
 
-sub write-at(@rows, Int $row, Int $column, Str $text, Int $colour) {
+method !middle-of(Int $pan --> Int) { (@!left[$pan] + $!wall + 1 + @!inside[$pan] div 2).Int }
+
+method !write-at(@rows, Int $row, Int $column, Str $text, Int $colour) {
+    return unless 0 <= $row < $!height;
     for $text.comb.kv -> $i, $letter {
-        next unless is-in-the-scene($row, $column + $i);
-        @rows[$row][$column + $i] = [$letter, $colour];
+        @rows[$row][$column + $i] = [$letter, $colour] if 0 <= $column + $i < $!width;
     }
-}
-
-sub is-in-the-scene(Int $row, Int $column --> Bool) {
-    0 <= $row < SCENE-HEIGHT and 0 <= $column < SCENE-WIDTH;
-}
-
-#| A frame as lines, with colour only where it is wanted.
-sub frame-lines(Int $number --> List) is export {
-    frame($number).map(-> @row { @row.map({ .[1] ?? paint(.[0], .[1]) !! .[0] }).join.trim-trailing }).List;
 }

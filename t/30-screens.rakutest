@@ -21,21 +21,29 @@ ok @welcome.elems <= 20, '  fits a small window';
 ok @welcome.tail.starts-with('next:'), '  and ends with one thing to do';
 ok @welcome.join("\n").contains('Ask your AI to check srcpans first'), '  and has the call to action, word for word';
 
+my $scene = SRCPANS::CLI::Welcome::Scene.new;
 for 0, 10, FALLING, FALLING + 12, LAST-FRAME -> $number {
-    my @rows = frame($number);
+    my @rows = $scene.frame($number);
     ok @rows.elems == SCENE-HEIGHT && @rows.map(*.elems).all == SCENE-WIDTH, "frame $number keeps its size, so nothing jumps";
     ok @rows.map({ .map(*[0]).join }).join("\n").contains(%LANGUAGE-NAMES{PANS.all}), '  and always shows every pan';
 }
-my &all-of = -> $number { frame($number).map({ .map(*[0]).join }).join };
-ok frame(10).head(5).map({ .map(*[0]).join }).join.comb(/\S/).unique.sort.join eq '01', 'noughts and ones fall, and nothing else';
+my &all-of = -> $number { $scene.frame($number).map({ .map(*[0]).join }).join };
+ok $scene.frame(10).head(5).map({ .map(*[0]).join }).join.comb(/\S/).unique.sort.join eq '01', 'noughts and ones fall, and nothing else';
 ok all-of(LAST-FRAME).comb('•').elems > all-of(10).comb('•').elems > 0, '  into pans that fill with dots, and stay full';
 is all-of(LAST-FRAME).comb(/'<═╡' .*? '╞═>'/).elems, PANS.elems, '  each with a handle either side';
 is all-of(FALLING).comb('◆').elems, 0, '  and open while they fill';
 is all-of(LAST-FRAME).comb('◆').elems, PANS.elems, '  until every one has its lid on';
-my &air = -> $number { frame($number).head(4).map({ .map(*[0]).join.trim }).join };
+my &air = -> $number { $scene.frame($number).head(4).map({ .map(*[0]).join.trim }).join };
 ok air(12).chars > 15, 'ingredients fall at first';
 ok air(FALLING + 12).contains('batch'), 'then are passed from pan to pan';
 is air(LAST-FRAME), '', 'and the air is clear at the end';
+
+for (80, 11), (133, 30), (250, 60) -> ($width, $height) {
+    my @rows = SRCPANS::CLI::Welcome::Scene.new(:$width, :$height).frame(LAST-FRAME).map({ .map(*[0]).join });
+    ok @rows.elems == $height && @rows.map(*.chars).all == $width, "a window of $width by $height is filled and no more";
+    is @rows.join.comb(/'<' '═'+ '╡' .*? '╞' '═'+ '>'/).elems, PANS.elems, '  with every pan whole';
+    ok @rows.map(*.trim-trailing.chars).max >= $width - 10, '  from side to side';
+}
 
 ok help-screen($_<name>).elems <= 16, "help $_<name> fits 16 lines" for @COMMANDS;
 ok @COMMANDS.classify(*<group>).values.map(*.elems).max <= 5, 'no group has more than five commands';
