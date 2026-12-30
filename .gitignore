@@ -1,7 +1,18 @@
 # Copyright Nige Ltd. Author: Nigel Hamilton.
-# The handoff bundle stays out of the published distribution.
-/srcpans-claude/
-/srcpans-claude.zip
-/srcpans-claude-brief.md
 .precomp/
 /var/
+# Each person's own agent and editor files stay on their own machine.
+/AGENTS.md
+/AGENT.md
+/CLAUDE.md
+/CLAUDE.local.md
+/GEMINI.md
+/.agents/
+/.claude/
+/.codex/
+/.cursor/
+/.cursorrules
+/.gemini/
+/.windsurf/
+/.mcp.json
+/.github/copilot-instructions.md
