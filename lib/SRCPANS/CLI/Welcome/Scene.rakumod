@@ -1,6 +1,6 @@
 # Copyright Nige Ltd. Author: Nigel Hamilton.
-# The opening scene: a curtain of noughts and ones falls into saucepans of
-# different sizes, one for each language, and fills them with dots.  Then the
+# The opening scene: a curtain of dots falls into saucepans of
+# different sizes, one for each language, and fills them.  Then the
 # pans share what they made, and their lids go on.  Each frame is worked out
 # from its number alone, so a test can look at any moment of it.  The scene
 # fills the window it is given: the pans spread across it, and the curtain
@@ -33,6 +33,7 @@ my constant MOST-DOTS  = 5;                      # rows of them
 my constant NOT-DOTS   = 3;                      # a pan's other rows: its rim, its name and its base
 my constant TALLEST    = (MOST-DOTS + NOT-DOTS) / SIZES.values.map(*<tall>).max;
 
+my constant DOT     = '•';                       # what falls, and what the pans hold
 my constant KNOB    = 35;                        # IZ4's green, as on the lid of the logo
 my constant DROP    = 7;                         # frames one lid takes to come down
 my constant TRAIL   = 5;                         # rows behind the head of a strand
@@ -125,12 +126,9 @@ method !draw-strand(@rows, Int $pan, Int $across, Int $head) {
     for ^$!trail -> $behind {
         my $row = $head - $behind;
         next unless 0 <= $row < @!rim[$pan];
-        @rows[$row][$column] = [digit-at($row, $column), $behind == 0 ?? 231 !! $behind < $!trail / 2 ?? @!enamel[$pan] !! 240];
+        @rows[$row][$column] = [DOT, $behind == 0 ?? 231 !! $behind < $!trail / 2 ?? @!enamel[$pan] !! 240];
     }
 }
-
-#| A nought or a one: no pattern to see, and the same one every time.
-sub digit-at(Int $row, Int $column --> Str) { ~((($column * 7919 + $row * 104729) +^ (($column + 3) * ($row + 5) * 613)) div 16 % 2) }
 
 #| An open pan with < and > for handles, and as much in it as has fallen so far.
 method !draw-pan(@rows, Int $pan, $full) {
@@ -152,7 +150,7 @@ method !draw-contents(@rows, Int $pan, $full) {
     my $level  = (@below * $inside * $full).Int;
     for @below.kv -> $up, $row {
         my $here = max(0, min($inside, $level - $up * $inside));
-        self!write-at(@rows, $row, @!left[$pan] + $!wall, '│' ~ '•' x $here ~ ' ' x ($inside - $here) ~ '│', @!enamel[$pan]);
+        self!write-at(@rows, $row, @!left[$pan] + $!wall, '│' ~ DOT x $here ~ ' ' x ($inside - $here) ~ '│', @!enamel[$pan]);
     }
 }
 

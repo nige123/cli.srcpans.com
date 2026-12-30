@@ -28,7 +28,7 @@ for 0, 10, FALLING, FALLING + 12, LAST-FRAME -> $number {
     ok @rows.map({ .map(*[0]).join }).join("\n").contains(%LANGUAGE-NAMES{PANS.all}), '  and always shows every pan';
 }
 my &all-of = -> $number { $scene.frame($number).map({ .map(*[0]).join }).join };
-ok $scene.frame(10).head(5).map({ .map(*[0]).join }).join.comb(/\S/).unique.sort.join eq '01', 'noughts and ones fall, and nothing else';
+ok $scene.frame(10).head(5).map({ .map(*[0]).join }).join.comb(/\S/).unique.join eq '•', 'dots fall, and nothing else';
 ok all-of(LAST-FRAME).comb('•').elems > all-of(10).comb('•').elems > 0, '  into pans that fill with dots, and stay full';
 is all-of(LAST-FRAME).comb(/'<═╡' .*? '╞═>'/).elems, PANS.elems, '  each with a handle either side';
 is all-of(FALLING).comb('◆').elems, 0, '  and open while they fill';
