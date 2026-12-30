@@ -12,9 +12,12 @@ my %meta = from-json($repo.add('META6.json').slurp);
 ok &mixin.defined, 'use srcpans gives mixin';
 is ::('srcpans').^ver, %meta<version>, 'the module has the version of the package';
 
+#| zef tells only this process where the packages are, so it is passed on.
+my @places = $*REPO.repo-chain.map(*.path-spec).grep(/ ^ ['inst#' | 'file#'] /).map({ |('-I', $_) });
+
 sub ask(*@words) {
     my %env = |%*ENV, SRCPANS_HOME => $*TMPDIR.add("srcpans-installs-$*PID").Str, SRCPANS_COLOR => '0';
-    my $ran = run $*EXECUTABLE, '-I', ~$repo, ~$repo.add('bin/srcpans'), |@words, :out, :err, :%env;
+    my $ran = run $*EXECUTABLE, '-I', ~$repo, |@places, ~$repo.add('bin/srcpans'), |@words, :out, :err, :%env;
     %( out => $ran.out.slurp(:close), err => $ran.err.slurp(:close), exit => $ran.exitcode );
 }
 
