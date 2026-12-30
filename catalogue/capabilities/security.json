@@ -211,7 +211,7 @@
     {
       "slug": "mask-email",
       "title": "Show part of an email address",
-      "does": "Turns nige@example.com into n***@example.com.",
+      "does": "Turns ann@example.com into a***@example.com.",
       "terms": [
         "mask",
         "privacy",
