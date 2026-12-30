@@ -77,6 +77,7 @@ and every source file in the repo is named here.
 | `resources/workers/raku-worker.raku` | Tries one local Raku routine that nobody has approved yet, in the sandbox. |
 | `tools/build-index` | Builds the public index from catalogue/ and puts it in resources/, where a release carries it for use without the internet. |
 | `tools/dev-srcpans` | Runs srcpans from this checkout with the development libraries, from any folder. |
+| `tools/demo` | The whole story in about half a minute, in a throwaway project. |
 | `tools/dev-install` | Packs this checkout as it would be released and installs that package for development. |
 | `tools/gather-evidence` | Runs each recipe's own cases against each of its providers, here and now, and writes down what happened. |
 | `tools/prove-red` | A test that cannot fail proves nothing. |

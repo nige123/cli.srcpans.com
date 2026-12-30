@@ -15,7 +15,7 @@
   "passed": 8,
   "provider": "raku-text-csv",
   "provider_version": "0.022",
-  "ran_at": "2026-12-30T10:18:48Z",
+  "ran_at": "2026-12-30T11:18:01Z",
   "recipe": "parse-csv",
   "release": "1.0.0",
   "schema": "srcpans.evidence/1",

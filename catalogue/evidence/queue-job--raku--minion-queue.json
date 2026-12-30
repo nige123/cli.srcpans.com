@@ -13,10 +13,10 @@
   "omitted": [
   ],
   "outcome": "pass",
-  "passed": 28,
+  "passed": 29,
   "provider": "minion-queue",
   "provider_version": "13.02",
-  "ran_at": "2026-12-30T10:19:04Z",
+  "ran_at": "2026-12-30T11:18:24Z",
   "recipe": "queue-job",
   "release": "1.0.0",
   "schema": "srcpans.evidence/1",

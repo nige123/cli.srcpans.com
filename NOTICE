@@ -1,0 +1,68 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+
+Software srcpans can help you use, and the people who made it. None of it is
+included here except as a name, a version and a licence. Read on 30 December 2026.
+
+Cro::HTTP::Test 0.8.1
+  By Jonathan Worthington, The Cro community
+  Artistic-2.0: https://www.perlfoundation.org/artistic-license-20.html
+  Artistic License 2.0. Keep the copyright notices of the original package.
+  Brings: Cro::Core (Artistic-2.0), Cro::TLS (Artistic-2.0), Cro::HTTP (Artistic-2.0), IO::Socket::Async::SSL (Artistic-2.0), OpenSSL (MIT), OO::Monitors (Artistic-2.0), IO::Path::ChildSecure (Artistic-2.0), Base64 (Artistic-2.0), HTTP::HPACK (Artistic-2.0), JSON::Fast (Artistic-2.0), JSON::JWT (MIT), MIME::Base64 (Artistic-2.0), Digest::HMAC (MIT), Crypt::Random (Artistic-2.0), if (Artistic-2.0), DateTime::Parse (MIT), Log::Timeline (Artistic-2.0), CBOR::Simple (Artistic-2.0), TinyFloats (Artistic-2.0), Test::Assertion (Artistic-2.0)
+
+Cro templates 0.10.1
+  By Jonathan Worthington, The Cro community
+  Artistic-2.0: https://www.perlfoundation.org/artistic-license-20.html
+  Artistic License 2.0. Keep the copyright notices of the original package.
+  Brings: Cro::Core (Artistic-2.0), Cro::TLS (Artistic-2.0), Cro::HTTP (Artistic-2.0), IO::Socket::Async::SSL (Artistic-2.0), OpenSSL (MIT), OO::Monitors (Artistic-2.0), IO::Path::ChildSecure (Artistic-2.0), Base64 (Artistic-2.0), HTTP::HPACK (Artistic-2.0), JSON::Fast (Artistic-2.0), JSON::JWT (MIT), MIME::Base64 (Artistic-2.0), Digest::HMAC (MIT), Crypt::Random (Artistic-2.0), if (Artistic-2.0), DateTime::Parse (MIT), Log::Timeline (Artistic-2.0), CBOR::Simple (Artistic-2.0), TinyFloats (Artistic-2.0)
+
+Minion 13.02
+  By Sebastian Riedel (SRI)
+  Artistic-2.0: https://www.perlfoundation.org/artistic-license-20.html
+  Artistic License 2.0. Copyright (C) 2014-2026, Sebastian Riedel and others.
+  Brings: Mojolicious (Artistic-2.0), YAML::XS (YAML-LibYAML) (Artistic-1.0-Perl OR GPL-1.0-or-later), Minion::Backend::SQLite (Artistic-2.0), Mojo::SQLite (Artistic-2.0), DBD::SQLite (Artistic-1.0-Perl OR GPL-1.0-or-later), DBI (Artistic-1.0-Perl OR GPL-1.0-or-later), SQL::Abstract (Artistic-1.0-Perl OR GPL-1.0-or-later), SQL::Abstract::Pg (Artistic-2.0), URI (Artistic-1.0-Perl OR GPL-1.0-or-later), URI::db (Artistic-1.0-Perl OR GPL-1.0-or-later), URI::Nested (Artistic-1.0-Perl OR GPL-1.0-or-later), Moo (Artistic-1.0-Perl OR GPL-1.0-or-later), Role::Tiny (Artistic-1.0-Perl OR GPL-1.0-or-later), Sub::Quote (Artistic-1.0-Perl OR GPL-1.0-or-later), Class::Method::Modifiers (Artistic-1.0-Perl OR GPL-1.0-or-later), Hash::Merge (Artistic-1.0-Perl OR GPL-1.0-or-later), Clone::Choose (Artistic-1.0-Perl OR GPL-1.0-or-later), MRO::Compat (Artistic-1.0-Perl OR GPL-1.0-or-later)
+
+more-itertools 11.2.1
+  By Erik Rose and contributors
+  MIT: https://github.com/more-itertools/more-itertools/blob/master/LICENSE
+  Copyright (c) 2012 Erik Rose
+  
+  Permission is hereby granted, free of charge, to any person obtaining a copy of
+  this software and associated documentation files (the "Software"), to deal in
+  the Software without restriction, including without limitation the rights to
+  use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+  of the Software, and to permit persons to whom the Software is furnished to do
+  so, subject to the following conditions:
+  
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+  
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+  
+
+Text::CSV_XS 1.65
+  By H.Merijn Brand (HMBRAND), Jochen Wiedmann
+  Artistic-1.0-Perl OR GPL-1.0-or-later: https://dev.perl.org/licenses/
+  The same terms as Perl 5 itself. Keep the copyright notices of the original package.
+
+Python's own csv 3.12
+  By The Python Software Foundation
+  PSF-2.0: https://docs.python.org/3/license.html
+  Python Software Foundation License Version 2. Keep the PSF copyright notice.
+
+Raku's own .batch 6.d
+  By The Raku community
+  Artistic-2.0: https://www.perlfoundation.org/artistic-license-20.html
+  Artistic License 2.0. Keep the copyright notices of the original package.
+
+Text::CSV for Raku 0.022
+  By H.Merijn Brand (Tux)
+  Artistic-2.0: https://www.perlfoundation.org/artistic-license-20.html
+  Artistic License 2.0. Keep the copyright notices of the original package.
+  Brings: Slang::Tuxic (Artistic-2.0), Slangify (Artistic-2.0), File::Temp (Artistic-2.0), File::Directory::Tree (Artistic-2.0)
+

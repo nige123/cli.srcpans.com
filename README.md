@@ -65,10 +65,21 @@ Bring an operation home with `srcpans inhouse NAME --to raku`, and go back
 with `srcpans rollback CHANGE_ID`. Each is tested, reviewed and approved in
 the same way.
 
+## See it work
+
+`tools/demo` tells the whole story in a throwaway project: a Python package
+adopted, a careless replacement held, a careful one accepted.
+
 ## Whose software can be an ingredient
 
 Only permissively licensed software, including everything it brings with it.
 Its authors are credited and its notices kept. See [docs/rights.md](docs/rights.md).
+
+## Versions this was checked with
+
+Rakudo 2026.09, zef 1.1.4, iz4 0.48.1, Python 3.12.3, Perl 5.42.0,
+more-itertools 11.2.1, Text::CSV 0.022, Text::CSV_XS 1.65, Minion 13.02,
+Cro::WebApp 0.10.1, on Linux x86_64.
 
 ## More
 
@@ -76,4 +87,6 @@ Its authors are credited and its notices kept. See [docs/rights.md](docs/rights.
 - [docs/approving.md](docs/approving.md): who may say yes, and how
 - [docs/adding-a-recipe.md](docs/adding-a-recipe.md): a new recipe, provider or language
 - [docs/decisions.md](docs/decisions.md): where this departs from the brief, and why
+- [docs/red-runs.md](docs/red-runs.md): each promise test, seen to fail
+- [docs/releasing.md](docs/releasing.md): what is left before a release
 - [SOURCE-MAP.md](SOURCE-MAP.md): where to go to change a thing

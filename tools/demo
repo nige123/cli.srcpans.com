@@ -1,0 +1,53 @@
+#!/usr/bin/env raku
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# The whole story in about half a minute, in a throwaway project: a Python
+# package adopted, a careless replacement held, a careful one accepted.
+# The approvals are signed by a key made for this and thrown away after.
+use v6.d;
+use lib $?FILE.IO.parent.parent.add('t/lib').Str;
+use DevSetup;
+use Disposable;
+
+my $promise = 'every-order.dispatch.example';
+my $project = Disposable.make(:$repo);
+LEAVE $project.remove;
+$project.test-promise('order-batches', $promise);
+
+scene 'A shop must send every order. What already does this?';
+show 'find', 'keep the last short batch', '--for', 'raku';
+
+scene 'Use the Python package behind a name of our own. First, only a plan.';
+my %plan = document-from('plan', 'batch-orders@1', '--for', 'raku', '--as', 'order-batches', '--promise', $promise, '--from', 'more-itertools');
+show 'prepare', 'order-batches', '--plan', %plan<id>;
+show 'test', 'order-batches';
+my $change = document-from('review', 'order-batches')<change>;
+
+scene 'An agent tries to accept it alone.';
+show 'accept', $change;
+
+scene 'A listed person signs that exact change.';
+$project.approve($change);
+show 'accept', $change;
+$project.commit('Adopt more-itertools');
+
+scene 'Bring it home in Raku. The first attempt is careless.';
+$project.write('careless.raku', "unit module Dispatch::Batches;\nsub order-batches(\@items, Int \$size) is export \{ \@items.rotor(\$size) }\n");
+$project.commit('A careless candidate');
+document-from('inhouse', 'order-batches', '--to', 'raku', '--module', 'Dispatch::Batches', '--candidate', $project.folder.add('careless.raku').Str);
+show 'test', 'order-batches';
+
+scene 'The careful one.';
+document-from('inhouse', 'order-batches', '--to', 'raku', '--module', 'Dispatch::Batches');
+show 'test', 'order-batches';
+my $home = document-from('review', 'order-batches')<change>;
+$project.approve($home);
+show 'accept', $home;
+show 'retire', 'python';
+
+sub scene(Str $words)  { say "\n━━ $words\n" }
+sub document-from(*@words)   { $project.srcpans(|@words)<document> }
+sub show(*@words) {
+    say "\$ srcpans {@words.map({ .chars > 40 ?? .substr(0, 12) ~ '…' !! .contains(' ') ?? "“$_”" !! $_ }).join(' ')}";
+    my %ran = $project.srcpans(|@words, :!json);
+    say (%ran<out> ~ %ran<err>).trim.indent(4), "\n";
+}

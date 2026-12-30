@@ -93,8 +93,10 @@ method shell(*@command) {
     $said;
 }
 
+#| Git tells a hook's children which repository they are in.  A throwaway
+#| project must never take that for its own.
 method environment(*%more --> Hash) {
-    %( |%*ENV, RAKULIB => "file#{$!repo},{%*ENV<RAKULIB> // ''}", SRCPANS_HOME => $.home.Str, SRCPANS_REVIEWERS => $.reviewers.Str, |%more );
+    %( |%*ENV.grep({ not .key.starts-with('GIT_') }).hash, RAKULIB => "file#{$!repo},{%*ENV<RAKULIB> // ''}", SRCPANS_HOME => $.home.Str, SRCPANS_REVIEWERS => $.reviewers.Str, |%more );
 }
 
 #| Run the real command as a program would, from another folder.
