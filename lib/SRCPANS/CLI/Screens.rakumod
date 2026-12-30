@@ -211,16 +211,22 @@ sub trial(%r --> List) {
     my $case = %bad<discrepancy>;
     (
         |checks-table(%r<checks>), '',
-        |(
-            |table((
-                ['given', short($case<inputs>)],
-                ['expected', short($case<expected> // phrase('screens.every-item-in-order'))],
-                ['got', short($case<got>)],
-            )),
-            '' if $case<inputs>,
-        ),
+        |what-differed($case),
         |(phrase('screens.nothing-in-the-project'), '' unless %r<ok>),
         %r<ok> ?? "next:  srcpans review {%r<binding>}" !! %r<code> eq 'PROMISE_FAILED' ?? phrase('screens.next-repair-it-then-prepare', binding => %r<binding>) !! "next:  srcpans test {%r<binding>}",
+    ).List;
+}
+
+#| The case that failed, side by side.  A trial that passed has none.
+sub what-differed($case --> List) {
+    return () unless $case and $case<inputs>;
+    (
+        |table((
+            ['given', short($case<inputs>)],
+            ['expected', short($case<expected> // phrase('screens.every-item-in-order'))],
+            ['got', short($case<got>)],
+        )),
+        '',
     ).List;
 }
 

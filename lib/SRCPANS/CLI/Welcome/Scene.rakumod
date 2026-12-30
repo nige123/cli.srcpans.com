@@ -43,16 +43,17 @@ my constant TRAIL   = 5;                         # rows behind the head of a str
 my constant FLIGHT  = 10;                        # frames an ingredient is in the air
 my constant LONGEST = 5;                         # a handle grows no longer than this
 
-#| What is passed round, from one pan to another.  Each leaves in turn.
+#| What is passed round, from one pan to another.  Each leaves in turn, in an
+#| order that keeps any two from meeting in the air.
 my constant GIFTS = (
-    { from => 1, to => 0, bit => 'csv'    },
-    { from => 2, to => 0, bit => 'batch'  },
-    { from => 0, to => 3, bit => '007'    },
-    { from => 0, to => 4, bit => 'page'   },
-    { from => 1, to => 2, bit => 'queue'  },
-    { from => 4, to => 1, bit => 'test'   },
-    { from => 5, to => 0, bit => 'crate'  },
-    { from => 2, to => 6, bit => 'json'   },
+    { from => 0, to => 3, bit => '007'   },
+    { from => 4, to => 1, bit => 'test'  },
+    { from => 2, to => 0, bit => 'batch' },
+    { from => 2, to => 6, bit => 'json'  },
+    { from => 1, to => 0, bit => 'csv'   },
+    { from => 1, to => 2, bit => 'queue' },
+    { from => 0, to => 4, bit => 'page'  },
+    { from => 5, to => 0, bit => 'crate' },
 );
 
 has Int $.width  = SCENE-WIDTH;

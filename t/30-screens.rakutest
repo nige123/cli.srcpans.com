@@ -35,7 +35,12 @@ is all-of(FALLING).comb('◆').elems, 0, '  and open while they fill';
 is all-of(LAST-FRAME).comb('◆').elems, PANS.elems, '  until every one has its lid on';
 my &air = -> $number { $scene.frame($number).head(4).map({ .map(*[0]).join.trim }).join };
 ok air(12).chars > 15, 'ingredients fall at first';
-ok air(FALLING + 12).contains('batch'), 'then are passed from pan to pan';
+ok air(FALLING + 12).contains('test'), 'then are passed from pan to pan';
+for 80, 104, 140 -> $width {
+    my $wide  = SRCPANS::CLI::Welcome::Scene.new(:$width, height => 14);
+    my @words = (FALLING .. FALLING + SHARING).map({ |$wide.frame($_).head(5).map({ |.map(*[0]).join.words }) }).grep(none(/<-[\w]>/)).unique;
+    is @words.grep(none(<csv batch 007 page queue test crate json>)).join(' '), '', "  and none runs into another at $width";
+}
 is air(LAST-FRAME), '', 'and the air is clear at the end';
 
 for (80, 11, 5), (90, 12, 5), (91, 12, 6), (104, 12, 7), (133, 30, 7), (250, 60, 7) -> ($width, $height, $pans) {
@@ -55,6 +60,12 @@ for (80, 11, 5), (90, 12, 5), (91, 12, 6), (104, 12, 7), (133, 30, 7), (250, 60,
     ok abs(@shown[$at].index('a title') * 2 + 7 - $width) <= 1, '  and midway across';
     ok $titled.frame(12)[$at].map(*[0]).join.contains('  a title  '), '  with nothing falling through it';
 }
+
+my %passed = name => 'conformance', :outcome<pass>, :required, passed => 3, failed => 0;
+my %failed = name => 'conformance', :outcome<fail>, :required, passed => 2, failed => 1, discrepancy => { words => 'one is missing', inputs => { items => ['07'] }, expected => ['07'], got => [7] };
+my &tried  = -> %check, $ok { screen-for('test', { :$ok, code => $ok ?? 'OK' !! 'CHECK_FAILED', message => 'tried', binding => 'pages', checks => [%check,] }).join("\n") };
+nok tried(%passed, True).contains('given'), 'a trial that passed shows no failing case';
+ok tried(%failed, False).contains(all('given', 'expected', 'got')), '  and one that failed does';
 
 ok help-screen($_<name>).elems <= 16, "help $_<name> fits 16 lines" for @COMMANDS;
 ok @COMMANDS.classify(*<group>).values.map(*.elems).max <= 5, 'no group has more than five commands';

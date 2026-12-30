@@ -103,7 +103,7 @@ my constant %SENTENCES = %(
         'Paste it into your coding assistant. To make it a habit, keep it in',
 
     'promises-of-its-own' =>
-        'said in {file}, {promises} promises of its own',
+        'said in {file}; promises of its own: {promises}',
 
     'srcpans-help-every-command' =>
         '{brand} srcpans help: every command',
