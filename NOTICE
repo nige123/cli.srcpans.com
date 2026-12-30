@@ -9,6 +9,19 @@ wordmark, beyond saying where the software came from.
 
 ----
 
+Inside the one-file srcpans, which is built with them. Their source is at the
+addresses given, and neither is changed.
+
+Raku++ 5.12.0
+  By Andrew Shitov
+  Artistic-2.0: https://github.com/ash/rakupp
+
+JSON::Fast 0.21.0
+  By Timo Paulssen and contributors
+  Artistic-2.0: https://github.com/timo/json_fast
+
+----
+
 Software srcpans can help you use, and the people who made it. None of it is
 included here except as a name, a version and a licence. Read on 30 December 2026.
 

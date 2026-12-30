@@ -17,7 +17,10 @@ cd "$place/srcpans-$version"
 fez review
 elsewhere=$(mktemp -d)
 trap 'rm -rf "$elsewhere"' EXIT
-HOME="$elsewhere" zef install --/depends --/test-depends --install-to="inst#$elsewhere/raku" . >"$elsewhere/said" 2>&1 || { cat "$elsewhere/said" >&2; exit 1; }
+# The real raku and zef: a version manager's stand-ins look for the usual home.
+raku=$(raku -e 'print $*EXECUTABLE')
+zef=$("$raku" -e 'print $*REPO.repo-chain.grep(CompUnit::Repository::Installation).map({ .prefix.add("bin/zef") }).first(*.e)')
+env -i HOME="$elsewhere" PATH="$(dirname "$raku"):/usr/bin:/bin" LANG=C.UTF-8 "$raku" "$zef" install --install-to="inst#$elsewhere/raku" . </dev/null >"$elsewhere/said" 2>&1 || { cat "$elsewhere/said" >&2; exit 1; }
 grep -i 'testing \[ok\]\|\[ok\] for' "$elsewhere/said" || true
 echo "srcpans $version is ready in $place/srcpans-$version"
 echo

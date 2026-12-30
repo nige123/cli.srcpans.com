@@ -17,6 +17,7 @@ on:
     branches: ['release-*']
 env:
   RAKUPP_VERSION: v5.12.0      # pinned; look at every system again when it moves
+  JSON_FAST_COMMIT: a06a1f4976cd296e22a55375cf96d20f3278c799   # 0.21.0, as NOTICE says
   # The files are named srcpans-<target>, with a .sha256 beside each.
   # `srcpans update` in every copy already installed asks for those names:
   # they must not change.
@@ -55,6 +56,13 @@ jobs:
           [ -n "$RAKUPP" ] || { echo "rakupp not found in the archive"; find tool -maxdepth 3; exit 1; }
           dirname "$RAKUPP" >> "$GITHUB_PATH"
           "$RAKUPP" --version | head -1
+
+      - name: fetch JSON::Fast, which goes into the file
+        run: |
+          git init -q json_fast && cd json_fast
+          git fetch -q --depth 1 https://github.com/timo/json_fast "$JSON_FAST_COMMIT"
+          git checkout -q FETCH_HEAD
+          echo "JSON_FAST=$PWD/lib" >> "$GITHUB_ENV"
 
       - name: compile srcpans into one file
         run: |
@@ -147,6 +155,7 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           path: files
@@ -159,4 +168,4 @@ jobs:
           notes="srcpans as one file for each system, with a checksum beside it. Download it, \`chmod +x\` it and run it. After that, \`srcpans update\` keeps it up to date."
           gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
               || gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --title "srcpans $GITHUB_REF_NAME" --notes "$notes"
-          gh release upload "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --clobber files/*
+          gh release upload "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --clobber files/* LICENSE NOTICE
