@@ -8,7 +8,7 @@
    [_______]==
 ```
 
-**Cook software with care**
+**Software cooked with care**
 
 Find tested recipes across languages. See what fits your project and decide
 what goes into your code.

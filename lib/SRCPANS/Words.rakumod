@@ -5,7 +5,7 @@ use v6.d;
 
 unit module SRCPANS::Words;
 
-constant STRAPLINE      is export = 'Cook software with care';
+constant STRAPLINE      is export = 'Software cooked with care';
 constant CALL-TO-ACTION is export = 'Ask your AI to check srcpans first';
 constant INTRODUCTION   is export = 'Find tested recipes across languages. See what fits your project and decide what goes into your code.';
 constant ACTION-HINT    is export = 'Get a prompt to paste into your coding assistant.';
