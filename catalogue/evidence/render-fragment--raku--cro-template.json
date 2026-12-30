@@ -10,16 +10,15 @@
   "failed": 0,
   "isolation": "bwrap, no network",
   "omitted": [
-    "integration: its test is not on this machine"
   ],
-  "outcome": "unassessed",
-  "passed": 0,
+  "outcome": "pass",
+  "passed": 28,
   "provider": "cro-template",
   "provider_version": "0.10.1",
-  "ran_at": "2026-12-30T09:37:56Z",
+  "ran_at": "2026-12-30T10:19:04Z",
   "recipe": "render-fragment",
   "release": "1.0.0",
   "schema": "srcpans.evidence/1",
-  "suite": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "suite": "17a4c5e56804f3b61f76e6bb481aa7af3ea2fcd307b68f840ddf4e3ab7994c12",
   "target": "raku"
 }

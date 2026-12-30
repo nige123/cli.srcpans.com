@@ -11,13 +11,12 @@
   "failed": 0,
   "isolation": "bwrap, no network",
   "omitted": [
-    "integration: its test is not on this machine"
   ],
-  "outcome": "unassessed",
-  "passed": 0,
+  "outcome": "pass",
+  "passed": 28,
   "provider": "minion-queue",
   "provider_version": "13.02",
-  "ran_at": "2026-12-30T09:37:56Z",
+  "ran_at": "2026-12-30T10:19:04Z",
   "recipe": "queue-job",
   "release": "1.0.0",
   "schema": "srcpans.evidence/1",

@@ -26,6 +26,7 @@
     "SRCPANS::Catalogue::Adoption": "lib/SRCPANS/Catalogue/Adoption.rakumod",
     "SRCPANS::Catalogue::Builder": "lib/SRCPANS/Catalogue/Builder.rakumod",
     "SRCPANS::Catalogue::Promise": "lib/SRCPANS/Catalogue/Promise.rakumod",
+    "SRCPANS::Catalogue::Records": "lib/SRCPANS/Catalogue/Records.rakumod",
     "SRCPANS::Catalogue::Search": "lib/SRCPANS/Catalogue/Search.rakumod",
     "SRCPANS::Catalogue::Standing": "lib/SRCPANS/Catalogue/Standing.rakumod",
     "SRCPANS::Change::Accept": "lib/SRCPANS/Change/Accept.rakumod",

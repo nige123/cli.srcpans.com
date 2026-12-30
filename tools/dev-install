@@ -1,0 +1,11 @@
+#!/bin/sh
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Packs this checkout as it would be released and installs that package for
+# development, so the website uses srcpans as any customer would.
+set -e
+cd "$(dirname "$0")/.."
+kept="$HOME/.local/share/srcpans-dev"
+packed=$(mktemp -d)
+trap 'rm -rf "$packed"' EXIT
+git ls-files -co --exclude-standard | while read -r file; do [ -f "$file" ] && printf '%s\n' "$file"; done | tar cf - -T - | tar xf - -C "$packed"
+RAKULIB="inst#$kept/raku" zef install --/test --force-install --/depends --/build-depends --/test-depends --install-to="inst#$kept/srcpans" "$packed" | tail -1

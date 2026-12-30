@@ -33,5 +33,6 @@
   ],
   "credits": [
     "Cro, by Jonathan Worthington and contributors"
-  ]
+  ],
+  "checked_by": "web.srcpans.com t/40-jobs.rakutest"
 }

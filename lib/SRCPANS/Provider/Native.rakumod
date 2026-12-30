@@ -45,7 +45,7 @@ sub lines-of-text(Str $text) {
 sub render-cro-template(Str $template, %view --> Str) is export {
     stop-with('INVALID_TEMPLATE', 'A template is named, never given as a path.')
         unless $template ~~ / ^ <[a..z 0..9 -]>+ [ '/' <[a..z 0..9 -]>+ ]? $ /;
-    needed-distribution('Cro::WebApp::Template').WHO<EXPORT>.WHO<DEFAULT>.WHO<&render-template>("$template.crotmp", %view).Str;
+    exported-by('Cro::WebApp::Template', '&render-template')("$template.crotmp", %view).Str;
 }
 
 #| The distribution's own type, loaded the first time it is needed.
@@ -53,4 +53,12 @@ sub needed-distribution(Str $name) {
     my $loaded = try (require ::($name));
     return $loaded unless $!;
     stop-with('RUNTIME_MISSING', "This operation needs the Raku distribution $name, which is not installed here.", distribution => $name);
+}
+
+#| One routine a module exports.  Not every module has a package of its own
+#| name to look in, so this asks the loaded unit itself.
+sub exported-by(Str $module, Str $routine) {
+    my $unit = try $*REPO.need(CompUnit::DependencySpecification.new(short-name => $module));
+    stop-with('RUNTIME_MISSING', "This operation needs the Raku distribution $module, which is not installed here.", distribution => $module) without $unit;
+    $unit.handle.export-package<DEFAULT>.WHO{$routine};
 }

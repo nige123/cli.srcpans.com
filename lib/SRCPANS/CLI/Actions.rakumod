@@ -8,6 +8,7 @@ use SRCPANS::Failure;
 use SRCPANS::Document;
 use SRCPANS::Home;
 use SRCPANS::Catalogue;
+use SRCPANS::Catalogue::Records;
 use SRCPANS::Project;
 use SRCPANS::Project::Intent;
 use SRCPANS::Provider::Local;
@@ -50,31 +51,14 @@ method find() {
     my $all      = so $!asked.flag('all');
     my $language = $!asked.flag('for') ?? self.language($!asked.flag('for')) !! Str;
     my @found    = $.catalogue.find($query, target => $language, from => $!asked.flag('from') // Str, :$all);
-    my @recipes  = @found.map({ self!found-recipe($_, $language) });
+    my @recipes  = @found.map({ found-record($.catalogue, $_, |(language => $_ with $language)) });
     result('FOUND', @recipes ?? "{+@recipes} recipe{'s' if @recipes != 1} for “$query”" !! "Nothing here for “$query” yet",
         :$query, target => $language, recipes => @recipes.Array, revision => $.catalogue.revision);
-}
-
-method !found-recipe(%found, $language --> Hash) {
-    my %recipe = %found<recipe>;
-    my @pans   = ($language ?? ($.catalogue.mix(%recipe, $language),) !! $.catalogue.pans(%recipe));
-    %( recipe => $.catalogue.contract-of(%recipe).selector, slug => %recipe<slug>, title => %recipe<title>, problem => %recipe<problem>, why => %found<why>,
-       pans => @pans.map({ %( target => .<target>, standing => .<standing>, words => .<words>, provider => .<provider> // Nil ) }).Array );
 }
 
 method show() {
     my %recipe = $.catalogue.wanted-recipe($!asked.word('recipe'));
     result('SHOWN', %recipe<title>, |recipe-record($.catalogue, %recipe, |($!asked.flag('for') ?? (language => self.language($!asked.flag('for'))) !! ())));
-}
-
-#| A recipe as the website's JSON and the command both give it.
-sub recipe-record($catalogue, %recipe, Str :$language --> Hash) is export {
-    my @pans = ($language ?? ($catalogue.mix(%recipe, $language),) !! $catalogue.pans(%recipe)).map(-> %mix {
-        my $provider = %mix<provider> ?? $catalogue.provider(%mix<provider>) !! Nil;
-        %( |%mix, code => %recipe<code>{%mix<target>} // Nil, |(provider_record => $_ with $provider) );
-    });
-    %( recipe => $catalogue.contract-of(%recipe).selector, |(%recipe<slug release title problem example promise gaps credits ingredients>:p),
-       contract => $catalogue.ingredient(%recipe<ingredient>)<contract>, pans => @pans.Array, revision => $catalogue.revision );
 }
 
 method prompt() {

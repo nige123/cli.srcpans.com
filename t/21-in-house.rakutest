@@ -22,6 +22,7 @@ my %accepted = $project.settle('order-batches');
 is %accepted<code>, 'ACCEPTED', 'one is brought home';
 $project.commit('third release');
 ok $project.folder.add('lib/Dispatch/Batches.rakumod').f, '  as code in the project';
+is %accepted<document><binding>, 'order-batches', '  the one that was named, though both were bound alike';
 
 my %kept = $project.srcpans(<retire python>);
 is %kept<code>, 'RUNTIME_STILL_NEEDED', 'Python cannot go yet';

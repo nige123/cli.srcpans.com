@@ -28,7 +28,7 @@ sub bring-home($project, $catalogue, Str $name, Str :$module, Str :$source, Bool
     my %provider = id => 'local', title => "$home, this project's own", package => $file, version => digest-of-text($text).substr(0, 12), language => 'raku',
                    adapter => 'raku-local', adapter_identity => adapter-identity('raku-local'), kind => 'local',
                    :$file, module => $home, routine => routine-name($text, $name), digest => digest-of-text($text);
-    lay-out-candidate($project, plan-from($project, $binding, %native, :$adapts), %provider, code => { $file => $text });
+    lay-out-candidate($project, plan-from($project, $name, $binding, %native, :$adapts), %provider, code => { $file => $text });
 }
 
 #| Raku that already does this, reviewed and with a source to start from.
@@ -53,12 +53,12 @@ sub routine-name(Str $text, Str $name --> Str) {
 
 #| The project's own work carries its own rights; adapted work keeps the
 #| terms and notice of what it came from.
-sub plan-from($project, %binding, %native, Bool :$adapts --> Hash) {
+sub plan-from($project, Str $name, %binding, %native, Bool :$adapts --> Hash) {
     my %intent  = governing-intent($project.folder);
     my $promise = promise-named(%intent, %binding<promise><consumer>) // stop-with('PROMISE_REQUIRED', "{%binding<promise><consumer>} is no longer one of this project's promises.");
     my %rights  = $adapts ?? %binding<rights> !! %native<rights> // own-rights(%binding<rights>);
     %(
-        binding => $project.lock<bindings>.pairs.first({ .value eqv %binding }).key,
+        binding => $name,
         contract => %binding<contract>, release => %binding<release>, recipe => SRCPANS::Contract.from-record(%binding<contract>).selector,
         target => 'raku', promise => %( |%binding<promise>, consumer_digest => $promise<digest> ), :%rights, catalogue_revision => %binding<catalogue_revision>,
     );

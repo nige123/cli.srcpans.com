@@ -41,6 +41,7 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Catalogue/Adoption.rakumod` | Which recipes independent public projects really use. |
 | `lib/SRCPANS/Catalogue/Builder.rakumod` | Builds the one public index from the reviewed files in catalogue/. |
 | `lib/SRCPANS/Catalogue/Promise.rakumod` | A recipe's own promise, read from its IZ4 by the official tool. |
+| `lib/SRCPANS/Catalogue/Records.rakumod` | A recipe as data, the same for the command, the JSON API and Agent view. |
 | `lib/SRCPANS/Catalogue/Search.rakumod` | Finding a recipe from ordinary words, and saying why each one was found. |
 | `lib/SRCPANS/Catalogue/Standing.rakumod` | INVARIANT honest-evidence.srcpans.com lives here in code: what may be said about a mix, given what was checked, on what, and when. |
 | `lib/SRCPANS/Change/Accept.rakumod` | Puts an approved change into use, whole, and only while everything it was reviewed against is still so. |
@@ -76,6 +77,7 @@ and every source file in the repo is named here.
 | `resources/workers/raku-worker.raku` | Tries one local Raku routine that nobody has approved yet, in the sandbox. |
 | `tools/build-index` | Builds the public index from catalogue/ and puts it in resources/, where a release carries it for use without the internet. |
 | `tools/dev-srcpans` | Runs srcpans from this checkout with the development libraries, from any folder. |
+| `tools/dev-install` | Packs this checkout as it would be released and installs that package for development. |
 | `tools/gather-evidence` | Runs each recipe's own cases against each of its providers, here and now, and writes down what happened. |
 | `tools/prove-red` | A test that cannot fail proves nothing. |
 | `tools/refresh-meta` | Lists every module and resource in META6.json, so none is left out of a release. |

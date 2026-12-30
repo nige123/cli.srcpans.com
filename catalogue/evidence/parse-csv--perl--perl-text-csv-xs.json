@@ -16,7 +16,7 @@
   "passed": 8,
   "provider": "perl-text-csv-xs",
   "provider_version": "1.65",
-  "ran_at": "2026-12-30T09:37:56Z",
+  "ran_at": "2026-12-30T10:18:48Z",
   "recipe": "parse-csv",
   "release": "1.0.0",
   "schema": "srcpans.evidence/1",
