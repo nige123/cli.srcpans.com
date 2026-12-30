@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srcpans.com/contracts/v1/alerts.schema.json",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "srcpans.alerts/1"
+    },
+    "watched": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "package": {
+            "type": "string",
+            "minLength": 1
+          },
+          "provider": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "newest": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "watches": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "versions",
+                "flaws"
+              ]
+            }
+          },
+          "checked_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "package",
+          "watches",
+          "checked_at"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "alerts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "package": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "flaw",
+              "withdrawn",
+              "new-version"
+            ]
+          },
+          "words": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^ ]+$"
+          },
+          "found_at": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "package",
+          "kind",
+          "words",
+          "url",
+          "found_at"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "watched",
+    "alerts"
+  ],
+  "additionalProperties": false
+}

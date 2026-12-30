@@ -14,6 +14,8 @@ constant @COMMANDS is export = (
       example => 'srcpans show batch-orders --for raku', flags => <for> },
     { name => 'prompt',   group => 'Look',   does => 'Ask your AI to check srcpans first', usage => 'srcpans prompt [RECIPE] [--for LANGUAGE]',
       example => 'srcpans prompt parse-csv --for raku', flags => <for>, more => 'Prints an instruction to paste into your coding assistant, or to keep in CLAUDE.md or AGENTS.md.' },
+    { name => 'alerts',   group => 'Look',   does => 'has the original software changed, or been found unsafe?', usage => 'srcpans alerts [--site ADDRESS]',
+      example => 'srcpans alerts', flags => <site>, more => 'Covers packages in use and those your own code replaced. The whole list comes here to be compared, so the site never learns what you use. Exits 3 when there is a known flaw.' },
 
     { name => 'status',   group => 'Adopt',  does => 'what this project uses, and why', usage => 'srcpans status', example => 'srcpans status', flags => () },
     { name => 'plan',     group => 'Adopt',  does => 'what adopting a recipe would mean; changes nothing', usage => 'srcpans plan RECIPE --for LANGUAGE --as NAME --promise PROMISE [--from PACKAGE]',
@@ -31,8 +33,8 @@ constant @COMMANDS is export = (
       example => 'srcpans inhouse order-batches --to raku', flags => <to module candidate adapts>, more => '--candidate offers code you wrote. --adapts says it was worked from the package, which needs permission.' },
     { name => 'retire',   group => 'Decide', does => 'can this project do without a language?', usage => 'srcpans retire LANGUAGE', example => 'srcpans retire python', flags => () },
 
-    { name => 'init',     group => 'Set up', does => 'say what this project is for, with iz4', usage => 'srcpans init [--purpose TEXT --people TEXT --namespace DOMAIN]', example => 'srcpans init', flags => <purpose people namespace>,
-      more => 'Hands over to iz4 init, which may add a commit hook and guidance for agents. An IZ4 already here is left alone.' },
+    { name => 'init',     group => 'Set up', does => 'set this repository up for coding agents', usage => 'srcpans init [--purpose TEXT --people TEXT --namespace DOMAIN]', example => 'srcpans init', flags => <purpose people namespace>,
+      more => 'Keeps one marked part of AGENTS.md and CLAUDE.md; the rest is yours. With --purpose, --people and --namespace it also starts the IZ4.' },
     { name => 'refresh',  group => 'Set up', does => 'bring the public index up to date', usage => 'srcpans refresh [--site ADDRESS]', example => 'srcpans refresh', flags => <site>, more => 'Fetches the whole index, so the site never learns what you search for.' },
     { name => 'export',   group => 'Set up', does => 'an operation you own, as an ordinary Raku module', usage => 'srcpans export NAME --into FOLDER', example => 'srcpans export order-batches --into ../batches', flags => <into> },
     { name => 'update',   group => 'Set up', does => 'bring srcpans itself up to date', usage => 'srcpans update', example => 'srcpans update', flags => () },

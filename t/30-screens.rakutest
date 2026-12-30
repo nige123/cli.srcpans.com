@@ -14,6 +14,8 @@ use SRCPANS::Words;
 
 my @welcome = welcome-screen();
 is @welcome[0], '◉━ srcpans: Cook software with care', 'the welcome opens with who this is';
+ok @welcome.join("\n").contains(LOGO.join("\n")), '  shows the stacked pans';
+ok LOGO.join.comb.grep({ .ord > 126 }).elems == 0, '  in characters every terminal has';
 ok @welcome.elems <= 20, '  fits a small window';
 ok @welcome.tail.starts-with('next:'), '  and ends with one thing to do';
 ok @welcome.join("\n").contains('Ask your AI to check srcpans first'), '  and has the call to action, word for word';

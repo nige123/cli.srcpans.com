@@ -46,6 +46,8 @@
     "SRCPANS::Home": "lib/SRCPANS/Home.rakumod",
     "SRCPANS::Mix": "lib/SRCPANS/Mix.rakumod",
     "SRCPANS::Project": "lib/SRCPANS/Project.rakumod",
+    "SRCPANS::Project::Agents": "lib/SRCPANS/Project/Agents.rakumod",
+    "SRCPANS::Project::Alerts": "lib/SRCPANS/Project/Alerts.rakumod",
     "SRCPANS::Project::Intent": "lib/SRCPANS/Project/Intent.rakumod",
     "SRCPANS::Provider::Adapter": "lib/SRCPANS/Provider/Adapter.rakumod",
     "SRCPANS::Provider::Artefact": "lib/SRCPANS/Provider/Artefact.rakumod",

@@ -15,11 +15,13 @@ sub screen-for(Str $command, %r --> List) is export {
         when 'show'              { recipe(%r)    }
         when 'prompt'            { prompt(%r)    }
         when 'status'            { status(%r)    }
+        when 'alerts'            { alerts(%r)    }
         when 'plan'              { plan(%r)      }
         when 'test'              { trial(%r)     }
         when 'review'            { review(%r)    }
         when 'prepare' | 'inhouse' | 'rollback' { prepared(%r) }
         when 'accept'            { accepted(%r)  }
+        when 'version'           { (|logo-lines(), '', |simply(%r)) }
         default                  { simply(%r)    }
     };
     ("{BRAND} srcpans $command: {%r<message>}", '', |@body).List;
@@ -55,7 +57,7 @@ sub recipe(%r --> List) {
         |folded(%r<problem>), '', 'for example   ' ~ %r<example><words>,
         'promise       ' ~ %r<promise><id>, |folded(%r<promise><always>, :indent(' ' x 14), :width(58)), '',
         |table(@rows), '', |(|%pan<code>.lines.map('    ' ~ *), '' if %pan),
-        |(%pan<provider_record> ?? ("credit        {%pan<provider_record><authors>.join(', ')}", "licence       {%pan<provider_record><rights><licence>}", '') !! ()),
+        |(%pan<provider_record> ?? ("credit        {%pan<provider_record><authors>.join(', ')}", "licence       {%pan<provider_record><rights><licence>}", "source        {%pan<provider_record><source_url>}", '') !! ()),
         "next:  srcpans plan {%r<recipe>} --for {%pan<target> // 'raku'} --as NAME --promise PROMISE",
     ).List;
 }
@@ -63,8 +65,8 @@ sub recipe(%r --> List) {
 sub prompt(%r --> List) {
     (|%r<prompt>.lines.map({ |(folded($_, :width(70), :indent('  '))) }), '',
      'Paste it into your coding assistant. To make it a habit, keep it in',
-     'CLAUDE.md, AGENTS.md or wherever your assistant reads its standing instructions.', '',
-     'next:  srcpans prompt >> AGENTS.md').List;
+     'AGENTS.md or CLAUDE.md. srcpans init does that for you.', '',
+     'next:  srcpans init').List;
 }
 
 sub status(%r --> List) {
@@ -77,6 +79,29 @@ sub status(%r --> List) {
         |(|table(@rows), '' if @rows), |(|@drift, '' if @drift),
         |("needs       {%r<runtimes>.keys.sort.join(', ')}", '' if %r<runtimes>),
         'next:  ' ~ after-status(%intent, @drift, $home),
+    ).List;
+}
+
+my constant %ALERT-WORDS = %(
+    flaw            => 'has a known flaw',
+    withdrawn       => 'was withdrawn by its authors',
+    'new-version'   => 'has a newer version',
+    clear           => 'nothing known',
+    'versions-only' => 'no new version; nobody lists its flaws',
+    'not-watched'   => 'not watched: keep an eye on it yourself',
+    'not-checked'   => 'not checked lately',
+);
+my constant %ALERT-MARKS = %( flaw => 'failed', withdrawn => 'failed', 'new-version' => 'needs-recheck', clear => 'done' );
+
+sub alerts(%r --> List) {
+    my @operations = %r<operations>.list;
+    my @rows = @operations.map(-> %o { ["{%MARKS{%ALERT-MARKS{%o<standing>} // 'needs-recheck'}} {%o<name>}", (%o<is-ours> && %o<version> ?? 'yours, in place of ' !! '') ~ "{%o<title>} {%o<version>}".trim, %ALERT-WORDS{%o<standing>}] });
+    my @said = @operations.map(-> %o { |%o<alerts>.map(-> %a { |folded("{%o<name>}: {%a<words>}", :indent('  ')), "    {%a<url>}" }) });
+    my $ours = @operations.first({ .<is-ours> and .<alerts>.elems });
+    (
+        |(|table(@rows), '' if @rows), |(|@said, '' if @said),
+        |('Your own code may share a flaw with what it replaced. Look before you decide.', '' if $ours),
+        'It covers the packages named here, not what they bring with them.', '', 'next:  ' ~ (@said ?? 'srcpans status' !! 'srcpans find "what you want to do"'),
     ).List;
 }
 

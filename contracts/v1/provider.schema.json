@@ -44,7 +44,11 @@
     },
     "source_url": {
       "type": "string",
-      "minLength": 1
+      "pattern": "^https://[^ ]+$"
+    },
+    "iz4_card": {
+      "type": "string",
+      "pattern": "^https://iz4.you/p/[A-Za-z0-9_-]+$"
     },
     "imports": {
       "type": "string",

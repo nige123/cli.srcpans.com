@@ -3,6 +3,7 @@
 # terminal; the words alone anywhere else.
 use v6.d;
 use SRCPANS::Settings;
+use SRCPANS::Words;
 
 unit module SRCPANS::CLI::Dress;
 
@@ -53,6 +54,9 @@ sub dressed(Str $line is copy --> Str) {
     $line .= subst(/ '◉━' | <[●✓✗◐?◇○]> <?before \s | $> /, { paint(~$/, %MARK-COLOURS{~$/} // 250) }, :g) if wants-colour();
     speaks-utf8() ?? $line !! $line.trans(%PLAIN-MARKS.keys.sort(-*.chars).Array => %PLAIN-MARKS.keys.sort(-*.chars).map({ %PLAIN-MARKS{$_} }).Array);
 }
+
+#| The stacked pans, the lid in the colour of the pan it is on.
+sub logo-lines(--> List) is export { (LOGO.list Z <raku raku perl python>).map(-> ($line, $pan) { paint($line, %ENAMEL{$pan}) }).List }
 
 #| Rows in columns, the last column free to run.
 sub table(@rows, Str :$indent = '  ' --> List) is export {

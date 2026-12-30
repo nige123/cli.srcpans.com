@@ -10,6 +10,8 @@ use SRCPANS::Home;
 use SRCPANS::Catalogue;
 use SRCPANS::Catalogue::Records;
 use SRCPANS::Project;
+use SRCPANS::Project::Agents;
+use SRCPANS::Project::Alerts;
 use SRCPANS::Project::Intent;
 use SRCPANS::Provider::Local;
 use SRCPANS::Provider::Worker;
@@ -204,28 +206,65 @@ method retire() {
 
 # ---- Set up
 
+#| Set a repository up: its agents check srcpans first, and a person says
+#| what the project is for.  Nobody's words are made up for them.
 method init() {
     my %intent = ask-iz4-kindly($.project.folder);
-    return result('INITIALISED', 'This project already says what it is for; its IZ4 is as it was', |%( file => %intent<file> )) if %intent<valid>;
-    stop-with('IZ4_INVALID', %intent<message>) if %intent<present>;
+    stop-with('IZ4_INVALID', %intent<message>) if %intent<present> and not %intent<valid>;
+
+    my @said    = %intent<valid> ?? () !! self!say-what-it-is-for();
+    my @files   = install-for-agents($.project.folder);
+    my $message = @files ?? 'Coding agents here will now check srcpans first' !! 'Coding agents here already check srcpans first';
+    result('INITIALISED', $message, project_changed => ?(@files || @said), :@files, :@said, |what-is-next(%intent, @said));
+}
+
+sub what-is-next(%intent, @said --> Hash) {
+    return %( command => 'srcpans find "what you want to do"', next => { action => 'find' } ) if %intent<valid>;
+    return %( command => 'iz4 add', next => { action => 'add-promise', human_input => ['promise'] } ) if @said;
+    %( command => 'iz4 init', next => { action => 'init', human_input => <purpose people namespace>.Array } );
+}
+
+#| Hand a person's words to iz4.  None given is fine; some but not all is not.
+method !say-what-it-is-for(--> List) {
     my @missing = <purpose people namespace>.grep({ not $!asked.flag($_) });
-    if @missing {
-        stop-with('IZ4_REQUIRED', "A person says what this is for: {@missing.map('--' ~ *).join(', ')}.", next => { action => 'init', human_input => @missing.Array });
-    }
+    return () if @missing == 3;
+    stop-with('IZ4_REQUIRED', "A person says what this is for: {@missing.map('--' ~ *).join(', ')}.", next => { action => 'init', human_input => @missing.Array }) if @missing;
+
     my %ended = run-bounded(['iz4', 'init', "--for-what={$!asked.flag('purpose')}", "--for-who={$!asked.flag('people')}", "--namespace={$!asked.flag('namespace')}"], '', seconds => IZ4-SECONDS, cwd => $.project.folder);
     stop-with('TOOL_UNAVAILABLE', "iz4 could not start the IZ4: {%ended<err>.lines.head // 'run iz4 init'}") if %ended<exit>;
-    result('INITIALISED', 'This project now says what it is for', :project_changed, said => %ended<out>.lines.grep(*.contains('✓')).map(*.trim).Array, next => { action => 'add-promise', human_input => ['promise'] });
+    %ended<out>.lines.grep(*.contains('✓')).map(*.trim).List;
 }
 
 method refresh() {
-    stop-with('INVALID_ARGUMENT', '--offline says not to use the network, and refresh is nothing else.') if $!asked.flag('offline');
-    my $site  = ($!asked.flag('site') // 'https://srcpans.com').subst(/ '/' $ /, '');
-    stop-with('INVALID_ARGUMENT', 'An address starts with https://, or http://localhost for a site on this machine.') unless $site.starts-with('https://') or $site ~~ / ^ 'http://' [localhost | '127.0.0.1'] [':' \d+]? $ /;
-    my %ended = run-bounded(['curl', '-sSf', '--max-filesize', ~MAX-DOCUMENT-BYTES, '--', "$site/v1/index.json"], '', seconds => 60);
-    stop-with('UNASSESSED', "The index could not be fetched from $site. The one kept here still works.") if %ended<exit>;
-    my $catalogue = SRCPANS::Catalogue.from-index(read-json(%ended<out>, what => 'the index'));
+    my $catalogue = SRCPANS::Catalogue.from-index(self!public-document('index.json', 'the index', 'The one kept here still works.'));
     write-json(private-folder('index').add('index.json'), $catalogue.index);
     result('REFRESHED', "The index is revision {$catalogue.revision}", revision => $catalogue.revision, recipes => +$catalogue.recipes);
+}
+
+#| One whole public document from the site.  Nothing about this project is in
+#| the question.
+method !public-document(Str $name, Str $what, Str $so --> Hash) {
+    stop-with('INVALID_ARGUMENT', "--offline says not to use the network, and {$!asked.command} needs it.") if $!asked.flag('offline');
+    my $site  = ($!asked.flag('site') // 'https://srcpans.com').subst(/ '/' $ /, '');
+    stop-with('INVALID_ARGUMENT', 'An address starts with https://, or http://localhost for a site on this machine.') unless $site.starts-with('https://') or $site ~~ / ^ 'http://' [localhost | '127.0.0.1'] [':' \d+]? $ /;
+    my %ended = run-bounded(['curl', '-sSf', '--max-filesize', ~MAX-DOCUMENT-BYTES, '--', "$site/v1/$name"], '', seconds => 60);
+    stop-with('UNASSESSED', "{$what.tc} could not be fetched from $site. $so") if %ended<exit>;
+    read-json(%ended<out>, :$what);
+}
+
+#| What has happened to the original software: a flaw stops a build that
+#| asks, a new version only informs, and not knowing is said to be so.
+method alerts() {
+    my %list = self!public-document('alerts.json', 'the alerts', 'So nothing is known about what you use.');
+    must-be-an-alert-list(%list);
+    my @operations = standing-against($.project.lock, %list);
+    my &standing   = -> *@wanted { @operations.grep(*<standing> eq any(@wanted)).elems };
+    my %facts      = operations => @operations.Array;
+
+    return %( |result('FLAW_FOUND', "{standing('flaw')} of {+@operations} operations come from software with a known flaw", |%facts), ok => False ) if standing('flaw');
+    return %( |result('UNASSESSED', "{standing('not-checked')} of {+@operations} operations have not been checked lately", |%facts), ok => False ) if standing('not-checked');
+    return result('ALERTS_FOUND', 'The original software has changed', |%facts) if standing('withdrawn', 'new-version');
+    result('NO_ALERTS', @operations ?? 'No alerts for what is watched' !! 'Nothing from srcpans is in use here yet', |%facts);
 }
 
 method export() {
@@ -250,7 +289,7 @@ sub exported-files($project, Str $name, $binding --> Hash) {
         %provider<file> => $project.folder.add(%provider<file>).slurp,
         'IZ4'           => $project.folder.add('IZ4').slurp,
         'NOTICE'        => "$name\nLicence: {$binding<rights><licence>}\n{$binding<rights><licence_url>}\n\n{$binding<rights><notice>}\n",
-        'ORIGIN.json'   => pretty-json({ binding => $name, recipe => $binding<recipe>, release => $binding<release>, promise => $binding<promise>, digest => %provider<digest> }) ~ "\n",
+        'ORIGIN.json'   => pretty-json({ binding => $name, recipe => $binding<recipe>, release => $binding<release>, promise => $binding<promise>, digest => %provider<digest>, replaced => $binding<replaced> }) ~ "\n",
         |@tests.map({ $_ => $project.folder.add($_).slurp }),
     );
 }

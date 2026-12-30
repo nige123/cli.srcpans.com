@@ -16,7 +16,7 @@
   "passed": 105,
   "provider": "more-itertools-chunked",
   "provider_version": "11.2.1",
-  "ran_at": "2026-12-30T11:18:01Z",
+  "ran_at": "2026-12-30T14:06:25Z",
   "recipe": "batch-orders",
   "release": "1.0.0",
   "schema": "srcpans.evidence/1",

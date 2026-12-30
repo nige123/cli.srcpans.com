@@ -1,0 +1,36 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Alerts about the original software: what each standing means, that not
+# knowing is never called clear, and that code brought home still hears.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use lib $repo.add('lib').Str;
+use SRCPANS::Project::Alerts;
+
+my $now    = DateTime.new('2026-12-30T12:00:00Z');
+my $lately = '2026-12-30T06:00:00Z';
+my $chunked = 'pkg:pypi/more-itertools@11.2.1';
+my %package = id => 'more-itertools-chunked', title => 'more-itertools', package => $chunked, version => '11.2.1';
+my %in-use  = bindings => { batches => { provider => %( |%package, kind => "bridged" ) } };
+my %at-home = bindings => { batches => { provider => { id => 'local', kind => 'local', package => 'lib/B.rakumod' }, replaced => %package } };
+
+sub listed(:$watches = <versions flaws>, :$checked_at = $lately, *@kinds) {
+    %( watched => [{ package => $chunked, watches => $watches.Array, :$checked_at },],
+       alerts  => @kinds.map({ %( id => $_, package => $chunked, kind => $_, words => "about \e[31m$_", url => 'https://example.test/', found_at => $lately ) }).Array );
+}
+sub stands(%lock, %list) { standing-against(%lock, %list, :$now)[0]<standing> }
+
+is stands(%in-use, listed()), 'clear', 'looked at lately with nothing found is clear';
+is stands(%in-use, listed('new-version')), 'new-version', 'a new version is said';
+is stands(%in-use, listed('new-version', 'flaw')), 'flaw', '  and a flaw comes before it';
+is stands(%in-use, listed(checked_at => '2026-12-20T06:00:00Z')), 'not-checked', 'an old look is not clear';
+is stands(%in-use, listed(checked_at => Nil)), 'not-checked', '  nor is no look at all';
+is stands(%in-use, listed('flaw', checked_at => '2026-12-20T06:00:00Z')), 'flaw', '  but a flaw already known still counts';
+is stands(%in-use, listed(watches => ('versions',))), 'versions-only', 'where nobody lists flaws, it does not say clear';
+is stands(%in-use, { watched => [], alerts => [] }), 'not-watched', 'and a package nobody watches is said to be so';
+is stands(%at-home, listed('flaw')), 'flaw', 'code brought home still hears about what it replaced';
+is stands({ bindings => { own => { provider => { id => 'local', kind => 'local' } } } }, listed('flaw')), 'not-watched', '  and code that replaced nothing hears nothing false';
+nok standing-against(%in-use, listed('flaw'), :$now)[0]<alerts>[0]<words>.contains("\e"), 'nothing in somebody else\'s words can drive the terminal';
+
+done-testing;

@@ -2,8 +2,8 @@
   "schema": "srcpans.provider/1",
   "id": "cro-http-test",
   "title": "Cro::HTTP::Test",
-  "package": "pkg:raku/zef:cro/Cro::HTTP::Test@0.8.1",
-  "archive": "zef",
+  "package": "pkg:raku/cpan:JNTHN/Cro::HTTP::Test@0.8.1",
+  "archive": "rea",
   "language": "raku",
   "version": "0.8.1",
   "authors": [

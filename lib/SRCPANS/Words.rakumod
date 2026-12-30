@@ -12,13 +12,17 @@ constant ACTION-HINT    is export = 'Get a prompt to paste into your coding assi
 
 constant CHECK-FIRST    is export = 'Before writing new code, check srcpans for existing recipes and ingredients that could solve the problem. Look across programming languages. Respect software licences, preserve our IZ4 promises and explain what can be reused, what needs to be written and what requires my approval. Ask before introducing new dependencies.';
 
-#| Who the care is for.
-constant CARE is export = (
-    'Care for the people who use the software.',
-    'Care for the authors whose work is reused.',
-    'Care for the developers who maintain it.',
-    'Care for the original human intention behind it.',
+#| The stacked pans in plain characters.  The website draws the same stack.
+constant LOGO           is export = (
+    '      _o_',
+    '     [___]==',
+    '  ==[_____]',
+    '   [_______]==',
 );
+
+#| What srcpans is good for, in one breath.
+constant IN-HOUSE       is export = 'Build quickly from other people’s repositories. Bring home the bit you need, and keep control of it.';
+constant YOUR-BIT       is export = 'Use the bit that iz4 you';
 
 #| The same instruction, about one recipe and one language.
 sub check-this-first(%recipe, Str $language --> Str) is export {

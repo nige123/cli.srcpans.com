@@ -11,6 +11,7 @@ constant MAX-WORKER-BYTES    is export = 8_000_000;   # and one that floods is t
 constant GATE-SECONDS        is export = 180;         # iz4 runs the project's linked tests
 constant IZ4-SECONDS         is export = 60;
 constant EVIDENCE-DAYS       is export = 90;          # older checks need running again
+constant ALERT-DAYS          is export = 3;           # after this a look upstream is too old to call clear
 constant ADOPTION-DAYS       is export = 90;
 constant MAX-PAGE-SIZE       is export = 50;
 constant RANDOM-CASES        is export = 60;          # seeded, so a failure can be repeated
@@ -32,14 +33,14 @@ constant %LANGUAGE-NAMES is export = %(
 #| What each outcome code exits with.  See docs/cli.md.
 constant %EXIT-FOR is export = %(
     (<FOUND PLANNED PREPARED TESTED REVIEW_READY ACCEPTED STATUS_OK INITIALISED
-      ROLLBACK_READY EXPORTED REFRESHED SHOWN RETIRABLE> X=> 0).Slip,
+      ROLLBACK_READY EXPORTED REFRESHED SHOWN RETIRABLE NO_ALERTS ALERTS_FOUND> X=> 0).Slip,
     (<INVALID_ARGUMENT INVALID_DOCUMENT TOOL_UNAVAILABLE UNSUPPORTED_CONTRACT
       UNKNOWN_BINDING UNKNOWN_RECIPE UNKNOWN_CHANGE INTERNAL_ERROR> X=> 1).Slip,
     (<IZ4_REQUIRED PROMISE_REQUIRED TEST_REQUIRED REVIEW_REQUIRED
       PROMISE_EXPLORING CHOICE_REQUIRED> X=> 2).Slip,
     (<IZ4_INVALID RIGHTS_UNCLEARED PROMISE_FAILED STALE_REVIEW PROMISE_MISMATCH
       PROVIDER_CHANGED LIVE_EFFECT RUNTIME_STILL_NEEDED INVALID_COMPOSITION
-      AUTHORITY_INVALID> X=> 3).Slip,
+      AUTHORITY_INVALID FLAW_FOUND> X=> 3).Slip,
     (<UNASSESSED RUNTIME_MISSING NO_TARGET_MIX ARTEFACT_MISSING ADAPTER_FAILED>
       X=> 4).Slip,
 );

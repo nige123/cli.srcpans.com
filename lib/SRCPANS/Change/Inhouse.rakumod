@@ -61,7 +61,15 @@ sub plan-from($project, Str $name, %binding, %native, Bool :$adapts --> Hash) {
         binding => $name,
         contract => %binding<contract>, release => %binding<release>, recipe => SRCPANS::Contract.from-record(%binding<contract>).selector,
         target => 'raku', promise => %( |%binding<promise>, consumer_digest => $promise<digest> ), :%rights, catalogue_revision => %binding<catalogue_revision>,
+        replaced => what-it-replaces(%binding),
     );
+}
+
+#| Remembered, so an alert about the original still reaches whoever owns the
+#| code that took its place.
+sub what-it-replaces(%binding) {
+    return %binding<replaced> if %binding<provider><kind> eq 'local';
+    %binding<provider><id title package version language>:p.grep(*.value.defined).hash;
 }
 
 sub own-rights(%like --> Hash) {

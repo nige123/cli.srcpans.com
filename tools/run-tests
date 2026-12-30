@@ -1,8 +1,11 @@
 #!/bin/sh
 # Copyright Nige Ltd. Author: Nigel Hamilton.
 # Runs every test, several at once.  The modules are compiled first, so the
-# tests do not all do it together.
+# tests do not all do it together.  Twice, because after a deep module has
+# changed Rakudo can fail to load its half-new cache once ("Merging GLOBAL
+# symbols failed") and is right the next time.
 cd "$(dirname "$0")/.." || exit 1
 kept="$HOME/.local/share/srcpans-dev"
-RAKULIB="file#$PWD,inst#$kept/raku" raku -e 'use srcpans; use SRCPANS::CLI; use SRCPANS::Mix; use SRCPANS::Catalogue::Builder; use SRCPANS::Catalogue::Promise; use SRCPANS::Catalogue::Adoption; use Test' || exit 1
+compile() { RAKULIB="file#$PWD,inst#$kept/raku" raku -e 'use srcpans; use SRCPANS::CLI; use SRCPANS::Mix; use SRCPANS::Catalogue::Builder; use SRCPANS::Catalogue::Promise; use SRCPANS::Catalogue::Adoption; use Test'; }
+compile 2>/dev/null || compile || exit 1
 exec prove -j "${JOBS:-8}" --timer -e raku --ext rakutest -r "${@:-t}"

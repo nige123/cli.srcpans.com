@@ -14,6 +14,7 @@ and every source file in the repo is named here.
 | a command's name, help, flags or completion | `lib/SRCPANS/CLI/Commands.rakumod` | `t/30-screens.rakutest` | `docs/cli.md` |
 | what a command does | `lib/SRCPANS/CLI/Actions.rakumod` | `t/20-agent-cases.rakutest` | `contracts/v1/result.schema.json` |
 | how a result looks to a person | `lib/SRCPANS/CLI/Screens.rakumod` | `t/30-screens.rakutest` | |
+| what counts as an alert for a project | `lib/SRCPANS/Project/Alerts.rakumod` | `t/26-alerts.rakutest` | `contracts/v1/alerts.schema.json`; the website makes the list |
 | an outcome's exit code | `lib/SRCPANS/Settings.rakumod` | `t/20-agent-cases.rakutest`, `t/22-agent-decisions.rakutest` | `docs/cli.md` |
 | which licences are allowed | `lib/SRCPANS/Rights.rakumod` | `t/intent/respect-authors.rakutest` | `docs/rights.md`; a person decides |
 | a recipe, a provider or an ingredient | `catalogue/recipes`, `catalogue/providers`, `catalogue/ingredients` | `t/13-documents.rakutest` | run `tools/gather-evidence`, then `tools/build-index` |
@@ -61,6 +62,8 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Home.rakumod` | Where srcpans keeps what belongs to this machine and never to a project or the public: plans, trials, changes and upstream releases. |
 | `lib/SRCPANS/Mix.rakumod` | Two ingredients in one pan. |
 | `lib/SRCPANS/Project.rakumod` | The project that is adopting something: its manifest, its lock, its linked tests, and an exact picture of all of them to compare against later. |
+| `lib/SRCPANS/Project/Agents.rakumod` | Tells the coding agents that work in a repository to check srcpans first. |
+| `lib/SRCPANS/Project/Alerts.rakumod` | What has happened to the original software since this project took it in, worked out on this machine. |
 | `lib/SRCPANS/Project/Intent.rakumod` | What the project says it is for, asked of the official iz4 tool. |
 | `lib/SRCPANS/Provider/Adapter.rakumod` | The fixed list of adapters. |
 | `lib/SRCPANS/Provider/Artefact.rakumod` | Brings an upstream release onto this machine once, checks it is the one that was reviewed, and keeps it. |

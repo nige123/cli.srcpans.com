@@ -67,6 +67,8 @@ sub faults-in-text(Str $value, %schema, $at) {
 #| The patterns the schemas use, by their exact text.  A schema is data, so
 #| its pattern is looked up here and never evaluated.
 my constant %PATTERNS = %(
+    '^https://[^ ]+$'              => rx/ ^ 'https://' \S+ $ /,
+    '^https://iz4.you/p/[A-Za-z0-9_-]+$' => rx/ ^ 'https://iz4.you/p/' <[A..Z a..z 0..9 _ -]>+ $ /,
     '^[a-z][a-z0-9-]*$'            => rx/ ^ <[a..z]> <[a..z 0..9 -]>* $ /,
     '^[0-9a-f]{64}$'               => rx/ ^ <[0..9 a..f]> ** 64 $ /,
     '^[0-9]+\.[0-9]+\.[0-9]+$'     => rx/ ^ \d+ '.' \d+ '.' \d+ $ /,

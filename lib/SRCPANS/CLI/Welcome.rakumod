@@ -23,7 +23,7 @@ sub welcome() is export {
 
 #| The whole screen in plain words, for a pipe or a small window.
 sub welcome-screen(Bool :$pans = True --> List) is export {
-    ("{BRAND} srcpans: {STRAPLINE}", |('', '  Raku  Perl  Python  JavaScript  Ruby' if $pans), |words-below()).List;
+    ("{BRAND} srcpans: {STRAPLINE}", |('', |logo-lines(), '', '  Raku  Perl  Python  JavaScript  Ruby' if $pans), |words-below()).List;
 }
 
 sub words-below(--> List) {

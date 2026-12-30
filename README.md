@@ -1,6 +1,13 @@
 <!-- Copyright Nige Ltd. Author: Nigel Hamilton. -->
 # srcpans
 
+```text
+      _o_
+     [___]==
+  ==[_____]
+   [_______]==
+```
+
 **Cook software with care**
 
 Find tested recipes across languages. See what fits your project and decide
@@ -27,14 +34,22 @@ Paste this into your coding assistant:
 To make it a habit, keep it where your assistant reads its standing
 instructions: `srcpans prompt >> AGENTS.md`, or `CLAUDE.md`.
 
-## Care
+## Why use it
 
-- Care for the people who use the software.
-- Care for the authors whose work is reused.
-- Care for the developers who maintain it.
-- Care for the original human intention behind it.
+- **You get there quickly.** Your agent finds tested work and pulls in just the
+  recipes and ingredients your software needs.
+- **Use the bit that iz4 you.** Your [IZ4](https://iz4.you) promise says which
+  part you rely on. Bring that part home and leave the rest out: less code,
+  and fewer places for a vulnerability.
+- **A person stays in the loop.** An agent can propose and test. Only somebody
+  you named can approve.
+- **Authors are respected.** Only permissively licensed software is used, with
+  its credit and notices kept, so company software can use srcpans too.
+- **You hear about changes.** `srcpans alerts` says when the original software
+  has a known flaw or a new version, even after you have brought the code home.
 
-[IZ4](https://iz4.you) makes that care explicit, persistent and testable.
+Caveat emptor: a passing check is about one version on one machine. What you
+adopt, and what you bring home, is yours to check and look after.
 
 ## Install
 
@@ -52,7 +67,7 @@ code you are trying out has no network and cannot write outside its folder.
 
 ```sh
 srcpans find "keep the last short batch" --for raku
-srcpans init                                      # if the project has no IZ4 yet
+srcpans init                                      # coding agents here check srcpans first
 iz4 add                                           # one promise, in your own words
 srcpans plan batch-orders@1 --for raku --as page-results --promise NAME
 srcpans prepare page-results --plan PLAN_ID
@@ -80,6 +95,11 @@ Its authors are credited and its notices kept. See [docs/rights.md](docs/rights.
 Rakudo 2026.09, zef 1.1.4, iz4 0.48.1, Python 3.12.3, Perl 5.42.0,
 more-itertools 11.2.1, Text::CSV 0.022, Text::CSV_XS 1.65, Minion 13.02,
 Cro::WebApp 0.10.1, on Linux x86_64.
+
+## Who it belongs to
+
+srcpans is owned by Nige Ltd and made by [Nigel Hamilton](https://nigelhamilton.com).
+Every ingredient still belongs to the people who wrote it.
 
 ## More
 

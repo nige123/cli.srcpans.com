@@ -10,7 +10,7 @@
     "H.Merijn Brand (HMBRAND)",
     "Jochen Wiedmann"
   ],
-  "source_url": "https://github.com/Tux/Text-CSV_XS",
+  "source_url": "https://github.com/cpan-authors/Text-CSV_XS",
   "imports": "Text::CSV_XS",
   "callable": "getline",
   "adapter": "perl-text-csv-xs",

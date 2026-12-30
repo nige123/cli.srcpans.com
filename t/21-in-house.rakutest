@@ -22,6 +22,7 @@ my %accepted = $project.settle('order-batches');
 is %accepted<code>, 'ACCEPTED', 'one is brought home';
 $project.commit('third release');
 ok $project.folder.add('lib/Dispatch/Batches.rakumod').f, '  as code in the project';
+ok $project.lock-text.contains('"replaced"' & 'pkg:pypi/more-itertools@11.2.1'), '  and the lock remembers what it replaced, for alerts';
 is %accepted<document><binding>, 'order-batches', '  the one that was named, though both were bound alike';
 
 my %kept = $project.srcpans(<retire python>);

@@ -14,10 +14,10 @@ never text to run.
 
 | Exit | Meaning | Codes |
 |---:|---|---|
-| 0 | done | `FOUND` `SHOWN` `PLANNED` `PREPARED` `TESTED` `REVIEW_READY` `ACCEPTED` `STATUS_OK` `INITIALISED` `ROLLBACK_READY` `RETIRABLE` `EXPORTED` `REFRESHED` |
+| 0 | done | `FOUND` `SHOWN` `PLANNED` `PREPARED` `TESTED` `REVIEW_READY` `ACCEPTED` `STATUS_OK` `INITIALISED` `ROLLBACK_READY` `RETIRABLE` `EXPORTED` `REFRESHED` `NO_ALERTS` `ALERTS_FOUND` |
 | 1 | a tool or an input is wrong | `INVALID_ARGUMENT` `INVALID_DOCUMENT` `TOOL_UNAVAILABLE` `UNSUPPORTED_CONTRACT` `UNKNOWN_RECIPE` `UNKNOWN_BINDING` `UNKNOWN_CHANGE` `INTERNAL_ERROR` |
 | 2 | a person decides something first | `IZ4_REQUIRED` `PROMISE_REQUIRED` `TEST_REQUIRED` `PROMISE_EXPLORING` `REVIEW_REQUIRED` |
-| 3 | a check or a rule says no | `IZ4_INVALID` `RIGHTS_UNCLEARED` `PROMISE_FAILED` `STALE_REVIEW` `PROMISE_MISMATCH` `PROVIDER_CHANGED` `LIVE_EFFECT` `RUNTIME_STILL_NEEDED` `INVALID_COMPOSITION` `AUTHORITY_INVALID` |
+| 3 | a check or a rule says no | `IZ4_INVALID` `RIGHTS_UNCLEARED` `PROMISE_FAILED` `STALE_REVIEW` `PROMISE_MISMATCH` `PROVIDER_CHANGED` `LIVE_EFFECT` `RUNTIME_STILL_NEEDED` `INVALID_COMPOSITION` `AUTHORITY_INVALID` `FLAW_FOUND` |
 | 4 | not known | `UNASSESSED` `RUNTIME_MISSING` `NO_TARGET_MIX` `ARTEFACT_MISSING` `ADAPTER_FAILED` |
 
 `mixin` throws `X::SRCPANS`, whose `.code` is one of these.
@@ -29,6 +29,14 @@ never text to run.
 - everything else: code, operation or recipe, change or plan ID, message.
 
 A field is added at the end, never moved.
+
+## Alerts in a build
+
+`srcpans alerts` exits 3 when software in use, or software your own code
+replaced, has a known flaw; 4 when it could not find out. Each operation in
+`operations` has a `standing`: `flaw`, `withdrawn`, `new-version`, `clear`,
+`versions-only` (nobody lists flaws for that kind of package), `not-watched`
+or `not-checked`. Only `clear` means flaws were looked for and none is known.
 
 ## Settings
 

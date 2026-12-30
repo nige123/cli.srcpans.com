@@ -33,7 +33,8 @@ sub selected-provider(%plan --> Hash) {
 sub lay-out-candidate($project, %plan, %provider, :%code = {} --> Hash) is export {
     my $name     = %plan<binding>;
     my %binding  = recipe => %plan<contract><id>, release => %plan<release>, contract => %plan<contract>, promise => %plan<promise>,
-                   :%provider, rights => %plan<rights>, catalogue_revision => %plan<catalogue_revision>;
+                   :%provider, rights => %plan<rights>, catalogue_revision => %plan<catalogue_revision>,
+                   |(replaced => $_ with %plan<replaced>);
     my %lock     = $project.lock;
     my %manifest = $project.manifest;
     %lock<bindings>{$name}       = %binding;
