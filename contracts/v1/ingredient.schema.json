@@ -55,7 +55,10 @@
                   "groups",
                   "records",
                   "text",
-                  "map"
+                  "map",
+                  "json",
+                  "integer",
+                  "boolean"
                 ]
               },
               "error": {
@@ -84,7 +87,10 @@
                 "groups",
                 "records",
                 "text",
-                "map"
+                "map",
+                "json",
+                "integer",
+                "boolean"
               ]
             },
             "error": {

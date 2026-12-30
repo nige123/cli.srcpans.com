@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "order-by-dependency",
+  "title": "Put tasks in an order that works",
+  "does": "Orders things so each comes after what it needs.",
+  "status": "ready",
+  "catches": "Refuse a circle, and never put a thing before what it needs.",
+  "contract": {
+    "id": "order-by-dependency",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "needs",
+        "type": "map",
+        "error": "INVALID_NEEDS"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "strings"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

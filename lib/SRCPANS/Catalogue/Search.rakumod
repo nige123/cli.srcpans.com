@@ -7,7 +7,7 @@ use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Catalogue::Search;
 
-my constant SMALL-WORDS = set <a an the to of for in on with without and or my me i we it is like something want do how>;
+my constant SMALL-WORDS = set <a an the to of for in on with without and or my me i we it is like something want do how make get use up out from>;
 
 #| Where a word can match, what it is worth there, and how that is said.
 my constant FIELDS = (
@@ -27,6 +27,17 @@ sub search-recipes($catalogue, Str $query, Str :$target, Str :$from, Bool :$all 
     @found   .= grep({ .<score> > 0 }) if @words;
     @found   .= grep({ comes-from($catalogue, .<recipe>, $from) }) with $from;
     @found.sort({ -.<score>, .<recipe><slug> }).List;
+}
+
+sub search-capabilities($catalogue, Str $query --> List) is export {
+    my @words = words-in($query);
+    my @found = $catalogue.capabilities.grep({ not .<recipe>.defined }).map(-> %c {
+        my $name  = +(@words ∩ words-in("{%c<title>} {%c<terms>.join(' ')}"));
+        my $does  = +(@words ∩ words-in(%c<does>));
+        my $exact = $query.trim.chars > 3 && "{%c<title>}\n{%c<terms>.join("\n")}".lc.contains($query.trim.lc);
+        %( capability => %c, score => 5 * $name + 2 * $does + ($exact ?? 25 !! 0) );
+    });
+    @found.grep(*<score> > 4).sort({ -.<score>, .<capability><slug> }).List;
 }
 
 sub words-in(Str $text --> List) {

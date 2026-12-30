@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "days-between",
+  "title": "Count the days between two dates",
+  "does": "Gives the number of days from one date to another.",
+  "status": "ready",
+  "catches": "Give the same number both ways, but for its sign.",
+  "contract": {
+    "id": "days-between",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "from",
+        "type": "text",
+        "error": "INVALID_FROM"
+      },
+      {
+        "name": "to",
+        "type": "text",
+        "error": "INVALID_TO"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "integer"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

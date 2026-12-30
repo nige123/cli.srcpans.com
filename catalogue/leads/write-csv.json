@@ -1,0 +1,85 @@
+{
+  "capability": "write-csv",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "4f0c16457c87def295a994e9c4ba397a8baafad96cefaf2d61483125f90ff974",
+        "url": "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/Text-CSV_XS-1.65.tgz"
+      },
+      "found_by": "suggestion",
+      "id": "Text-CSV_XS",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "ebff08796f618f8d4365de9f69c8f434b3ecdf0ca88d8efcbde1d171e0a37b32",
+      "package": "pkg:cpan/HMBRAND/Text-CSV_XS@1.65",
+      "page": "https://metacpan.org/dist/Text-CSV_XS",
+      "publisher": "HMBRAND",
+      "released": "2026-10-15",
+      "repository": "https://github.com/Tux/Text-CSV_XS",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Text-CSV_XS",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Comma-Separated Values manipulation routines",
+      "version": "1.65"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/T/EX/TEXT_CSV/a1a6ca3c15b9082ee71c8501a3746a203971d263.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text::CSV",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "b24271cd62aa9a2538f990bb38ed0880a15a83152d44dc242ff7502c3b145015",
+      "package": "pkg:raku/zef:Tux/Text::CSV@0.022",
+      "page": "https://raku.land/zef:Tux/Text::CSV",
+      "publisher": "H.Merijn Brand (Tux)",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Handle CSV data. API based on Perl's Text::CSV_XS",
+      "version": "0.022"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/C/SV/CSV_NATIVE/bffc6e9e67bb0de2d9ffe5070c03c8f4788bb3ab.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "CSV::Native",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "b686d42013a3e0e79fb993630219db3ac26f3a38768f6cea680a9a87290cd671",
+      "package": "pkg:raku/zef:ash/CSV::Native@0.0.1",
+      "page": "https://raku.land/zef:ash/CSV::Native",
+      "publisher": "Andrew Shitov",
+      "released": "",
+      "repository": "https://github.com/ash/raku-modules/tree/main/CSV-Native",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "CSV parsing and writing with a native fast path on Raku++, and pure Raku everywhere else",
+      "version": "0.0.1"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

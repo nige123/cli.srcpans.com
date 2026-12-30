@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "parse-date",
+  "title": "Read a date",
+  "does": "Checks a date and gives it in the standard form.",
+  "status": "ready",
+  "catches": "Refuse a day that does not exist, such as 30 February.",
+  "contract": {
+    "id": "parse-date",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "text",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

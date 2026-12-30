@@ -1,0 +1,274 @@
+{
+  "schema": "srcpans.capabilities/1",
+  "category": "databases",
+  "title": "Databases",
+  "capabilities": [
+    {
+      "slug": "connect-sqlite",
+      "title": "Open an SQLite database",
+      "does": "Opens or makes a database file.",
+      "terms": [
+        "sqlite",
+        "database",
+        "connect"
+      ]
+    },
+    {
+      "slug": "run-query-safely",
+      "title": "Run a query with values in it",
+      "does": "Passes values apart from the SQL.",
+      "terms": [
+        "sql injection",
+        "parameterised",
+        "bind"
+      ],
+      "takes": "query, values",
+      "gives": "rows",
+      "always": "Never read a value as SQL.",
+      "recipe": "run-query-safely"
+    },
+    {
+      "slug": "use-transaction",
+      "title": "Do several changes or none",
+      "does": "Undoes everything when one step fails.",
+      "terms": [
+        "transaction",
+        "rollback",
+        "atomic"
+      ],
+      "takes": "changes",
+      "gives": "rows",
+      "always": "Leave no change behind when any step fails.",
+      "recipe": "use-transaction"
+    },
+    {
+      "slug": "migrate-schema",
+      "title": "Change a database's shape in steps",
+      "does": "Runs each migration once and in order.",
+      "terms": [
+        "migration",
+        "schema",
+        "upgrade"
+      ]
+    },
+    {
+      "slug": "upsert-records",
+      "title": "Insert or update in one step",
+      "does": "Adds a record or updates the one that is there.",
+      "terms": [
+        "upsert",
+        "merge",
+        "on conflict"
+      ],
+      "takes": "records",
+      "gives": "rows",
+      "always": "Keep one row for each key."
+    },
+    {
+      "slug": "load-csv-to-database",
+      "title": "Load a CSV file into a database",
+      "does": "Puts rows into a table, all or none.",
+      "terms": [
+        "import",
+        "csv",
+        "bulk load"
+      ],
+      "takes": "text",
+      "gives": "rows of text",
+      "always": "Load every row or none, and keep 007 as 007.",
+      "recipe": "load-csv-to-database"
+    },
+    {
+      "slug": "export-query",
+      "title": "Export a query's results",
+      "does": "Writes rows out as CSV.",
+      "terms": [
+        "export",
+        "csv",
+        "report"
+      ],
+      "takes": "rows of text",
+      "gives": "text",
+      "always": "Write every row found, with 007 still 007.",
+      "recipe": "export-query"
+    },
+    {
+      "slug": "keep-audit-log",
+      "title": "Record who changed what",
+      "does": "Writes each change to a log that only grows.",
+      "terms": [
+        "audit",
+        "history",
+        "log"
+      ]
+    },
+    {
+      "slug": "prevent-lost-updates",
+      "title": "Notice two people editing at once",
+      "does": "Refuses a save made from an old copy.",
+      "terms": [
+        "optimistic locking",
+        "version",
+        "conflict"
+      ]
+    },
+    {
+      "slug": "find-duplicate-rows",
+      "title": "Find records that repeat",
+      "does": "Groups rows that share a key.",
+      "terms": [
+        "duplicates",
+        "dedupe",
+        "data quality"
+      ],
+      "takes": "records, fields",
+      "gives": "groups",
+      "always": "Name every record that repeats, and none that does not."
+    },
+    {
+      "slug": "page-through-query",
+      "title": "Page through a table",
+      "does": "Reads a table a page at a time without skipping.",
+      "terms": [
+        "keyset pagination",
+        "cursor",
+        "offset"
+      ]
+    },
+    {
+      "slug": "pool-connections",
+      "title": "Share database connections",
+      "does": "Reuses connections instead of opening more.",
+      "terms": [
+        "connection pool"
+      ]
+    },
+    {
+      "slug": "connect-postgres",
+      "title": "Use a PostgreSQL database",
+      "does": "Connects and runs queries.",
+      "terms": [
+        "postgres",
+        "pg",
+        "database"
+      ]
+    },
+    {
+      "slug": "listen-for-changes",
+      "title": "Hear when a table changes",
+      "does": "Waits for news from the database.",
+      "terms": [
+        "listen notify",
+        "pubsub",
+        "postgres"
+      ]
+    },
+    {
+      "slug": "search-text-in-database",
+      "title": "Search words in a table",
+      "does": "Finds rows by the words in them.",
+      "terms": [
+        "full text search",
+        "fts5"
+      ]
+    },
+    {
+      "slug": "build-query",
+      "title": "Build a query in code",
+      "does": "Makes SQL from parts, safely.",
+      "terms": [
+        "query builder",
+        "sql",
+        "orm"
+      ]
+    },
+    {
+      "slug": "map-rows-to-objects",
+      "title": "Turn rows into objects",
+      "does": "Fills objects from query results.",
+      "terms": [
+        "orm",
+        "mapping"
+      ]
+    },
+    {
+      "slug": "back-up-database",
+      "title": "Copy a database while it is in use",
+      "does": "Makes a copy that opens cleanly.",
+      "terms": [
+        "backup",
+        "snapshot",
+        "sqlite"
+      ]
+    },
+    {
+      "slug": "store-json-in-database",
+      "title": "Keep JSON in a column",
+      "does": "Saves and queries JSON values.",
+      "terms": [
+        "json column",
+        "jsonb"
+      ]
+    },
+    {
+      "slug": "soft-delete",
+      "title": "Hide a record without losing it",
+      "does": "Marks records as gone.",
+      "terms": [
+        "soft delete",
+        "archive"
+      ]
+    },
+    {
+      "slug": "quote-identifier",
+      "title": "Quote a table name",
+      "does": "Makes a name safe to put in SQL.",
+      "terms": [
+        "quote",
+        "identifier",
+        "sql injection"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Leave no way for the name to end early."
+    },
+    {
+      "slug": "cache-query",
+      "title": "Keep a query's answer for a while",
+      "does": "Reuses an answer until it is old.",
+      "terms": [
+        "cache",
+        "memoize",
+        "ttl"
+      ]
+    },
+    {
+      "slug": "seed-database",
+      "title": "Fill a database with test data",
+      "does": "Puts the same made-up data in each time.",
+      "terms": [
+        "seed",
+        "fixture"
+      ]
+    },
+    {
+      "slug": "compare-schemas",
+      "title": "Compare two database shapes",
+      "does": "Lists tables and columns that differ.",
+      "terms": [
+        "schema diff",
+        "migration"
+      ]
+    },
+    {
+      "slug": "explain-query",
+      "title": "See why a query is slow",
+      "does": "Asks the database how it will run a query.",
+      "terms": [
+        "explain",
+        "index",
+        "slow query"
+      ]
+    }
+  ]
+}

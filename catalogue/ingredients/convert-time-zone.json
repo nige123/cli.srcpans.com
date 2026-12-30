@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "convert-time-zone",
+  "title": "Change a time from one zone to another",
+  "does": "Gives the same moment as another place's clock shows it.",
+  "status": "ready",
+  "catches": "Mean the same moment before and after.",
+  "contract": {
+    "id": "convert-time-zone",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "time",
+        "type": "text",
+        "error": "INVALID_TIME"
+      },
+      {
+        "name": "zone",
+        "type": "text",
+        "error": "INVALID_ZONE"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

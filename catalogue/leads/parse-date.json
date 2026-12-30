@@ -1,0 +1,146 @@
+{
+  "capability": "parse-date",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06",
+        "url": "https://files.pythonhosted.org/packages/18/39/b3927f3616f6223832f9b760e4208e8a7c7e1dea2b4d9ad7d32a5d214c3a/python_dateutil-4.0.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "python-dateutil",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "0800a92a065bcd9388357f38caa3522aa4b9d2f963828a3d3878bd4fe0aa7d3e",
+      "package": "pkg:pypi/python-dateutil@4.0.0",
+      "page": "https://pypi.org/project/python-dateutil/",
+      "publisher": "Gustavo Niemeyer",
+      "released": "2026-11-01",
+      "repository": "https://github.com/dateutil/dateutil",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/python-dateutil/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Extensions to the standard Python datetime module",
+      "version": "4.0.0"
+    },
+    {
+      "artefact": {
+        "sha256": "1c3d4a568b4f4d615adfc2945b54596adffc14f955c9b435030b5236226a4366",
+        "url": "https://files.pythonhosted.org/packages/89/d9/d15e289b14dd41758bcc89ad41cab96647ed221e7d4fa8b0dc27bf089740/dateparser-1.5.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "dateparser",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "4ad390c81c8ce8d6e73dea1167302e335eda050d01a9b58f589269e369c1928a",
+      "package": "pkg:pypi/dateparser@1.5.1",
+      "page": "https://pypi.org/project/dateparser/",
+      "publisher": "Scrapinghub",
+      "released": "2026-11-17",
+      "repository": "https://github.com/scrapinghub/dateparser",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/dateparser/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Date parsing library designed to parse dates from HTML pages",
+      "version": "1.5.1"
+    },
+    {
+      "artefact": {
+        "sha256": "104fe5f79523cde5494ba7654b6b4357a2d8bb71f18ca6eb836e1475a70bcc1b",
+        "url": "https://cpan.metacpan.org/authors/id/T/TI/TIMLEGGE/DateTime-Format-ISO8601-0.19.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DateTime-Format-ISO8601",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "12decbecfa118df42d666ff9179d3f4185c7179b4b502f5bcf729e7a69148224",
+      "package": "pkg:cpan/TIMLEGGE/DateTime-Format-ISO8601@0.19",
+      "page": "https://metacpan.org/dist/DateTime-Format-ISO8601",
+      "publisher": "TIMLEGGE",
+      "released": "2026-03-13",
+      "repository": "https://github.com/houseabsolute/DateTime-Format-ISO8601",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/DateTime-Format-ISO8601",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Parses ISO8601 formats",
+      "version": "0.19"
+    },
+    {
+      "artefact": {
+        "sha256": "f08a6e49b7ae3541510d5911fe1f4611e548202fb07bbea246fc142ce5736bc4",
+        "url": "https://cpan.metacpan.org/authors/id/S/SB/SBECK/Date-Manip-7.01.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Date-Manip",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "0448aedfb37ef8ccd38fd4f0553d0d36272f566cdfa5d45fadf6717ba4764249",
+      "package": "pkg:cpan/SBECK/Date-Manip@7.01",
+      "page": "https://metacpan.org/dist/Date-Manip",
+      "publisher": "SBECK",
+      "released": "2026-12-01",
+      "repository": "https://github.com/SBECK-github/Date-Manip",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Date-Manip",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Date manipulation routines",
+      "version": "7.01"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/D/AT/DATETIME_FORMAT/c3725fbc2d0ccc1910efc66be0063c34e6bd95eb.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DateTime::Format",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "e23b538890ea27c97628776caf689a980c5fba6d9c6f86f10475e4b67f5f74c3",
+      "package": "pkg:raku/zef:raku-community-modules/DateTime::Format@0.1.5",
+      "page": "https://raku.land/zef:raku-community-modules/DateTime::Format",
+      "publisher": "zef:raku-community-modules",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "strftime and other DateTime formatting libraries",
+      "version": "0.1.5"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

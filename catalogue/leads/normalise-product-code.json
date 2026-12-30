@@ -1,0 +1,6 @@
+{
+  "capability": "normalise-product-code",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

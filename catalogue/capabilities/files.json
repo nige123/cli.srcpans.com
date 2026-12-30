@@ -1,0 +1,253 @@
+{
+  "schema": "srcpans.capabilities/1",
+  "category": "files",
+  "title": "Files and archives",
+  "capabilities": [
+    {
+      "slug": "checksum-file",
+      "title": "Work out a checksum",
+      "does": "Gives the SHA-256 of some text.",
+      "terms": [
+        "sha256",
+        "checksum",
+        "hash",
+        "integrity"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Give the same digest as any other correct SHA-256.",
+      "recipe": "checksum-file"
+    },
+    {
+      "slug": "join-path-safely",
+      "title": "Join a path without leaving the folder",
+      "does": "Adds a name to a folder and refuses to climb out.",
+      "terms": [
+        "path traversal",
+        "secure",
+        "join"
+      ],
+      "takes": "folder, name",
+      "gives": "path",
+      "always": "Never give a path outside the folder.",
+      "recipe": "join-path-safely"
+    },
+    {
+      "slug": "split-path",
+      "title": "Split a path into its parts",
+      "does": "Gives the folder, the name and the ending.",
+      "terms": [
+        "basename",
+        "dirname",
+        "extension"
+      ],
+      "takes": "text",
+      "gives": "parts",
+      "always": "Putting the parts together gives the path back."
+    },
+    {
+      "slug": "match-file-names",
+      "title": "Pick file names by a pattern",
+      "does": "Keeps the names that match *.csv.",
+      "terms": [
+        "glob",
+        "wildcard",
+        "fnmatch"
+      ],
+      "takes": "names, pattern",
+      "gives": "names",
+      "always": "Keep the order of the names.",
+      "recipe": "match-file-names"
+    },
+    {
+      "slug": "human-file-size",
+      "title": "Say a file size in plain words",
+      "does": "Turns 1536 into 1.5 KB.",
+      "terms": [
+        "bytes",
+        "size",
+        "human readable"
+      ],
+      "takes": "whole number",
+      "gives": "text",
+      "always": "Never round a size down to nothing."
+    },
+    {
+      "slug": "read-config-file",
+      "title": "Read settings from a file",
+      "does": "Reads settings and says which are missing.",
+      "terms": [
+        "config",
+        "settings",
+        "environment"
+      ]
+    },
+    {
+      "slug": "write-file-atomically",
+      "title": "Replace a file all at once",
+      "does": "Writes beside the file, then swaps it in.",
+      "terms": [
+        "atomic write",
+        "rename",
+        "safe write"
+      ],
+      "takes": "path, text",
+      "gives": "nothing",
+      "always": "Leave either the old file or the new one, never half of each."
+    },
+    {
+      "slug": "find-files",
+      "title": "Find files under a folder",
+      "does": "Lists files below a folder by name.",
+      "terms": [
+        "find",
+        "glob",
+        "walk",
+        "recursive"
+      ],
+      "takes": "folder, pattern",
+      "gives": "paths",
+      "always": "Never follow a link out of the folder."
+    },
+    {
+      "slug": "compare-files",
+      "title": "Say whether two files are the same",
+      "does": "Compares two files byte by byte.",
+      "terms": [
+        "compare",
+        "same",
+        "cmp"
+      ],
+      "takes": "path, path",
+      "gives": "yes or no",
+      "always": "Read as much as it takes to be sure."
+    },
+    {
+      "slug": "detect-file-type",
+      "title": "Tell what kind of file it is",
+      "does": "Looks at the first bytes, not the name.",
+      "terms": [
+        "mime",
+        "magic",
+        "file type"
+      ],
+      "takes": "bytes",
+      "gives": "name",
+      "always": "Say it does not know rather than guess."
+    },
+    {
+      "slug": "create-zip",
+      "title": "Make a ZIP archive",
+      "does": "Puts files into one ZIP.",
+      "terms": [
+        "zip",
+        "archive",
+        "compress"
+      ],
+      "takes": "files",
+      "gives": "bytes",
+      "always": "Unpacking gives the same files."
+    },
+    {
+      "slug": "extract-zip-safely",
+      "title": "Unpack a ZIP archive safely",
+      "does": "Unpacks a ZIP and refuses paths that climb out.",
+      "terms": [
+        "unzip",
+        "zip slip",
+        "archive"
+      ],
+      "takes": "bytes, folder",
+      "gives": "paths",
+      "always": "Never write outside the folder."
+    },
+    {
+      "slug": "create-tar",
+      "title": "Make a tar archive",
+      "does": "Puts files into one tar.",
+      "terms": [
+        "tar",
+        "archive",
+        "gzip"
+      ]
+    },
+    {
+      "slug": "compress-text",
+      "title": "Compress text",
+      "does": "Makes text smaller with gzip.",
+      "terms": [
+        "gzip",
+        "compress",
+        "deflate"
+      ],
+      "takes": "text",
+      "gives": "bytes",
+      "always": "Expanding it gives the same text."
+    },
+    {
+      "slug": "decompress-text",
+      "title": "Expand gzip data",
+      "does": "Turns gzip data back into text.",
+      "terms": [
+        "gunzip",
+        "decompress",
+        "inflate"
+      ],
+      "takes": "bytes",
+      "gives": "text",
+      "always": "Stop at a size limit rather than fill the memory."
+    },
+    {
+      "slug": "watch-folder",
+      "title": "Notice when files change",
+      "does": "Says when files in a folder change.",
+      "terms": [
+        "watch",
+        "inotify",
+        "events"
+      ]
+    },
+    {
+      "slug": "use-temporary-file",
+      "title": "Work in a temporary file",
+      "does": "Makes a private file and removes it afterwards.",
+      "terms": [
+        "temp file",
+        "tempfile",
+        "scratch"
+      ],
+      "takes": "work",
+      "gives": "result",
+      "always": "Remove the file even when the work fails."
+    },
+    {
+      "slug": "lock-file",
+      "title": "Let one program in at a time",
+      "does": "Holds a lock while work is done.",
+      "terms": [
+        "lock",
+        "flock",
+        "mutex"
+      ]
+    },
+    {
+      "slug": "tail-file",
+      "title": "Follow the end of a growing file",
+      "does": "Gives new lines as they are written.",
+      "terms": [
+        "tail",
+        "follow",
+        "log"
+      ]
+    },
+    {
+      "slug": "rotate-logs",
+      "title": "Keep logs from filling the disk",
+      "does": "Puts old logs aside and removes the oldest.",
+      "terms": [
+        "log rotation",
+        "logrotate"
+      ]
+    }
+  ]
+}

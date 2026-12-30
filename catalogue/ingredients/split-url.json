@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "split-url",
+  "title": "Take a web address apart",
+  "does": "Gives the scheme, host, port, path, query and fragment.",
+  "status": "ready",
+  "catches": "Putting the parts together gives the address back.",
+  "contract": {
+    "id": "split-url",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "address",
+        "type": "text",
+        "error": "INVALID_ADDRESS"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

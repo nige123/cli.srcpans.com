@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "make-idempotency-key",
+  "title": "Give the same request the same key",
+  "does": "Makes a key from what a request says.",
+  "status": "ready",
+  "catches": "Give the same key whatever order the names come in.",
+  "contract": {
+    "id": "make-idempotency-key",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "request",
+        "type": "map",
+        "error": "INVALID_REQUEST"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "parse-tsv",
+  "release": "1.0.0",
+  "title": "Read tab-separated values",
+  "problem": "Turns tab-separated text into rows.",
+  "terms": [
+    "tsv",
+    "tab separated"
+  ],
+  "example": {
+    "words": "id\tname ⏎ 007\tBond gives [[\"id\", \"name\"], [\"007\", \"Bond\"]]",
+    "input": "id\tname\n007\tBond\n",
+    "output": "[[\"id\", \"name\"], [\"007\", \"Bond\"]]"
+  },
+  "ingredient": "parse-tsv",
+  "ingredients": [
+    "parse-tsv"
+  ],
+  "targets": {
+    "raku": [
+      "raku-parse-tsv"
+    ],
+    "perl": [
+      "perl-parse-tsv"
+    ],
+    "python": [
+      "python-parse-tsv"
+    ]
+  },
+  "code": {
+    "raku": "sub run($text) { $text.lines.map({ [ .split(\"\\t\") ] }).Array }",
+    "perl": "sub ($text) { return [map { [split /\\t/, $_, -1] } split /\\n/, $text] };",
+    "python": "def run(text):\n    return [line.split(\"\\t\") for line in text.splitlines()]"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

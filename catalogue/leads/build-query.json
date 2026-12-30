@@ -1,0 +1,172 @@
+{
+  "capability": "build-query",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "fea5643722303be9cd9a9bb18924fb451046522d3a83d9b1dea118411575b182",
+        "url": "https://files.pythonhosted.org/packages/a2/bb/5779a9a9a8557567a51728bcc402c14adbc5fff9d5fdfef4e47224a1d214/sqlalchemy-2.1.10.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "SQLAlchemy",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "23c14fd9df945ab1e3832dedf5194c960790c0933a5039cc98aed1918a3c78e6",
+      "package": "pkg:pypi/sqlalchemy@2.1.10",
+      "page": "https://pypi.org/project/SQLAlchemy/",
+      "publisher": "Mike Bayer",
+      "released": "2026-12-04",
+      "repository": "https://github.com/sqlalchemy/sqlalchemy",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/SQLAlchemy/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Database Abstraction Library",
+      "version": "2.1.10"
+    },
+    {
+      "artefact": {
+        "sha256": "c30c7c1048fbf056fd3920c5a2b88b0c29dd190a9b2bee971fd17e4abe4d0ebe",
+        "url": "https://files.pythonhosted.org/packages/f8/78/cbaebba88e05e2dcda13ca203131b38d3640219f20ebb49676d26714861b/pypika-0.51.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "PyPika",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "e07cbb1167d8b98373ad3cab1bd74eae2e8202da501f6dcad04803db49188741",
+      "package": "pkg:pypi/pypika@0.51.1",
+      "page": "https://pypi.org/project/PyPika/",
+      "publisher": "Timothy Heys",
+      "released": "2026-02-04",
+      "repository": "https://github.com/kayak/pypika",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/PyPika/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A SQL query builder API for Python",
+      "version": "0.51.1"
+    },
+    {
+      "artefact": {
+        "sha256": "0d9b6c17a718394f287883f01afafea1d997c9f07346214be5952fe6a223e7b2",
+        "url": "https://cpan.metacpan.org/authors/id/G/GE/GETTY/SQL-Abstract-2.000004.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "SQL-Abstract",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "eb95baacd4315fd4948bd1e63d0d4288c6ece9e59a0e7723d2e7ce9ce018e6bb",
+      "package": "pkg:cpan/GETTY/SQL-Abstract@2.000004",
+      "page": "https://metacpan.org/dist/SQL-Abstract",
+      "publisher": "GETTY",
+      "released": "2026-12-24",
+      "repository": "https://github.com/dbsrgits/sql-abstract",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/SQL-Abstract",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Generate SQL from Perl data structures",
+      "version": "2.000004"
+    },
+    {
+      "artefact": {
+        "sha256": "e47b678e8eb02744fd12100054fdf2ee21960b86daa3ff5dfdc9f9ab52c67a58",
+        "url": "https://cpan.metacpan.org/authors/id/T/TO/TOKUHIROM/SQL-Maker-1.23.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "SQL-Maker",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "be8741b400f7371357edfa476262ff9049ed8f9656929ad83ab50ac7ef00d8a5",
+      "package": "pkg:cpan/TOKUHIROM/SQL-Maker@1.23",
+      "page": "https://metacpan.org/dist/SQL-Maker",
+      "publisher": "TOKUHIROM",
+      "released": "2026-12-19",
+      "repository": "https://github.com/tokuhirom/SQL-Maker",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/SQL-Maker",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Yet another SQL builder",
+      "version": "1.23"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/S/QL/SQL_ABSTRACT/4642cdd6780e59b40621e2770655901d9b345ffb.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "SQL::Abstract",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "9f7f44bc5276505fcbe0749a9695b34d8a6f9886a1ce5d533321dd172115e674",
+      "package": "pkg:raku/zef:leont/SQL::Abstract@0.0.9",
+      "page": "https://raku.land/zef:leont/SQL::Abstract",
+      "publisher": "Leon Timmermans",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Generate SQL from Raku data structures",
+      "version": "0.0.9"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/S/QL/SQL_BUILDER/e43fc142669dc3866bd6c7332417ec2a1992adf5.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "SQL::Builder",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "92ffaa536f0c500d8cb357f16c609bdeff5ab0dc3195629c9644e51b5aebbace",
+      "package": "pkg:raku/zef:avuserow/SQL::Builder@0.2.0",
+      "page": "https://raku.land/zef:avuserow/SQL::Builder",
+      "publisher": "Adrian Kreher",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "build SQL statements",
+      "version": "0.2.0"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

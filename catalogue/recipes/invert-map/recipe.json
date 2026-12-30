@@ -1,0 +1,40 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "invert-map",
+  "release": "1.0.0",
+  "title": "Turn a map inside out",
+  "problem": "Swaps names and values and keeps every name.",
+  "terms": [
+    "invert",
+    "reverse lookup"
+  ],
+  "example": {
+    "words": "{\"ann\": \"red\", \"bob\": \"blue\", \"cat\": \"red\"} gives {\"red\": [\"ann\", \"cat\"], \"blue\": [\"bob\"]}",
+    "input": "{\"ann\": \"red\", \"bob\": \"blue\", \"cat\": \"red\"}",
+    "output": "{\"red\": [\"ann\", \"cat\"], \"blue\": [\"bob\"]}"
+  },
+  "ingredient": "invert-map",
+  "ingredients": [
+    "invert-map"
+  ],
+  "targets": {
+    "raku": [
+      "raku-invert-map"
+    ],
+    "perl": [
+      "perl-invert-map"
+    ],
+    "python": [
+      "python-invert-map"
+    ]
+  },
+  "code": {
+    "raku": "sub run(%map) { %map.keys.sort.classify({ %map{$_} }).Hash }",
+    "perl": "sub ($map) {\n    my %names;\n    push @{ $names{ $map->{$_} } }, $_ for sort keys %$map;\n    return \\%names;\n};",
+    "python": "def run(map):\n    names = {}\n    for name in sorted(map):\n        names.setdefault(map[name], []).append(name)\n    return names"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

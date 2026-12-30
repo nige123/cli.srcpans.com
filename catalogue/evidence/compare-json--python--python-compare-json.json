@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-compare-json@1+68c346850a9135ee",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "python-compare-json",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:19Z",
+  "recipe": "compare-json",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "eacb03e6030ea78b56c3e308ba775c09f0514a372cf85a64ff1001f82222752b",
+  "target": "python"
+}

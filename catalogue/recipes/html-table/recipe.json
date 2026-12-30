@@ -1,0 +1,38 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "html-table",
+  "release": "1.0.0",
+  "title": "Make an HTML table",
+  "problem": "Turns rows into a table and escapes every cell.",
+  "terms": [
+    "table",
+    "html",
+    "report"
+  ],
+  "example": {
+    "words": "[[\"a\", \"<b>\"]] gives <table><tr><td>a</td><td>&lt;b&gt;</td></tr></table>",
+    "input": "[[\"a\", \"<b>\"]]",
+    "output": "<table><tr><td>a</td><td>&lt;b&gt;</td></tr></table>"
+  },
+  "ingredient": "html-table",
+  "ingredients": [
+    "html-table",
+    "escape-html"
+  ],
+  "targets": {
+    "raku": [
+      "raku-html-table"
+    ],
+    "python": [
+      "python-html-table"
+    ]
+  },
+  "code": {
+    "raku": "# uses: escape-html\nsub run(@rows) {\n    my &escaped = operation('escape-html');\n    my @lines   = @rows.map({ '<tr>' ~ .map({ \"<td>{escaped($_)}</td>\" }).join ~ '</tr>' });\n    \"<table>{@lines.join}</table>\";\n}",
+    "python": "# uses: escape-html\ndef run(rows):\n    escaped = operation(\"escape-html\")\n    lines = (\"<tr>\" + \"\".join(f\"<td>{escaped(cell)}</td>\" for cell in row) + \"</tr>\" for row in rows)\n    return f\"<table>{''.join(lines)}</table>\""
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

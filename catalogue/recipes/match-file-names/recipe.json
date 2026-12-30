@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "match-file-names",
+  "release": "1.0.0",
+  "title": "Pick file names by a pattern",
+  "problem": "Keeps the names that match *.csv.",
+  "terms": [
+    "glob",
+    "wildcard",
+    "fnmatch"
+  ],
+  "example": {
+    "words": "[\"a.csv\", \"b.txt\", \"c.csv\"], *.csv gives [\"a.csv\", \"c.csv\"]",
+    "input": "[\"a.csv\", \"b.txt\", \"c.csv\"], *.csv",
+    "output": "[\"a.csv\", \"c.csv\"]"
+  },
+  "ingredient": "match-file-names",
+  "ingredients": [
+    "match-file-names"
+  ],
+  "targets": {
+    "raku": [
+      "raku-match-file-names"
+    ],
+    "perl": [
+      "perl-match-file-names"
+    ],
+    "python": [
+      "python-match-file-names"
+    ]
+  },
+  "code": {
+    "raku": "sub run(@names, $pattern) {\n    my $shape = $pattern.comb.map({ $_ eq '*' ?? '.*' !! $_ eq '?' ?? '.' !! \"'\" ~ .subst('\\\\', '\\\\\\\\').subst(\"'\", \"\\\\'\") ~ \"'\" }).join(' ');\n    @names.grep({ .match(/ ^ <$shape> $ /) }).Array;\n}",
+    "perl": "sub ($names, $pattern) {\n    my %shape = ('*' => '.*', '?' => '.');\n    my $shape = join '', map { $shape{$_} // quotemeta } split //, $pattern;\n    return [grep { /\\A$shape\\z/s } @$names];\n};",
+    "python": "from fnmatch import fnmatchcase\n\n\ndef run(names, pattern):\n    return [name for name in names if fnmatchcase(name, pattern)]"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

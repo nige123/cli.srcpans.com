@@ -80,6 +80,7 @@ sub brief-record(%r --> Str) {
         .<pans>.map({ "{.<target>}={.<standing>}" }).join(','),
         .<title>,
     ).join("\t") }).join("\n") if %r<recipes> ~~ Positional;
+    return %r<capabilities>.map({ (.<slug>, .<recipe> ?? 'recipe' !! 'lead', .<why>).join("\t") }).join("\n") if %r<capabilities> ~~ Positional;
     return %r<prompt> if %r<prompt>;
     (%r<code>, %r<binding> // %r<recipe> // '', %r<change> // %r<id> // '', %r<message>).map({ .Str.trans("\t\n" => '  ') }).join("\t");
 }

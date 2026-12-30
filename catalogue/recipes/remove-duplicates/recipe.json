@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "remove-duplicates",
+  "release": "1.0.0",
+  "title": "Remove duplicates, keep the order",
+  "problem": "Keeps the first of each repeated item.",
+  "terms": [
+    "unique",
+    "dedupe",
+    "distinct"
+  ],
+  "example": {
+    "words": "[\"b\", \"a\", \"b\", \"c\", \"a\"] gives [\"b\", \"a\", \"c\"]",
+    "input": "[\"b\", \"a\", \"b\", \"c\", \"a\"]",
+    "output": "[\"b\", \"a\", \"c\"]"
+  },
+  "ingredient": "remove-duplicates",
+  "ingredients": [
+    "remove-duplicates"
+  ],
+  "targets": {
+    "raku": [
+      "raku-remove-duplicates"
+    ],
+    "perl": [
+      "perl-remove-duplicates"
+    ],
+    "python": [
+      "python-remove-duplicates"
+    ]
+  },
+  "code": {
+    "raku": "sub run(@items) { @items.unique.Array }",
+    "perl": "use List::Util qw(uniq);\n\nsub ($items) { return [uniq @$items] };",
+    "python": "def run(items):\n    return list(dict.fromkeys(items))"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

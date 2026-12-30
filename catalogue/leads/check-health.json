@@ -1,0 +1,36 @@
+{
+  "capability": "check-health",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "60bbaab729a89098f0e6723ba5b6ab4ca8bde79b1a1bdb324f2b9e39df33780d",
+        "url": "https://files.pythonhosted.org/packages/a4/fc/aced9bf1c6059120cef2b6b9fd529269fcda51c7c66dd98f125380a9aa96/py-healthcheck-1.10.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "py-healthcheck",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "389bf7d912567b197c15bab7b46065d268d458d0b6dc156a6b19018e1d8b4979",
+      "package": "pkg:pypi/py-healthcheck@1.10.1",
+      "page": "https://pypi.org/project/py-healthcheck/",
+      "publisher": "Luis Fernando Gomes",
+      "released": "2020-05-20",
+      "repository": "https://github.com/ateliedocodigo/py-healthcheck",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/py-healthcheck/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Adds healthcheck endpoints to Flask or Tornado apps",
+      "version": "1.10.1"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

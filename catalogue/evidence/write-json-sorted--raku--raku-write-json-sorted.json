@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-write-json-sorted@1+5965313726635d1b",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "raku-write-json-sorted",
+  "provider_version": "0.21.0",
+  "ran_at": "2026-12-30T18:14:48Z",
+  "recipe": "write-json-sorted",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "065f8c0f5f4f7f9f6029ea53ff810a7a1aed642bf3dc2ad403ac4e28ff95905a",
+  "target": "raku"
+}

@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "http://a/b/c/d;p?q",
+        "../g"
+      ],
+      "expected": "http://a/b/g"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "http://a/b/c/d;p?q",
+        "/g"
+      ],
+      "expected": "http://a/g"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "http://a/b/c/d;p?q",
+        "g?y"
+      ],
+      "expected": "http://a/b/c/g?y"
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        "http://a/b/c/d;p?q",
+        "../../../g"
+      ],
+      "expected": "http://a/g"
+    },
+    {
+      "id": "case-5",
+      "inputs": [
+        "http://a/b/c/d;p?q",
+        "//g"
+      ],
+      "expected": "http://g"
+    }
+  ],
+  "invalid": []
+}

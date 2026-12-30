@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-normalise-line-endings@1+3cbf7983a373acf8",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "perl-normalise-line-endings",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:26Z",
+  "recipe": "normalise-line-endings",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "e579b2b79b6de11560f370206e5df5e5b687e2144de12613542a385aebb20d38",
+  "target": "perl"
+}

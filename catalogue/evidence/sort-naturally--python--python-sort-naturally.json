@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-sort-naturally@1+884d10640245e98b",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "python-sort-naturally",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:32Z",
+  "recipe": "sort-naturally",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "ae725f91734913cbcd7bfe5c51ebf5c0b75420a7e4207ea70f57e5d48199b0fc",
+  "target": "python"
+}

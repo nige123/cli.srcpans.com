@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "join-url",
+  "title": "Follow a link from a page",
+  "does": "Works out where a relative link leads.",
+  "status": "ready",
+  "catches": "Follow the standard for dots and slashes.",
+  "contract": {
+    "id": "join-url",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "page",
+        "type": "text",
+        "error": "INVALID_PAGE"
+      },
+      {
+        "name": "link",
+        "type": "text",
+        "error": "INVALID_LINK"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

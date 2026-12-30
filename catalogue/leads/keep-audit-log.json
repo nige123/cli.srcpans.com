@@ -1,0 +1,6 @@
+{
+  "capability": "keep-audit-log",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

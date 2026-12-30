@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-escape-html@1+8fa983860f3878f6",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "perl-escape-html",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:21Z",
+  "recipe": "escape-html",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "c99985d05399e37e2f5cddf8e0eca891dc85c3a47b0d8eae53116150842a04b8",
+  "target": "perl"
+}

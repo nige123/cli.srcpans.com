@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "check-iban",
+  "release": "1.0.0",
+  "title": "Check a bank account number",
+  "problem": "Applies the IBAN check.",
+  "terms": [
+    "iban",
+    "bank",
+    "mod 97"
+  ],
+  "example": {
+    "words": "GB82 WEST 1234 5698 7654 32 gives true",
+    "input": "GB82 WEST 1234 5698 7654 32",
+    "output": "true"
+  },
+  "ingredient": "check-iban",
+  "ingredients": [
+    "check-iban"
+  ],
+  "targets": {
+    "raku": [
+      "raku-check-iban"
+    ],
+    "perl": [
+      "perl-check-iban"
+    ],
+    "python": [
+      "python-check-iban"
+    ]
+  },
+  "code": {
+    "raku": "sub run($text) {\n    my $code = $text.subst(' ', '', :g).uc;\n    return False unless $code ~~ / ^ <[A..Z]> ** 2 <[0..9]> ** 2 <[A..Z0..9]> ** 11..30 $ /;\n    my $moved = $code.substr(4) ~ $code.substr(0, 4);\n    $moved.comb.map({ .parse-base(36) }).join.Int % 97 == 1;\n}",
+    "perl": "use Math::BigInt;\n\nsub ($text) {\n    my $code = uc $text =~ tr/ //dr;\n    return JSON::PP::false unless $code =~ /\\A[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}\\z/;\n    my $digits = (substr($code, 4) . substr($code, 0, 4)) =~ s/([A-Z])/ord($1) - 55/ger;\n    return Math::BigInt->new($digits)->bmod(97) == 1 ? JSON::PP::true : JSON::PP::false;\n};",
+    "python": "import re\n\n\ndef run(text):\n    code = text.replace(\" \", \"\").upper()\n    if not re.fullmatch(r\"[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}\", code):\n        return False\n    return int(\"\".join(str(int(letter, 36)) for letter in code[4:] + code[:4])) % 97 == 1"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

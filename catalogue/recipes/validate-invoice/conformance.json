@@ -1,0 +1,62 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        {
+          "lines": [
+            {
+              "qty": 2,
+              "price": "1.50",
+              "total": "3.00"
+            },
+            {
+              "qty": 1,
+              "price": "0.10",
+              "total": "0.10"
+            }
+          ],
+          "total": "3.10"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        {
+          "lines": [
+            {
+              "qty": 2,
+              "price": "1.50",
+              "total": "3.50"
+            }
+          ],
+          "total": "3.50"
+        }
+      ],
+      "expected": [
+        "line 1 should be 3.00, not 3.50"
+      ]
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        {
+          "lines": [
+            {
+              "qty": 1,
+              "price": "1.00",
+              "total": "1.00"
+            }
+          ],
+          "total": "2.00"
+        }
+      ],
+      "expected": [
+        "the total should be 1.00, not 2.00"
+      ]
+    }
+  ],
+  "invalid": []
+}

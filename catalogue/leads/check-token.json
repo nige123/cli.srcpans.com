@@ -1,0 +1,146 @@
+{
+  "capability": "check-token",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "4f259e80cdfb6b3fc18a7de51fd1ef9ec79652f25019bae68975ca2468a34df8",
+        "url": "https://files.pythonhosted.org/packages/43/ea/5194e52748b0da83d71e082d75496eaec6e58f419f5e184786ded517e6a9/pyjwt-2.15.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "PyJWT",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "8f71746340c03f1193d2cdd1cebffcbc922de838d65ec2181d3e9109df80924b",
+      "package": "pkg:pypi/pyjwt@2.15.1",
+      "page": "https://pypi.org/project/PyJWT/",
+      "publisher": "Jose Padilla",
+      "released": "2026-09-28",
+      "repository": "https://github.com/jpadilla/pyjwt",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/PyJWT/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "JSON Web Token implementation in Python",
+      "version": "2.15.1"
+    },
+    {
+      "artefact": {
+        "sha256": "e0050c0b7da1eea53ffaf149c0cfbb5c6e2e2b69c4bef22c81fa6eb73e5f6173",
+        "url": "https://files.pythonhosted.org/packages/9c/cb/8ac0172223afbccb63986cc25049b154ecfb5e85932587206f42317be31d/itsdangerous-2.2.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "itsdangerous",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "ceb3f4085aef8bf57a0688d54940b583179d8af9f316f012962bf4e06b704b4c",
+      "package": "pkg:pypi/itsdangerous@2.2.0",
+      "page": "https://pypi.org/project/itsdangerous/",
+      "publisher": "",
+      "released": "2024-04-16",
+      "repository": "https://github.com/pallets/itsdangerous",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/itsdangerous/json",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Safely pass data to untrusted environments and back.",
+      "version": "2.2.0"
+    },
+    {
+      "artefact": {
+        "sha256": "2e4bc2594e4610a447c5589582d4df5afbb43bbd4c7a8f01aa04a8e056b5465d",
+        "url": "https://cpan.metacpan.org/authors/id/M/MI/MIK/Crypt-JWT-0.039.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Crypt-JWT",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "dddfe3f45ba297cc99668bcafe9cbad14e1a4a954787bea5cb8f712907f08205",
+      "package": "pkg:cpan/MIK/Crypt-JWT@0.039",
+      "page": "https://metacpan.org/dist/Crypt-JWT",
+      "publisher": "MIK",
+      "released": "2026-12-18",
+      "repository": "https://github.com/DCIT/perl-Crypt-JWT",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Crypt-JWT",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "JSON Web Token",
+      "version": "0.039"
+    },
+    {
+      "artefact": {
+        "sha256": "c811d792858c2411503720f12436e33436749367543bfbc2a95d4f803ce60874",
+        "url": "https://cpan.metacpan.org/authors/id/J/JB/JBERGER/Mojo-JWT-1.02.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Mojo-JWT",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "f9011fde7adb54e9191e5e4966a36bf9c557b4004f0f352a543a8b29bbbd2224",
+      "package": "pkg:cpan/JBERGER/Mojo-JWT@1.02",
+      "page": "https://metacpan.org/dist/Mojo-JWT",
+      "publisher": "JBERGER",
+      "released": "2026-06-03",
+      "repository": "https://github.com/jberger/Mojo-JWT",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Mojo-JWT",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "JSON Web Token the Mojo way",
+      "version": "1.02"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/J/SO/JSON_JWT/574dbcbeb0830b3922ecfa31f9381322c1c3647c.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "JSON::JWT",
+      "language": "raku",
+      "licence": "MIT",
+      "metadata_digest": "40108db7d351609ee7022be53205f4dad4f265107e18344fdd1729182bda7d48",
+      "package": "pkg:raku/zef:raku-community-modules/JSON::JWT@1.1.2",
+      "page": "https://raku.land/zef:raku-community-modules/JSON::JWT",
+      "publisher": "Andrew Egeler",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "JSON Web Token (JWT) implementation for Raku",
+      "version": "1.1.2"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

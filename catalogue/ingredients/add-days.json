@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "add-days",
+  "title": "Add days to a date",
+  "does": "Gives the date so many days away.",
+  "status": "ready",
+  "catches": "Count leap days.",
+  "contract": {
+    "id": "add-days",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "date",
+        "type": "text",
+        "error": "INVALID_DATE"
+      },
+      {
+        "name": "days",
+        "type": "integer",
+        "error": "INVALID_DAYS"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

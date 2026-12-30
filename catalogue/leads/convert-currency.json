@@ -1,0 +1,63 @@
+{
+  "capability": "convert-currency",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "d493d0c792abbde9c610e8603ea600a2d4085715c324c0bc2de7d433c90e3329",
+        "url": "https://files.pythonhosted.org/packages/fc/7a/c018ce21df4e7022b40afddcb9c376d036c64363a0a35bcb7f96e21711c9/currencyconverter-0.18.24.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "CurrencyConverter",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "d4214950ab10719b69743d35155e6c6f272cbed9f0bda74db0f868d6c517f317",
+      "package": "pkg:pypi/currencyconverter@0.18.24",
+      "page": "https://pypi.org/project/CurrencyConverter/",
+      "publisher": "Alex Prengère",
+      "released": "2026-11-24",
+      "repository": "https://github.com/alexprengere/currencyconverter",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/CurrencyConverter/json",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A currency converter using the European Central Bank data.",
+      "version": "0.18.24"
+    },
+    {
+      "artefact": {
+        "sha256": "288db188296196fa99bb3f02d8c511ea4c702163e4b450f54f1812afd553d5dd",
+        "url": "https://cpan.metacpan.org/authors/id/J/JA/JANW/Finance-Currency-Convert-2.12.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Finance-Currency-Convert",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "0dff2cd388e66e3b6d7ebaa5c85d25edea190287c8f834e3de5004edea891eb9",
+      "package": "pkg:cpan/JANW/Finance-Currency-Convert@2.12",
+      "page": "https://metacpan.org/dist/Finance-Currency-Convert",
+      "publisher": "JANW",
+      "released": "2025-12-22",
+      "repository": "https://github.com/willamowius/perl-finance-currency-convert",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Finance-Currency-Convert",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Convert currencies and fetch their exchange rates",
+      "version": "2.12"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

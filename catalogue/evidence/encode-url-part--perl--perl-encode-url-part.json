@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-encode-url-part@1+2cf1906fe8586169",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "perl-encode-url-part",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:18Z",
+  "recipe": "encode-url-part",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "4ab016294f4e2eb264ba0929c22e89464c69a320fe9b9d281566b83821a3db36",
+  "target": "perl"
+}

@@ -1,0 +1,55 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "2026-12-30"
+      ],
+      "expected": "2026-12-30"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        " 2024-02-29 "
+      ],
+      "expected": "2024-02-29"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "30/12/2026"
+      ],
+      "expected": "2026-12-30"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        "2026-02-30"
+      ],
+      "error": "INVALID_DATE"
+    },
+    {
+      "id": "bad-2",
+      "inputs": [
+        "2025-02-29"
+      ],
+      "error": "INVALID_DATE"
+    },
+    {
+      "id": "bad-3",
+      "inputs": [
+        "12/30/2026"
+      ],
+      "error": "INVALID_DATE"
+    },
+    {
+      "id": "bad-4",
+      "inputs": [
+        "soon"
+      ],
+      "error": "INVALID_DATE"
+    }
+  ]
+}

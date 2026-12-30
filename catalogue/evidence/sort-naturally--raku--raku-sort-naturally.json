@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-sort-naturally@1+543d5efe76c38272",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "raku-sort-naturally",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:47Z",
+  "recipe": "sort-naturally",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "ae725f91734913cbcd7bfe5c51ebf5c0b75420a7e4207ea70f57e5d48199b0fc",
+  "target": "raku"
+}

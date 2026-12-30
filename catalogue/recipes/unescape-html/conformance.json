@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "Tom &amp; Jerry"
+      ],
+      "expected": "Tom & Jerry"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "&amp;lt;"
+      ],
+      "expected": "&lt;"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "caf&eacute; &#163;5 &#x1F600;"
+      ],
+      "expected": "café £5 😀"
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        "no entities"
+      ],
+      "expected": "no entities"
+    }
+  ],
+  "invalid": []
+}

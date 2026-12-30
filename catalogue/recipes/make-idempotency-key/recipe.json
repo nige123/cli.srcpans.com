@@ -1,0 +1,39 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "make-idempotency-key",
+  "release": "1.0.0",
+  "title": "Give the same request the same key",
+  "problem": "Makes a key from what a request says.",
+  "terms": [
+    "idempotency key",
+    "hash",
+    "dedupe"
+  ],
+  "example": {
+    "words": "{\"b\": \"2\", \"a\": \"1\"} gives 21f76dfbfe6dfe21f762080ef484112cf2952974cef30741fd1931e1c6d…",
+    "input": "{\"b\": \"2\", \"a\": \"1\"}",
+    "output": "21f76dfbfe6dfe21f762080ef484112cf2952974cef30741fd1931e1c6d92112"
+  },
+  "ingredient": "make-idempotency-key",
+  "ingredients": [
+    "make-idempotency-key",
+    "write-json-sorted",
+    "checksum-file"
+  ],
+  "targets": {
+    "raku": [
+      "raku-make-idempotency-key"
+    ],
+    "python": [
+      "python-make-idempotency-key"
+    ]
+  },
+  "code": {
+    "raku": "# uses: write-json-sorted, checksum-file\nsub run(%request) { operation('checksum-file')(operation('write-json-sorted')(%request)) }",
+    "python": "# uses: write-json-sorted, checksum-file\ndef run(request):\n    return operation(\"checksum-file\")(operation(\"write-json-sorted\")(request))"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

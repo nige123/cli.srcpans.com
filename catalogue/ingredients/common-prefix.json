@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "common-prefix",
+  "title": "Find how a list of names all begin",
+  "does": "Gives the longest shared beginning.",
+  "status": "ready",
+  "catches": "Give a beginning that every item has.",
+  "contract": {
+    "id": "common-prefix",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "names",
+        "type": "strings",
+        "error": "INVALID_NAMES"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

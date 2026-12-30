@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "html-table",
+  "title": "Make an HTML table",
+  "does": "Turns rows into a table and escapes every cell.",
+  "status": "ready",
+  "catches": "Escape every cell.",
+  "contract": {
+    "id": "html-table",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "rows",
+        "type": "records",
+        "error": "INVALID_ROWS"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "escape-html",
+  "release": "1.0.0",
+  "title": "Escape text for HTML",
+  "problem": "Makes text safe to put in a page.",
+  "terms": [
+    "escape",
+    "xss",
+    "html entities"
+  ],
+  "example": {
+    "words": "<b>\"Tom\" & 'Jerry'</b> gives &lt;b&gt;&quot;Tom&quot; &amp; &#39;Jerry&#39;&lt;/b&gt;",
+    "input": "<b>\"Tom\" & 'Jerry'</b>",
+    "output": "&lt;b&gt;&quot;Tom&quot; &amp; &#39;Jerry&#39;&lt;/b&gt;"
+  },
+  "ingredient": "escape-html",
+  "ingredients": [
+    "escape-html"
+  ],
+  "targets": {
+    "raku": [
+      "raku-escape-html"
+    ],
+    "perl": [
+      "perl-escape-html"
+    ],
+    "python": [
+      "python-escape-html"
+    ]
+  },
+  "code": {
+    "raku": "my constant SAFE = %( '&' => '&amp;', '<' => '&lt;', '>' => '&gt;', '\"' => '&quot;', \"'\" => '&#39;' );\n\nsub run($text) { $text.subst(/ <[&<>\"']> /, { SAFE{~$_} }, :g) }",
+    "perl": "my %safe = ('&' => '&amp;', '<' => '&lt;', '>' => '&gt;', '\"' => '&quot;', \"'\" => '&#39;');\n\nsub ($text) { return $text =~ s/([&<>\"'])/$safe{$1}/gr };",
+    "python": "from html import escape\n\n\ndef run(text):\n    return escape(text, quote=True).replace(\"&#x27;\", \"&#39;\")"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

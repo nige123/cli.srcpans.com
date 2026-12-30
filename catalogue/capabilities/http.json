@@ -1,0 +1,301 @@
+{
+  "schema": "srcpans.capabilities/1",
+  "category": "http",
+  "title": "HTTP, APIs and networking",
+  "capabilities": [
+    {
+      "slug": "fetch-url",
+      "title": "Fetch a web page",
+      "does": "Gets a page, with a time limit.",
+      "terms": [
+        "http get",
+        "download",
+        "client",
+        "request"
+      ]
+    },
+    {
+      "slug": "fetch-json",
+      "title": "Fetch JSON from an API",
+      "does": "Gets JSON and checks it is what was asked for.",
+      "terms": [
+        "api",
+        "http",
+        "json",
+        "client"
+      ]
+    },
+    {
+      "slug": "post-json",
+      "title": "Send JSON to an API",
+      "does": "Posts JSON and reads the answer.",
+      "terms": [
+        "api",
+        "http post",
+        "client"
+      ]
+    },
+    {
+      "slug": "split-url",
+      "title": "Take a web address apart",
+      "does": "Gives the scheme, host, port, path, query and fragment.",
+      "terms": [
+        "url",
+        "parse",
+        "uri"
+      ],
+      "takes": "text",
+      "gives": "parts",
+      "always": "Putting the parts together gives the address back.",
+      "recipe": "split-url"
+    },
+    {
+      "slug": "join-url",
+      "title": "Follow a link from a page",
+      "does": "Works out where a relative link leads.",
+      "terms": [
+        "url",
+        "relative",
+        "resolve",
+        "uri"
+      ],
+      "takes": "base, link",
+      "gives": "address",
+      "always": "Follow the standard for dots and slashes.",
+      "recipe": "join-url"
+    },
+    {
+      "slug": "encode-url-part",
+      "title": "Escape text for a web address",
+      "does": "Makes text safe inside a web address.",
+      "terms": [
+        "percent encoding",
+        "url encode",
+        "escape"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Leave only characters that mean themselves.",
+      "recipe": "encode-url-part"
+    },
+    {
+      "slug": "decode-url-part",
+      "title": "Read escaped text from a web address",
+      "does": "Turns %20 back into a space.",
+      "terms": [
+        "percent decoding",
+        "url decode"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Decode once, never twice.",
+      "recipe": "decode-url-part"
+    },
+    {
+      "slug": "normalise-url",
+      "title": "Write a web address one way",
+      "does": "Makes two spellings of an address the same.",
+      "terms": [
+        "canonical url",
+        "normalise"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Never change where the address leads."
+    },
+    {
+      "slug": "follow-api-pages",
+      "title": "Read every page of an API",
+      "does": "Follows an API from page to page.",
+      "terms": [
+        "pagination",
+        "api",
+        "cursor"
+      ]
+    },
+    {
+      "slug": "sign-webhook",
+      "title": "Sign a webhook",
+      "does": "Gives the signature that proves who sent a message.",
+      "terms": [
+        "hmac",
+        "webhook",
+        "signature"
+      ],
+      "takes": "secret, message",
+      "gives": "text",
+      "always": "Give the same signature as any correct HMAC-SHA-256.",
+      "recipe": "sign-webhook"
+    },
+    {
+      "slug": "check-webhook-signature",
+      "title": "Check who sent a webhook",
+      "does": "Says whether a signature fits a message.",
+      "terms": [
+        "hmac",
+        "webhook",
+        "verify"
+      ],
+      "takes": "secret, message, signature",
+      "gives": "yes or no",
+      "always": "Say no to any message that was changed.",
+      "recipe": "check-webhook-signature"
+    },
+    {
+      "slug": "send-webhook",
+      "title": "Send a webhook and try again",
+      "does": "Delivers a signed message and retries.",
+      "terms": [
+        "webhook",
+        "retry",
+        "deliver"
+      ]
+    },
+    {
+      "slug": "parse-http-date",
+      "title": "Read an HTTP date",
+      "does": "Turns an HTTP date into a standard one.",
+      "terms": [
+        "http date",
+        "last-modified",
+        "rfc 7231"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Refuse a date that does not exist."
+    },
+    {
+      "slug": "parse-cookies",
+      "title": "Read a Cookie header",
+      "does": "Turns a Cookie header into names and values.",
+      "terms": [
+        "cookie",
+        "header"
+      ],
+      "takes": "text",
+      "gives": "pairs",
+      "always": "Keep every cookie, in order.",
+      "recipe": "parse-cookies"
+    },
+    {
+      "slug": "write-set-cookie",
+      "title": "Write a safe Set-Cookie header",
+      "does": "Writes a cookie with safe settings.",
+      "terms": [
+        "cookie",
+        "samesite",
+        "httponly"
+      ]
+    },
+    {
+      "slug": "parse-accept-language",
+      "title": "Choose a visitor's language",
+      "does": "Puts the languages a browser asks for in order.",
+      "terms": [
+        "accept-language",
+        "i18n",
+        "negotiation"
+      ],
+      "takes": "text",
+      "gives": "list",
+      "always": "Put the most wanted first, and equals in the order given."
+    },
+    {
+      "slug": "parse-link-header",
+      "title": "Read a Link header",
+      "does": "Turns a Link header into addresses by relation.",
+      "terms": [
+        "link header",
+        "pagination",
+        "rel"
+      ],
+      "takes": "text",
+      "gives": "named values",
+      "always": "Name every relation that is there."
+    },
+    {
+      "slug": "check-ip-in-range",
+      "title": "Say whether an address is in a range",
+      "does": "Checks an IPv4 address against a CIDR range.",
+      "terms": [
+        "cidr",
+        "ip",
+        "subnet",
+        "firewall"
+      ],
+      "takes": "address, range",
+      "gives": "yes or no",
+      "always": "Refuse what is not an address.",
+      "recipe": "check-ip-in-range"
+    },
+    {
+      "slug": "retry-http",
+      "title": "Try a failed request again",
+      "does": "Retries what is safe to retry, with a growing wait.",
+      "terms": [
+        "retry",
+        "backoff",
+        "http"
+      ]
+    },
+    {
+      "slug": "limit-request-rate",
+      "title": "Keep to an API's limit",
+      "does": "Spaces requests to stay within a limit.",
+      "terms": [
+        "rate limit",
+        "throttle",
+        "api"
+      ]
+    },
+    {
+      "slug": "upload-file",
+      "title": "Upload a file",
+      "does": "Sends a file as a form does.",
+      "terms": [
+        "upload",
+        "multipart",
+        "form"
+      ]
+    },
+    {
+      "slug": "download-file",
+      "title": "Download a large file safely",
+      "does": "Streams a file to disk and checks its size.",
+      "terms": [
+        "download",
+        "stream",
+        "resume"
+      ]
+    },
+    {
+      "slug": "look-up-host",
+      "title": "Look up a host name",
+      "does": "Finds the addresses of a host.",
+      "terms": [
+        "dns",
+        "resolve"
+      ]
+    },
+    {
+      "slug": "check-port-open",
+      "title": "See whether a service answers",
+      "does": "Tries to connect, with a time limit.",
+      "terms": [
+        "port",
+        "health check",
+        "tcp"
+      ]
+    },
+    {
+      "slug": "serve-static-files",
+      "title": "Serve files over HTTP",
+      "does": "Serves a folder without letting anyone out of it.",
+      "terms": [
+        "static",
+        "server",
+        "http"
+      ]
+    }
+  ]
+}

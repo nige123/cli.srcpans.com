@@ -1,0 +1,72 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "a=1&b=2&a=3"
+      ],
+      "expected": [
+        [
+          "a",
+          "1"
+        ],
+        [
+          "b",
+          "2"
+        ],
+        [
+          "a",
+          "3"
+        ]
+      ]
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "q=caf%C3%A9+au+lait"
+      ],
+      "expected": [
+        [
+          "q",
+          "café au lait"
+        ]
+      ]
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "empty=&id=007"
+      ],
+      "expected": [
+        [
+          "empty",
+          ""
+        ],
+        [
+          "id",
+          "007"
+        ]
+      ]
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        ""
+      ],
+      "expected": []
+    },
+    {
+      "id": "case-5",
+      "inputs": [
+        "sum=1%2B1%3D2"
+      ],
+      "expected": [
+        [
+          "sum",
+          "1+1=2"
+        ]
+      ]
+    }
+  ],
+  "invalid": []
+}

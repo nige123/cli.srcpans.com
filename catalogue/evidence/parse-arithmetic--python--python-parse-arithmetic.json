@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-parse-arithmetic@1+65f4cf16f0c355a8",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 8,
+  "provider": "python-parse-arithmetic",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:26Z",
+  "recipe": "parse-arithmetic",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "cd90a535a6bf36569a2c965c23ae56d3b25f60fc3554a029ded175ca084da270",
+  "target": "python"
+}

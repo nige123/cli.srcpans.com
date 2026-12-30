@@ -1,0 +1,93 @@
+{
+  "capability": "encrypt-data",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "1f763c5bcb70bd3edcf94ba085ea576de3e1f8ca77703b7c06838a67762d7483",
+        "url": "https://files.pythonhosted.org/packages/e5/a7/3c9b78fd33e9c264b88fb9233dba784eb3516c892386b404f93e4cb5c68b/cryptography-51.0.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "cryptography",
+      "language": "python",
+      "licence": "Apache-2.0 OR BSD-3-Clause",
+      "metadata_digest": "db75a2747ec730b6c24884339609cb2953d7d41aafa93dba76ac498983a425e8",
+      "package": "pkg:pypi/cryptography@51.0.1",
+      "page": "https://pypi.org/project/cryptography/",
+      "publisher": "The Python Cryptographic Authority and individual contributors",
+      "released": "2026-12-04",
+      "repository": "https://github.com/pyca/cryptography",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/cryptography/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "cryptography is a package which provides cryptographic recipes and primitives to Python developers.",
+      "version": "51.0.1"
+    },
+    {
+      "artefact": {
+        "sha256": "018494d6d696ae03c7e656e5e74cdfd8ea1326962cc401bcf018f1ed8436811c",
+        "url": "https://files.pythonhosted.org/packages/d9/9a/4019b524b03a13438637b11538c82781a5eda427394380381af8f04f467a/pynacl-1.6.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "PyNaCl",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "2972dfc28d9c909ab0d86c18aa57fbea0555904132d3bce48a78d5034fc5278b",
+      "package": "pkg:pypi/pynacl@1.6.2",
+      "page": "https://pypi.org/project/PyNaCl/",
+      "publisher": "The PyNaCl developers",
+      "released": "2026-01-01",
+      "repository": "https://github.com/pyca/pynacl",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/PyNaCl/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python binding to the Networking and Cryptography (NaCl) library",
+      "version": "1.6.2"
+    },
+    {
+      "artefact": {
+        "sha256": "492e488e8536685ca2541c80c4ede03eb02388546df1c85b7895aea13efcbe56",
+        "url": "https://cpan.metacpan.org/authors/id/M/MI/MIK/CryptX-0.093.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "CryptX",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "4ff09adbcdec9a5b04d038b86302d0f2fdac8d3deb91aae4d131c0d34f38b382",
+      "package": "pkg:cpan/MIK/CryptX@0.093",
+      "page": "https://metacpan.org/dist/CryptX",
+      "publisher": "MIK",
+      "released": "2026-12-19",
+      "repository": "https://github.com/DCIT/perl-CryptX",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/CryptX",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Cryptographic toolkit",
+      "version": "0.093"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

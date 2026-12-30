@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-find-changed-records@1+147526b35b9d83f9",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 2,
+  "provider": "raku-find-changed-records",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:39Z",
+  "recipe": "find-changed-records",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "b66ae7009fdfae81d1a98a8d829e5361fcdb6c1674f3f0e80725e55b99e49612",
+  "target": "raku"
+}

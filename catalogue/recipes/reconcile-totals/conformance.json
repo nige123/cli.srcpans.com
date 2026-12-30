@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        [
+          "10.00",
+          "5.50"
+        ],
+        [
+          "15.50"
+        ]
+      ],
+      "expected": {
+        "ours": "15.50",
+        "theirs": "15.50",
+        "difference": "0.00"
+      }
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        [
+          "10.00"
+        ],
+        [
+          "10.01"
+        ]
+      ],
+      "expected": {
+        "ours": "10.00",
+        "theirs": "10.01",
+        "difference": "-0.01"
+      }
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        [],
+        [
+          "1.00",
+          "-1.00"
+        ]
+      ],
+      "expected": {
+        "ours": "0.00",
+        "theirs": "0.00",
+        "difference": "0.00"
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        [
+          "x"
+        ],
+        []
+      ],
+      "error": "INVALID_AMOUNT"
+    }
+  ]
+}

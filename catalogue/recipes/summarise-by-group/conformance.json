@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        [
+          {
+            "who": "a",
+            "sum": "1.10"
+          },
+          {
+            "who": "b",
+            "sum": "2.00"
+          },
+          {
+            "who": "a",
+            "sum": "0.20"
+          }
+        ],
+        "who",
+        "sum"
+      ],
+      "expected": {
+        "a": "1.30",
+        "b": "2.00"
+      }
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        [],
+        "who",
+        "sum"
+      ],
+      "expected": {}
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        [
+          {
+            "sum": "1.00"
+          }
+        ],
+        "who",
+        "sum"
+      ],
+      "error": "NO_SUCH_FIELD"
+    }
+  ]
+}

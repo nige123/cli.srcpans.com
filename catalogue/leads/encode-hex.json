@@ -1,0 +1,32 @@
+{
+  "capability": "encode-hex",
+  "leads": [
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/H/EX/HEXDUMP_TINY/7fd8879dd75b8a6fe35d1ee22eedde9239057f3f.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "HexDump::Tiny",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "3a37757e258696e7b0fb59d1a443aeffea182c8dcb4d43854ca7d15913f2094f",
+      "package": "pkg:raku/zef:raku-community-modules/HexDump::Tiny@0.6",
+      "page": "https://raku.land/zef:raku-community-modules/HexDump::Tiny",
+      "publisher": "Jonathan Scott Duff, Elizabeth Mattijsen",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Generate hexadecimal dump",
+      "version": "0.6"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

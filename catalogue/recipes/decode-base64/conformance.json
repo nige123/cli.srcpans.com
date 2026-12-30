@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        ""
+      ],
+      "expected": ""
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "Zg=="
+      ],
+      "expected": "f"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "Zm8="
+      ],
+      "expected": "fo"
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        "Zm9v"
+      ],
+      "expected": "foo"
+    },
+    {
+      "id": "case-5",
+      "inputs": [
+        "Zm9vYg=="
+      ],
+      "expected": "foob"
+    },
+    {
+      "id": "case-6",
+      "inputs": [
+        "Zm9vYmFy"
+      ],
+      "expected": "foobar"
+    },
+    {
+      "id": "case-7",
+      "inputs": [
+        "w6k="
+      ],
+      "expected": "é"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        "Zg="
+      ],
+      "error": "INVALID_BASE64"
+    },
+    {
+      "id": "bad-2",
+      "inputs": [
+        "Zm9v!"
+      ],
+      "error": "INVALID_BASE64"
+    },
+    {
+      "id": "bad-3",
+      "inputs": [
+        "Z"
+      ],
+      "error": "INVALID_BASE64"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "capability": "cancel-task",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

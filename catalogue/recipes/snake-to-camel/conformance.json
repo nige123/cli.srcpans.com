@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "order_line_total"
+      ],
+      "expected": "orderLineTotal"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "id"
+      ],
+      "expected": "id"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "line_2_text"
+      ],
+      "expected": "line2Text"
+    }
+  ],
+  "invalid": []
+}

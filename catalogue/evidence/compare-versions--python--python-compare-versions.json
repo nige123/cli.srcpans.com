@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-compare-versions@1+ae06579c8b49d6a2",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 6,
+  "provider": "python-compare-versions",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:18Z",
+  "recipe": "compare-versions",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "32f1ec36d03b2cf360c4b5cdeed670b966127cb3d50fc5c2b3bb65bf0a00b6aa",
+  "target": "python"
+}

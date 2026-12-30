@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "group-by-key",
+  "title": "Group records by a field",
+  "does": "Puts records that share a value together.",
+  "status": "ready",
+  "catches": "Put every record in exactly one group, in its original order.",
+  "contract": {
+    "id": "group-by-key",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "records",
+        "type": "json",
+        "error": "INVALID_RECORDS"
+      },
+      {
+        "name": "field",
+        "type": "text",
+        "error": "INVALID_FIELD"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

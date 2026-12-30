@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-normalise-whitespace@1+6690116d5154d0a1",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "perl-normalise-whitespace",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:26Z",
+  "recipe": "normalise-whitespace",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "0df811618ff597a61a09af9b5e912def115a8e715a5c4678e6d3e7004d441929",
+  "target": "perl"
+}

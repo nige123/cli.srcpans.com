@@ -6,6 +6,9 @@ use v6.d;
 unit module SRCPANS::Words::EN::Actions;
 
 my constant %SENTENCES = %(
+    'nothing-tested-for-yet' =>
+        'Nothing tested for “{query}” yet. These are leads',
+
     'a-person-says-what' =>
         'A person says what this is for: {missing}.',
 

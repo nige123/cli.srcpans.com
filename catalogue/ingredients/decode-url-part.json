@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "decode-url-part",
+  "title": "Read escaped text from a web address",
+  "does": "Turns %20 back into a space.",
+  "status": "ready",
+  "catches": "Decode once, never twice.",
+  "contract": {
+    "id": "decode-url-part",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "text",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

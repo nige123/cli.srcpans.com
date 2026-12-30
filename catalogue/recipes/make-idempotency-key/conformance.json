@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        {
+          "b": "2",
+          "a": "1"
+        }
+      ],
+      "expected": "21f76dfbfe6dfe21f762080ef484112cf2952974cef30741fd1931e1c6d92112"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        {
+          "a": "1",
+          "b": "2"
+        }
+      ],
+      "expected": "21f76dfbfe6dfe21f762080ef484112cf2952974cef30741fd1931e1c6d92112"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        {}
+      ],
+      "expected": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    }
+  ],
+  "invalid": []
+}

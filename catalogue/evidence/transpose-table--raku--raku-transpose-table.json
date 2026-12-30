@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-transpose-table@1+952a1abd17cc5d35",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "raku-transpose-table",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:43Z",
+  "recipe": "transpose-table",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "bbce289498607989da18cd253f970ac46c8db2fab50334c451f58ad84a06977d",
+  "target": "raku"
+}

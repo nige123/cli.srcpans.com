@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "parse-query-string",
+  "title": "Read a query string",
+  "does": "Turns a=1&b=2 into named values, keeping repeats.",
+  "status": "ready",
+  "catches": "Keep every pair in order, repeats included.",
+  "contract": {
+    "id": "parse-query-string",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "text",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "records"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "See https://srcpans.com/why. Or http://example.com/a?b=1, thanks."
+      ],
+      "expected": [
+        "https://srcpans.com/why",
+        "http://example.com/a?b=1"
+      ]
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "(https://example.com)"
+      ],
+      "expected": [
+        "https://example.com"
+      ]
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "no links"
+      ],
+      "expected": []
+    }
+  ],
+  "invalid": []
+}

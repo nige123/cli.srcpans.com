@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "encode-url-part",
+  "release": "1.0.0",
+  "title": "Escape text for a web address",
+  "problem": "Makes text safe inside a web address.",
+  "terms": [
+    "percent encoding",
+    "url encode",
+    "escape"
+  ],
+  "example": {
+    "words": "a b/c&d gives a%20b%2Fc%26d",
+    "input": "a b/c&d",
+    "output": "a%20b%2Fc%26d"
+  },
+  "ingredient": "encode-url-part",
+  "ingredients": [
+    "encode-url-part"
+  ],
+  "targets": {
+    "raku": [
+      "raku-encode-url-part"
+    ],
+    "perl": [
+      "perl-encode-url-part"
+    ],
+    "python": [
+      "python-encode-url-part"
+    ]
+  },
+  "code": {
+    "raku": "sub run($text) {\n    $text.subst(/ <-[A..Za..z0..9_.~-]> /, { .Str.encode('utf-8').list.fmt('%%%02X', '') }, :g);\n}",
+    "perl": "use Encode qw(encode);\n\nsub ($text) { return encode('UTF-8', $text) =~ s/([^A-Za-z0-9_.~-])/sprintf '%%%02X', ord $1/ger };",
+    "python": "from urllib.parse import quote\n\n\ndef run(text):\n    return quote(text, safe=\"\")"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

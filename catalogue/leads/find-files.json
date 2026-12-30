@@ -1,0 +1,147 @@
+{
+  "capability": "find-files",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "17db5ecd524104a120e173814c90367a96a98d07c45b2e10c2f3919fff91bf5a",
+        "url": "https://files.pythonhosted.org/packages/5a/82/42f767fc1c1143d6fd36efb827202a2d997a375e160a71eb2888a925aac1/pathspec-1.1.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "pathspec",
+      "language": "python",
+      "licence": "MPL-2.0",
+      "metadata_digest": "d1c70cbfd60650d16fab61b1d7a58a0c17f0b51acf710cf7d28c486dbe3542b5",
+      "package": "pkg:pypi/pathspec@1.1.1",
+      "page": "https://pypi.org/project/pathspec/",
+      "publisher": "\"Caleb P. Burns\"",
+      "released": "2026-04-27",
+      "repository": "https://github.com/cpburnz/python-pathspec",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/pathspec/json",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Utility library for gitignore style pattern matching of file paths.",
+      "version": "1.1.1"
+    },
+    {
+      "artefact": {
+        "sha256": "2bd556289a6d44ad2ee74803258bb0b0050d246f1e81caab0b263c303acf0c82",
+        "url": "https://cpan.metacpan.org/authors/id/R/RC/RCLAMP/File-Find-Rule-0.35.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "File-Find-Rule",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "b04b5abaa90bad94c7c7b1725117b73c7ad165439856cbe343d4e90ef37d8dfe",
+      "package": "pkg:cpan/RCLAMP/File-Find-Rule@0.35",
+      "page": "https://metacpan.org/dist/File-Find-Rule",
+      "publisher": "RCLAMP",
+      "released": "2025-06-05",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/File-Find-Rule",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "command line wrapper to File::Find::Rule",
+      "version": "0.35"
+    },
+    {
+      "artefact": {
+        "sha256": "f3b062c68e07c76f68de5bc33877cfe9e078b6351a61ba1650e33e09f51ecb29",
+        "url": "https://cpan.metacpan.org/authors/id/D/DA/DAGOLDEN/Path-Iterator-Rule-1.015.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Path-Iterator-Rule",
+      "language": "perl",
+      "licence": "Apache-2.0",
+      "metadata_digest": "83745034f5fce8b70118305ab291210211f80f961ceb54ecfacc7dede355a879",
+      "package": "pkg:cpan/DAGOLDEN/Path-Iterator-Rule@1.015",
+      "page": "https://metacpan.org/dist/Path-Iterator-Rule",
+      "publisher": "DAGOLDEN",
+      "released": "2021-09-09",
+      "repository": "https://github.com/dagolden/Path-Iterator-Rule",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Path-Iterator-Rule",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Iterative, recursive file finder",
+      "version": "1.015"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/F/IL/FILE_FIND/617cdf1b29f493b35a041fcc0b31710c09e64d2d.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "File::Find",
+      "language": "raku",
+      "licence": "MIT",
+      "metadata_digest": "5d8525e8d4671c83ae5d3e48ecea4fbb15e5c482a968ac0452cb9f567354c0a4",
+      "package": "pkg:raku/zef:raku-community-modules/File::Find@0.2.5",
+      "page": "https://raku.land/zef:raku-community-modules/File::Find",
+      "publisher": "Tadeusz Sośnierz, Dagur Valberg Johansson, Elizabeth Mattijsen, Filip Sergot, GlitchMr, Heather, isleofmax, Moritz Lenz, Paul Cochrane, Steve Mynott, Timo Pa…",
+      "released": "",
+      "repository": "https://github.com/raku-community-modules/File-Find",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Get a lazy sequence of a directory tree",
+      "version": "0.2.5"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/P/AT/PATH_FINDER/08ad99db212f1de463940e547a225c6f7aa86fab.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Path::Finder",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "f4fa062e0a80814780f048d7c1c5eb1c3f1fd7351b6bf553c433c672e7305ff6",
+      "package": "pkg:raku/zef:leont/Path::Finder@0.4.7",
+      "page": "https://raku.land/zef:leont/Path::Finder",
+      "publisher": "Leon Timmermans",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Iterative, recursive file finder for Perl 6",
+      "version": "0.4.7"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Walk a directory/Recursively",
+    "url": "https://rosettacode.org/wiki/Walk_a_directory/Recursively"
+  },
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,6 @@
+{
+  "capability": "handle-poison-job",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

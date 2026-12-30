@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "parse-json",
+  "title": "Parse JSON",
+  "does": "Turns JSON text into plain values.",
+  "status": "ready",
+  "catches": "Refuse text that is not JSON; never return part of it.",
+  "contract": {
+    "id": "parse-json",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "text",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

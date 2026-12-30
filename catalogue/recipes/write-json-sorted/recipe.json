@@ -1,0 +1,42 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "write-json-sorted",
+  "release": "1.0.0",
+  "title": "Write JSON the same way every time",
+  "problem": "Turns values into JSON with its names in order, ready to compare or sign.",
+  "terms": [
+    "json",
+    "canonical",
+    "stable",
+    "encode"
+  ],
+  "example": {
+    "words": "{\"b\": 1, \"a\": [true, null, \"x\"]} gives {\"a\":[true,null,\"x\"],\"b\":1}",
+    "input": "{\"b\": 1, \"a\": [true, null, \"x\"]}",
+    "output": "{\"a\":[true,null,\"x\"],\"b\":1}"
+  },
+  "ingredient": "write-json-sorted",
+  "ingredients": [
+    "write-json-sorted"
+  ],
+  "targets": {
+    "raku": [
+      "raku-write-json-sorted"
+    ],
+    "perl": [
+      "perl-write-json-sorted"
+    ],
+    "python": [
+      "python-write-json-sorted"
+    ]
+  },
+  "code": {
+    "raku": "use JSON::Fast;\n\nsub run($value) { to-json($value, :sorted-keys, :!pretty) }",
+    "perl": "use JSON::PP;\n\nsub ($value) { return JSON::PP->new->canonical->allow_nonref->encode($value) };",
+    "python": "import json\n\n\ndef run(value):\n    return json.dumps(value, sort_keys=True, separators=(\",\", \":\"), ensure_ascii=False)"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

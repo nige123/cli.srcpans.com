@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "count-working-days",
+  "release": "1.0.0",
+  "title": "Count working days",
+  "problem": "Counts weekdays between two dates, less holidays.",
+  "terms": [
+    "business days",
+    "weekdays",
+    "holidays"
+  ],
+  "example": {
+    "words": "2026-12-24, 2026-12-31, [\"2026-12-25\", \"2026-12-28\"] gives 3",
+    "input": "2026-12-24, 2026-12-31, [\"2026-12-25\", \"2026-12-28\"]",
+    "output": "3"
+  },
+  "ingredient": "count-working-days",
+  "ingredients": [
+    "count-working-days"
+  ],
+  "targets": {
+    "raku": [
+      "raku-count-working-days"
+    ],
+    "perl": [
+      "perl-count-working-days"
+    ],
+    "python": [
+      "python-count-working-days"
+    ]
+  },
+  "code": {
+    "raku": "sub run($from, $to, @holidays) {\n    my @days = Date.new($from) ..^ Date.new($to);\n    +@days.grep({ .day-of-week < 6 and .Str ne any(@holidays) });\n}",
+    "perl": "use Time::Local qw(timegm_modern);\n\nsub ($from, $to, $holidays) {\n    my %away = map { days_at($_) => 1 } @$holidays;\n    my @days = grep { !$away{$_} && ($_ + 3) % 7 < 5 } days_at($from) .. days_at($to) - 1;\n    return scalar @days;\n};\n\nsub days_at ($date) {\n    my ($year, $month, $day) = split /-/, $date;\n    return timegm_modern(0, 0, 0, $day, $month - 1, $year) / 86_400;\n}",
+    "python": "from datetime import date, timedelta\n\n\ndef run(start, end, holidays):\n    first, last = date.fromisoformat(start), date.fromisoformat(end)\n    days = (first + timedelta(days=step) for step in range((last - first).days))\n    return sum(day.weekday() < 5 and day.isoformat() not in holidays for day in days)"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

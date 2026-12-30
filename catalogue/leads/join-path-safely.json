@@ -1,0 +1,89 @@
+{
+  "capability": "join-path-safely",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "55ca7c70a75689be937aa27f8ff4b018f06ff4838fc73045560bf0f5a1291060",
+        "url": "https://files.pythonhosted.org/packages/a4/34/4dd12fc8bb7d61c91467ec3efe415ffa7d5456f799954b40c5bbaeae470e/werkzeug-3.1.9.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Werkzeug",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "c1fd1bd3a0728d3f25d3c3cce10864efd99f68fec93c3aa024511dd9aa4e5fed",
+      "package": "pkg:pypi/werkzeug@3.1.9",
+      "page": "https://pypi.org/project/Werkzeug/",
+      "publisher": "",
+      "released": "2026-09-27",
+      "repository": "https://github.com/pallets/werkzeug",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/Werkzeug/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "The comprehensive WSGI web application library.",
+      "version": "3.1.9"
+    },
+    {
+      "artefact": {
+        "sha256": "7a4f44d4ba238fea57064558a8615317f02795733bcd082a894d47d2ece0a080",
+        "url": "https://cpan.metacpan.org/authors/id/D/DA/DAGOLDEN/Path-Tiny-0.152.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Path-Tiny",
+      "language": "perl",
+      "licence": "Apache-2.0",
+      "metadata_digest": "bb283f599c448e8015318ababacbf4c2da6e9df473fdb67b0d047803f4de6e80",
+      "package": "pkg:cpan/DAGOLDEN/Path-Tiny@0.152",
+      "page": "https://metacpan.org/dist/Path-Tiny",
+      "publisher": "DAGOLDEN",
+      "released": "2026-12-25",
+      "repository": "https://github.com/dagolden/Path-Tiny",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Path-Tiny",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "File path utility",
+      "version": "0.152"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/I/O_/IO_PATH_CHILDSECURE/efdd195b95cd45af0c6f3d7b581ce56d35e0e38e.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "IO::Path::ChildSecure",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "6e3d9c404ce07477447168f21970f4f2a225c3374d5196fac84257379457f7a6",
+      "package": "pkg:raku/zef:raku-community-modules/IO::Path::ChildSecure@1.2",
+      "page": "https://raku.land/zef:raku-community-modules/IO::Path::ChildSecure",
+      "publisher": "Zoffix Znet",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Secure version of IO::Path.child",
+      "version": "1.2"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

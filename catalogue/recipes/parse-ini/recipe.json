@@ -1,0 +1,42 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "parse-ini",
+  "release": "1.0.0",
+  "title": "Parse an INI file",
+  "problem": "Turns sections and settings into named values.",
+  "terms": [
+    "ini",
+    "config",
+    "settings",
+    "conf"
+  ],
+  "example": {
+    "words": "[site] ⏎ name = Example ⏎ port=0080 ⏎  ⏎ ; a note ⏎ [mail] … gives {\"site\": {\"name\": \"Example\", \"port\": \"0080\"}, \"mail\": {\"fro…",
+    "input": "[site]\nname = Example\nport=0080\n\n; a note\n[mail]\nfrom = a@example.com\n",
+    "output": "{\"site\": {\"name\": \"Example\", \"port\": \"0080\"}, \"mail\": {\"from\": \"a@example.com\"}}"
+  },
+  "ingredient": "parse-ini",
+  "ingredients": [
+    "parse-ini"
+  ],
+  "targets": {
+    "raku": [
+      "raku-parse-ini"
+    ],
+    "perl": [
+      "perl-parse-ini"
+    ],
+    "python": [
+      "python-parse-ini"
+    ]
+  },
+  "code": {
+    "raku": "grammar INI {\n    token TOP     { <skip>* <section>* }\n    token section { '[' $<name>=<-[\\]\\n]>+ ']' \\h* <end> [ <skip> | <setting> ]* }\n    token setting { $<name>=<-[=\\n\\[;#]>+ '=' \\h* $<value>=\\N* <end> }\n    token skip    { \\h* [ <[;#]> \\N* ]? \\n }\n    token end     { \\n | $ }\n}\n\nsub run($text) {\n    my $file = INI.parse($text) // die 'INVALID_INI: a line is neither a section nor a setting';\n    $file<section>.map({ ~.<name> => settings-of($_) }).Hash;\n}\n\nsub settings-of($section) { $section<setting>.map({ .<name>.trim => .<value>.trim }).Hash }",
+    "perl": "sub ($text) {\n    my (%file, $section);\n    for my $line (split /\\n/, $text) {\n        next if $line =~ /^\\s*([;#].*)?$/;\n        if ($line =~ /^\\[([^\\]]+)\\]\\s*$/) { $section = $file{$1} //= {}; next }\n        my ($name, $value) = $line =~ /^\\s*([^=]+?)\\s*=\\s*(.*?)\\s*$/;\n        die \"INVALID_INI: a line is neither a section nor a setting\\n\" unless $section and defined $name;\n        $section->{$name} = $value;\n    }\n    return \\%file;\n};",
+    "python": "import configparser\n\n\ndef run(text):\n    file = configparser.ConfigParser(interpolation=None, delimiters=(\"=\",))\n    file.optionxform = str\n    try:\n        file.read_string(text)\n    except configparser.Error as problem:\n        raise ValueError(f\"INVALID_INI: {problem}\")\n    return {name: dict(file[name]) for name in file.sections()}"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "read-json-path",
+  "release": "1.0.0",
+  "title": "Pick a value out of nested data",
+  "problem": "Finds a value by its path through names and positions.",
+  "terms": [
+    "json pointer",
+    "path",
+    "lookup"
+  ],
+  "example": {
+    "words": "{\"a\": [{\"b\": \"x\"}, {\"b\": \"y\"}]}, a/1/b gives y",
+    "input": "{\"a\": [{\"b\": \"x\"}, {\"b\": \"y\"}]}, a/1/b",
+    "output": "y"
+  },
+  "ingredient": "read-json-path",
+  "ingredients": [
+    "read-json-path"
+  ],
+  "targets": {
+    "raku": [
+      "raku-read-json-path"
+    ],
+    "perl": [
+      "perl-read-json-path"
+    ],
+    "python": [
+      "python-read-json-path"
+    ]
+  },
+  "code": {
+    "raku": "sub run($value, $path) {\n    my $here = $value;\n    $here = step-into($here, $_) for $path.split('/');\n    $here;\n}\n\nsub step-into($here, Str $step) {\n    return $here{$step}     if $here ~~ Associative and $here{$step}:exists;\n    return $here[$step.Int] if $here ~~ Positional and $step ~~ /^ \\d+ $/ and $step < $here.elems;\n    die \"NOT_FOUND: there is no $step here\";\n}",
+    "perl": "sub ($value, $path) {\n    my $here = $value;\n    for my $step (split m{/}, $path) {\n        my $kind = ref $here;\n        my $has  = $kind eq 'HASH' ? exists $here->{$step} : $kind eq 'ARRAY' && $step =~ /^\\d+$/ && $step < @$here;\n        die \"NOT_FOUND: there is no $step here\\n\" unless $has;\n        $here = $kind eq 'HASH' ? $here->{$step} : $here->[$step];\n    }\n    return $here;\n};",
+    "python": "def run(value, path):\n    here = value\n    for step in path.split(\"/\"):\n        try:\n            here = here[int(step)] if isinstance(here, list) else here[step]\n        except (KeyError, IndexError, TypeError, ValueError):\n            raise ValueError(f\"NOT_FOUND: there is no {step} here\")\n    return here"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

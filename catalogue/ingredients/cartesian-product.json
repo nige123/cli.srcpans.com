@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "cartesian-product",
+  "title": "Pair everything with everything",
+  "does": "Gives every combination of one item from each list.",
+  "status": "ready",
+  "catches": "Give as many as the lengths multiplied together.",
+  "contract": {
+    "id": "cartesian-product",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "lists",
+        "type": "records",
+        "error": "INVALID_LISTS"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "records"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

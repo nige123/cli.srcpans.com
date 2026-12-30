@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-make-idempotency-key@1+67188e989f9cd7a5",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "python-make-idempotency-key",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:24Z",
+  "recipe": "make-idempotency-key",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "88b175db58cbcf1176afc90e3aee4f058eb8ce37fb223ee580ca65ef968b076b",
+  "target": "python"
+}

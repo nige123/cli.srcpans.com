@@ -1,0 +1,273 @@
+{
+  "schema": "srcpans.capabilities/1",
+  "category": "testing",
+  "title": "Testing and quality",
+  "capabilities": [
+    {
+      "slug": "compare-results",
+      "title": "Compare two results and say where they differ",
+      "does": "Finds the first place two values part.",
+      "terms": [
+        "assert",
+        "deep compare",
+        "diff"
+      ],
+      "takes": "value, value",
+      "gives": "path",
+      "always": "Say nothing only when they are the same."
+    },
+    {
+      "slug": "test-endpoint",
+      "title": "Test an HTTP endpoint",
+      "does": "Sends a request to an application in the same process.",
+      "terms": [
+        "api test",
+        "http test"
+      ]
+    },
+    {
+      "slug": "make-test-data",
+      "title": "Make up test data",
+      "does": "Makes the same believable data each time from a seed.",
+      "terms": [
+        "faker",
+        "fixture",
+        "synthetic"
+      ]
+    },
+    {
+      "slug": "seeded-random",
+      "title": "Make repeatable random numbers",
+      "does": "Gives the same numbers for the same seed, in any language.",
+      "terms": [
+        "prng",
+        "seed",
+        "deterministic"
+      ],
+      "takes": "seed, count",
+      "gives": "whole numbers",
+      "always": "Give the same numbers in every language."
+    },
+    {
+      "slug": "test-properties",
+      "title": "Test a rule on many made-up inputs",
+      "does": "Looks for an input that breaks a rule.",
+      "terms": [
+        "property based testing",
+        "quickcheck"
+      ]
+    },
+    {
+      "slug": "replay-requests",
+      "title": "Replay what was recorded",
+      "does": "Answers from a recording and never the live service.",
+      "terms": [
+        "vcr",
+        "record",
+        "replay",
+        "cassette"
+      ]
+    },
+    {
+      "slug": "compare-providers",
+      "title": "Compare two ways of doing one thing",
+      "does": "Runs both and says where they differ.",
+      "terms": [
+        "differential testing",
+        "equivalence"
+      ]
+    },
+    {
+      "slug": "shrink-failure",
+      "title": "Find the smallest input that fails",
+      "does": "Cuts a failing input down.",
+      "terms": [
+        "shrink",
+        "minimise",
+        "counterexample"
+      ]
+    },
+    {
+      "slug": "measure-time",
+      "title": "Measure how long code takes",
+      "does": "Times code fairly.",
+      "terms": [
+        "benchmark",
+        "profile",
+        "timing"
+      ]
+    },
+    {
+      "slug": "measure-coverage",
+      "title": "See what the tests never reach",
+      "does": "Says which lines no test ran.",
+      "terms": [
+        "coverage"
+      ]
+    },
+    {
+      "slug": "stand-in-for-service",
+      "title": "Stand in for a service",
+      "does": "Answers as a service would.",
+      "terms": [
+        "mock",
+        "stub",
+        "fake"
+      ]
+    },
+    {
+      "slug": "freeze-time",
+      "title": "Stop the clock in a test",
+      "does": "Makes \"now\" whatever the test needs.",
+      "terms": [
+        "time travel",
+        "freeze",
+        "clock"
+      ]
+    },
+    {
+      "slug": "compare-snapshot",
+      "title": "Notice when output changes",
+      "does": "Compares output with a saved copy.",
+      "terms": [
+        "snapshot",
+        "golden file",
+        "approval"
+      ]
+    },
+    {
+      "slug": "parse-tap",
+      "title": "Read test results",
+      "does": "Reads TAP and counts what passed.",
+      "terms": [
+        "tap",
+        "test results",
+        "report"
+      ],
+      "takes": "text",
+      "gives": "summary",
+      "always": "Count a missing test as a failure."
+    },
+    {
+      "slug": "write-junit-report",
+      "title": "Write results for a build server",
+      "does": "Writes test results as JUnit XML.",
+      "terms": [
+        "junit",
+        "ci",
+        "report"
+      ],
+      "takes": "results",
+      "gives": "text",
+      "always": "Escape every message."
+    },
+    {
+      "slug": "check-links-on-page",
+      "title": "Find broken links",
+      "does": "Asks for each link on a page.",
+      "terms": [
+        "broken links",
+        "crawler"
+      ]
+    },
+    {
+      "slug": "check-accessibility",
+      "title": "Find barriers in a page",
+      "does": "Checks a page for people who cannot see or use a mouse.",
+      "terms": [
+        "accessibility",
+        "a11y",
+        "wcag"
+      ]
+    },
+    {
+      "slug": "contrast-ratio",
+      "title": "Check that text can be read",
+      "does": "Gives the contrast between two colours.",
+      "terms": [
+        "contrast",
+        "wcag",
+        "accessibility",
+        "colour"
+      ],
+      "takes": "colour, colour",
+      "gives": "text",
+      "always": "Follow the WCAG formula."
+    },
+    {
+      "slug": "load-test",
+      "title": "See how much a service can take",
+      "does": "Sends many requests and measures.",
+      "terms": [
+        "load test",
+        "stress",
+        "performance"
+      ]
+    },
+    {
+      "slug": "compare-versions",
+      "title": "Say which version is newer",
+      "does": "Puts version numbers in order.",
+      "terms": [
+        "semver",
+        "version",
+        "compare"
+      ],
+      "takes": "text, text",
+      "gives": "order",
+      "always": "Compare parts as numbers, and put a pre-release first.",
+      "recipe": "compare-versions"
+    },
+    {
+      "slug": "check-licence",
+      "title": "Say whether a licence is on the list",
+      "does": "Checks an SPDX expression against the licences allowed.",
+      "terms": [
+        "spdx",
+        "licence",
+        "license",
+        "compliance"
+      ],
+      "takes": "text, licences",
+      "gives": "yes or no",
+      "always": "Say no to a licence it does not know."
+    },
+    {
+      "slug": "detect-flaky-tests",
+      "title": "Find tests that change their mind",
+      "does": "Runs tests again and compares.",
+      "terms": [
+        "flaky",
+        "unstable"
+      ]
+    },
+    {
+      "slug": "lint-code",
+      "title": "Find likely mistakes in code",
+      "does": "Reads code without running it.",
+      "terms": [
+        "lint",
+        "static analysis"
+      ]
+    },
+    {
+      "slug": "format-code",
+      "title": "Lay code out one way",
+      "does": "Lays code out by rule.",
+      "terms": [
+        "formatter",
+        "tidy",
+        "pretty"
+      ]
+    },
+    {
+      "slug": "generate-test-report",
+      "title": "Say what was tested in plain words",
+      "does": "Turns results into a page.",
+      "terms": [
+        "report",
+        "test summary"
+      ]
+    }
+  ]
+}

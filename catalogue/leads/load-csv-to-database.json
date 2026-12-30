@@ -1,0 +1,6 @@
+{
+  "capability": "load-csv-to-database",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

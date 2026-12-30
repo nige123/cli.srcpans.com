@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "wrap-text",
+  "release": "1.0.0",
+  "title": "Wrap text to a width",
+  "problem": "Breaks lines between words so none is too long.",
+  "terms": [
+    "word wrap",
+    "fold",
+    "column"
+  ],
+  "example": {
+    "words": "the quick brown fox, 10 gives [\"the quick\", \"brown fox\"]",
+    "input": "the quick brown fox, 10",
+    "output": "[\"the quick\", \"brown fox\"]"
+  },
+  "ingredient": "wrap-text",
+  "ingredients": [
+    "wrap-text"
+  ],
+  "targets": {
+    "raku": [
+      "raku-wrap-text"
+    ],
+    "perl": [
+      "perl-wrap-text"
+    ],
+    "python": [
+      "python-wrap-text"
+    ]
+  },
+  "code": {
+    "raku": "sub run($text, $width) {\n    my @lines;\n    for $text.words -> $word {\n        my $fits = (@lines and @lines.tail.chars + 1 + $word.chars <= $width);\n        $fits ?? (@lines.tail ~= \" $word\") !! @lines.push($word);\n    }\n    @lines;\n}",
+    "perl": "sub ($text, $width) {\n    my @lines;\n    for my $word (split ' ', $text) {\n        if (@lines && length(\"$lines[-1] $word\") <= $width) { $lines[-1] .= \" $word\" }\n        else                                                { push @lines, $word }\n    }\n    return \\@lines;\n};",
+    "python": "import textwrap\n\n\ndef run(text, width):\n    return textwrap.wrap(text, width, break_long_words=False, break_on_hyphens=False)"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

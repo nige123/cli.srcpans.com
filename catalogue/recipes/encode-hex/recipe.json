@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "encode-hex",
+  "release": "1.0.0",
+  "title": "Encode as hexadecimal",
+  "problem": "Turns text into its bytes in hex.",
+  "terms": [
+    "hex",
+    "hexadecimal",
+    "bytes"
+  ],
+  "example": {
+    "words": "abc gives 616263",
+    "input": "abc",
+    "output": "616263"
+  },
+  "ingredient": "encode-hex",
+  "ingredients": [
+    "encode-hex"
+  ],
+  "targets": {
+    "raku": [
+      "raku-encode-hex"
+    ],
+    "perl": [
+      "perl-encode-hex"
+    ],
+    "python": [
+      "python-encode-hex"
+    ]
+  },
+  "code": {
+    "raku": "sub run($text) { $text.encode('utf-8').list.fmt('%02x', '') }",
+    "perl": "use Encode qw(encode);\n\nsub ($text) { return unpack 'H*', encode('UTF-8', $text) };",
+    "python": "def run(text):\n    return text.encode().hex()"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        [
+          [
+            "1",
+            "Ann"
+          ],
+          [
+            "2",
+            "Bob"
+          ]
+        ],
+        "Bob"
+      ],
+      "expected": [
+        [
+          "2",
+          "Bob"
+        ]
+      ]
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        [
+          [
+            "1",
+            "Ann"
+          ]
+        ],
+        "x' OR '1'='1"
+      ],
+      "expected": []
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        [
+          [
+            "1",
+            "O'Neil"
+          ]
+        ],
+        "O'Neil"
+      ],
+      "expected": [
+        [
+          "1",
+          "O'Neil"
+        ]
+      ]
+    }
+  ],
+  "invalid": []
+}

@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-summarise-by-group@1+88bb6eefced0e789",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "raku-summarise-by-group",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:46Z",
+  "recipe": "summarise-by-group",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "5f0e944cfc2dcd781e9863f84e7a2313c1043d107bbcbf853e0b6c9160849355",
+  "target": "raku"
+}

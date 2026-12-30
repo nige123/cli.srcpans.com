@@ -40,9 +40,11 @@ sub native-way($catalogue, %binding --> Hash) {
         // stop-with('NO_TARGET_MIX', phrase('change.there-is-no-reviewed-raku', recipe => %binding<recipe>), target => 'raku');
 }
 
+#| The template is srcpans' own code, under its licence; what it calls belongs
+#| to somebody else.  Both are named at the top of the file.
 sub written-out(%native, Str $module, Str $name --> Str) {
     %native<template>.subst('%MODULE%', $module).subst('%ROUTINE%', $name)
-        .subst('%CREDIT%', "Uses {%native<title>}: {%native<source_url>}");
+        .subst('%CREDIT%', "Uses {%native<title>}: {%native<source_url>}\n# {phrase('change.adapted-from-srcpans')}");
 }
 
 sub default-module(Str $name --> Str) { 'Local::' ~ $name.split('-').map(*.tc).join }
@@ -60,7 +62,7 @@ sub plan-from($project, Str $name, %binding, %native, Bool :$adapts --> Hash) {
         'PROMISE_REQUIRED',
         phrase('change.is-no-longer-one', consumer => %binding<promise><consumer>),
     );
-    my %rights  = $adapts ?? %binding<rights> !! %native<rights> // own-rights(%binding<rights>);
+    my %rights  = $adapts ?? %binding<rights> !! rights-to-ours(%native) // own-rights(%binding<rights>);
     %(
         binding => $name,
         contract => %binding<contract>, release => %binding<release>, recipe => SRCPANS::Contract.from-record(%binding<contract>).selector,
@@ -74,6 +76,12 @@ sub plan-from($project, Str $name, %binding, %native, Bool :$adapts --> Hash) {
 sub what-it-replaces(%binding) {
     return %binding<replaced> if %binding<provider><kind> eq 'local';
     %binding<provider><id title package version language>:p.grep(*.value.defined).hash;
+}
+
+#| The notices of the software called, and of srcpans for the lines around it.
+sub rights-to-ours(%native) {
+    my %rights = %native<rights> // return Nil;
+    %( |%rights, notice => "{%rights<notice>} {phrase('change.adapted-from-srcpans')}" );
 }
 
 sub own-rights(%like --> Hash) {

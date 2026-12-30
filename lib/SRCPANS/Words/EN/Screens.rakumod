@@ -6,6 +6,18 @@ use v6.d;
 unit module SRCPANS::Words::EN::Screens;
 
 my constant %SENTENCES = %(
+    'not-tested-yet' =>
+        'not tested yet',
+
+    'a-lead-is-a-place-to-start' =>
+        'A lead is a place to start. srcpans has not run it.',
+
+    'nobody-found-a-package-yet' =>
+        'No package found yet. If you know one, tell us.',
+
+    'a-proposal-is-a-start' =>
+        'A proposal is a place to start. Nothing is published, and a person reads every one.',
+
     'published-checks' =>
         'published checks',
 

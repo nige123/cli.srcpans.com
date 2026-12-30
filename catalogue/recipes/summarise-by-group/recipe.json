@@ -1,0 +1,39 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "summarise-by-group",
+  "release": "1.0.0",
+  "title": "Total by group",
+  "problem": "Adds up a number for each group.",
+  "terms": [
+    "pivot",
+    "subtotal",
+    "report"
+  ],
+  "example": {
+    "words": "[{\"who\": \"a\", \"sum\": \"1.10\"}, {\"who\": \"b\", \"sum\": \"2.00\"}, … gives {\"a\": \"1.30\", \"b\": \"2.00\"}",
+    "input": "[{\"who\": \"a\", \"sum\": \"1.10\"}, {\"who\": \"b\", \"sum\": \"2.00\"}, {\"who\": \"a\", \"sum\": \"0.20\"}], who, sum",
+    "output": "{\"a\": \"1.30\", \"b\": \"2.00\"}"
+  },
+  "ingredient": "summarise-by-group",
+  "ingredients": [
+    "summarise-by-group",
+    "group-by-key",
+    "add-decimals"
+  ],
+  "targets": {
+    "raku": [
+      "raku-summarise-by-group"
+    ],
+    "python": [
+      "python-summarise-by-group"
+    ]
+  },
+  "code": {
+    "raku": "# uses: group-by-key, add-decimals\nsub run(@records, $by, $amount) {\n    my %groups = operation('group-by-key')(@records, $by);\n    %groups.map({ .key => operation('add-decimals')(.value.map(*.{$amount}).Array) }).Hash;\n}",
+    "python": "# uses: group-by-key, add-decimals\ndef run(records, by, amount):\n    groups = operation(\"group-by-key\")(records, by)\n    return {name: operation(\"add-decimals\")([record[amount] for record in group]) for name, group in groups.items()}"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

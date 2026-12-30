@@ -1,0 +1,86 @@
+{
+  "capability": "extract-zip-safely",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "8ac866983d05205f83ff44900d6aac9ca627b23d02a3caed519f7911e4f9c858",
+        "url": "https://cpan.metacpan.org/authors/id/P/PH/PHRED/Archive-Zip-1.70.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Archive-Zip",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "9a14a8d211f92b8a1525b3a57716b96ffaf83708d1f1a74435aeb45f990dc8b5",
+      "package": "pkg:cpan/PHRED/Archive-Zip@1.70",
+      "page": "https://metacpan.org/dist/Archive-Zip",
+      "publisher": "PHRED",
+      "released": "2026-12-17",
+      "repository": "https://github.com/redhotpenguin/perl-Archive-Zip",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Archive-Zip",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Provide an interface to ZIP archive files.",
+      "version": "1.70"
+    },
+    {
+      "artefact": {
+        "sha256": "1435a04b97dae834e7f5663e49d711f4fdaf4a74f78cb9534733d5714e4058db",
+        "url": "https://cpan.metacpan.org/authors/id/B/BI/BINGOS/Archive-Extract-0.94.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Archive-Extract",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "5f8a59e1cf66dcf6a218828604fc5cfa4b04813d1e2c088316b7b1f42f18dae6",
+      "package": "pkg:cpan/BINGOS/Archive-Extract@0.94",
+      "page": "https://metacpan.org/dist/Archive-Extract",
+      "publisher": "BINGOS",
+      "released": "2026-12-29",
+      "repository": "https://github.com/jib/archive-extract",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Archive-Extract",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Generic archive extracting mechanism",
+      "version": "0.94"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/A/RC/ARCHIVE_LIBARCHIVE/2deee7f3e40bf10b74d5b01b0f362ab2bdf35e8f.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Archive::Libarchive",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "0de3a34faae69bf1e97f0e82d6ddb4cad17ce5002c4f0b82f6ae42e572152614",
+      "package": "pkg:raku/zef:FRITH/Archive::Libarchive@0.0.17",
+      "page": "https://raku.land/zef:FRITH/Archive::Libarchive",
+      "publisher": "Fernando Santagata",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "High-level bindings to libarchive",
+      "version": "0.0.17"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

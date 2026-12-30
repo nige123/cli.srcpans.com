@@ -1,0 +1,40 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "week-number",
+  "release": "1.0.0",
+  "title": "Give the ISO week of a date",
+  "problem": "Gives the year and week a date belongs to.",
+  "terms": [
+    "iso week",
+    "calendar"
+  ],
+  "example": {
+    "words": "2026-12-30 gives 2026-W53",
+    "input": "2026-12-30",
+    "output": "2026-W53"
+  },
+  "ingredient": "week-number",
+  "ingredients": [
+    "week-number"
+  ],
+  "targets": {
+    "raku": [
+      "raku-week-number"
+    ],
+    "perl": [
+      "perl-week-number"
+    ],
+    "python": [
+      "python-week-number"
+    ]
+  },
+  "code": {
+    "raku": "sub run($date) { sprintf '%d-W%02d', Date.new($date).week }",
+    "perl": "use POSIX qw(mktime strftime);\n\nsub ($date) {\n    my ($year, $month, $day) = split /-/, $date;\n    return strftime('%G-W%V', 0, 0, 12, $day, $month - 1, $year - 1900);\n};",
+    "python": "from datetime import date\n\n\ndef run(day):\n    year, week, _ = date.fromisoformat(day).isocalendar()\n    return f\"{year}-W{week:02d}\""
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

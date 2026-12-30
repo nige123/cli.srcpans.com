@@ -1,0 +1,63 @@
+{
+  "capability": "limit-request-rate",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "c9e0d74aed837e8f6f50d1fcebcf5fd8130957287206bc3799adaee5092655da",
+        "url": "https://files.pythonhosted.org/packages/71/69/826a5d1f45426c68d8f6539f8d275c0e4fcaa57f0c017ec3100986558a41/limits-5.8.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "limits",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "f0972eee24594de404931c71a06bf0bb83d387968b2d57655d4d05073c77b2f4",
+      "package": "pkg:pypi/limits@5.8.0",
+      "page": "https://pypi.org/project/limits/",
+      "publisher": "Ali-Akber Saifee",
+      "released": "2026-02-05",
+      "repository": "https://github.com/alisaifee/limits",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/limits/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Rate limiting utilities",
+      "version": "5.8.0"
+    },
+    {
+      "artefact": {
+        "sha256": "c8349bb641a62f4226fe891e36365351dc455ea01eaa686889fb89ae863533cd",
+        "url": "https://cpan.metacpan.org/authors/id/K/KA/KAPPA/Algorithm-TokenBucket-0.38.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Algorithm-TokenBucket",
+      "language": "perl",
+      "licence": "GPL-3.0-only",
+      "metadata_digest": "6b6dd3fa53cc8a4d8d47d63b297b1a46540b180cf02b7f8d185f2e9888a32559",
+      "package": "pkg:cpan/KAPPA/Algorithm-TokenBucket@0.38",
+      "page": "https://metacpan.org/dist/Algorithm-TokenBucket",
+      "publisher": "KAPPA",
+      "released": "2016-07-01",
+      "repository": "https://github.com/kappa/Algorithm-TokenBucket",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Algorithm-TokenBucket",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Token bucket rate limiting algorithm",
+      "version": "0.38"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

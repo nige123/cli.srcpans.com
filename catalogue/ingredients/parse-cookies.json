@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "parse-cookies",
+  "title": "Read a Cookie header",
+  "does": "Turns a Cookie header into names and values.",
+  "status": "ready",
+  "catches": "Keep every cookie, in order.",
+  "contract": {
+    "id": "parse-cookies",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "header",
+        "type": "text",
+        "error": "INVALID_HEADER"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "records"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

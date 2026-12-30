@@ -1,0 +1,93 @@
+{
+  "capability": "group-by-key",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "9667a038e9d6ecba37995e26cb2f59ec6420b6ad8dd9677de59db9b956b08490",
+        "url": "https://files.pythonhosted.org/packages/31/6f/ae20c212a07aa2d156c787383d8088a5e045ee39628661edb190c97e1659/toolz-1.2.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "toolz",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "2ac8c2911adf4103cd2a02c737d60e709e5a15771755cc5fd25e9060ca62fb0b",
+      "package": "pkg:pypi/toolz@1.2.0",
+      "page": "https://pypi.org/project/toolz/",
+      "publisher": "PyToolz Contributors",
+      "released": "2026-10-07",
+      "repository": "https://github.com/pytoolz/toolz",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/toolz/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "List processing tools and functional utilities",
+      "version": "1.2.0"
+    },
+    {
+      "artefact": {
+        "sha256": "cbf08fd0af284dc69718b9b76a8e6203df624d70209ea511e4219d350c856f63",
+        "url": "https://files.pythonhosted.org/packages/52/b8/c63995bebbb9ac9c059350e0fb8c82c2420c85aeca7d34e40aecf3df9281/more_itertools-11.2.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "more-itertools",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "15167115038e945feed14f8f4744ec2da780ce5c8bc13dbc453cdda6b6d10d6d",
+      "package": "pkg:pypi/more-itertools@11.2.1",
+      "page": "https://pypi.org/project/more-itertools/",
+      "publisher": "Erik Rose",
+      "released": "2026-10-14",
+      "repository": "https://github.com/more-itertools/more-itertools",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://pypi.org/pypi/more-itertools/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:19:58Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "More routines for operating on iterables, beyond itertools",
+      "version": "11.2.1"
+    },
+    {
+      "artefact": {
+        "sha256": "fff1281fd469fe982b1a58044becfd970f313bff3a26e1c7b2b3f4c0a5ed71e0",
+        "url": "https://cpan.metacpan.org/authors/id/P/PE/PEVANS/List-UtilsBy-0.12.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "List-UtilsBy",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "acc882e43f126f889b5e34e3f2e63207de1113ee60af52aac89e3456f946333f",
+      "package": "pkg:cpan/PEVANS/List-UtilsBy@0.12",
+      "page": "https://metacpan.org/dist/List-UtilsBy",
+      "publisher": "PEVANS",
+      "released": "2022-04-29",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/List-UtilsBy",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "higher-order list utility functions",
+      "version": "0.12"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

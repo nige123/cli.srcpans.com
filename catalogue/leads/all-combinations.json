@@ -1,0 +1,95 @@
+{
+  "capability": "all-combinations",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "cbf08fd0af284dc69718b9b76a8e6203df624d70209ea511e4219d350c856f63",
+        "url": "https://files.pythonhosted.org/packages/52/b8/c63995bebbb9ac9c059350e0fb8c82c2420c85aeca7d34e40aecf3df9281/more_itertools-11.2.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "more-itertools",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "15167115038e945feed14f8f4744ec2da780ce5c8bc13dbc453cdda6b6d10d6d",
+      "package": "pkg:pypi/more-itertools@11.2.1",
+      "page": "https://pypi.org/project/more-itertools/",
+      "publisher": "Erik Rose",
+      "released": "2026-10-14",
+      "repository": "https://github.com/more-itertools/more-itertools",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://pypi.org/pypi/more-itertools/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:19:58Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "More routines for operating on iterables, beyond itertools",
+      "version": "11.2.1"
+    },
+    {
+      "artefact": {
+        "sha256": "8378da39ecdb37d5cc89cc130a3b1353fd75d56c7690905673473fe4c25cd132",
+        "url": "https://cpan.metacpan.org/authors/id/F/FX/FXN/Algorithm-Combinatorics-0.27.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Algorithm-Combinatorics",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "4146fb553c6a2c953ca12a52941d1b8e02b0951434da98f2c1c5c6d387d899b2",
+      "package": "pkg:cpan/FXN/Algorithm-Combinatorics@0.27",
+      "page": "https://metacpan.org/dist/Algorithm-Combinatorics",
+      "publisher": "FXN",
+      "released": "2012-02-10",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Algorithm-Combinatorics",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Efficient generation of combinatorial sequences",
+      "version": "0.27"
+    },
+    {
+      "artefact": {
+        "sha256": "6ef15a1003fe4d7f49d54380b5d7995f5950d799e46aad285d758a12e36da647",
+        "url": "https://cpan.metacpan.org/authors/id/A/AL/ALLENDAY/Math-Combinatorics-0.09.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Math-Combinatorics",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "ee0853f9f86d8e5937f7bcc5ed3e0b9a7bcb2460e3ffadbf9b52191c9d27d173",
+      "package": "pkg:cpan/ALLENDAY/Math-Combinatorics@0.09",
+      "page": "https://metacpan.org/dist/Math-Combinatorics",
+      "publisher": "ALLENDAY",
+      "released": "2006-12-12",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Math-Combinatorics",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perform combinations and permutations on lists",
+      "version": "0.09"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Combinations",
+    "url": "https://rosettacode.org/wiki/Combinations"
+  },
+  "schema": "srcpans.leads/1"
+}

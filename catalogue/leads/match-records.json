@@ -1,0 +1,123 @@
+{
+  "capability": "match-records",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "d2ac91e14a2b873481da9917ee1b154f53d760326e1a47bce9bcb044eb884314",
+        "url": "https://files.pythonhosted.org/packages/35/ae/5f1e4c26ad724246be6a63a50a21527a47d32f7a878b16724fef26eec205/dedupe-3.0.3.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "dedupe",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "f1e7b1566f051043104f52c52954c37a163f377c19f7c3cf4751f0fa94f18e52",
+      "package": "pkg:pypi/dedupe@3.0.3",
+      "page": "https://pypi.org/project/dedupe/",
+      "publisher": "Forest Gregg",
+      "released": "2024-08-15",
+      "repository": "https://github.com/dedupeio/dedupe",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://pypi.org/pypi/dedupe/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:19:58Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A python library for accurate and scaleable data deduplication and entity-resolution",
+      "version": "3.0.3"
+    },
+    {
+      "artefact": {
+        "sha256": "ecda0c10dff138b1706815de332b1285f670ae7e8cce92596213501d589e6aa4",
+        "url": "https://files.pythonhosted.org/packages/23/71/df9df311c651e016240ec4a15d6da7b354cddd2172433819e504ee3655bc/recordlinkage-0.16.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "recordlinkage",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "7dd61e70b9ca129155d6e3aa98c521777cf3bc158c0c047be25fa610115edcda",
+      "package": "pkg:pypi/recordlinkage@0.16",
+      "page": "https://pypi.org/project/recordlinkage/",
+      "publisher": "Jonathan de Bruin",
+      "released": "2023-07-20",
+      "repository": "https://github.com/J535D165/recordlinkage",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://pypi.org/pypi/recordlinkage/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:19:58Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A record linkage toolkit for linking and deduplication",
+      "version": "0.16"
+    },
+    {
+      "artefact": {
+        "sha256": "e8605966c19d216f498e28e8f52ff9f9446dfb2df75666869bf5a8140d50216a",
+        "url": "https://files.pythonhosted.org/packages/6a/17/033148c9d1e6564ddd13b942ede94ce389ec21c6034bfcdcc4589e6d3b81/rapidfuzz-4.0.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "RapidFuzz",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "5069a7e9e8e669365dc806a048a379350d1c998afb6eefebe416a8f28f65c6dc",
+      "package": "pkg:pypi/rapidfuzz@4.0.1",
+      "page": "https://pypi.org/project/RapidFuzz/",
+      "publisher": "Max Bachmann",
+      "released": "2026-12-18",
+      "repository": "https://github.com/rapidfuzz/RapidFuzz",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://pypi.org/pypi/rapidfuzz/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:19:58Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "rapid fuzzy string matching",
+      "version": "4.0.1"
+    },
+    {
+      "artefact": {
+        "sha256": "3df5cfd2ca1a4c5ca7ff7bab3cc8d53ad2064e134cbf11004f3cf8c4b9055bff",
+        "url": "https://cpan.metacpan.org/authors/id/B/BK/BKB/Text-Fuzzy-0.29.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text-Fuzzy",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "4f0588933c8c85ba6ff7b239e02e812a118401d5fd30df1c7da5bfcc7a15d242",
+      "package": "pkg:cpan/BKB/Text-Fuzzy@0.29",
+      "page": "https://metacpan.org/dist/Text-Fuzzy",
+      "publisher": "BKB",
+      "released": "2020-12-10",
+      "repository": "https://github.com/benkasminbullock/Text-Fuzzy",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Text-Fuzzy",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Partial string matching using edit distances",
+      "version": "0.29"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

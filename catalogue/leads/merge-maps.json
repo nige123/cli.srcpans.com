@@ -1,0 +1,63 @@
+{
+  "capability": "merge-maps",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "202ddf31db72511b14999f3a80e2067c410ee56a32a2030316a9fe529b6d7438",
+        "url": "https://files.pythonhosted.org/packages/64/94/acf80bc1cbe186855567e286b62e3e813089aafac3921ffd16e07f70a443/deepmerge-4.0.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "deepmerge",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "63edf8d77f7d53c904f23dfa7f780a977ba67ef05f8cac10604566454ec02cd2",
+      "package": "pkg:pypi/deepmerge@4.0.1",
+      "page": "https://pypi.org/project/deepmerge/",
+      "publisher": "Yusuke Tsutsumi",
+      "released": "2026-11-27",
+      "repository": "https://github.com/toumorokoshi/deepmerge",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/deepmerge/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A toolset for deeply merging Python dictionaries.",
+      "version": "4.0.1"
+    },
+    {
+      "artefact": {
+        "sha256": "ae0522f76539608b61dde14670e79677e0f391036832f70a21f31adde2538644",
+        "url": "https://cpan.metacpan.org/authors/id/H/HE/HERMES/Hash-Merge-0.302.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Hash-Merge",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "e67a4b32fe7501bd2ae4d9160e83ef8bfb6c462f60904b43972002709c8dab61",
+      "package": "pkg:cpan/HERMES/Hash-Merge@0.302",
+      "page": "https://metacpan.org/dist/Hash-Merge",
+      "publisher": "HERMES",
+      "released": "2020-07-30",
+      "repository": "https://github.com/perl5-utils/Hash-Merge",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Hash-Merge",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Merges arbitrarily deep hashes into a single hash",
+      "version": "0.302"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

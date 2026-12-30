@@ -1,0 +1,40 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "group-by-key",
+  "release": "1.0.0",
+  "title": "Group records by a field",
+  "problem": "Puts records that share a value together.",
+  "terms": [
+    "group by",
+    "bucket"
+  ],
+  "example": {
+    "words": "[{\"n\": \"Bo\", \"t\": \"b\"}, {\"n\": \"Al\", \"t\": \"b\"}, {\"n\": \"Cy\", … gives {\"b\": [{\"n\": \"Bo\", \"t\": \"b\"}, {\"n\": \"Al\", \"t\": \"b\"}], \"a\": …",
+    "input": "[{\"n\": \"Bo\", \"t\": \"b\"}, {\"n\": \"Al\", \"t\": \"b\"}, {\"n\": \"Cy\", \"t\": \"a\"}], t",
+    "output": "{\"b\": [{\"n\": \"Bo\", \"t\": \"b\"}, {\"n\": \"Al\", \"t\": \"b\"}], \"a\": [{\"n\": \"Cy\", \"t\": \"a\"}]}"
+  },
+  "ingredient": "group-by-key",
+  "ingredients": [
+    "group-by-key"
+  ],
+  "targets": {
+    "raku": [
+      "raku-group-by-key"
+    ],
+    "perl": [
+      "perl-group-by-key"
+    ],
+    "python": [
+      "python-group-by-key"
+    ]
+  },
+  "code": {
+    "raku": "sub run(@records, $field) {\n    die \"NO_SUCH_FIELD: a record has no $field\" if @records.first({ .{$field}:!exists });\n    @records.classify(*.{$field}).Hash;\n}",
+    "perl": "sub ($records, $field) {\n    my %groups;\n    for my $record (@$records) {\n        die \"NO_SUCH_FIELD: a record has no $field\\n\" unless exists $record->{$field};\n        push @{ $groups{ $record->{$field} } }, $record;\n    }\n    return \\%groups;\n};",
+    "python": "def run(records, field):\n    groups = {}\n    for record in records:\n        if field not in record:\n            raise ValueError(f\"NO_SUCH_FIELD: a record has no {field}\")\n        groups.setdefault(record[field], []).append(record)\n    return groups"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

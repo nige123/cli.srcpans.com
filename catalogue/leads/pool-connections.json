@@ -1,0 +1,119 @@
+{
+  "capability": "pool-connections",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "fea5643722303be9cd9a9bb18924fb451046522d3a83d9b1dea118411575b182",
+        "url": "https://files.pythonhosted.org/packages/a2/bb/5779a9a9a8557567a51728bcc402c14adbc5fff9d5fdfef4e47224a1d214/sqlalchemy-2.1.10.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "SQLAlchemy",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "23c14fd9df945ab1e3832dedf5194c960790c0933a5039cc98aed1918a3c78e6",
+      "package": "pkg:pypi/sqlalchemy@2.1.10",
+      "page": "https://pypi.org/project/SQLAlchemy/",
+      "publisher": "Mike Bayer",
+      "released": "2026-12-04",
+      "repository": "https://github.com/sqlalchemy/sqlalchemy",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/SQLAlchemy/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Database Abstraction Library",
+      "version": "2.1.10"
+    },
+    {
+      "artefact": {
+        "sha256": "ef1db57fb80c10f7a9bd378fc076a528daf16c1bc6175ca2dedf938ccf05b01f",
+        "url": "https://files.pythonhosted.org/packages/ec/f4/bc762708d6dafd1038b15bd4c933cfa4ed9074af3fae9c79991db4858856/psycopg_pool-3.3.4.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "psycopg-pool",
+      "language": "python",
+      "licence": "LGPL-3.0-only",
+      "metadata_digest": "5814a407fb6b937f562d0e969d08af131bbaeab3ee32951ffd2b0ee0c1cc1f3d",
+      "package": "pkg:pypi/psycopg-pool@3.3.4",
+      "page": "https://pypi.org/project/psycopg-pool/",
+      "publisher": "Daniele Varrazzo",
+      "released": "2026-12-08",
+      "repository": "https://github.com/psycopg/psycopg",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/psycopg-pool/json",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Connection Pool for Psycopg",
+      "version": "3.3.4"
+    },
+    {
+      "artefact": {
+        "sha256": "ea783137c54b60ceac04ce5aa962427b21209e5593165ec7d1dde7cbe5d237b4",
+        "url": "https://cpan.metacpan.org/authors/id/A/AR/ARISTOTLE/DBIx-Connector-0.60.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DBIx-Connector",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "eba187c682a360d6f2c8e08e2a422add87fc742c85d0952972eee4658932f7cc",
+      "package": "pkg:cpan/ARISTOTLE/DBIx-Connector@0.60",
+      "page": "https://metacpan.org/dist/DBIx-Connector",
+      "publisher": "ARISTOTLE",
+      "released": "2024-10-20",
+      "repository": "https://github.com/ap/DBIx-Connector",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/DBIx-Connector",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Fast, safe DBI connection and transaction management",
+      "version": "0.60"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/D/BI/DBIISH_POOL/043fd0b3b0e2bdf033865e84f92c5dba23984634.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DBIish::Pool",
+      "language": "raku",
+      "licence": "",
+      "metadata_digest": "ddab0a220a00cbc5b84065c8828efc92aa8504a6b3e4ff25a3fd63f9323213dc",
+      "package": "pkg:raku/zef:rbt/DBIish::Pool@1.1.0",
+      "page": "https://raku.land/zef:rbt/DBIish::Pool",
+      "publisher": "Rod Taylor",
+      "released": "",
+      "repository": "https://github.com/rbt/DBIish-Pool",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “CC0-1.0”, which names no one licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Database connection pooling",
+      "version": "1.1.0"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

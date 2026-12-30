@@ -1,0 +1,95 @@
+{
+  "capability": "add-days",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06",
+        "url": "https://files.pythonhosted.org/packages/18/39/b3927f3616f6223832f9b760e4208e8a7c7e1dea2b4d9ad7d32a5d214c3a/python_dateutil-4.0.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "python-dateutil",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "0800a92a065bcd9388357f38caa3522aa4b9d2f963828a3d3878bd4fe0aa7d3e",
+      "package": "pkg:pypi/python-dateutil@4.0.0",
+      "page": "https://pypi.org/project/python-dateutil/",
+      "publisher": "Gustavo Niemeyer",
+      "released": "2026-11-01",
+      "repository": "https://github.com/dateutil/dateutil",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/python-dateutil/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Extensions to the standard Python datetime module",
+      "version": "4.0.0"
+    },
+    {
+      "artefact": {
+        "sha256": "b80c0bcabd6b6b7187781f07bcdcfa5b43e14458784285e4878ba85eb01d5845",
+        "url": "https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/DateTime-1.70.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DateTime",
+      "language": "perl",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "7010dbc203be9f2356b21eeefdcde19b22a7ea392b025d1d577f24eee3b4d872",
+      "package": "pkg:cpan/DROLSKY/DateTime@1.70",
+      "page": "https://metacpan.org/dist/DateTime",
+      "publisher": "DROLSKY",
+      "released": "2026-12-29",
+      "repository": "https://github.com/houseabsolute/DateTime.pm",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/DateTime",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "A date and time object for Perl",
+      "version": "1.70"
+    },
+    {
+      "artefact": {
+        "sha256": "7ce137b2e797b7c0901f3adf1a05a19343356cd1f04676aa1c56a9f624f859ad",
+        "url": "https://cpan.metacpan.org/authors/id/S/ST/STBEY/Date-Calc-6.4.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Date-Calc",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "2d837733cde37e92f5a175135211e525f36616f513c565799aedc3b65cc9a3d5",
+      "package": "pkg:cpan/STBEY/Date-Calc@6.4",
+      "page": "https://metacpan.org/dist/Date-Calc",
+      "publisher": "STBEY",
+      "released": "2015-03-07",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Date-Calc",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Gregorian calendar date calculations",
+      "version": "6.4"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Date manipulation",
+    "url": "https://rosettacode.org/wiki/Date_manipulation"
+  },
+  "schema": "srcpans.leads/1"
+}

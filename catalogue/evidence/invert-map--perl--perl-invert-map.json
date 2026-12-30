@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-invert-map@1+00426a2755a43d0b",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 2,
+  "provider": "perl-invert-map",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:22Z",
+  "recipe": "invert-map",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "b2dea73aeff7792fd90a9ceaa1910266e16e40a778a76fd2c93e788a49b928cc",
+  "target": "perl"
+}

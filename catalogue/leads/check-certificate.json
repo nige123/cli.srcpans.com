@@ -1,0 +1,120 @@
+{
+  "capability": "check-certificate",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "1f763c5bcb70bd3edcf94ba085ea576de3e1f8ca77703b7c06838a67762d7483",
+        "url": "https://files.pythonhosted.org/packages/e5/a7/3c9b78fd33e9c264b88fb9233dba784eb3516c892386b404f93e4cb5c68b/cryptography-51.0.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "cryptography",
+      "language": "python",
+      "licence": "Apache-2.0 OR BSD-3-Clause",
+      "metadata_digest": "db75a2747ec730b6c24884339609cb2953d7d41aafa93dba76ac498983a425e8",
+      "package": "pkg:pypi/cryptography@51.0.1",
+      "page": "https://pypi.org/project/cryptography/",
+      "publisher": "The Python Cryptographic Authority and individual contributors",
+      "released": "2026-12-04",
+      "repository": "https://github.com/pyca/cryptography",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/cryptography/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "cryptography is a package which provides cryptographic recipes and primitives to Python developers.",
+      "version": "51.0.1"
+    },
+    {
+      "artefact": {
+        "sha256": "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e",
+        "url": "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-2026.11.20.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "certifi",
+      "language": "python",
+      "licence": "MPL-2.0",
+      "metadata_digest": "eb150541f4b8f1adf371494e684e038d81d5cfb131041caa592b819cb12111bc",
+      "package": "pkg:pypi/certifi@2026.11.20",
+      "page": "https://pypi.org/project/certifi/",
+      "publisher": "Kenneth Reitz",
+      "released": "2026-11-20",
+      "repository": "https://github.com/certifi/python-certifi",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/certifi/json",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python package for providing Mozilla's CA Bundle.",
+      "version": "2026.11.20"
+    },
+    {
+      "artefact": {
+        "sha256": "c1dab9a24031d3c10f63fdadbfaa9aec1bd9a887bcb8afa1db82b7ef2bb9568a",
+        "url": "https://cpan.metacpan.org/authors/id/J/JO/JONASBN/Crypt-OpenSSL-X509-2.1.6.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Crypt-OpenSSL-X509",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "e43fceae08132323058b9fbd41fcf08a872c775e3b8b3626dc2b8b2ef50a6790",
+      "package": "pkg:cpan/JONASBN/Crypt-OpenSSL-X509@2.1.6",
+      "page": "https://metacpan.org/dist/Crypt-OpenSSL-X509",
+      "publisher": "JONASBN",
+      "released": "2026-12-10",
+      "repository": "https://github.com/dsully/perl-crypt-openssl-x509",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Crypt-OpenSSL-X509",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl extension to OpenSSL's X509 API.",
+      "version": "2.1.6"
+    },
+    {
+      "artefact": {
+        "sha256": "7393c161e1b0195b4a7512527f901f78796a057e5e62abefa9c551ba8eeb9273",
+        "url": "https://cpan.metacpan.org/authors/id/S/SU/SULLR/IO-Socket-SSL-2.100.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "IO-Socket-SSL",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "03cd14d0247e085047f2a5bcd1b3c29722511ca9bf39103477939f7b94162169",
+      "package": "pkg:cpan/SULLR/IO-Socket-SSL@2.100",
+      "page": "https://metacpan.org/dist/IO-Socket-SSL",
+      "publisher": "SULLR",
+      "released": "2026-12-28",
+      "repository": "https://github.com/noxxi/p5-io-socket-ssl",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/IO-Socket-SSL",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Nearly transparent SSL encapsulation for IO::Socket::INET.",
+      "version": "2.100"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,5 +1,5 @@
 {
-  "adapter": "python-more-itertools-chunked@1+34c0d0f3fd908f65",
+  "adapter": "python-more-itertools-chunked@1+2141331700cd0c54",
   "artefact": "35a7377edd1dd6608dcb2cdf534ded55ea32d49448875ad042cd3f879fb1ded0",
   "attested_by": "srcpans maintainers, on a development machine",
   "discrepancy": null,
@@ -16,7 +16,7 @@
   "passed": 105,
   "provider": "more-itertools-chunked",
   "provider_version": "11.2.1",
-  "ran_at": "2026-12-30T14:06:25Z",
+  "ran_at": "2026-12-30T18:14:32Z",
   "recipe": "batch-orders",
   "release": "1.0.0",
   "schema": "srcpans.evidence/1",

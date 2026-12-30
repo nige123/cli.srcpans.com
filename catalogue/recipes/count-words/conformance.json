@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "The cat, the dog"
+      ],
+      "expected": {
+        "the": 2,
+        "cat": 1,
+        "dog": 1
+      }
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        ""
+      ],
+      "expected": {}
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "Don't don't"
+      ],
+      "expected": {
+        "don't": 2
+      }
+    }
+  ],
+  "invalid": []
+}

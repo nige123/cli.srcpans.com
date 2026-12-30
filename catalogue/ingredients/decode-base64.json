@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "decode-base64",
+  "title": "Decode Base64",
+  "does": "Turns Base64 back into the text it was.",
+  "status": "ready",
+  "catches": "Refuse text that is not Base64.",
+  "contract": {
+    "id": "decode-base64",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "text",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

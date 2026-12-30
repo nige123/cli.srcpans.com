@@ -1,0 +1,63 @@
+{
+  "capability": "cache-pages",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "f75b451fde3faac0e278da72263818134deca8c4ba6bb07b9b3b238991368dae",
+        "url": "https://files.pythonhosted.org/packages/a2/74/37c0cfc97444bc639a2854808c55ef61266c3637ab0a64c794b9f6ea1649/flask_caching-2.5.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Flask-Caching",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "d095c5ea5178dc7665c7c537e0a474cd103320c6849a88983a27e00a46b7bcd3",
+      "package": "pkg:pypi/flask-caching@2.5.1",
+      "page": "https://pypi.org/project/Flask-Caching/",
+      "publisher": "Peter Justin",
+      "released": "2026-09-04",
+      "repository": "https://github.com/pallets-eco/flask-caching",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/Flask-Caching/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Adds caching support to Flask applications.",
+      "version": "2.5.1"
+    },
+    {
+      "artefact": {
+        "sha256": "050b3e78d7325f8e18fa589bb605c5959f749056fdde1872e6b3be2b83fc50a4",
+        "url": "https://cpan.metacpan.org/authors/id/A/AS/ASB/CHI-0.63.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "CHI",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "74a10a31c5decc39a9935a6bdab04852b89ed63ec0c63ed1cda468e295667fd5",
+      "package": "pkg:cpan/ASB/CHI@0.63",
+      "page": "https://metacpan.org/dist/CHI",
+      "publisher": "ASB",
+      "released": "2026-12-22",
+      "repository": "https://github.com/jonswar/perl-chi",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/CHI",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Unified cache handling interface",
+      "version": "0.63"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

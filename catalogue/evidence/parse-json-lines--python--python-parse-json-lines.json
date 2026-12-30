@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-parse-json-lines@1+4220c7dfd16c6e29",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "python-parse-json-lines",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:34Z",
+  "recipe": "parse-json-lines",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "5e5e9a62f5f360389a8cfd930bb69a5a221de02056a6f46384785ff592c4bbec",
+  "target": "python"
+}

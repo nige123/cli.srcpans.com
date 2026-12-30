@@ -1,0 +1,147 @@
+{
+  "capability": "send-email",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "0ccbc41b9628fec217b621a6d30650288bec05c53aedd1cd9f3d0d3afe27469c",
+        "url": "https://files.pythonhosted.org/packages/92/11/577ae6795fd6bd13e441f895e27d152b69f6f4278f9d41534266c865a0d9/aiosmtplib-6.0.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "aiosmtplib",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "a2fefb21d6b8956b4055e1687f54d6272ee84f808aa68065e0b213d743869dc5",
+      "package": "pkg:pypi/aiosmtplib@6.0.0",
+      "page": "https://pypi.org/project/aiosmtplib/",
+      "publisher": "Cole Maclean",
+      "released": "2026-12-30",
+      "repository": "https://github.com/cole/aiosmtplib",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/aiosmtplib/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "asyncio SMTP client",
+      "version": "6.0.0"
+    },
+    {
+      "artefact": {
+        "sha256": "28c8f407fb3858397aa01b19d3716a3c0290d8a1d5bab8689dda35b1422634dd",
+        "url": "https://cpan.metacpan.org/authors/id/R/RJ/RJBS/Email-Sender-2.604.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Email-Sender",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "e542583dc6df108e862e264f41c995cc61f135c595c6a1683361520cc1baaef7",
+      "package": "pkg:cpan/RJBS/Email-Sender@2.604",
+      "page": "https://metacpan.org/dist/Email-Sender",
+      "publisher": "RJBS",
+      "released": "2026-12-27",
+      "repository": "https://github.com/rjbs/Email-Sender",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Email-Sender",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "a library for sending email",
+      "version": "2.604"
+    },
+    {
+      "artefact": {
+        "sha256": "0a1efb7f2dedd39052b126f718ca2d3b5845a4123a39392fd9dfa0c76e6057c7",
+        "url": "https://cpan.metacpan.org/authors/id/R/RJ/RJBS/Email-Stuffer-0.020.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Email-Stuffer",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "79f5cea1a48dba4eafd86f83f6b2575df0ebd0e1bbf707524b62d30fce7675de",
+      "package": "pkg:cpan/RJBS/Email-Stuffer@0.020",
+      "page": "https://metacpan.org/dist/Email-Stuffer",
+      "publisher": "RJBS",
+      "released": "2023-01-11",
+      "repository": "https://github.com/rjbs/Email-Stuffer",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Email-Stuffer",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "A more casual approach to creating and sending Email:: emails",
+      "version": "0.020"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/N/ET/NET_SMTP/b2bd90ea7e52efc3c40bd57c06312c66cbcda769.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Net::SMTP",
+      "language": "raku",
+      "licence": "",
+      "metadata_digest": "c4037c84414e16c76983aafac5f56aa6d28ecd88306bd8c865859bd408952c25",
+      "package": "pkg:raku/zef:raku-community-modules/Net::SMTP@1.2.3",
+      "page": "https://raku.land/zef:raku-community-modules/Net::SMTP",
+      "publisher": "Andrew Egeler",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “NOASSERTION”, which names no one licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "A pure Raku implementation of an SMTP client",
+      "version": "1.2.3"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/E/MA/EMAIL_SIMPLE/ac3c6617014940d3a34519d4a74ed166a66b0427.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Email::Simple",
+      "language": "raku",
+      "licence": "",
+      "metadata_digest": "995c7e6f8d03f5b8fbd0fa1775f8f80a2de235932e4b7f2aa9c5cbb2bc6cefcb",
+      "package": "pkg:raku/zef:raku-community-modules/Email::Simple@2.1.4",
+      "page": "https://raku.land/zef:raku-community-modules/Email::Simple",
+      "publisher": "Andrew Egeler",
+      "released": "",
+      "repository": "https://github.com/raku-community-modules/Email-Simple",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “CC0-1.0”, which names no one licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Simple email parsing module",
+      "version": "2.1.4"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Send email",
+    "url": "https://rosettacode.org/wiki/Send_email"
+  },
+  "schema": "srcpans.leads/1"
+}

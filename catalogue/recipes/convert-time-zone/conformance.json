@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "2026-07-01T12:00:00+00:00",
+        "Europe/London"
+      ],
+      "expected": "2026-07-01T13:00:00+01:00"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "2026-12-30T12:00:00+00:00",
+        "Europe/London"
+      ],
+      "expected": "2026-12-30T12:00:00+00:00"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "2026-12-30T23:30:00+00:00",
+        "Asia/Kolkata"
+      ],
+      "expected": "2026-12-31T05:00:00+05:30"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        "2026-07-01T12:00:00+00:00",
+        "Mars/Base"
+      ],
+      "error": "UNKNOWN_ZONE"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "sort-by-field",
+  "release": "1.0.0",
+  "title": "Sort records by a field",
+  "problem": "Orders records by one field and leaves equals where they were.",
+  "terms": [
+    "sort",
+    "order by",
+    "stable"
+  ],
+  "example": {
+    "words": "[{\"n\": \"Bo\", \"t\": \"b\"}, {\"n\": \"Al\", \"t\": \"b\"}, {\"n\": \"Cy\", … gives [{\"n\": \"Cy\", \"t\": \"a\"}, {\"n\": \"Bo\", \"t\": \"b\"}, {\"n\": \"Al\", …",
+    "input": "[{\"n\": \"Bo\", \"t\": \"b\"}, {\"n\": \"Al\", \"t\": \"b\"}, {\"n\": \"Cy\", \"t\": \"a\"}], t",
+    "output": "[{\"n\": \"Cy\", \"t\": \"a\"}, {\"n\": \"Bo\", \"t\": \"b\"}, {\"n\": \"Al\", \"t\": \"b\"}]"
+  },
+  "ingredient": "sort-by-field",
+  "ingredients": [
+    "sort-by-field"
+  ],
+  "targets": {
+    "raku": [
+      "raku-sort-by-field"
+    ],
+    "perl": [
+      "perl-sort-by-field"
+    ],
+    "python": [
+      "python-sort-by-field"
+    ]
+  },
+  "code": {
+    "raku": "sub run(@records, $field) {\n    die \"NO_SUCH_FIELD: a record has no $field\" if @records.first({ .{$field}:!exists });\n    @records.sort(*.{$field}).Array;\n}",
+    "perl": "sub ($records, $field) {\n    die \"NO_SUCH_FIELD: a record has no $field\\n\" if grep { !exists $_->{$field} } @$records;\n    return [sort { $a->{$field} cmp $b->{$field} } @$records];\n};",
+    "python": "def run(records, field):\n    if any(field not in record for record in records):\n        raise ValueError(f\"NO_SUCH_FIELD: a record has no {field}\")\n    return sorted(records, key=lambda record: record[field])"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

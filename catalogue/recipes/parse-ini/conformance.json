@@ -1,0 +1,55 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "[site]\nname = Example\nport=0080\n\n; a note\n[mail]\nfrom = a@example.com\n"
+      ],
+      "expected": {
+        "site": {
+          "name": "Example",
+          "port": "0080"
+        },
+        "mail": {
+          "from": "a@example.com"
+        }
+      }
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "[a]\nkey = x = y\n"
+      ],
+      "expected": {
+        "a": {
+          "key": "x = y"
+        }
+      }
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "[only]\n"
+      ],
+      "expected": {
+        "only": {}
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        "name = before any section\n"
+      ],
+      "error": "INVALID_INI"
+    },
+    {
+      "id": "bad-2",
+      "inputs": [
+        "[a]\nno equals sign\n"
+      ],
+      "error": "INVALID_INI"
+    }
+  ]
+}

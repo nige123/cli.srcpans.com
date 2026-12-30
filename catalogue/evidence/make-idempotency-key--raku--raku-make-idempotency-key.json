@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-make-idempotency-key@1+2d271003bf38b549",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "raku-make-idempotency-key",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:36Z",
+  "recipe": "make-idempotency-key",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "88b175db58cbcf1176afc90e3aee4f058eb8ce37fb223ee580ca65ef968b076b",
+  "target": "raku"
+}

@@ -8,11 +8,13 @@ constant MAX-NESTING         is export = 40;          # no honest document is de
 constant MAX-ITEMS           is export = 100_000;     # one bounded call, never a stream
 constant WORKER-SECONDS      is export = 20;          # a foreign call that hangs is a failure
 constant MAX-WORKER-BYTES    is export = 8_000_000;   # and one that floods is too
+constant MAX-WORKER-MEMORY    is export = 8 * 1024 ** 3; # address space: Rakudo reserves far more than it uses
 constant GATE-SECONDS        is export = 180;         # iz4 runs the project's linked tests
 constant IZ4-SECONDS         is export = 60;
 constant EVIDENCE-DAYS       is export = 90;          # older checks need running again
 constant ALERT-DAYS          is export = 3;           # after this a look upstream is too old to call clear
 constant ADOPTION-DAYS       is export = 90;
+constant MOST-UNTESTED       is export = 5;           # capabilities shown beside the recipes found
 constant MAX-PAGE-SIZE       is export = 50;
 constant RANDOM-CASES        is export = 60;          # seeded, so a failure can be repeated
 constant RANDOM-SEED         is export = 20261230;
@@ -41,6 +43,6 @@ constant %EXIT-FOR is export = %(
     (<IZ4_INVALID RIGHTS_UNCLEARED PROMISE_FAILED STALE_REVIEW PROMISE_MISMATCH
       PROVIDER_CHANGED LIVE_EFFECT RUNTIME_STILL_NEEDED INVALID_COMPOSITION
       AUTHORITY_INVALID FLAW_FOUND> X=> 3).Slip,
-    (<UNASSESSED RUNTIME_MISSING NO_TARGET_MIX ARTEFACT_MISSING ADAPTER_FAILED>
+    (<UNASSESSED SOURCE_UNAVAILABLE BUDGET_SPENT RUNTIME_MISSING NO_TARGET_MIX ARTEFACT_MISSING ADAPTER_FAILED>
       X=> 4).Slip,
 );

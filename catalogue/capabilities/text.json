@@ -1,0 +1,337 @@
+{
+  "schema": "srcpans.capabilities/1",
+  "category": "text",
+  "title": "Text and grammars",
+  "capabilities": [
+    {
+      "slug": "make-slug",
+      "title": "Make a URL slug from a title",
+      "does": "Turns a title into lower-case words joined by hyphens.",
+      "terms": [
+        "slug",
+        "slugify",
+        "permalink"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Give only lower-case letters, digits and single hyphens.",
+      "recipe": "make-slug"
+    },
+    {
+      "slug": "escape-html",
+      "title": "Escape text for HTML",
+      "does": "Makes text safe to put in a page.",
+      "terms": [
+        "escape",
+        "xss",
+        "html entities"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Leave no character that could start a tag or end an attribute.",
+      "recipe": "escape-html"
+    },
+    {
+      "slug": "unescape-html",
+      "title": "Turn HTML entities back into text",
+      "does": "Reads &amp; as an ampersand.",
+      "terms": [
+        "unescape",
+        "html entities"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Decode each entity once, never twice.",
+      "recipe": "unescape-html"
+    },
+    {
+      "slug": "edit-distance",
+      "title": "Measure how far apart two words are",
+      "does": "Counts the letters to change to turn one into the other.",
+      "terms": [
+        "levenshtein",
+        "fuzzy",
+        "typo",
+        "similarity"
+      ],
+      "takes": "text, text",
+      "gives": "whole number",
+      "always": "Give nought only for two equal texts.",
+      "recipe": "edit-distance"
+    },
+    {
+      "slug": "wrap-text",
+      "title": "Wrap text to a width",
+      "does": "Breaks lines between words so none is too long.",
+      "terms": [
+        "word wrap",
+        "fold",
+        "column"
+      ],
+      "takes": "text, width",
+      "gives": "lines",
+      "always": "Keep every word, in order.",
+      "recipe": "wrap-text"
+    },
+    {
+      "slug": "extract-links",
+      "title": "Find the web addresses in text",
+      "does": "Lists each http and https address.",
+      "terms": [
+        "url",
+        "links",
+        "extract"
+      ],
+      "takes": "text",
+      "gives": "list",
+      "always": "Leave the full stop at the end of a sentence out of the address.",
+      "recipe": "extract-links"
+    },
+    {
+      "slug": "extract-email-addresses",
+      "title": "Find the email addresses in text",
+      "does": "Lists what looks like an email address.",
+      "terms": [
+        "email",
+        "extract"
+      ],
+      "takes": "text",
+      "gives": "list",
+      "always": "List each address as it was written."
+    },
+    {
+      "slug": "normalise-whitespace",
+      "title": "Tidy the spaces in text",
+      "does": "Turns every run of white space into one space.",
+      "terms": [
+        "trim",
+        "whitespace",
+        "collapse"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Change nothing but white space.",
+      "recipe": "normalise-whitespace"
+    },
+    {
+      "slug": "normalise-line-endings",
+      "title": "Make line endings the same",
+      "does": "Turns every kind of line ending into one.",
+      "terms": [
+        "crlf",
+        "newline",
+        "dos2unix"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Keep the number of lines.",
+      "recipe": "normalise-line-endings"
+    },
+    {
+      "slug": "remove-accents",
+      "title": "Write accented letters plainly",
+      "does": "Turns é into e.",
+      "terms": [
+        "accents",
+        "diacritics",
+        "ascii",
+        "transliterate"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Change only the marks on letters.",
+      "recipe": "remove-accents"
+    },
+    {
+      "slug": "title-case",
+      "title": "Capitalise each word",
+      "does": "Makes the first letter of every word a capital.",
+      "terms": [
+        "title case",
+        "capitalise"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Leave the letters inside a word alone."
+    },
+    {
+      "slug": "snake-to-camel",
+      "title": "Turn snake_case into camelCase",
+      "does": "Changes the way a name is written.",
+      "terms": [
+        "camel case",
+        "naming",
+        "convert"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Keep every letter and digit.",
+      "recipe": "snake-to-camel"
+    },
+    {
+      "slug": "camel-to-snake",
+      "title": "Turn camelCase into snake_case",
+      "does": "Changes the way a name is written.",
+      "terms": [
+        "snake case",
+        "naming",
+        "convert"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Keep every letter and digit.",
+      "recipe": "camel-to-snake"
+    },
+    {
+      "slug": "count-words",
+      "title": "Count the words in text",
+      "does": "Counts how often each word is used, whatever its case.",
+      "terms": [
+        "word count",
+        "frequency"
+      ],
+      "takes": "text",
+      "gives": "counts",
+      "always": "Count every word once for each time it appears.",
+      "recipe": "count-words"
+    },
+    {
+      "slug": "fill-template",
+      "title": "Fill in the blanks in a sentence",
+      "does": "Puts named values where {name} stands.",
+      "terms": [
+        "template",
+        "interpolate",
+        "mail merge"
+      ],
+      "takes": "text, named values",
+      "gives": "text",
+      "always": "Refuse a blank that has no value; never read a value for blanks of its own.",
+      "recipe": "fill-template"
+    },
+    {
+      "slug": "redact-text",
+      "title": "Hide card numbers in text",
+      "does": "Covers all but the last four digits of a long number.",
+      "terms": [
+        "redact",
+        "mask",
+        "pii",
+        "card number"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Leave no more than four digits of a card number.",
+      "recipe": "redact-text"
+    },
+    {
+      "slug": "truncate-text",
+      "title": "Shorten text to fit",
+      "does": "Cuts text at a word and marks the cut.",
+      "terms": [
+        "truncate",
+        "ellipsis",
+        "excerpt"
+      ],
+      "takes": "text, length",
+      "gives": "text",
+      "always": "Never be longer than was asked."
+    },
+    {
+      "slug": "common-prefix",
+      "title": "Find how a list of names all begin",
+      "does": "Gives the longest shared beginning.",
+      "terms": [
+        "prefix",
+        "common"
+      ],
+      "takes": "list",
+      "gives": "text",
+      "always": "Give a beginning that every item has.",
+      "recipe": "common-prefix"
+    },
+    {
+      "slug": "split-sentences",
+      "title": "Split text into sentences",
+      "does": "Finds where each sentence ends.",
+      "terms": [
+        "sentence",
+        "segment",
+        "nlp"
+      ]
+    },
+    {
+      "slug": "compare-texts",
+      "title": "Compare two texts line by line",
+      "does": "Says which lines were added and removed.",
+      "terms": [
+        "diff",
+        "compare",
+        "patch"
+      ],
+      "takes": "text, text",
+      "gives": "changes",
+      "always": "Applying the changes to the first gives the second."
+    },
+    {
+      "slug": "render-markdown",
+      "title": "Turn Markdown into HTML",
+      "does": "Turns Markdown into safe HTML.",
+      "terms": [
+        "markdown",
+        "commonmark",
+        "html"
+      ]
+    },
+    {
+      "slug": "parse-arithmetic",
+      "title": "Work out a sum written as text",
+      "does": "Reads 2 + 3 * 4 and gives the answer.",
+      "terms": [
+        "calculator",
+        "expression",
+        "grammar",
+        "parser"
+      ],
+      "takes": "text",
+      "gives": "whole number",
+      "always": "Multiply before adding, and never run the text as code.",
+      "recipe": "parse-arithmetic"
+    },
+    {
+      "slug": "parse-log-line",
+      "title": "Read a web server log line",
+      "does": "Turns a log line into its parts.",
+      "terms": [
+        "log",
+        "apache",
+        "nginx",
+        "parse"
+      ],
+      "takes": "text",
+      "gives": "named values",
+      "always": "Refuse a line it cannot read whole."
+    },
+    {
+      "slug": "detect-language",
+      "title": "Guess what language text is in",
+      "does": "Suggests the human language of a text.",
+      "terms": [
+        "language detection",
+        "nlp"
+      ]
+    },
+    {
+      "slug": "number-lines",
+      "title": "Number the lines of a text",
+      "does": "Puts a number before each line.",
+      "terms": [
+        "line numbers",
+        "listing"
+      ],
+      "takes": "text",
+      "gives": "lines",
+      "always": "Keep every line, blank ones too."
+    }
+  ]
+}

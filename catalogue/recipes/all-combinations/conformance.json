@@ -1,0 +1,65 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        2
+      ],
+      "expected": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ]
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        [
+          "a"
+        ],
+        1
+      ],
+      "expected": [
+        [
+          "a"
+        ]
+      ]
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        [
+          "a"
+        ],
+        2
+      ],
+      "expected": []
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        [
+          "a"
+        ],
+        -1
+      ],
+      "error": "INVALID_COUNT"
+    }
+  ]
+}

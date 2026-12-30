@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-add-decimals@1+0037c2bc9a469531",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 6,
+  "provider": "raku-add-decimals",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:32Z",
+  "recipe": "add-decimals",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "1e16aef13d306f623e7fe4b9c81fb3c3ec4cc79f585d3f273c483143eb8db931",
+  "target": "raku"
+}

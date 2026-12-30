@@ -1,0 +1,6 @@
+{
+  "capability": "validate-invoice",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

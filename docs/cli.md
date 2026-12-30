@@ -26,6 +26,7 @@ never text to run.
 
 - `find`: recipe, `language=standing` joined by commas, title.
 - `prompt`: the prompt alone.
+- `propose`: capability, `recipe` or `lead`, why.
 - everything else: code, operation or recipe, change or plan ID, message.
 
 A field is added at the end, never moved.

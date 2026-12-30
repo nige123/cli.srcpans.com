@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "make-barcode-digit",
+  "title": "Work out a barcode's check digit",
+  "does": "Gives the last digit of an EAN-13.",
+  "status": "ready",
+  "catches": "Follow the GS1 rule.",
+  "contract": {
+    "id": "make-barcode-digit",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "digits",
+        "type": "text",
+        "error": "INVALID_DIGITS"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

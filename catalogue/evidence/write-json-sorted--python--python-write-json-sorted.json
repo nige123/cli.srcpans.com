@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-write-json-sorted@1+6579b4e93d01ada4",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "python-write-json-sorted",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:37Z",
+  "recipe": "write-json-sorted",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "065f8c0f5f4f7f9f6029ea53ff810a7a1aed642bf3dc2ad403ac4e28ff95905a",
+  "target": "python"
+}

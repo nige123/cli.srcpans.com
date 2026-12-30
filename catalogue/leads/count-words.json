@@ -1,0 +1,11 @@
+{
+  "capability": "count-words",
+  "leads": [
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Word frequency",
+    "url": "https://rosettacode.org/wiki/Word_frequency"
+  },
+  "schema": "srcpans.leads/1"
+}

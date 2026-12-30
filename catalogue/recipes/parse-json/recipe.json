@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "parse-json",
+  "release": "1.0.0",
+  "title": "Parse JSON",
+  "problem": "Turns JSON text into plain values.",
+  "terms": [
+    "json",
+    "decode",
+    "deserialise"
+  ],
+  "example": {
+    "words": "{\"id\":\"007\",\"n\":7,\"ok\":true,\"none\":null} gives {\"id\": \"007\", \"n\": 7, \"ok\": true, \"none\": null}",
+    "input": "{\"id\":\"007\",\"n\":7,\"ok\":true,\"none\":null}",
+    "output": "{\"id\": \"007\", \"n\": 7, \"ok\": true, \"none\": null}"
+  },
+  "ingredient": "parse-json",
+  "ingredients": [
+    "parse-json"
+  ],
+  "targets": {
+    "raku": [
+      "raku-parse-json"
+    ],
+    "perl": [
+      "perl-parse-json"
+    ],
+    "python": [
+      "python-parse-json"
+    ]
+  },
+  "code": {
+    "raku": "use JSON::Fast;\n\nsub run($text) {\n    my $value = try from-json($text);\n    die \"INVALID_JSON: $!.message.lines[0]\" if $!;\n    $value;\n}",
+    "perl": "use JSON::PP;\n\nsub ($text) {\n    my $value = eval { JSON::PP->new->allow_nonref->decode($text) };\n    die 'INVALID_JSON: ' . $@ if $@;\n    return $value;\n};",
+    "python": "import json\n\n\ndef refuse(name):\n    raise ValueError(f\"{name} is not JSON\")\n\n\ndef run(text):\n    try:\n        return json.loads(text, parse_constant=refuse)\n    except ValueError as problem:\n        raise ValueError(f\"INVALID_JSON: {problem}\")"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

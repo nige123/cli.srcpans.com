@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "normalise-whitespace",
+  "release": "1.0.0",
+  "title": "Tidy the spaces in text",
+  "problem": "Turns every run of white space into one space.",
+  "terms": [
+    "trim",
+    "whitespace",
+    "collapse"
+  ],
+  "example": {
+    "words": "a \t b ⏎  ⏎ c gives a b c",
+    "input": "  a \t b\n\nc ",
+    "output": "a b c"
+  },
+  "ingredient": "normalise-whitespace",
+  "ingredients": [
+    "normalise-whitespace"
+  ],
+  "targets": {
+    "raku": [
+      "raku-normalise-whitespace"
+    ],
+    "perl": [
+      "perl-normalise-whitespace"
+    ],
+    "python": [
+      "python-normalise-whitespace"
+    ]
+  },
+  "code": {
+    "raku": "sub run($text) { $text.words.join(' ') }",
+    "perl": "sub ($text) { return join ' ', split ' ', $text };",
+    "python": "def run(text):\n    return \" \".join(text.split())"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

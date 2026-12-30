@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-checksum-file@1+976c4c39def2e021",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 2,
+  "provider": "perl-checksum-file",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:17Z",
+  "recipe": "checksum-file",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "5858c15d0e21547049f77160c30026c7e0bc76f423dd2e7ca2d28beae1d19168",
+  "target": "perl"
+}

@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-flatten-json@1+6dffa728f4ea9547",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "python-flatten-json",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:19Z",
+  "recipe": "flatten-json",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "0efebd3634eddd279b25d61d7708c4c6b9bd8a9644cae5f5a82bcb2c8c5f1c60",
+  "target": "python"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "day-of-week",
+  "title": "Say what day a date falls on",
+  "does": "Gives the name of the day.",
+  "status": "ready",
+  "catches": "Agree with the calendar for every date.",
+  "contract": {
+    "id": "day-of-week",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "date",
+        "type": "text",
+        "error": "INVALID_DATE"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

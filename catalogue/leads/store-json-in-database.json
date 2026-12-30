@@ -1,0 +1,6 @@
+{
+  "capability": "store-json-in-database",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

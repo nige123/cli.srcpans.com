@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "parse-arithmetic",
+  "title": "Work out a sum written as text",
+  "does": "Reads 2 + 3 * 4 and gives the answer.",
+  "status": "ready",
+  "catches": "Multiply before adding, and never run the text as code.",
+  "contract": {
+    "id": "parse-arithmetic",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "sum",
+        "type": "text",
+        "error": "INVALID_SUM"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "integer"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

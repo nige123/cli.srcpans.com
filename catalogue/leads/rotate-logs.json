@@ -1,0 +1,60 @@
+{
+  "capability": "rotate-logs",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "b55d6cede3f0a06426488fbfa554f4561320b014c1023893ced29508e5bce4ec",
+        "url": "https://cpan.metacpan.org/authors/id/M/MS/MSCHOUT/Log-Dispatch-FileRotate-1.38.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Log-Dispatch-FileRotate",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "c0fb539836aec4159898831686ffc3e3bc0e63dff27f50605a9840aedf42a2d4",
+      "package": "pkg:cpan/MSCHOUT/Log-Dispatch-FileRotate@1.38",
+      "page": "https://metacpan.org/dist/Log-Dispatch-FileRotate",
+      "publisher": "MSCHOUT",
+      "released": "2021-05-26",
+      "repository": "https://github.com/mschout/perl-log-dispatch-filerotate",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Log-Dispatch-FileRotate",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Log to Files that Archive/Rotate Themselves",
+      "version": "1.38"
+    },
+    {
+      "artefact": {
+        "sha256": "810f8b7ccd8657d3b1ef53cd47582547845cebb58202b05539b3408638cada3e",
+        "url": "https://cpan.metacpan.org/authors/id/P/PA/PAULG/Logfile-Rotate-1.04.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Logfile-Rotate",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "51b40c2d0736b0f7d43ac2e4579c201ae7564a32ceb6600801cd5c829d6d892a",
+      "package": "pkg:cpan/PAULG/Logfile-Rotate@1.04",
+      "page": "https://metacpan.org/dist/Logfile-Rotate",
+      "publisher": "PAULG",
+      "released": "2000-08-29",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Logfile-Rotate",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl module to rotate logfiles.",
+      "version": "1.04"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

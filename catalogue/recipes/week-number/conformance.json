@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "2026-12-30"
+      ],
+      "expected": "2026-W53"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "2027-01-01"
+      ],
+      "expected": "2026-W53"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "2024-12-30"
+      ],
+      "expected": "2025-W01"
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        "2026-06-15"
+      ],
+      "expected": "2026-W25"
+    }
+  ],
+  "invalid": []
+}

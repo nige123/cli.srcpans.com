@@ -1,0 +1,65 @@
+{
+  "capability": "order-by-dependency",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "7e0fb7c39f56a2dccf9d0295c82f3031ee116e807f6a12a438fa4dd41b0ec187",
+        "url": "https://cpan.metacpan.org/authors/id/E/ET/ETHER/Algorithm-Dependency-1.112.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Algorithm-Dependency",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "8ffe2907166ee47e8c59c2bec9c97dcba70cddda38d0458599979b5ba9893fb5",
+      "package": "pkg:cpan/ETHER/Algorithm-Dependency@1.112",
+      "page": "https://metacpan.org/dist/Algorithm-Dependency",
+      "publisher": "ETHER",
+      "released": "2020-04-28",
+      "repository": "https://github.com/karenetheridge/Algorithm-Dependency",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Algorithm-Dependency",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Base class for implementing various dependency trees",
+      "version": "1.112"
+    },
+    {
+      "artefact": {
+        "sha256": "5c9a51f89efe7a36db288590bf66753f2417afd41b82363e39f2f3101d498065",
+        "url": "https://cpan.metacpan.org/authors/id/E/ET/ETJ/Graph-0.9735.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Graph",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "640f073bf6718f82c622bef5245dbfaba16221af484ba0a10bceda71f3dc8a07",
+      "package": "pkg:cpan/ETJ/Graph@0.9735",
+      "page": "https://metacpan.org/dist/Graph",
+      "publisher": "ETJ",
+      "released": "2025-03-27",
+      "repository": "https://github.com/graphviz-perl/Graph",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Graph",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "graph data structures and algorithms",
+      "version": "0.9735"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Topological sort",
+    "url": "https://rosettacode.org/wiki/Topological_sort"
+  },
+  "schema": "srcpans.leads/1"
+}

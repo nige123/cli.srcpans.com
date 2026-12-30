@@ -1,0 +1,172 @@
+{
+  "capability": "map-rows-to-objects",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "fea5643722303be9cd9a9bb18924fb451046522d3a83d9b1dea118411575b182",
+        "url": "https://files.pythonhosted.org/packages/a2/bb/5779a9a9a8557567a51728bcc402c14adbc5fff9d5fdfef4e47224a1d214/sqlalchemy-2.1.10.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "SQLAlchemy",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "23c14fd9df945ab1e3832dedf5194c960790c0933a5039cc98aed1918a3c78e6",
+      "package": "pkg:pypi/sqlalchemy@2.1.10",
+      "page": "https://pypi.org/project/SQLAlchemy/",
+      "publisher": "Mike Bayer",
+      "released": "2026-12-04",
+      "repository": "https://github.com/sqlalchemy/sqlalchemy",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/SQLAlchemy/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Database Abstraction Library",
+      "version": "2.1.10"
+    },
+    {
+      "artefact": {
+        "sha256": "87e5b50d73371ce4da89a80828b65ec062292ca7336eb3d44f93d3127c739535",
+        "url": "https://files.pythonhosted.org/packages/08/59/db244b430e4aa2e8a10ec69955089a8d62eb2a34dd272f622f6901c8fcce/peewee-4.5.5.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "peewee",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "c2a2d9934cc89f79e3dc5b71fc49322a15df24b9e471bf7c0207ee781923b7b8",
+      "package": "pkg:pypi/peewee@4.5.5",
+      "page": "https://pypi.org/project/peewee/",
+      "publisher": "Charles Leifer",
+      "released": "2026-12-27",
+      "repository": "https://github.com/coleifer/peewee",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/peewee/json",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "a little orm",
+      "version": "4.5.5"
+    },
+    {
+      "artefact": {
+        "sha256": "e0784e3861a197ad5aa17396f18901f0aaa8bab04a4330cb50038337ec30ca7f",
+        "url": "https://cpan.metacpan.org/authors/id/R/RI/RIBASUSHI/DBIx-Class-0.082844.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DBIx-Class",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "90821438b9bf2544c0165554fd47cca95fe9b4b05e714d7eb1fc8c315359ad71",
+      "package": "pkg:cpan/RIBASUSHI/DBIx-Class@0.082844",
+      "page": "https://metacpan.org/dist/DBIx-Class",
+      "publisher": "RIBASUSHI",
+      "released": "2025-01-16",
+      "repository": "https://github.com/Perl5/DBIx-Class",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/DBIx-Class",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Extensible and flexible object relational mapper.",
+      "version": "0.082844"
+    },
+    {
+      "artefact": {
+        "sha256": "b5f881e05ae77d5f9a0602a304f3239b945dc64b3686faf98d733e837a4d4978",
+        "url": "https://cpan.metacpan.org/authors/id/J/JS/JSIRACUSA/Rose-DB-Object-0.823.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Rose-DB-Object",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "6d35728ed65f1cd9818e1283cb2ae502479ea171bf6704b2fd53d57b72ccf6c7",
+      "package": "pkg:cpan/JSIRACUSA/Rose-DB-Object@0.823",
+      "page": "https://metacpan.org/dist/Rose-DB-Object",
+      "publisher": "JSIRACUSA",
+      "released": "2026-05-04",
+      "repository": "https://github.com/siracusa/rose/tree/master/modules/Rose-DB-Object",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Rose-DB-Object",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Extensible, high performance object-relational mapper (ORM).",
+      "version": "0.823"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/R/ED/RED/089953ca53d164ba85c99a43b5744bb7369b1dea.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Red",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "a96e272b077fee93ab14f357ab6b27f78c689d5b3490df12709ef63156f2d8ee",
+      "package": "pkg:raku/zef:FCO/Red@0.2.17",
+      "page": "https://raku.land/zef:FCO/Red",
+      "publisher": "Fernando Correa de Oliveira",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "A Raku ORM",
+      "version": "0.2.17"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/O/RM/ORM_ACTIVERECORD/f181fea1f995677558d9380cb76ada3d8abab7ac.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "ORM::ActiveRecord",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "01f2dd09ba0da31b4170055126750a3ccc1b328ad5922f584dd6de0125ce253e",
+      "package": "pkg:raku/zef:gdonald/ORM::ActiveRecord@0.9.5",
+      "page": "https://raku.land/zef:gdonald/ORM::ActiveRecord",
+      "publisher": "Greg Donald",
+      "released": "",
+      "repository": "https://github.com/gdonald/ORM-ActiveRecord",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Object-relational mapping module",
+      "version": "0.9.5"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

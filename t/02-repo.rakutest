@@ -9,7 +9,7 @@ use JSON::Fast;
 
 my constant NOTE = 'Copyright Nige Ltd. Author: Nigel Hamilton.';
 my @files = run(<git ls-files -co --exclude-standard>, :cwd($repo), :out).out.slurp(:close).lines.grep({ $repo.add($_).f });
-my @ours  = @files.grep({ not $_ ~~ / '.json' $ | 'IZ4' $ | ^ 'LICENSE' $ | '.png' $ | '.gif' $ / });
+my @ours  = @files.grep({ not $_ ~~ / '.json' $ | '.jsonl' $ | 'IZ4' $ | ^ 'LICENSE' $ | '.png' $ | '.gif' $ / });
 
 my @agents = @files.grep(/ ^ ['AGENTS.md' | 'AGENT.md' | 'CLAUDE' .* '.md' | 'GEMINI.md' | '.agents/' | '.claude/' | '.codex/' | '.cursor' | '.gemini/' | '.windsurf/' | '.mcp.json' | '.github/copilot'] /);
 is @agents.join(', '), '', 'nobody\'s agent files are in the repo';
@@ -31,6 +31,6 @@ my %found = await @files.grep(/ ^ 'catalogue/recipes/' .* 'IZ4' $ /).map(-> $fil
 for %found.sort(*.key) -> (:key($file), :value(%intent)) {
     ok %intent<valid> && %intent<file>.ends-with($file), "$file is whole and governs its own recipe";
 }
-is %found.elems, 7, 'all seven recipes have one';
+is %found.elems, $repo.add('catalogue/recipes').dir.elems, 'every recipe has one';
 
 done-testing;

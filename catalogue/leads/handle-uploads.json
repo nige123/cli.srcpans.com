@@ -1,0 +1,116 @@
+{
+  "capability": "handle-uploads",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "fb853e2f2e160cd6139a296c638bb656ab78c5fd37ae07b73e50801b7d936808",
+        "url": "https://files.pythonhosted.org/packages/fa/17/7e96d50b03f937bdd5702269da3c680d4fcd483f29d7caa6a38696332743/python_multipart-0.0.37.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "python-multipart",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "bd75220b7da18c93531a88e6fd6ea6543d9b2f9b44217a234ffaa82fb7d2a5e6",
+      "package": "pkg:pypi/python-multipart@0.0.37",
+      "page": "https://pypi.org/project/python-multipart/",
+      "publisher": "Andrew Dunham",
+      "released": "2026-12-18",
+      "repository": "https://github.com/Kludex/python-multipart",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/python-multipart/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A streaming multipart parser for Python",
+      "version": "0.0.37"
+    },
+    {
+      "artefact": {
+        "sha256": "6bd8704e31d17e750144dda1f1e9d9f9686ca75ca49c96e8a5c6d4adcdb19c15",
+        "url": "https://cpan.metacpan.org/authors/id/M/MI/MIYAGAWA/Plack-1.0058.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Plack",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "b2b1b2f52821e257aa1b3bffb10fa013ff4bd5107254cf8367f033a4a83eae8a",
+      "package": "pkg:cpan/MIYAGAWA/Plack@1.0058",
+      "page": "https://metacpan.org/dist/Plack",
+      "publisher": "MIYAGAWA",
+      "released": "2026-12-29",
+      "repository": "https://github.com/plack/Plack",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Plack",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl Superglue for Web frameworks and Web Servers (PSGI toolkit)",
+      "version": "1.0058"
+    },
+    {
+      "artefact": {
+        "sha256": "9ba0c654684fdd355bd40aebd2a5567004aec7d2c83d5bea020a73d6ab4770cc",
+        "url": "https://cpan.metacpan.org/authors/id/K/KA/KAZEBURO/HTTP-Entity-Parser-0.26.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "HTTP-Entity-Parser",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "59186b7edf35b1ad177f4e9171c2eb54dde4ee8c3131a2783198f9f549980c3e",
+      "package": "pkg:cpan/KAZEBURO/HTTP-Entity-Parser@0.26",
+      "page": "https://metacpan.org/dist/HTTP-Entity-Parser",
+      "publisher": "KAZEBURO",
+      "released": "2026-12-06",
+      "repository": "https://github.com/kazeburo/HTTP-Entity-Parser",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/HTTP-Entity-Parser",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "PSGI compliant HTTP Entity Parser",
+      "version": "0.26"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/C/RO/CRO_HTTP/3a9832b52924f07d3c66fadcd2309ab8e0cffa41.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Cro::HTTP",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "751dba692bc7a00345be42750ebd26d4612a50222024ba11b146da389d6aa5bc",
+      "package": "pkg:raku/zef:cro/Cro::HTTP@0.8.13",
+      "page": "https://raku.land/zef:cro/Cro::HTTP",
+      "publisher": "Jonathan Worthington",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Asynchronous HTTP, both client and server side. Includes HTTP/2.0 support.",
+      "version": "0.8.13"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

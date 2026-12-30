@@ -1,0 +1,36 @@
+{
+  "capability": "check-permission",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "d2e90ce8e72f912877851e94d37999f32c558c6ba7aba0437d483275262e86e0",
+        "url": "https://files.pythonhosted.org/packages/ad/df/ff2aa55cf0d7c14622ce4f9252cdc34c828c81d4213965d73207ac5434ae/casbin-1.43.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "casbin",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "694a5c20d67d9596e477fac90f0544da7fa74900cdfe6d42cf678c6cf1958564",
+      "package": "pkg:pypi/casbin@1.43.0",
+      "page": "https://pypi.org/project/casbin/",
+      "publisher": "Casbin",
+      "released": "2025-05-10",
+      "repository": "https://github.com/casbin/pycasbin",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/casbin/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "An authorization library that supports access control models like ACL, RBAC, ABAC in Python",
+      "version": "1.43.0"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

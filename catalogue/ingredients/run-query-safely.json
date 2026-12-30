@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "run-query-safely",
+  "title": "Run a query with values in it",
+  "does": "Passes values apart from the SQL.",
+  "status": "ready",
+  "catches": "Never read a value as SQL.",
+  "contract": {
+    "id": "run-query-safely",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "rows",
+        "type": "records",
+        "error": "INVALID_ROWS"
+      },
+      {
+        "name": "wanted",
+        "type": "text",
+        "error": "INVALID_WANTED"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "records"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

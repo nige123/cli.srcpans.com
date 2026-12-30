@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-match-file-names@1+fc280cf27f31cccd",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "perl-match-file-names",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:14:36Z",
+  "recipe": "match-file-names",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "ef3bae332b029453d63d1bd28566f1f4c71f401a55865401bfbbc45019b0910f",
+  "target": "perl"
+}

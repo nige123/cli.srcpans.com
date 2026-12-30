@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-read-json-path@1+8793dd5b7d0b0714",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 6,
+  "provider": "perl-read-json-path",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:25Z",
+  "recipe": "read-json-path",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "957aa28921ffdd443b10b590331e95529a3dbba007f1b4b9c6d771a90f81457e",
+  "target": "perl"
+}

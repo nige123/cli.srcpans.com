@@ -7,6 +7,7 @@ use SRCPANS::Provider::Native;
 use SRCPANS::Provider::Local;
 use SRCPANS::Provider::Worker;
 use SRCPANS::Provider::Runtime;
+use SRCPANS::Provider::Shipped;
 use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Provider::Adapter;
@@ -24,13 +25,20 @@ my constant %ADAPTERS = %(
 );
 
 sub adapter-named(Str $name --> Hash) is export {
-    %ADAPTERS{$name} // stop-with('UNSUPPORTED_CONTRACT', phrase('provider.this-srcpans-has-no-adapter', :$name));
+    %ADAPTERS{$name} // shipped-adapter($name) // stop-with('UNSUPPORTED_CONTRACT', phrase('provider.this-srcpans-has-no-adapter', :$name));
+}
+
+#| An operation that travels with srcpans is its own adapter.
+sub shipped-adapter(Str $name) {
+    my $shipped = shipped-operation($name);
+    $shipped ?? %( version => 1, language => $shipped<language>, :$shipped ) !! Nil;
 }
 
 #| What exactly does the joining: the adapter, its version, and for a
 #| bridge the worker's own bytes.
 sub adapter-identity(Str $name --> Str) is export {
     my %adapter = adapter-named($name);
+    return "$name\@1+{shipped-digest(%adapter<shipped>)}" if %adapter<shipped>;
     my $worker  = %adapter<operation> ?? '+' ~ worker-digest(%adapter<language>).substr(0, 16) !! '';
     $name ~ "\@" ~ %adapter<version> ~ $worker;
 }
@@ -42,7 +50,10 @@ sub is-for-tests-only(Str $name --> Bool) is export { so adapter-named($name)<te
 #|   artefact  the unpacked upstream release a bridge runs
 #|   effects   what an operation may do to the world, handed in by the caller
 sub routine-for(%provider, IO::Path :$project, IO::Path :$artefact, :%effects --> Callable) is export {
-    my $name = %provider<adapter>;
+    my $name    = %provider<adapter>;
+    my $shipped = adapter-named($name)<shipped>;
+    return shipped-routine($shipped) if $shipped;
+
     given $name {
         when 'raku-batch'        { &batch-natively }
         when 'raku-rotor'        { &rotor-by-default }
@@ -54,6 +65,12 @@ sub routine-for(%provider, IO::Path :$project, IO::Path :$artefact, :%effects --
     }
 }
 
+#| Raku runs here; anything else runs in a worker of its own.
+sub shipped-routine(%shipped --> Callable) {
+    return routine-in-raku(%shipped) if %shipped<language> eq 'raku';
+    -> |inputs { ask-worker(%shipped<language>, %shipped<name>, inputs.list, sources => sources-of(%shipped)) }
+}
+
 sub bridged-routine(%adapter, $artefact --> Callable) {
     -> |inputs { ask-worker(%adapter<language>, %adapter<operation>, inputs.list, |(code => $_ with $artefact)) }
 }
@@ -62,6 +79,9 @@ sub bridged-routine(%adapter, $artefact --> Callable) {
 #| approved yet runs in the sandbox, never in this process.
 sub answers-from(%provider, @many, IO::Path :$project, IO::Path :$artefact --> List) is export {
     my %adapter = adapter-named(%provider<adapter>);
+    if %adapter<shipped> -> $shipped {
+        return ask-worker-many($shipped<language>, $shipped<name>, @many, sources => sources-of($shipped));
+    }
     return ask-worker-many(%adapter<language>, %adapter<operation>, @many, |(code => $_ with $artefact)) if %adapter<operation>;
     if %provider<adapter> eq 'raku-local' {
         return ask-worker-many('raku', "%provider<module>#%provider<routine>", @many, code => $project.add('lib'));

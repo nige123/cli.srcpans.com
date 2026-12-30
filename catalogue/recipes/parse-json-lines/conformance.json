@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "{\"n\":1}\n{\"n\":2}\n"
+      ],
+      "expected": [
+        {
+          "n": 1
+        },
+        {
+          "n": 2
+        }
+      ]
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "1\n\n\"x\""
+      ],
+      "expected": [
+        1,
+        "x"
+      ]
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        ""
+      ],
+      "expected": []
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        "{\"n\":1}\n{\"n\":"
+      ],
+      "error": "INVALID_JSON"
+    }
+  ]
+}

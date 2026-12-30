@@ -1,0 +1,67 @@
+{
+  "capability": "use-temporary-file",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "6fa961d955cf84d5b87f2f219a723cf77cb44b79282793f6819ccb19e8d0b884",
+        "url": "https://cpan.metacpan.org/authors/id/E/ET/ETHER/File-Temp-0.2312.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "File-Temp",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "50fc84634f11a67a78716573312a5f030cf2c07a39c700a608ac55d0e673f950",
+      "package": "pkg:cpan/ETHER/File-Temp@0.2312",
+      "page": "https://metacpan.org/dist/File-Temp",
+      "publisher": "ETHER",
+      "released": "2025-09-01",
+      "repository": "https://github.com/Perl-Toolchain-Gang/File-Temp",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/File-Temp",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "return name and handle of a temporary file safely",
+      "version": "0.2312"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/F/IL/FILE_TEMP/9e97bc867a5b160b52801a41333cd3825f019189.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "File::Temp",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "e7d167e75a1c8ce368d5811984bd3587dddea99346e6880f2a3dc10253b6ac32",
+      "others": [
+        "zef:rbt"
+      ],
+      "package": "pkg:raku/zef:raku-community-modules/File::Temp@0.0.12",
+      "page": "https://raku.land/zef:raku-community-modules/File::Temp",
+      "publisher": "Jonathan Scott Duff, Rod Taylor, Márton Polgár, Tom Browder",
+      "released": "",
+      "repository": "https://github.com/raku-community-modules/File-Temp",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Create temporary files & directories",
+      "version": "0.0.12"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Secure temporary file",
+    "url": "https://rosettacode.org/wiki/Secure_temporary_file"
+  },
+  "schema": "srcpans.leads/1"
+}

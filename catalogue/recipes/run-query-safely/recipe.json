@@ -1,0 +1,36 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "run-query-safely",
+  "release": "1.0.0",
+  "title": "Run a query with values in it",
+  "problem": "Passes values apart from the SQL.",
+  "terms": [
+    "sql injection",
+    "parameterised",
+    "bind"
+  ],
+  "example": {
+    "words": "[[\"1\", \"Ann\"], [\"2\", \"Bob\"]], Bob gives [[\"2\", \"Bob\"]]",
+    "input": "[[\"1\", \"Ann\"], [\"2\", \"Bob\"]], Bob",
+    "output": "[[\"2\", \"Bob\"]]"
+  },
+  "ingredient": "run-query-safely",
+  "ingredients": [
+    "run-query-safely"
+  ],
+  "targets": {
+    "python": [
+      "python-run-query-safely"
+    ],
+    "raku": [
+      "python-run-query-safely"
+    ]
+  },
+  "code": {
+    "python": "import sqlite3\n\n\ndef run(rows, wanted):\n    with sqlite3.connect(\":memory:\") as database:\n        database.execute(\"CREATE TABLE person (id TEXT, name TEXT)\")\n        database.executemany(\"INSERT INTO person VALUES (?, ?)\", rows)\n        return [list(row) for row in database.execute(\"SELECT id, name FROM person WHERE name = ?\", (wanted,))]"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

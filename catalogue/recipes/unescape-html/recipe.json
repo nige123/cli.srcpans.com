@@ -1,0 +1,35 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "unescape-html",
+  "release": "1.0.0",
+  "title": "Turn HTML entities back into text",
+  "problem": "Reads &amp; as an ampersand.",
+  "terms": [
+    "unescape",
+    "html entities"
+  ],
+  "example": {
+    "words": "Tom &amp; Jerry gives Tom & Jerry",
+    "input": "Tom &amp; Jerry",
+    "output": "Tom & Jerry"
+  },
+  "ingredient": "unescape-html",
+  "ingredients": [
+    "unescape-html"
+  ],
+  "targets": {
+    "python": [
+      "python-unescape-html"
+    ],
+    "raku": [
+      "python-unescape-html"
+    ]
+  },
+  "code": {
+    "python": "from html import unescape\n\n\ndef run(text):\n    return unescape(text)"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

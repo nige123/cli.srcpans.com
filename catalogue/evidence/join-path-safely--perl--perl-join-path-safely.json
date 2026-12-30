@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-join-path-safely@1+35a40ecc569eb773",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 7,
+  "provider": "perl-join-path-safely",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:14:40Z",
+  "recipe": "join-path-safely",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "3d108414b4c3c1cd8eae1c9afcbd311f19efd563bc8504425e43ee72096ac13c",
+  "target": "perl"
+}

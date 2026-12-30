@@ -1,0 +1,42 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "edit-distance",
+  "release": "1.0.0",
+  "title": "Measure how far apart two words are",
+  "problem": "Counts the letters to change to turn one into the other.",
+  "terms": [
+    "levenshtein",
+    "fuzzy",
+    "typo",
+    "similarity"
+  ],
+  "example": {
+    "words": "kitten, sitting gives 3",
+    "input": "kitten, sitting",
+    "output": "3"
+  },
+  "ingredient": "edit-distance",
+  "ingredients": [
+    "edit-distance"
+  ],
+  "targets": {
+    "raku": [
+      "raku-edit-distance"
+    ],
+    "perl": [
+      "perl-edit-distance"
+    ],
+    "python": [
+      "python-edit-distance"
+    ]
+  },
+  "code": {
+    "raku": "sub run($from, $to) {\n    my @row = 0 .. $to.chars;\n    @row = next-row(@row, $_, $to) for $from.comb;\n    @row.tail;\n}\n\nsub next-row(@row, Str $letter, Str $to --> Array) {\n    my @next = @row[0] + 1;\n    for $to.comb.kv -> $place, $other {\n        my $kept = @row[$place] + ($letter eq $other ?? 0 !! 1);\n        @next.push(min(@row[$place + 1] + 1, @next[$place] + 1, $kept));\n    }\n    @next;\n}",
+    "perl": "use List::Util qw(min);\n\nsub ($from, $to) {\n    my @row = 0 .. length $to;\n    for my $letter (split //, $from) {\n        my @next = ($row[0] + 1);\n        for my $place (1 .. length $to) {\n            my $kept = $row[$place - 1] + ($letter eq substr($to, $place - 1, 1) ? 0 : 1);\n            push @next, min($row[$place] + 1, $next[-1] + 1, $kept);\n        }\n        @row = @next;\n    }\n    return 0 + $row[-1];\n};",
+    "python": "def run(start, end):\n    row = list(range(len(end) + 1))\n    for letter in start:\n        following = [row[0] + 1]\n        for place, other in enumerate(end):\n            following.append(min(row[place + 1] + 1, following[place] + 1, row[place] + (letter != other)))\n        row = following\n    return row[-1]"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "normalise-line-endings",
+  "release": "1.0.0",
+  "title": "Make line endings the same",
+  "problem": "Turns every kind of line ending into one.",
+  "terms": [
+    "crlf",
+    "newline",
+    "dos2unix"
+  ],
+  "example": {
+    "words": "a ⏎ b ⏎ c ⏎ d gives a ⏎ b ⏎ c ⏎ d",
+    "input": "a\r\nb\rc\nd",
+    "output": "a\nb\nc\nd"
+  },
+  "ingredient": "normalise-line-endings",
+  "ingredients": [
+    "normalise-line-endings"
+  ],
+  "targets": {
+    "raku": [
+      "raku-normalise-line-endings"
+    ],
+    "perl": [
+      "perl-normalise-line-endings"
+    ],
+    "python": [
+      "python-normalise-line-endings"
+    ]
+  },
+  "code": {
+    "raku": "sub run($text) { $text.subst(/ \"\\r\\n\" | \"\\r\" /, \"\\n\", :g) }",
+    "perl": "sub ($text) { return $text =~ s/\\r\\n?/\\n/gr };",
+    "python": "def run(text):\n    return text.replace(\"\\r\\n\", \"\\n\").replace(\"\\r\", \"\\n\")"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

@@ -1,0 +1,89 @@
+{
+  "capability": "stream-csv",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "66c6613dbc2b5e47c1e716d8b74e78849e19ec8ef61b60d4752e725bf61e758b",
+        "url": "https://files.pythonhosted.org/packages/8e/1c/c72c50f6da0283a55096f004c67ecf8f4523eae4dc97fe2b124332ba58f6/pandas-3.1.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "pandas",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "0e20a0986c73b1452c7277d358930f8dcf336b54221e9bafe601b7f5086f5a33",
+      "package": "pkg:pypi/pandas@3.1.2",
+      "page": "https://pypi.org/project/pandas/",
+      "publisher": "The Pandas Development Team",
+      "released": "2026-11-30",
+      "repository": "https://github.com/pandas-dev/pandas",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://pypi.org/pypi/pandas/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:19:11Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Powerful data structures for data analysis, time series, and statistics",
+      "version": "3.1.2"
+    },
+    {
+      "artefact": {
+        "sha256": "4f0c16457c87def295a994e9c4ba397a8baafad96cefaf2d61483125f90ff974",
+        "url": "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/Text-CSV_XS-1.65.tgz"
+      },
+      "found_by": "suggestion",
+      "id": "Text-CSV_XS",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "ebff08796f618f8d4365de9f69c8f434b3ecdf0ca88d8efcbde1d171e0a37b32",
+      "package": "pkg:cpan/HMBRAND/Text-CSV_XS@1.65",
+      "page": "https://metacpan.org/dist/Text-CSV_XS",
+      "publisher": "HMBRAND",
+      "released": "2026-10-15",
+      "repository": "https://github.com/Tux/Text-CSV_XS",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Text-CSV_XS",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Comma-Separated Values manipulation routines",
+      "version": "1.65"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/T/EX/TEXT_CSV/a1a6ca3c15b9082ee71c8501a3746a203971d263.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text::CSV",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "b24271cd62aa9a2538f990bb38ed0880a15a83152d44dc242ff7502c3b145015",
+      "package": "pkg:raku/zef:Tux/Text::CSV@0.022",
+      "page": "https://raku.land/zef:Tux/Text::CSV",
+      "publisher": "H.Merijn Brand (Tux)",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Handle CSV data. API based on Perl's Text::CSV_XS",
+      "version": "0.022"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

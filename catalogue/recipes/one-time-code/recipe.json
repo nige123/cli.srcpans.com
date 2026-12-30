@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "one-time-code",
+  "release": "1.0.0",
+  "title": "Make a one-time code",
+  "problem": "Makes the six digits an authenticator app shows.",
+  "terms": [
+    "totp",
+    "2fa",
+    "otp",
+    "mfa"
+  ],
+  "example": {
+    "words": "12345678901234567890, 59 gives 287082",
+    "input": "12345678901234567890, 59",
+    "output": "287082"
+  },
+  "ingredient": "one-time-code",
+  "ingredients": [
+    "one-time-code"
+  ],
+  "targets": {
+    "perl": [
+      "perl-one-time-code"
+    ],
+    "python": [
+      "python-one-time-code"
+    ],
+    "raku": [
+      "python-one-time-code"
+    ]
+  },
+  "code": {
+    "perl": "use Digest::SHA qw(hmac_sha1);\n\nsub ($secret, $time) {\n    my $digest = hmac_sha1(pack('Q>', int($time / 30)), $secret);\n    my $start  = ord(substr $digest, -1) & 15;\n    my $number = unpack('N', substr $digest, $start, 4) & 0x7fffffff;\n    return sprintf '%06d', $number % 1_000_000;\n};",
+    "python": "import hashlib\nimport hmac\nimport struct\n\n\ndef run(secret, time):\n    digest = hmac.new(secret.encode(), struct.pack(\">Q\", time // 30), hashlib.sha1).digest()\n    start = digest[-1] & 15\n    number = struct.unpack(\">I\", digest[start:start + 4])[0] & 0x7FFFFFFF\n    return f\"{number % 1_000_000:06d}\""
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

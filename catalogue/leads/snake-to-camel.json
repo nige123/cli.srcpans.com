@@ -1,0 +1,95 @@
+{
+  "capability": "snake-to-camel",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "498026258f7ee1a8e447c2e28526c0bea9407f9a59c03260aee4bd6c04d681a3",
+        "url": "https://files.pythonhosted.org/packages/c4/83/fa6f8fb7accb21f39e8f2b6a18f76f6d90626bdb0a5e5448e5cc9b8ab014/pyhumps-3.8.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "pyhumps",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "53742c9549e1d0971d23fd2a3b07d0121c8bea7bcddcc02904f069304370748b",
+      "package": "pkg:pypi/pyhumps@3.8.0",
+      "page": "https://pypi.org/project/pyhumps/",
+      "publisher": "Nick Ficano",
+      "released": "2022-10-21",
+      "repository": "https://github.com/nficano/humps",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/pyhumps/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "\uD83D\uDC2B Convert strings (and dictionary keys) between snake case, camel case and pascal case in Python. Inspired by Humps for Node",
+      "version": "3.8.0"
+    },
+    {
+      "artefact": {
+        "sha256": "89c3debceeceae8764f45d74023f8fbeee2d88399af67541dbdaa0b2bf2711a9",
+        "url": "https://cpan.metacpan.org/authors/id/H/HI/HIO/String-CamelCase-0.04.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "String-CamelCase",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "c922dae8962551e33efd990bfcab8b737455a46203bacd4204cacd23b29ceffa",
+      "package": "pkg:cpan/HIO/String-CamelCase@0.04",
+      "page": "https://metacpan.org/dist/String-CamelCase",
+      "publisher": "HIO",
+      "released": "2018-03-24",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/String-CamelCase",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "camelcase, de-camelcase",
+      "version": "0.04"
+    },
+    {
+      "artefact": {
+        "sha256": "43d005c032c1ade3fc9a86da9f2bc46b9f14602bffd7098bee65484897b74df8",
+        "url": "https://cpan.metacpan.org/authors/id/K/KA/KABLAMO/String-CamelSnakeKebab-0.06.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "String-CamelSnakeKebab",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "d10e6dcf034f8e4ed8cbc3d70aee905a8c20ae392ddd777932fb10156f80d72f",
+      "package": "pkg:cpan/KABLAMO/String-CamelSnakeKebab@0.06",
+      "page": "https://metacpan.org/dist/String-CamelSnakeKebab",
+      "publisher": "KABLAMO",
+      "released": "2017-09-29",
+      "repository": "https://github.com/kablamo/perl-string-camelsnakekebab",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/String-CamelSnakeKebab",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "word case conversion",
+      "version": "0.06"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Camel case and snake case",
+    "url": "https://rosettacode.org/wiki/Camel_case_and_snake_case"
+  },
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "add-months",
+  "title": "Add months to a date",
+  "does": "Keeps the day, or takes the last one there is.",
+  "status": "ready",
+  "catches": "Stay inside the month that was asked for.",
+  "contract": {
+    "id": "add-months",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "date",
+        "type": "text",
+        "error": "INVALID_DATE"
+      },
+      {
+        "name": "months",
+        "type": "integer",
+        "error": "INVALID_MONTHS"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

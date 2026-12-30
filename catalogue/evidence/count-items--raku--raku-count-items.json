@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-count-items@1+29c4773ea0e4edbc",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "raku-count-items",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:34Z",
+  "recipe": "count-items",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "98bada2ec0fd4ef27a4769707cef0788b501991cb6b8622f5ff4ec84566d79da",
+  "target": "raku"
+}

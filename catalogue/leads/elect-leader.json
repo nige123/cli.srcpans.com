@@ -1,0 +1,66 @@
+{
+  "capability": "elect-leader",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "57e7e6f69295c8f922511488eeb79680729e14bb8eb382d5cad83aa11345c36c",
+        "url": "https://files.pythonhosted.org/packages/ac/07/2cdc0daaa2199fecaee28ee9051afedeccb46c818b2c47fc32b7383905d5/kazoo-2.11.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "kazoo",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "7f362968551837e3c9fa71631a709d8c7228db372fce508c5a2f20950eb59283",
+      "package": "pkg:pypi/kazoo@2.11.0",
+      "page": "https://pypi.org/project/kazoo/",
+      "publisher": "Kazoo team",
+      "released": "2026-03-21",
+      "repository": "https://github.com/python-zk/kazoo",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/kazoo/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "\"Higher Level Zookeeper Client\"",
+      "version": "2.11.0"
+    },
+    {
+      "artefact": {
+        "sha256": "f1b5ebb825a3e8190494f5ce1509fde9069f2754838ed90402a8c11e1f52b8cb",
+        "url": "https://files.pythonhosted.org/packages/a1/da/616a4d073642da5dd432e5289b7c1cb0963cc5dde23d1ecb8d726821ab41/python-etcd-0.4.5.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "python-etcd",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "b2147c147760eae4d47333eb01233b2e4e9e70132d393e6898b8c7b450c030b9",
+      "package": "pkg:pypi/python-etcd@0.4.5",
+      "page": "https://pypi.org/project/python-etcd/",
+      "publisher": "Jose Plana",
+      "released": "2017-03-02",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/python-etcd/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A python client for etcd",
+      "version": "0.4.5"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

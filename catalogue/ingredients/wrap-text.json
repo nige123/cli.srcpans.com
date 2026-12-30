@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "wrap-text",
+  "title": "Wrap text to a width",
+  "does": "Breaks lines between words so none is too long.",
+  "status": "ready",
+  "catches": "Keep every word, in order.",
+  "contract": {
+    "id": "wrap-text",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "text",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      },
+      {
+        "name": "width",
+        "type": "positive-integer",
+        "error": "INVALID_WIDTH"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "strings"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

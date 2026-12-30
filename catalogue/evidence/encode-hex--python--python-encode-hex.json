@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-encode-hex@1+ce2e8e962c10c287",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "python-encode-hex",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:20Z",
+  "recipe": "encode-hex",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "ff3f0717ad033473469a0bc5d220eea9af24107d85081e50cb6d14ea95297413",
+  "target": "python"
+}

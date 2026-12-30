@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "compare-versions",
+  "title": "Say which version is newer",
+  "does": "Puts version numbers in order.",
+  "status": "ready",
+  "catches": "Compare parts as numbers, and put a pre-release first.",
+  "contract": {
+    "id": "compare-versions",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "first",
+        "type": "text",
+        "error": "INVALID_FIRST"
+      },
+      {
+        "name": "second",
+        "type": "text",
+        "error": "INVALID_SECOND"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "integer"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

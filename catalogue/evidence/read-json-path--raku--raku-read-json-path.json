@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-read-json-path@1+867172e31b05bd6f",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 6,
+  "provider": "raku-read-json-path",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:42Z",
+  "recipe": "read-json-path",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "957aa28921ffdd443b10b590331e95529a3dbba007f1b4b9c6d771a90f81457e",
+  "target": "raku"
+}

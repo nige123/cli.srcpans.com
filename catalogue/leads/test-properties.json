@@ -1,0 +1,89 @@
+{
+  "capability": "test-properties",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "b8c963946aec56cb8f2e3f03e7a829f65e3f2bf97b2e8e81075cf57e1f57c0b0",
+        "url": "https://files.pythonhosted.org/packages/15/cc/7119370e5635a9ed9679ae190e69ae6e2892b13b37a754422315e0753f27/hypothesis-6.179.0-cp311-abi3-macosx_10_12_x86_64.whl"
+      },
+      "found_by": "suggestion",
+      "id": "hypothesis",
+      "language": "python",
+      "licence": "MPL-2.0",
+      "metadata_digest": "6ee81483abe4f35f3fe55f1a517dc3f3c70a91bc25c3e0230abb08b8960e6ecb",
+      "package": "pkg:pypi/hypothesis@6.179.0",
+      "page": "https://pypi.org/project/hypothesis/",
+      "publisher": "\"David R. MacIver and Zac Hatfield-Dodds\"",
+      "released": "2026-12-25",
+      "repository": "https://github.com/HypothesisWorks/hypothesis",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/hypothesis/json",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "The property-based testing library for Python",
+      "version": "6.179.0"
+    },
+    {
+      "artefact": {
+        "sha256": "ac2b4f0d95899af1a1a1ec784cb740b2b90256abee11c83e7b291103ec9ed735",
+        "url": "https://cpan.metacpan.org/authors/id/T/TM/TMOERTEL/Test-LectroTest-0.5001.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Test-LectroTest",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "aad203d0e1f9e2380a48418245152af7377f803d1010b7e6f0c9e2288c57344b",
+      "package": "pkg:cpan/TMOERTEL/Test-LectroTest@0.5001",
+      "page": "https://metacpan.org/dist/Test-LectroTest",
+      "publisher": "TMOERTEL",
+      "released": "2013-05-16",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Test-LectroTest",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Easy, automatic, specification-based tests",
+      "version": "0.5001"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/T/ES/TEST_LAWS/a290121e005c3d75787874321a4d7b5dcee24cb7.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Test::Laws",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "e33c0af1b397890adefb1519a92c33d21bf750ff1fc802e0b19369ece3274fcb",
+      "package": "pkg:raku/zef:ash/Test::Laws@0.0.4",
+      "page": "https://raku.land/zef:ash/Test::Laws",
+      "publisher": "Andrew Shitov",
+      "released": "",
+      "repository": "https://github.com/ash/raku-modules/tree/main/Test-Laws",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Property testing by laws: state a property as a predicate, try it on generated values, and get the values that break it; the generator is plain integer arith…",
+      "version": "0.0.4"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

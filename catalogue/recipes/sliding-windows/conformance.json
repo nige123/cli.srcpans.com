@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        2
+      ],
+      "expected": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ]
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        [
+          "a",
+          "b"
+        ],
+        3
+      ],
+      "expected": []
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        [
+          "a"
+        ],
+        1
+      ],
+      "expected": [
+        [
+          "a"
+        ]
+      ]
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        [],
+        2
+      ],
+      "expected": []
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        [
+          "a"
+        ],
+        0
+      ],
+      "error": "INVALID_SIZE"
+    }
+  ]
+}

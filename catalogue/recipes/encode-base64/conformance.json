@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        ""
+      ],
+      "expected": ""
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "f"
+      ],
+      "expected": "Zg=="
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "fo"
+      ],
+      "expected": "Zm8="
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        "foo"
+      ],
+      "expected": "Zm9v"
+    },
+    {
+      "id": "case-5",
+      "inputs": [
+        "foob"
+      ],
+      "expected": "Zm9vYg=="
+    },
+    {
+      "id": "case-6",
+      "inputs": [
+        "foobar"
+      ],
+      "expected": "Zm9vYmFy"
+    },
+    {
+      "id": "case-7",
+      "inputs": [
+        "é"
+      ],
+      "expected": "w6k="
+    }
+  ],
+  "invalid": []
+}

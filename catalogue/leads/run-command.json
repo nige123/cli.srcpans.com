@@ -1,0 +1,148 @@
+{
+  "capability": "run-command",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "a250aef68509ed93419c9a1d90b0647cd5cbe26107ba94d3717ef5b6d595ffd9",
+        "url": "https://files.pythonhosted.org/packages/e9/c8/137093889a8b8c9a66c9b46079cf2a0e155a8be027df212a4041e3b7b09c/sh-2.4.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "sh",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "6f818a9bc55062404d1b54a2be7b3de77bcaa999c0b6920e796d276942abd7b3",
+      "package": "pkg:pypi/sh@2.4.0",
+      "page": "https://pypi.org/project/sh/",
+      "publisher": "Andrew Moffat",
+      "released": "2026-07-25",
+      "repository": "https://github.com/amoffat/sh",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/sh/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python subprocess replacement",
+      "version": "2.4.0"
+    },
+    {
+      "artefact": {
+        "sha256": "d6a326a8b1ffb19495dea4ff5a09ef138bf3562ab1b069d3fb7efbc77b9f6aca",
+        "url": "https://cpan.metacpan.org/authors/id/T/TO/TODDR/IPC-Run-20260402.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "IPC-Run",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "34283531571458dde4c88ecb32592a768544fbb5bb1d8cd12c53f52618f4f9ba",
+      "package": "pkg:cpan/TODDR/IPC-Run@20260402.0",
+      "page": "https://metacpan.org/dist/IPC-Run",
+      "publisher": "TODDR",
+      "released": "2026-04-02",
+      "repository": "https://github.com/cpan-authors/IPC-Run",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/IPC-Run",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "system() and background procs w/ piping, redirs, ptys (Unix, Win32)",
+      "version": "20260402.0"
+    },
+    {
+      "artefact": {
+        "sha256": "22e6f5222b505ee513058fdca35ab7a1eab80539b98e5ca4a923a70a8ae9ba9e",
+        "url": "https://cpan.metacpan.org/authors/id/J/JK/JKEENAN/IPC-System-Simple-1.30.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "IPC-System-Simple",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "80f9c6b03224f6bb9542d3fdd2b20c0f8f1eea2b91a536867372333715e60c22",
+      "package": "pkg:cpan/JKEENAN/IPC-System-Simple@1.30",
+      "page": "https://metacpan.org/dist/IPC-System-Simple",
+      "publisher": "JKEENAN",
+      "released": "2020-03-24",
+      "repository": "https://github.com/pjf/ipc-system-simple",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/IPC-System-Simple",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Run commands simply, with detailed diagnostics",
+      "version": "1.30"
+    },
+    {
+      "artefact": {
+        "sha256": "ca6e8d7ce7471c2be54e1009f64c367d7ee233a2894cacf52ebe6f53b04e81e5",
+        "url": "https://cpan.metacpan.org/authors/id/D/DA/DAGOLDEN/Capture-Tiny-0.50.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Capture-Tiny",
+      "language": "perl",
+      "licence": "Apache-2.0",
+      "metadata_digest": "9b2bf5fa9cbae3a90c81c6ea885142c3a3a8de53f6e1289ff262268173ca4c84",
+      "package": "pkg:cpan/DAGOLDEN/Capture-Tiny@0.50",
+      "page": "https://metacpan.org/dist/Capture-Tiny",
+      "publisher": "DAGOLDEN",
+      "released": "2024-12-19",
+      "repository": "https://github.com/dagolden/Capture-Tiny",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Capture-Tiny",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Capture STDOUT and STDERR from Perl, XS or external programs",
+      "version": "0.50"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/S/HE/SHELL_COMMAND/da853171e54f188a847badd5421814cf1f076c04.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Shell::Command",
+      "language": "raku",
+      "licence": "MIT",
+      "metadata_digest": "e2c0e83c9661e0a00a4324ee734d125f76ea093de587f73d3f76664a427926a1",
+      "package": "pkg:raku/zef:raku-community-modules/Shell::Command@1.2",
+      "page": "https://raku.land/zef:raku-community-modules/Shell::Command",
+      "publisher": "Tadeusz Sośnierz, Dagur Valberg Johansson, Elizabeth Mattijsen, Filip Sergot, Geoffrey Broadwell, GlitchMr, Heather, Kamil Kułaga, Moritz Lenz, Steve Mynott,…",
+      "released": "",
+      "repository": "https://github.com/raku-community-modules/Shell-Command",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "provide cross-platform routines emulating common *NIX shell commands",
+      "version": "1.2"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Execute a system command",
+    "url": "https://rosettacode.org/wiki/Execute_a_system_command"
+  },
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,63 @@
+{
+  "capability": "submit-form",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "dce8a797635a748c4724471b5ebee5b1be42531a8464ed4a955e9a46cf612a4c",
+        "url": "https://files.pythonhosted.org/packages/92/6c/c7cdd19798444f0239a7b9e3ff6afea28bb73d5a040f8f9d369717d45077/mechanicalsoup-1.4.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "MechanicalSoup",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "4a68817f056b586ae8fd046b868e7b1c2c39a5cec0545a5f5322d5a82850da6b",
+      "package": "pkg:pypi/mechanicalsoup@1.4.0",
+      "page": "https://pypi.org/project/MechanicalSoup/",
+      "publisher": "",
+      "released": "2025-05-30",
+      "repository": "https://github.com/MechanicalSoup/MechanicalSoup",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/MechanicalSoup/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A Python library for automating interaction with websites",
+      "version": "1.4.0"
+    },
+    {
+      "artefact": {
+        "sha256": "2ed28cbeea54de40d08e88eb52f4dd5fcb05062efb6b2feb9da8376ca4308e60",
+        "url": "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/WWW-Mechanize-2.22.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "WWW-Mechanize",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "c53b3ec25b270730d14fd55813f1d8ee31bf85d806cf0ce9cc4d67b0840e447f",
+      "package": "pkg:cpan/OALDERS/WWW-Mechanize@2.22",
+      "page": "https://metacpan.org/dist/WWW-Mechanize",
+      "publisher": "OALDERS",
+      "released": "2026-06-18",
+      "repository": "https://github.com/libwww-perl/WWW-Mechanize",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/WWW-Mechanize",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Handy web browsing in a Perl object",
+      "version": "2.22"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

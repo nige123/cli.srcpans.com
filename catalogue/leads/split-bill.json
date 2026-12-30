@@ -1,0 +1,11 @@
+{
+  "capability": "split-bill",
+  "leads": [
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Count the coins",
+    "url": "https://rosettacode.org/wiki/Count_the_coins"
+  },
+  "schema": "srcpans.leads/1"
+}

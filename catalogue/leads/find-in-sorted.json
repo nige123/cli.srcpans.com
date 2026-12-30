@@ -1,0 +1,11 @@
+{
+  "capability": "find-in-sorted",
+  "leads": [
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Binary search",
+    "url": "https://rosettacode.org/wiki/Binary_search"
+  },
+  "schema": "srcpans.leads/1"
+}

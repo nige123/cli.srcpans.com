@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "redact-text",
+  "title": "Hide card numbers in text",
+  "does": "Covers all but the last four digits of a long number.",
+  "status": "ready",
+  "catches": "Leave no more than four digits of a card number.",
+  "contract": {
+    "id": "redact-text",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "text",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

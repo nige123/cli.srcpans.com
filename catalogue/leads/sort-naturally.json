@@ -1,0 +1,121 @@
+{
+  "capability": "sort-naturally",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "45312c4a0e5507593da193dedd04abb1469253b601ecaf63445ad80f0a1ea581",
+        "url": "https://files.pythonhosted.org/packages/e2/a9/a0c57aee75f77794adaf35322f8b6404cbd0f89ad45c87197a937764b7d0/natsort-8.4.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "natsort",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "ebc956b86ed0fbe13a34b3c990363e9db5d8c15f640394af66876f638db9ea27",
+      "package": "pkg:pypi/natsort@8.4.0",
+      "page": "https://pypi.org/project/natsort/",
+      "publisher": "Seth M. Morton",
+      "released": "2023-06-20",
+      "repository": "https://github.com/SethMMorton/natsort",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/natsort/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Simple yet flexible natural sorting in Python.",
+      "version": "8.4.0"
+    },
+    {
+      "artefact": {
+        "sha256": "eaab1c5c87575a7826089304ab1f8ffa7f18e6cd8b3937623e998e865ec1e746",
+        "url": "https://cpan.metacpan.org/authors/id/B/BI/BINGOS/Sort-Naturally-1.03.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Sort-Naturally",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "67be04c1a3217d5d204c0f982d9ae0e204adf0183b40f94803f97291b510b3df",
+      "package": "pkg:cpan/BINGOS/Sort-Naturally@1.03",
+      "page": "https://metacpan.org/dist/Sort-Naturally",
+      "publisher": "BINGOS",
+      "released": "2012-04-11",
+      "repository": "https://github.com/bingos/sort-naturally",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Sort-Naturally",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "sort lexically, but sort numeral parts numerically",
+      "version": "1.03"
+    },
+    {
+      "artefact": {
+        "sha256": "ed6a4ccfab094c9cd164f564024e98bd21d94f4312ccac4d6246d22b34081acf",
+        "url": "https://cpan.metacpan.org/authors/id/S/SA/SALVA/Sort-Key-1.33.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Sort-Key",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "03f25d86809112a400596d3e0b98b895dd42091d8cb38e2a927aa4d838fa37bc",
+      "package": "pkg:cpan/SALVA/Sort-Key@1.33",
+      "page": "https://metacpan.org/dist/Sort-Key",
+      "publisher": "SALVA",
+      "released": "2014-04-29",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Sort-Key",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "the fastest way to sort anything in Perl",
+      "version": "1.33"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/S/OR/SORT_NATURALLY/c8d89590d898de322c376277930f3eb2f51e6650.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Sort::Naturally",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "b01dec3253663d46ef21eb6826c244cfa9d30fe0080e8f998e073b3101d8148d",
+      "package": "pkg:raku/zef:thundergnat/Sort::Naturally@0.2.3",
+      "page": "https://raku.land/zef:thundergnat/Sort::Naturally",
+      "publisher": "Steve Schulze (thundergnat)",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Provides several routines to ease natural sorting.",
+      "version": "0.2.3"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Natural sorting",
+    "url": "https://rosettacode.org/wiki/Natural_sorting"
+  },
+  "schema": "srcpans.leads/1"
+}

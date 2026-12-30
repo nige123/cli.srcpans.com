@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "make-slug",
+  "title": "Make a URL slug from a title",
+  "does": "Turns a title into lower-case words joined by hyphens.",
+  "status": "ready",
+  "catches": "Give only lower-case letters, digits and single hyphens.",
+  "contract": {
+    "id": "make-slug",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "title",
+        "type": "text",
+        "error": "INVALID_TITLE"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

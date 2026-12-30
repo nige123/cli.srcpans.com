@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-write-query-string@1+dc5390c749090526",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "python-write-query-string",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:21:36Z",
+  "recipe": "write-query-string",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "b860bd9dc705569722bbdb21fd4dbcddafa60767f3d5d65f78d4f8bcc3b62865",
+  "target": "python"
+}

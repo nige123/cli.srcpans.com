@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-day-of-week@1+6d2b6236589318a2",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "raku-day-of-week",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:34Z",
+  "recipe": "day-of-week",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "7d2d2ae9bb2b8e4e9f8f2514faa59c4b11a2fd33f1e2c452ee5413a69a1ee30a",
+  "target": "raku"
+}

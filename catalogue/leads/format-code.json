@@ -1,0 +1,93 @@
+{
+  "capability": "format-code",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "2b60cd9e63f3d3e792766392fcefc6319a5d061d087a923e4d794df908c53824",
+        "url": "https://files.pythonhosted.org/packages/ae/75/6e8df782e8cb88333caac12ec491cd45e350acb6829d6287015fa0f2257e/black-26.12.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "black",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "3b97f6991df5c66cf381706ecea79f2ef53a6c800eef35aa49345a5b9355a5e0",
+      "package": "pkg:pypi/black@26.12.0",
+      "page": "https://pypi.org/project/black/",
+      "publisher": "Łukasz Langa",
+      "released": "2026-12-06",
+      "repository": "https://github.com/psf/black",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/black/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "The uncompromising code formatter.",
+      "version": "26.12.0"
+    },
+    {
+      "artefact": {
+        "sha256": "8e95a0096bebf3ac5d6eb70e10ec8c72be80d33591d6edd1c5c6bc999650f248",
+        "url": "https://files.pythonhosted.org/packages/b5/fc/9faf7712666969381e815e9925bd8dccb8b21e81c1f8281de3c3ac0ad1dd/ruff-0.17.8.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "ruff",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "fc5fa929e2a97c1f59930e789a810b036643c873dc4c2ffdf8a7a1fe66913d65",
+      "package": "pkg:pypi/ruff@0.17.8",
+      "page": "https://pypi.org/project/ruff/",
+      "publisher": "Astral Software Inc., OpenAI",
+      "released": "2026-12-17",
+      "repository": "https://github.com/astral-sh/ruff",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/ruff/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "An extremely fast Python linter and code formatter, written in Rust.",
+      "version": "0.17.8"
+    },
+    {
+      "artefact": {
+        "sha256": "104e3e5ee5c84524d5e50324d664c7859b1ac422ab97a3e7a248985a4b4f7f64",
+        "url": "https://cpan.metacpan.org/authors/id/S/SH/SHANCOCK/Perl-Tidy-20260826.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Perl-Tidy",
+      "language": "perl",
+      "licence": "GPL-2.0-only",
+      "metadata_digest": "6ba510b4eac593f1642a6f83015a703f220b267dbc95a40cbbf5644cb67304f9",
+      "package": "pkg:cpan/SHANCOCK/Perl-Tidy@20260826",
+      "page": "https://metacpan.org/dist/Perl-Tidy",
+      "publisher": "SHANCOCK",
+      "released": "2026-08-25",
+      "repository": "https://github.com/perltidy/perltidy",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Perl-Tidy",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "indent and reformat perl scripts",
+      "version": "20260826"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "srcpans.provider/1",
+  "id": "raku-decode-base64",
+  "title": "Plain Raku",
+  "package": "pkg:raku/rakudo",
+  "archive": "rakudo",
+  "language": "raku",
+  "version": "6.d",
+  "authors": [
+    "The Raku community"
+  ],
+  "source_url": "https://docs.raku.org/",
+  "imports": "(built in)",
+  "callable": "decode-base64",
+  "adapter": "raku-op-decode-base64",
+  "rights": {
+    "licence": "Artistic-2.0",
+    "licence_url": "https://www.perlfoundation.org/artistic-license-20.html",
+    "notice": "Artistic License 2.0. Keep the copyright notices of the original package.",
+    "actions": {
+      "fetch": "allowed",
+      "install": "allowed",
+      "run": "allowed",
+      "inspect": "allowed",
+      "send-to-model": "unknown",
+      "adapt": "allowed",
+      "bundle": "allowed",
+      "redistribute": "allowed"
+    },
+    "basis": "The adapter was written by srcpans and is Apache-2.0. What it calls keeps its own licence, read from the licence published with it. A person should confirm it. Sending source to a model is left undecided because the licence does not mention it."
+  },
+  "requires": [
+    "raku"
+  ],
+  "limits": [
+    "Checked on this recipe's own cases, and no more"
+  ],
+  "platforms": [
+    "linux-x86_64"
+  ],
+  "dependencies": [],
+  "template": "# %CREDIT%\nuse v6.d;\nunit module %MODULE%;\n\nmy constant PLACES = %( |( |('A' .. 'Z'), |('a' .. 'z'), |('0' .. '9'), '+', '/' ).antipairs );\n\nsub %ROUTINE% ($text) is export {\n    die 'INVALID_BASE64: that is not Base64' unless is-base64($text);\n    my @bytes = $text.comb(4).map({ |three-bytes($_) });\n    Blob.new(@bytes).decode('utf-8');\n}\n\nsub is-base64(Str $text --> Bool) {\n    return False unless $text.chars %% 4;\n    so $text ~~ / ^ <[A..Za..z0..9+/]>* '=' ** 0..2 $ /;\n}\n\nsub three-bytes(Str $four --> List) {\n    my $padding = $four.comb('=').elems;\n    my $bits    = [+] $four.comb.map({ PLACES{$_} // 0 }) Z* 262144, 4096, 64, 1;\n    (16, 8, 0).map({ $bits +> $_ +& 255 }).head(3 - $padding).List;\n}\n"
+}

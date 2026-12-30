@@ -1,0 +1,211 @@
+{
+  "capability": "parse-json",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "d1de5eb04485110c5da4c657e49168995d55e076b1ce60f1a042e254f4186c4f",
+        "url": "https://files.pythonhosted.org/packages/f2/72/380b97dc45bd162d23afe5194721ef678d9eac7cfaa549fe2873f7f0a518/orjson-3.13.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "orjson",
+      "language": "python",
+      "licence": "MPL-2.0 AND (Apache-2.0 OR MIT)",
+      "metadata_digest": "8ec71e6b09d167b8f29c999d10738a29c4379943c7f7b526877e426039e8b092",
+      "package": "pkg:pypi/orjson@3.13.0",
+      "page": "https://pypi.org/project/orjson/",
+      "publisher": "",
+      "released": "2026-10-07",
+      "repository": "https://github.com/ijl/orjson",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/orjson/json",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+          "PYSEC-2026-4404",
+          "PYSEC-2026-4405",
+          "PYSEC-2026-4403",
+          "PYSEC-2026-4406",
+          "GHSA-x24x-6cph-g679",
+          "GHSA-8w9h-qcf8-jg86",
+          "GHSA-gxwc-9pfr-x84p",
+          "GHSA-xx49-6mph-j9xm"
+        ],
+        "state": "findings"
+      },
+      "source": "pypi",
+      "summary": "Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy",
+      "version": "3.13.0"
+    },
+    {
+      "artefact": {
+        "sha256": "ffe34ab51a0d37e6d1c661a5672df00d2d5e18804e38eac07abffb83fa5ec3d7",
+        "url": "https://files.pythonhosted.org/packages/8c/c1/33e537d655a55e983c247cd794378d8206228621f1420f889f4643315adc/simplejson-4.3.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "simplejson",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "fa3f370517833e4148bcf6ad20b17bc891b9b5526e78497f526a620973f75bc7",
+      "package": "pkg:pypi/simplejson@4.3.0",
+      "page": "https://pypi.org/project/simplejson/",
+      "publisher": "Bob Ippolito",
+      "released": "2026-11-10",
+      "repository": "https://github.com/simplejson/simplejson",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/simplejson/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “MIT OR AFL-2.1”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Simple, fast, extensible JSON encoder/decoder for Python",
+      "version": "4.3.0"
+    },
+    {
+      "artefact": {
+        "sha256": "602bc04ec499712e3efabb523cc655bdb71c6801325a56555e91f74c26a9c150",
+        "url": "https://cpan.metacpan.org/authors/id/R/RU/RURBAN/Cpanel-JSON-XS-4.86.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Cpanel-JSON-XS",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "063553119642cdf226327e2d3790280fd48cc8f6748ab42dc4fee34098bbca4e",
+      "package": "pkg:cpan/RURBAN/Cpanel-JSON-XS@4.86",
+      "page": "https://metacpan.org/dist/Cpanel-JSON-XS",
+      "publisher": "RURBAN",
+      "released": "2026-12-23",
+      "repository": "https://github.com/rurban/Cpanel-JSON-XS",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Cpanel-JSON-XS",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "cPanel fork of JSON::XS, fast and correct serializing",
+      "version": "4.86"
+    },
+    {
+      "artefact": {
+        "sha256": "07f09b369f64575cb269a7d6572fb253fe747de8fab1dd9c1ba46e5ae19cd2a0",
+        "url": "https://cpan.metacpan.org/authors/id/M/ML/MLEHMANN/JSON-XS-4.06.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "JSON-XS",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "fa657b3bc16f509d2942720ffaf0b7c400f828619f10cb98be51473d02e02c08",
+      "package": "pkg:cpan/MLEHMANN/JSON-XS@4.06",
+      "page": "https://metacpan.org/dist/JSON-XS",
+      "publisher": "MLEHMANN",
+      "released": "2026-11-18",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/JSON-XS",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "JSON serialising/deserialising, done correctly and fast",
+      "version": "4.06"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/J/SO/JSON_FAST/7e7f535b21ee660a228640394ddd1f2a5209a063.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "JSON::Fast",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "7220584f53d8138c5d9854229251388f636e5b6a3e185accead641ed79c98209",
+      "package": "pkg:raku/zef:timo/JSON::Fast@0.21.0",
+      "page": "https://raku.land/zef:timo/JSON::Fast",
+      "publisher": "Timo Paulssen, Tony O'Dell, Wenzel P. P. Peppmeyer, Elizabeth Mattijsen",
+      "released": "",
+      "repository": "https://github.com/timo/json_fast",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "A naive, fast json parser and serializer; drop-in replacement for JSON::Tiny",
+      "version": "0.21.0"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/J/SO/JSON_NATIVE/953f6385ca4e772a70e6d4e6cca22c9902036713.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "JSON::Native",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "6892a7ea5f813eef921ce25bc95ae77728a3ad42f78f8bf982878a093331d429",
+      "package": "pkg:raku/zef:ash/JSON::Native@0.2.0",
+      "page": "https://raku.land/zef:ash/JSON::Native",
+      "publisher": "Andrew Shitov",
+      "released": "",
+      "repository": "https://github.com/ash/raku-modules/tree/main/JSON-Native",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "JSON parsing and writing, a drop-in for JSON::Fast that takes each engine's fastest path — Raku++'s built-in codec, Rakudo's own — with pure Raku everywhere …",
+      "version": "0.2.0"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/J/SO/JSONSIMD/c65bb2fd6697f7d6b5b376e8de480da70d429a4b.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "JSON-Simd",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "f53a5ff397d2f6f8f65d274dcde991ed5b381c7ea8bea85562d084610662a353",
+      "package": "pkg:raku/zef:rawleyfowler/JSON-Simd@0.0.3",
+      "page": "https://raku.land/zef:rawleyfowler/JSON-Simd",
+      "publisher": "Rawley Fowler",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Fast JSON parsing using bindings to C++ and simdjson",
+      "version": "0.0.3"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "JSON",
+    "url": "https://rosettacode.org/wiki/JSON"
+  },
+  "schema": "srcpans.leads/1"
+}

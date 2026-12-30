@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-parse-ini@1+15c07b21cf3672d8",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "raku-parse-ini",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:43Z",
+  "recipe": "parse-ini",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "5f7489a3cca222f74a7c471170a80fe51dfa035e8c38e39c9453d921de341d6b",
+  "target": "raku"
+}

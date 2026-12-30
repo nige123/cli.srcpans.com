@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-write-query-string@1+99aab4eda605d381",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "perl-write-query-string",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:35Z",
+  "recipe": "write-query-string",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "b860bd9dc705569722bbdb21fd4dbcddafa60767f3d5d65f78d4f8bcc3b62865",
+  "target": "perl"
+}

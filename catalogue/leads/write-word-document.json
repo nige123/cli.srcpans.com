@@ -1,0 +1,63 @@
+{
+  "capability": "write-word-document",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "7bc9d7b7d8a69c9c02ca09216118c86552704edc23bac179283f2e38f86220ce",
+        "url": "https://files.pythonhosted.org/packages/a9/f7/eddfe33871520adab45aaa1a71f0402a2252050c14c7e3009446c8f4701c/python_docx-1.2.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "python-docx",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "c4490d9c836029c483163c2a2f6a05078a32db395fe9def2924a531c7d18e4d3",
+      "package": "pkg:pypi/python-docx@1.2.0",
+      "page": "https://pypi.org/project/python-docx/",
+      "publisher": "Steve Canny",
+      "released": "2025-06-16",
+      "repository": "https://github.com/python-openxml/python-docx",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/python-docx/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Create, read, and update Microsoft Word .docx files.",
+      "version": "1.2.0"
+    },
+    {
+      "artefact": {
+        "sha256": "ad5881930f73288837beb8b64fbf877f338611aafa6d82c3b522de2763a8d73b",
+        "url": "https://cpan.metacpan.org/authors/id/D/DA/DAMI/MsOffice-Word-Template-2.05.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "MsOffice-Word-Template",
+      "language": "perl",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "71f67808d14cd4f2bd4954dc06037c4641cd155e14da3ac5c86a082abd6faca3",
+      "package": "pkg:cpan/DAMI/MsOffice-Word-Template@2.05",
+      "page": "https://metacpan.org/dist/MsOffice-Word-Template",
+      "publisher": "DAMI",
+      "released": "2024-09-28",
+      "repository": "https://github.com/damil/MsOffice-Word-Template",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/MsOffice-Word-Template",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "generate Microsoft Word documents from Word templates",
+      "version": "2.05"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

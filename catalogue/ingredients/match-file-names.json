@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "match-file-names",
+  "title": "Pick file names by a pattern",
+  "does": "Keeps the names that match *.csv.",
+  "status": "ready",
+  "catches": "Keep the order of the names.",
+  "contract": {
+    "id": "match-file-names",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "names",
+        "type": "strings",
+        "error": "INVALID_NAMES"
+      },
+      {
+        "name": "pattern",
+        "type": "text",
+        "error": "INVALID_PATTERN"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "strings"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

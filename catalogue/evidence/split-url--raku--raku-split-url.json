@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-split-url@1+e5fcae32d0de56f7",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "raku-split-url",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:47Z",
+  "recipe": "split-url",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "b11873d7ed070e38be77b25b0af8e4e51efbdbd8e7b1b72650b7aee510eda925",
+  "target": "raku"
+}

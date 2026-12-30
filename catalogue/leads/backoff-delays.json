@@ -1,0 +1,6 @@
+{
+  "capability": "backoff-delays",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

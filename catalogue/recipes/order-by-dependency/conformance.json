@@ -1,0 +1,77 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        {
+          "serve": [
+            "cook"
+          ],
+          "cook": [
+            "shop"
+          ],
+          "shop": []
+        }
+      ],
+      "expected": [
+        "shop",
+        "cook",
+        "serve"
+      ]
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        {
+          "b": [],
+          "a": []
+        }
+      ],
+      "expected": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        {
+          "app": [
+            "db",
+            "web"
+          ],
+          "db": [],
+          "web": []
+        }
+      ],
+      "expected": [
+        "db",
+        "web",
+        "app"
+      ]
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        {}
+      ],
+      "expected": []
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        {
+          "a": [
+            "b"
+          ],
+          "b": [
+            "a"
+          ]
+        }
+      ],
+      "error": "CIRCLE"
+    }
+  ]
+}

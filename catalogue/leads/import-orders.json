@@ -1,0 +1,6 @@
+{
+  "capability": "import-orders",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -20,7 +20,7 @@ constant @COMMANDS is export = (
     {
         name    => 'show',
         group   => 'Look',
-        does    => 'one recipe: its promise, its pans, its credits',
+        does    => 'one recipe or lead: its promise, its pans, its credits',
         usage   => 'srcpans show RECIPE [--for LANGUAGE]',
         example => 'srcpans show batch-orders --for raku',
         flags   => <for>,
@@ -163,6 +163,15 @@ constant @COMMANDS is export = (
         usage   => 'srcpans help [COMMAND]',
         example => 'srcpans help plan',
         flags   => (),
+    },
+    {
+        name    => 'propose',
+        group   => 'More',
+        does    => 'you wrote a package: what could it offer here?',
+        usage   => 'srcpans propose ARCHIVE:NAME',
+        example => 'srcpans propose cpan:Text-CSV_XS',
+        flags   => (),
+        more    => 'Asks cpan, pypi or zef about that one package and compares its description with what srcpans lists. It publishes nothing.',
     },
     {
         name    => 'version',

@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-fill-template@1+7ca616790b0c753c",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "perl-fill-template",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:21Z",
+  "recipe": "fill-template",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "bc76c1726060c7ffdfa1f5f5364acf5f5e0e9b193c737093b34854a92b04e797",
+  "target": "perl"
+}

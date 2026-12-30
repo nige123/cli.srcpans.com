@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "transpose-table",
+  "title": "Swap rows and columns",
+  "does": "Turns rows into columns.",
+  "status": "ready",
+  "catches": "Refuse rows of different lengths; never drop a cell.",
+  "contract": {
+    "id": "transpose-table",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "rows",
+        "type": "records",
+        "error": "INVALID_ROWS"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "records"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

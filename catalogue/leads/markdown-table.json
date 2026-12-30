@@ -1,0 +1,63 @@
+{
+  "capability": "markdown-table",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "e2cfde8f79420f6deeffdeda9aaec3b6bc5abce947655d17ac662b126e48a60d",
+        "url": "https://files.pythonhosted.org/packages/46/58/8c37dea7bbf769b20d58e7ace7e5edfe65b849442b00ffcdd56be88697c6/tabulate-0.10.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "tabulate",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "90ccb2cb52ca49477ca4d854efd39a5d503146340623d996ad89d5b57860f480",
+      "package": "pkg:pypi/tabulate@0.10.0",
+      "page": "https://pypi.org/project/tabulate/",
+      "publisher": "Sergey Astanin",
+      "released": "2026-03-04",
+      "repository": "https://github.com/astanin/python-tabulate",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/tabulate/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Pretty-print tabular data",
+      "version": "0.10.0"
+    },
+    {
+      "artefact": {
+        "sha256": "0b5a8c2678f79e99694055684f55f134b5fffb7ae5f0016a4e48661403c6de5e",
+        "url": "https://cpan.metacpan.org/authors/id/N/NE/NEILB/Text-Table-Tiny-1.03.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text-Table-Tiny",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "dd781d246c2fe794848d36844014c8ef4dbceaebe147ad5838e3ec724ce1b063",
+      "package": "pkg:cpan/NEILB/Text-Table-Tiny@1.03",
+      "page": "https://metacpan.org/dist/Text-Table-Tiny",
+      "publisher": "NEILB",
+      "released": "2022-06-17",
+      "repository": "https://github.com/neilb/Text-Table-Tiny",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Text-Table-Tiny",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "generate simple text tables from 2D arrays",
+      "version": "1.03"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

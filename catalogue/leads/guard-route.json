@@ -1,0 +1,63 @@
+{
+  "capability": "guard-route",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "5e23d14a607ef12806c699590b89d0f0e0d67baeec599d75947bf9c147330333",
+        "url": "https://files.pythonhosted.org/packages/c3/6e/2f4e13e373bb49e68c02c51ceadd22d172715a06716f9299d9df01b6ddb2/Flask-Login-0.6.3.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Flask-Login",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "bd56e66c7264daef88e9ab3d4d5d1168b1afd40876eb0fcd67f399c05ec36fbf",
+      "package": "pkg:pypi/flask-login@0.6.3",
+      "page": "https://pypi.org/project/Flask-Login/",
+      "publisher": "Matthew Frazier",
+      "released": "2023-10-30",
+      "repository": "https://github.com/maxcountryman/flask-login",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/Flask-Login/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "User authentication and session management for Flask.",
+      "version": "0.6.3"
+    },
+    {
+      "artefact": {
+        "sha256": "f4b3b1c0c083cc11aa36e4030c67858b4cae95bff76045d8f4d7c5203ef22642",
+        "url": "https://cpan.metacpan.org/authors/id/S/SR/SRI/Mojolicious-9.57.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Mojolicious",
+      "language": "perl",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "fc5fd42543c8fcb28aa4703fb9c3ff594a0d6dafcadce23f39d287e64a720460",
+      "package": "pkg:cpan/SRI/Mojolicious@9.57",
+      "page": "https://metacpan.org/dist/Mojolicious",
+      "publisher": "SRI",
+      "released": "2026-12-27",
+      "repository": "https://github.com/mojolicious/mojo",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Mojolicious",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Real-time web framework",
+      "version": "9.57"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,94 @@
+{
+  "capability": "split-url",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "03dd38de09bc213e9a8b29761eec33ee1d5318dac0e49d8af36e4d27830e23a7",
+        "url": "https://files.pythonhosted.org/packages/75/16/e8be8e2fb175bbf41a0680381a319f1199fae256588241a2ac8677eafb49/yarl-1.25.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "yarl",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "dfc332d2ae35a420fba2b77f021697c5548323a3ed1ae0a9a8797f132488e430",
+      "package": "pkg:pypi/yarl@1.25.1",
+      "page": "https://pypi.org/project/yarl/",
+      "publisher": "Andrew Svetlov",
+      "released": "2026-09-15",
+      "repository": "https://github.com/aio-libs/yarl",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/yarl/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Yet another URL library",
+      "version": "1.25.1"
+    },
+    {
+      "artefact": {
+        "sha256": "ef5d2ef099a1a24a6e83ffe543de73337805d3d39c00b84fa205d725ad1a1b63",
+        "url": "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/URI-5.40.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "URI",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "2a1b54b8809369df8bbfb8038d3bda2b0ebf5ecfbe5ef20e72805a5d61aee8b0",
+      "package": "pkg:cpan/OALDERS/URI@5.40",
+      "page": "https://metacpan.org/dist/URI",
+      "publisher": "OALDERS",
+      "released": "2026-10-19",
+      "repository": "https://github.com/libwww-perl/URI",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/URI",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Uniform Resource Identifiers (absolute and relative)",
+      "version": "5.40"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/U/RI/URI/5566390cc78bdfe3fa8d9c9761795c747c44f854.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "URI",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "2e25f9d79336101accdbb8fdf0349c0d53393707252d1985216c2f623967b2f0",
+      "package": "pkg:raku/zef:raku-community-modules/URI@0.3.8",
+      "page": "https://raku.land/zef:raku-community-modules/URI",
+      "publisher": "Raku community",
+      "released": "",
+      "repository": "https://github.com/raku-community-modules/URI",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "A URI implementation using Raku grammars to implement RFC 3986 BNF",
+      "version": "0.3.8"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "URL parser",
+    "url": "https://rosettacode.org/wiki/URL_parser"
+  },
+  "schema": "srcpans.leads/1"
+}

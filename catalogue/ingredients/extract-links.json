@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "extract-links",
+  "title": "Find the web addresses in text",
+  "does": "Lists each http and https address.",
+  "status": "ready",
+  "catches": "Leave the full stop at the end of a sentence out of the address.",
+  "contract": {
+    "id": "extract-links",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "text",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "strings"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

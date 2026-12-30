@@ -1,0 +1,86 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# The operations that travel with srcpans: a catalogue can name one and never
+# supply one, a wrong one fails its cases, and none of them can reach
+# anything of this machine's.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use SRCPANS::Catalogue;
+use SRCPANS::Catalogue::Standing;
+use SRCPANS::Failure;
+use SRCPANS::Provider::Adapter;
+use SRCPANS::Provider::Shipped;
+use SRCPANS::Provider::Worker;
+
+ok shipped-operation('raku-op-make-slug'), 'an operation is found by its name';
+nok shipped-operation($_).defined, "“$_” is not one" for 'raku-op-../../workers/raku-worker', 'python-op-nothing-here', 'python-op-make-slug; rm -rf x', 'ruby-op-make-slug';
+throws-like { adapter-named('python-op-nothing-here') }, X::SRCPANS, code => 'UNSUPPORTED_CONTRACT', '  and naming one that is not there is refused';
+
+is sources-of({ language => 'python', name => 'validate-invoice' }).keys.sort.join(' '), 'add-decimals validate-invoice', 'an operation brings those it is made of';
+isnt shipped-digest({ language => 'python', name => 'validate-invoice' }), shipped-digest({ language => 'raku', name => 'validate-invoice' }), 'each has a digest of its own';
+
+# ---- a wrong operation fails its cases
+
+sub cases-for(Str $recipe) { from-json($repo.add("catalogue/recipes/$recipe/conformance.json").slurp)<cases>.list }
+
+sub wrong-with(Str $recipe, %sources --> Int) {
+    my @cases   = cases-for($recipe);
+    my @answers = ask-worker-many('python', $recipe, @cases.map(*<inputs>).Array, :%sources);
+    +(@cases Z @answers).grep(-> ($case, $answer) { to-json($case<expected>, :sorted-keys) ne to-json($answer<result>, :sorted-keys) });
+}
+
+my %orders = sources-of({ language => 'python', name => 'import-orders' });
+is wrong-with('import-orders', %orders), 0, 'orders are imported as they should be';
+my %numbers = |%orders, 'import-orders' => %orders<import-orders>.subst('"id": name', '"id": int(name)');
+isnt %numbers<import-orders>, %orders<import-orders>, '  and with one word changed';
+ok wrong-with('import-orders', %numbers) > 0, '  007 becomes 7, and the recipe made of sound ingredients fails';
+
+my %parse = %orders;
+%parse<parse-csv> = "def run(text):\n    return [line.split(',') for line in text.splitlines()][:-1]\n";
+ok wrong-with('import-orders', %parse) > 0, 'an ingredient that drops the last row is caught by the recipe';
+
+# ---- what a hostile operation can reach
+
+sub tried(Str $code) { ask-worker-many('python', 'hostile', [[],], sources => { hostile => $code })[0] }
+
+if sandbox-program() {
+    my $secret = $*HOME.add('.local/share/srcpans-dev/home/not-for-workers');
+    $secret.spurt('a secret');
+    LEAVE $secret.unlink;
+    like tried("def run():\n    return open('$secret').read()")<message>, /'No such file'/, 'it cannot read a file of this person\'s';
+    like tried("def run():\n    open('/usr/srcpans-was-here', 'w')")<message>, /'Read-only'/, '  nor write outside its own folder';
+    like tried("import socket\ndef run():\n    socket.create_connection(('1.1.1.1', 443), 3)")<message>, /'unreachable' | 'timed out'/, '  nor reach the network';
+    like tried("def run():\n    return len(bytearray(20 * 1024 ** 3))")<error>, /ADAPTER_FAILED/, '  nor take all the memory';
+    is tried("import os\ndef run():\n    return sorted(k for k in os.environ if 'TOKEN' in k or 'KEY' in k or 'SECRET' in k)")<result>.elems, 0, '  nor see a token';
+}
+else { skip 'there is no sandbox on this machine', 5 }
+throws-like { ask-worker-many('python', 'x', [[],], sources => { x => "def run():\n    return 'x' * 9_000_000" }) }, X::SRCPANS, 'an answer without end is stopped';
+
+# ---- evidence
+
+my $catalogue = SRCPANS::Catalogue.load(from => $repo.add('resources/index.json'));
+my %recipe    = $catalogue.recipe('make-slug');
+my %provider  = $catalogue.provider('python-make-slug');
+my %evidence  = $catalogue.index<evidence>{evidence-key('make-slug', 'python', 'python-make-slug')};
+my $now       = DateTime.new(%evidence<ran_at>);
+is standing-of(%recipe, %provider, 'python', %evidence, $now), 'native', 'a pass on this very code counts';
+is standing-of(%recipe, %provider, 'python', %( |%evidence, adapter => 'python-op-make-slug@1+0000000000000000' ), $now), 'needs-recheck', '  and on other code it does not';
+is +%recipe<targets>.keys.grep({ $catalogue.mix(%recipe, $_)<standing> eq 'native' }), 3, 'three languages keep one contract';
+is %recipe<targets>.keys.map({ $catalogue.mix(%recipe, $_)<evidence><suite> }).unique.elems, 1, '  each checked by the same cases';
+
+for $catalogue.recipes.map({ |.<targets>.kv.map(-> $target, @ids { $target }).map(-> $t { ($_, $t) }) }) -> ($each, $target) {
+    my %mix = $catalogue.mix($each, $target);
+    next unless %mix<standing> eq 'native' | 'bridged';
+    next if %mix<evidence><passed> > 0 and %mix<evidence><failed> == 0;
+    flunk "$each<slug> says it works in $target with nothing to show for it";
+}
+pass 'every recipe that is said to work has a check that ran and passed';
+
+for $catalogue.recipes.grep(*<ingredients>.elems > 1) -> %made {
+    next unless %made<cases>;
+    ok $catalogue.index<evidence>.values.first({ .<recipe> eq %made<slug> and .<suite> eq %made<suite> }), "%made<slug> was checked as a whole, not by its parts";
+}
+
+done-testing;

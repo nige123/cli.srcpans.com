@@ -1,0 +1,42 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "split-bill",
+  "release": "1.0.0",
+  "title": "Split an amount so nothing is lost",
+  "problem": "Shares an amount and hands out the odd pennies.",
+  "terms": [
+    "allocate",
+    "split",
+    "remainder",
+    "pennies"
+  ],
+  "example": {
+    "words": "1000, 3 gives [334, 333, 333]",
+    "input": "1000, 3",
+    "output": "[334, 333, 333]"
+  },
+  "ingredient": "split-bill",
+  "ingredients": [
+    "split-bill"
+  ],
+  "targets": {
+    "raku": [
+      "raku-split-bill"
+    ],
+    "perl": [
+      "perl-split-bill"
+    ],
+    "python": [
+      "python-split-bill"
+    ]
+  },
+  "code": {
+    "raku": "sub run($pennies, $people) { (^$people).map({ $pennies div $people + ($_ < $pennies % $people ?? 1 !! 0) }).Array }",
+    "perl": "sub ($pennies, $people) { return [map { int($pennies / $people) + ($_ < $pennies % $people ? 1 : 0) } 0 .. $people - 1] };",
+    "python": "def run(pennies, people):\n    each, odd = divmod(pennies, people)\n    return [each + (place < odd) for place in range(people)]"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

@@ -26,7 +26,10 @@ for 0, 10, FALLING, FALLING + 12, LAST-FRAME -> $number {
     ok @rows.elems == SCENE-HEIGHT && @rows.map(*.elems).all == SCENE-WIDTH, "frame $number keeps its size, so nothing jumps";
     ok @rows.map({ .map(*[0]).join }).join("\n").contains(%LANGUAGE-NAMES{PANS.all}), '  and always shows every pan';
 }
-my &air = -> $number { frame($number).head(8).map({ .map(*[0]).join.trim }).join };
+my &digits = -> $number { frame($number).map({ .map(*[0]).join }).join.comb(/<[01]>/).elems };
+ok frame(10).head(6).map({ .map(*[0]).join }).join.comb(/\S/).unique.sort.join eq '01', 'noughts and ones fall, and nothing else';
+ok digits(LAST-FRAME) > 0 && frame(LAST-FRAME).map({ .map(*[0]).join }).join.comb('<').elems == PANS.elems, '  into pans with handles, which stay full';
+my &air = -> $number { frame($number).head(6).map({ .map(*[0]).join.trim }).join };
 ok air(12).chars > 20, 'ingredients fall at first';
 ok air(FALLING + 12).contains('batch'), 'then are passed from pan to pan';
 is air(LAST-FRAME), '', 'and the air is clear at the end';

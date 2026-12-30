@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-write-csv@1+271e7e66ca0e1986",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "raku-write-csv",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:50Z",
+  "recipe": "write-csv",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "a0ac704cbea2a8ee4cca796f884bef860077a6dcf2de7b5074c91aba4163d84e",
+  "target": "raku"
+}

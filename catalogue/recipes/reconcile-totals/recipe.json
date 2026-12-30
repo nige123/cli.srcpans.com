@@ -1,0 +1,38 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "reconcile-totals",
+  "release": "1.0.0",
+  "title": "Check two totals agree",
+  "problem": "Compares two lists of amounts and shows the difference.",
+  "terms": [
+    "reconciliation",
+    "ledger",
+    "balance"
+  ],
+  "example": {
+    "words": "[\"10.00\", \"5.50\"], [\"15.50\"] gives {\"ours\": \"15.50\", \"theirs\": \"15.50\", \"difference\": \"0.00\"}",
+    "input": "[\"10.00\", \"5.50\"], [\"15.50\"]",
+    "output": "{\"ours\": \"15.50\", \"theirs\": \"15.50\", \"difference\": \"0.00\"}"
+  },
+  "ingredient": "reconcile-totals",
+  "ingredients": [
+    "reconcile-totals",
+    "add-decimals"
+  ],
+  "targets": {
+    "raku": [
+      "raku-reconcile-totals"
+    ],
+    "python": [
+      "python-reconcile-totals"
+    ]
+  },
+  "code": {
+    "raku": "# uses: add-decimals\nsub run(@ours, @theirs) {\n    my &total = operation('add-decimals');\n    my ($our-total, $their-total) = total(@ours), total(@theirs);\n    %( ours => $our-total, theirs => $their-total, difference => total([ $our-total, negative($their-total) ]) );\n}\n\nsub negative(Str $amount --> Str) { $amount.starts-with('-') ?? $amount.substr(1) !! \"-$amount\" }",
+    "python": "# uses: add-decimals\ndef negative(amount):\n    return amount[1:] if amount.startswith(\"-\") else f\"-{amount}\"\n\n\ndef run(ours, theirs):\n    total = operation(\"add-decimals\")\n    our_total, their_total = total(ours), total(theirs)\n    return {\"ours\": our_total, \"theirs\": their_total, \"difference\": total([our_total, negative(their_total)])}"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

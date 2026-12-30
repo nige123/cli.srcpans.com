@@ -1,0 +1,37 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "add-months",
+  "release": "1.0.0",
+  "title": "Add months to a date",
+  "problem": "Keeps the day, or takes the last one there is.",
+  "terms": [
+    "month arithmetic",
+    "billing",
+    "recurring"
+  ],
+  "example": {
+    "words": "2026-01-31, 1 gives 2026-02-28",
+    "input": "2026-01-31, 1",
+    "output": "2026-02-28"
+  },
+  "ingredient": "add-months",
+  "ingredients": [
+    "add-months"
+  ],
+  "targets": {
+    "raku": [
+      "raku-add-months"
+    ],
+    "python": [
+      "python-add-months"
+    ]
+  },
+  "code": {
+    "raku": "sub run($date, $months) { Date.new($date).later(:$months).Str }",
+    "python": "from calendar import monthrange\nfrom datetime import date\n\n\ndef run(start, months):\n    day = date.fromisoformat(start)\n    years, month = divmod(day.year * 12 + day.month - 1 + months, 12)\n    return date(years, month + 1, min(day.day, monthrange(years, month + 1)[1])).isoformat()"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

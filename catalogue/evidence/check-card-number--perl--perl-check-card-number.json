@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-check-card-number@1+d621c04080b3b179",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "perl-check-card-number",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:16Z",
+  "recipe": "check-card-number",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "fa74971971518aa5e8ccbf2acc497086a517ba26206f7cbcc151d459f57d2459",
+  "target": "perl"
+}

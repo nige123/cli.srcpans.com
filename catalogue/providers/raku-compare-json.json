@@ -1,0 +1,43 @@
+{
+  "schema": "srcpans.provider/1",
+  "id": "raku-compare-json",
+  "title": "Plain Raku",
+  "package": "pkg:raku/rakudo",
+  "archive": "rakudo",
+  "language": "raku",
+  "version": "6.d",
+  "authors": [
+    "The Raku community"
+  ],
+  "source_url": "https://docs.raku.org/",
+  "imports": "(built in)",
+  "callable": "compare-json",
+  "adapter": "raku-op-compare-json",
+  "rights": {
+    "licence": "Artistic-2.0",
+    "licence_url": "https://www.perlfoundation.org/artistic-license-20.html",
+    "notice": "Artistic License 2.0. Keep the copyright notices of the original package.",
+    "actions": {
+      "fetch": "allowed",
+      "install": "allowed",
+      "run": "allowed",
+      "inspect": "allowed",
+      "send-to-model": "unknown",
+      "adapt": "allowed",
+      "bundle": "allowed",
+      "redistribute": "allowed"
+    },
+    "basis": "The adapter was written by srcpans and is Apache-2.0. What it calls keeps its own licence, read from the licence published with it. A person should confirm it. Sending source to a model is left undecided because the licence does not mention it."
+  },
+  "requires": [
+    "raku"
+  ],
+  "limits": [
+    "Checked on this recipe's own cases, and no more"
+  ],
+  "platforms": [
+    "linux-x86_64"
+  ],
+  "dependencies": [],
+  "template": "# %CREDIT%\nuse v6.d;\nunit module %MODULE%;\n\nsub %ROUTINE% ($before, $after) is export { differences($before, $after, '').Array }\n\nmulti differences(%before, %after, Str $path) {\n    (%before.keys ∪ %after.keys).keys.sort.map(-> $name { |at-one-name(%before, %after, $name, \"$path.$name\") }).List;\n}\n\nsub at-one-name(%before, %after, Str $name, Str $here) {\n    return (['added',   $here.substr(1)],) unless %before{$name}:exists;\n    return (['removed', $here.substr(1)],) unless %after{$name}:exists;\n    differences(%before{$name}, %after{$name}, $here);\n}\n\nmulti differences(@before, @after, Str $path) { differences(@before.pairs.map({ .key.Str => .value }).Hash, @after.pairs.map({ .key.Str => .value }).Hash, $path) }\nmulti differences($before, $after, Str $path) { $before eqv $after ?? () !! (['changed', $path.substr(1)],) }\n"
+}

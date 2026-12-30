@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "flatten-json",
+  "title": "Flatten nested data",
+  "does": "Turns nested values into one level of dotted names.",
+  "status": "ready",
+  "catches": "Keep every leaf value once.",
+  "contract": {
+    "id": "flatten-json",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "value",
+        "type": "json",
+        "error": "INVALID_VALUE"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

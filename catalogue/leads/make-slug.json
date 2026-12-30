@@ -1,0 +1,90 @@
+{
+  "capability": "make-slug",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "b69543fb9bc065b751a7daf34936b3dcfb876627d45f75e20ff857ef5c25b6f3",
+        "url": "https://files.pythonhosted.org/packages/ba/24/5321e53ed20648ddc2ebc3013a77526cd7aeaf89418b5099e6c96410f9f5/python_slugify-10.0.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "python-slugify",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "d62ced53657329c8034eb09f332d32f9fd238c2d43f6411f95abc28f88167743",
+      "package": "pkg:pypi/python-slugify@10.0.1",
+      "page": "https://pypi.org/project/python-slugify/",
+      "publisher": "Val Neekman",
+      "released": "2026-12-26",
+      "repository": "https://github.com/un33k/python-slugify",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://pypi.org/pypi/python-slugify/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:19:11Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A Python slugify application that also handles Unicode",
+      "version": "10.0.1"
+    },
+    {
+      "artefact": {
+        "sha256": "6c24f14ddc1d20e26161c207b73ca184eed2ef57f08b5fb2ee196e6e2e88b1c6",
+        "url": "https://cpan.metacpan.org/authors/id/S/SB/SBURKE/Text-Unidecode-1.30.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text-Unidecode",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "bd460b9e9719b778f8267186bd11600a8d00abbb41f88e80189c0ce342bc0f24",
+      "package": "pkg:cpan/SBURKE/Text-Unidecode@1.30",
+      "page": "https://metacpan.org/dist/Text-Unidecode",
+      "publisher": "SBURKE",
+      "released": "2016-11-26",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Text-Unidecode",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Provide plain ASCII transliterations of Unicode text",
+      "version": "1.30"
+    },
+    {
+      "artefact": {
+        "sha256": "8e66374ade8b447ba94d276616973ef8a249e5b6258b81662142daa712329d53",
+        "url": "https://cpan.metacpan.org/authors/id/R/RS/RSAVAGE/String-Dirify-1.03.tgz"
+      },
+      "found_by": "suggestion",
+      "id": "String-Dirify",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "122dcb23267b338fcb112c65cfca85ecc0be2838f4562310d427ccf7a67d916b",
+      "package": "pkg:cpan/RSAVAGE/String-Dirify@1.03",
+      "page": "https://metacpan.org/dist/String-Dirify",
+      "publisher": "RSAVAGE",
+      "released": "2016-05-10",
+      "repository": "https://github.com/ronsavage/String-Dirify",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/String-Dirify",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Convert a string into a directory name",
+      "version": "1.03"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

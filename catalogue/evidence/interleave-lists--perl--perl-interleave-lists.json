@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-interleave-lists@1+6d3f492dfd70c284",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "perl-interleave-lists",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:19Z",
+  "recipe": "interleave-lists",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "710fe02f523a7c58230673ff4a21191b413c50fa2825d9e367f18930d31ff7ce",
+  "target": "perl"
+}

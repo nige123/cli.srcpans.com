@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        [
+          "interstellar",
+          "internet",
+          "interval"
+        ]
+      ],
+      "expected": "inter"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "expected": ""
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        []
+      ],
+      "expected": ""
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        [
+          "one"
+        ]
+      ],
+      "expected": "one"
+    }
+  ],
+  "invalid": []
+}

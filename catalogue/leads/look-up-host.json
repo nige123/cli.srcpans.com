@@ -1,0 +1,94 @@
+{
+  "capability": "look-up-host",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9",
+        "url": "https://files.pythonhosted.org/packages/76/49/900383b471c645a3c397f47b3211d1fcecb3a540c98f683494cdf86b33de/dnspython-2.9.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "dnspython",
+      "language": "python",
+      "licence": "ISC",
+      "metadata_digest": "b0cd5049fd615756a05f547639e8b1369f1a52f5f9fbdf4e53ccf238fce9c7a2",
+      "package": "pkg:pypi/dnspython@2.9.2",
+      "page": "https://pypi.org/project/dnspython/",
+      "publisher": "Bob Halley",
+      "released": "2026-11-03",
+      "repository": "https://github.com/rthalley/dnspython",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/dnspython/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "DNS toolkit",
+      "version": "2.9.2"
+    },
+    {
+      "artefact": {
+        "sha256": "6335e9e253bc457c7f7e26aaef673c613f62bde26ab8d1cbdd3ddfeb402871a7",
+        "url": "https://cpan.metacpan.org/authors/id/N/NL/NLNETLABS/Net-DNS-1.58.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Net-DNS",
+      "language": "perl",
+      "licence": "MIT",
+      "metadata_digest": "61334c906a03e381536b77f441024888bd44206159cda562cba7b2acaa8ce6ed",
+      "package": "pkg:cpan/NLNETLABS/Net-DNS@1.58",
+      "page": "https://metacpan.org/dist/Net-DNS",
+      "publisher": "NLNETLABS",
+      "released": "2026-11-20",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Net-DNS",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl Interface to the Domain Name System",
+      "version": "1.58"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/N/ET/NET_DNS/0bf5938106699dbd3386011765bd4282468ceb60.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Net::DNS",
+      "language": "raku",
+      "licence": "MIT",
+      "metadata_digest": "99143cef5394ca79bea9033d1964865ef677cc2960316e02beccd6bdef5c1ca0",
+      "package": "pkg:raku/zef:rbt/Net::DNS@1.4",
+      "page": "https://raku.land/zef:rbt/Net::DNS",
+      "publisher": "github:retupmoca, Rod Taylor",
+      "released": "",
+      "repository": "https://github.com/retupmoca/P6-Net-DNS",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Simple DNS Resolver",
+      "version": "1.4"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "DNS query",
+    "url": "https://rosettacode.org/wiki/DNS_query"
+  },
+  "schema": "srcpans.leads/1"
+}

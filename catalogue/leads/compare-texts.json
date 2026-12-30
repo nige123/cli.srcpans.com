@@ -1,0 +1,142 @@
+{
+  "capability": "compare-texts",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "beae57a99fa48084532935ee2968b8661db861862ec82c6f21f4acdd6d835073",
+        "url": "https://files.pythonhosted.org/packages/0e/ad/32e1777dd57d8e85fa31e3a243af66c538245b8d64b7265bec9a61f2ca33/diff_match_patch-20241021.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "diff-match-patch",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "ca02e4bd326d73cb0c5b9dfae3e847f666e86cea2023a353f32bf86697672e8a",
+      "package": "pkg:pypi/diff-match-patch@20241021",
+      "page": "https://pypi.org/project/diff-match-patch/",
+      "publisher": "Neil Fraser",
+      "released": "2024-10-21",
+      "repository": "https://github.com/diff-match-patch-python/diff-match-patch",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/diff-match-patch/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Repackaging of Google's Diff Match and Patch libraries.",
+      "version": "20241021"
+    },
+    {
+      "artefact": {
+        "sha256": "3fc983e3140fa2580250bbcf2b52e2acbdbc5abda4374c3be78235905d8ca8eb",
+        "url": "https://cpan.metacpan.org/authors/id/N/NE/NEILB/Text-Diff-1.46.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text-Diff",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "8cae09f082b3ed32321232ebc3d2035d2f91d9c535b436c528c4a3c11f9c29fa",
+      "package": "pkg:cpan/NEILB/Text-Diff@1.46",
+      "page": "https://metacpan.org/dist/Text-Diff",
+      "publisher": "NEILB",
+      "released": "2026-09-13",
+      "repository": "https://github.com/neilbowers/Text-Diff",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Text-Diff",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perform diffs on files and record sets",
+      "version": "1.46"
+    },
+    {
+      "artefact": {
+        "sha256": "0022da5982645d9ef0207f3eb9ef63e70e9713ed2340ed7b3850779b0d842a7d",
+        "url": "https://cpan.metacpan.org/authors/id/R/RJ/RJBS/Algorithm-Diff-1.201.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Algorithm-Diff",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "6ff2770220f56472151fbee98b4089810794b7eb3e04784816e673cdcf7f59fe",
+      "package": "pkg:cpan/RJBS/Algorithm-Diff@1.201",
+      "page": "https://metacpan.org/dist/Algorithm-Diff",
+      "publisher": "RJBS",
+      "released": "2020-12-13",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Algorithm-Diff",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Compute `intelligent' differences between two files / lists",
+      "version": "1.201"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/T/EX/TEXT_DIFF_SIFT4/f75fb6103e63e7e2ca0c9210553dea57f6ffb689.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text::Diff::Sift4",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "44ecf8bcac64a5ff70081783695d882a4a8c7210779e5802be5a55da0bdf0a93",
+      "package": "pkg:raku/zef:MasterDuke/Text::Diff::Sift4@2.0.1",
+      "page": "https://raku.land/zef:MasterDuke/Text::Diff::Sift4",
+      "publisher": "Daniel Green",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "A quick string distance algorithm",
+      "version": "2.0.1"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/A/LG/ALGORITHM_DIFF/9600ba4f973693431b0ad74c736a3271574cd735.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Algorithm::Diff",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "8079d8230e9a068ca1d2045f336ba8eb5fdea104d958e8ca2f8990f4168e0f61",
+      "package": "pkg:raku/zef:raku-community-modules/Algorithm::Diff@0.0.5",
+      "page": "https://raku.land/zef:raku-community-modules/Algorithm::Diff",
+      "publisher": "Philip Mabon, Steve Schulze",
+      "released": "",
+      "repository": "https://github.com/raku-community-modules/Algorithm-Diff",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Compute `intelligent' differences between two files / lists",
+      "version": "0.0.5"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

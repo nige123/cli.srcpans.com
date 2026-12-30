@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "parse-query-string",
+  "release": "1.0.0",
+  "title": "Read a query string",
+  "problem": "Turns a=1&b=2 into named values, keeping repeats.",
+  "terms": [
+    "query string",
+    "url parameters",
+    "form"
+  ],
+  "example": {
+    "words": "a=1&b=2&a=3 gives [[\"a\", \"1\"], [\"b\", \"2\"], [\"a\", \"3\"]]",
+    "input": "a=1&b=2&a=3",
+    "output": "[[\"a\", \"1\"], [\"b\", \"2\"], [\"a\", \"3\"]]"
+  },
+  "ingredient": "parse-query-string",
+  "ingredients": [
+    "parse-query-string"
+  ],
+  "targets": {
+    "raku": [
+      "raku-parse-query-string"
+    ],
+    "perl": [
+      "perl-parse-query-string"
+    ],
+    "python": [
+      "python-parse-query-string"
+    ]
+  },
+  "code": {
+    "raku": "sub run($text) {\n    $text.split('&', :skip-empty).map({ [ (.split('=', 2).Slip, '').head(2).map(&unescaped) ] }).Array;\n}\n\nsub unescaped(Str $part --> Str) {\n    my $bytes = $part.subst('+', ' ', :g).encode('utf-8').decode('latin-1');\n    $bytes.subst(/ '%' (<xdigit> ** 2) /, { :16(~$0).chr }, :g).encode('latin-1').decode('utf-8');\n}",
+    "perl": "use Encode qw(decode encode);\n\nsub ($text) {\n    return [map { my ($name, $value) = split /=/, $_, 2; [unescaped($name), unescaped($value // '')] } grep { length } split /&/, $text];\n};\n\nsub unescaped ($part) {\n    my $bytes = encode('UTF-8', $part =~ tr/+/ /r);\n    $bytes =~ s/%([0-9A-Fa-f]{2})/chr hex $1/ge;\n    return decode('UTF-8', $bytes);\n}",
+    "python": "from urllib.parse import parse_qsl\n\n\ndef run(text):\n    return [list(pair) for pair in parse_qsl(text, keep_blank_values=True)]"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

@@ -1,0 +1,93 @@
+{
+  "capability": "job-status",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "6a5dfcf6662287204f009a02002b9e66c83d4105e47ebabdc7079108772fc6f0",
+        "url": "https://files.pythonhosted.org/packages/ef/f7/166bfd22cbd0dd4f77715ddd207881c1332cd1f304d79b1a123aff7cdf10/celery-5.7.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "celery",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "47ed78ba7a8bc96a1e5c8fa6be11412d060a19fe35da00039a3f09b4ff40069f",
+      "package": "pkg:pypi/celery@5.7.0",
+      "page": "https://pypi.org/project/celery/",
+      "publisher": "Ask Solem",
+      "released": "2026-11-05",
+      "repository": "https://github.com/celery/celery",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/celery/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Distributed Task Queue.",
+      "version": "5.7.0"
+    },
+    {
+      "artefact": {
+        "sha256": "34c72fd08421a4271bc64257041ec1de3a82f0522e3b9434a1aa370e3910b71c",
+        "url": "https://files.pythonhosted.org/packages/60/be/b2525069164b8d18160ec90e28681530de8bf27b3e09a77dcbf746486f80/rq-3.1.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "rq",
+      "language": "python",
+      "licence": "BSD-2-Clause",
+      "metadata_digest": "9509cfaec5234074bd847599e4d84ac4e51601b24b01a30240f996ef679c1df7",
+      "package": "pkg:pypi/rq@3.1.0",
+      "page": "https://pypi.org/project/rq/",
+      "publisher": "Selwin Ong",
+      "released": "2026-12-10",
+      "repository": "https://github.com/rq/rq",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/rq/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "RQ is a simple, lightweight, library for creating background jobs, and processing them.",
+      "version": "3.1.0"
+    },
+    {
+      "artefact": {
+        "sha256": "35fc01b41fbff6f223450c675a6333e8745cb6d622a80e016367018cf66931a4",
+        "url": "https://cpan.metacpan.org/authors/id/S/SR/SRI/Minion-13.02.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Minion",
+      "language": "perl",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "cdbeb8805c458f6bd49a5fa1e7f1ec83a72a87820a858944fed968f55a82d31c",
+      "package": "pkg:cpan/SRI/Minion@13.02",
+      "page": "https://metacpan.org/dist/Minion",
+      "publisher": "SRI",
+      "released": "2026-12-09",
+      "repository": "https://github.com/mojolicious/minion",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Minion",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Job queue",
+      "version": "13.02"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

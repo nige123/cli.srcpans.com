@@ -1,0 +1,33 @@
+{
+  "capability": "parse-http-date",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "b57d80ca6d821c6949ca48b27467d45aba7a9c77346562306facca781a003e44",
+        "url": "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTTP-Date-6.08.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "HTTP-Date",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "f959aa444331919733f860262948f723402e7dfaf7838dc4906d2ef8d5f85091",
+      "package": "pkg:cpan/OALDERS/HTTP-Date@6.08",
+      "page": "https://metacpan.org/dist/HTTP-Date",
+      "publisher": "OALDERS",
+      "released": "2026-07-09",
+      "repository": "https://github.com/libwww-perl/HTTP-Date",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/HTTP-Date",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "HTTP::Date - date conversion routines",
+      "version": "6.08"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

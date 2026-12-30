@@ -1,0 +1,121 @@
+{
+  "capability": "format-duration",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "1d6a36c453dbfbb3f0b34601d2e0b4ce5d48d780305cd45714843f0068fde6ac",
+        "url": "https://files.pythonhosted.org/packages/d0/a7/5391f6db94bf16289ca63ce2632eef2eba7b9991e701016ac66f04539d47/humanize-4.17.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "humanize",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "1cdaf21eac0755f397d56b8a309682f4d2cf7e1ca3e1512fba42674f8c690a61",
+      "package": "pkg:pypi/humanize@4.17.0",
+      "page": "https://pypi.org/project/humanize/",
+      "publisher": "Hugo van Kemenade",
+      "released": "2026-11-12",
+      "repository": "https://github.com/python-humanize/humanize",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/humanize/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python humanize utilities",
+      "version": "4.17.0"
+    },
+    {
+      "artefact": {
+        "sha256": "fe340eba8765f9263694674e5dff14833443e19865e5ff427bbd79b7b5f8a9b8",
+        "url": "https://cpan.metacpan.org/authors/id/N/NE/NEILB/Time-Duration-1.21.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Time-Duration",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "a6958ca06a24f2f770c212df872b11017108d09b608150b1b4c6f4baa17d90b8",
+      "package": "pkg:cpan/NEILB/Time-Duration@1.21",
+      "page": "https://metacpan.org/dist/Time-Duration",
+      "publisher": "NEILB",
+      "released": "2019-05-11",
+      "repository": "https://github.com/neilbowers/Time-Duration",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Time-Duration",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "rounded or exact English expression of durations",
+      "version": "1.21"
+    },
+    {
+      "artefact": {
+        "sha256": "9d384cf926051bd6eb511cd9069b296bf33fd3fa699eceae44d56f49e939a076",
+        "url": "https://cpan.metacpan.org/authors/id/M/MS/MSTRAT/DateTime-Format-Human-Duration-0.64.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DateTime-Format-Human-Duration",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "49e41afc46b797d8ab0a1daec602474beb7ffdbe2196083f0f872c1097ea3daf",
+      "package": "pkg:cpan/MSTRAT/DateTime-Format-Human-Duration@0.64",
+      "page": "https://metacpan.org/dist/DateTime-Format-Human-Duration",
+      "publisher": "MSTRAT",
+      "released": "2016-07-21",
+      "repository": "https://github.com/mstratman/DateTime-Format-Human-Duration",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/DateTime-Format-Human-Duration",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Get a locale specific string describing the span of a given duration",
+      "version": "0.64"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/T/IM/TIME_DURATION/6b215ae9b0d1b85caaf5853eaae8e85f0d2fca1b.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Time::Duration",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "493ab62f240f0c5c0268a93d8771ff48c641fc98d5f83f610451aa6a713793db",
+      "package": "pkg:raku/zef:masukomi/Time::Duration@2.0.2",
+      "page": "https://raku.land/zef:masukomi/Time::Duration",
+      "publisher": "dagurval , masukomi , Avi Finkel , Rod Taylor , MorayJ",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "rounded or exact English expression of durations",
+      "version": "2.0.2"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Convert seconds to compound duration",
+    "url": "https://rosettacode.org/wiki/Convert_seconds_to_compound_duration"
+  },
+  "schema": "srcpans.leads/1"
+}

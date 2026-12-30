@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "add-decimals",
+  "release": "1.0.0",
+  "title": "Add exact decimal amounts",
+  "problem": "Adds amounts without losing a penny.",
+  "terms": [
+    "decimal",
+    "money",
+    "precision"
+  ],
+  "example": {
+    "words": "[\"0.10\", \"0.20\"] gives 0.30",
+    "input": "[\"0.10\", \"0.20\"]",
+    "output": "0.30"
+  },
+  "ingredient": "add-decimals",
+  "ingredients": [
+    "add-decimals"
+  ],
+  "targets": {
+    "raku": [
+      "raku-add-decimals"
+    ],
+    "perl": [
+      "perl-add-decimals"
+    ],
+    "python": [
+      "python-add-decimals"
+    ]
+  },
+  "code": {
+    "raku": "sub run(@amounts) {\n    my $pennies = @amounts.map(&pennies-in).sum;\n    ($pennies < 0 ?? '-' !! '') ~ sprintf '%d.%02d', $pennies.abs.polymod(100).reverse;\n}\n\nsub pennies-in(Str $amount --> Int) {\n    $amount ~~ / ^ ('-'?) (\\d+) '.' (\\d\\d) $ / or die \"INVALID_AMOUNT: $amount is not an amount\";\n    my $pennies = $1 * 100 + $2;\n    $0 eq '-' ?? -$pennies !! $pennies;\n}",
+    "perl": "use Math::BigInt;\n\nsub ($amounts) {\n    my $pennies = Math::BigInt->new(0);\n    for my $amount (@$amounts) {\n        die \"INVALID_AMOUNT: $amount is not an amount\\n\" unless $amount =~ /^-?\\d+\\.\\d\\d$/;\n        $pennies->badd($amount =~ tr/.//dr);\n    }\n    my $digits = sprintf '%03s', $pennies->copy->babs->bstr;\n    return ($pennies->is_neg ? '-' : '') . substr($digits, 0, -2) . '.' . substr($digits, -2);\n};",
+    "python": "from decimal import Decimal, InvalidOperation\n\n\ndef run(amounts):\n    try:\n        return str(sum((Decimal(amount) for amount in amounts), Decimal(\"0.00\")))\n    except InvalidOperation:\n        raise ValueError(\"INVALID_AMOUNT: that is not an amount\")"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

@@ -1,0 +1,89 @@
+{
+  "capability": "parse-json-lines",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "0c6d2c09117550c089995247f605ae4cf77dd1533041d366351f6f298822ea74",
+        "url": "https://files.pythonhosted.org/packages/35/87/bcda8e46c88d0e34cad2f09ee2d0c7f5957bccdb9791b0b934ec84d84be4/jsonlines-4.0.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "jsonlines",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "48672a40233e7a1d84f3582c64d905b295796c4e407b328bb06fdd116a68644c",
+      "package": "pkg:pypi/jsonlines@4.0.0",
+      "page": "https://pypi.org/project/jsonlines/",
+      "publisher": "wouter bolsterlee",
+      "released": "2023-09-01",
+      "repository": "https://github.com/wbolster/jsonlines",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/jsonlines/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “BSD”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Library with helpers for the jsonlines file format",
+      "version": "4.0.0"
+    },
+    {
+      "artefact": {
+        "sha256": "ed3e1e649f43b0c91ac5f782733ae9034b458a62bc8151391ed19672ac0804f9",
+        "url": "https://cpan.metacpan.org/authors/id/L/LN/LNATION/JSON-Lines-1.12.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "JSON-Lines",
+      "language": "perl",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "9ad564a2cb487bad488300b5716995d9024bdeb097266cd999a4a21877644636",
+      "package": "pkg:cpan/LNATION/JSON-Lines@1.12",
+      "page": "https://metacpan.org/dist/JSON-Lines",
+      "publisher": "LNATION",
+      "released": "2026-10-17",
+      "repository": "https://github.com/ThisUsedToBeAnEmail/JSON-Lines",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/JSON-Lines",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Parse JSONLines with perl.",
+      "version": "1.12"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/J/SO/JSONL/2be6fbf6d8103ffa4bee2935ef122ed31e05ebf8.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "JSONL",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "feccd5b9138dd4f43b867843f12832c8daa95e790a37598d08da118e995fcea3",
+      "package": "pkg:raku/zef:apogee/JSONL@0.1.7",
+      "page": "https://raku.land/zef:apogee/JSONL",
+      "publisher": "Matt Doughty",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Read, write, edit, and filter JSONL (JSON Lines) files",
+      "version": "0.1.7"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

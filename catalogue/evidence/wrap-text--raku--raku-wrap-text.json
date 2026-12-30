@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-wrap-text@1+5fc2f3bf18d62d9d",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 6,
+  "provider": "raku-wrap-text",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:44Z",
+  "recipe": "wrap-text",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "ea0c1a18be656b17131ecc8dd9ba5dbee8b0d07d8905158456a710a43acd5b0f",
+  "target": "raku"
+}

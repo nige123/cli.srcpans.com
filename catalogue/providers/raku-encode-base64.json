@@ -1,0 +1,43 @@
+{
+  "schema": "srcpans.provider/1",
+  "id": "raku-encode-base64",
+  "title": "Plain Raku",
+  "package": "pkg:raku/rakudo",
+  "archive": "rakudo",
+  "language": "raku",
+  "version": "6.d",
+  "authors": [
+    "The Raku community"
+  ],
+  "source_url": "https://docs.raku.org/",
+  "imports": "(built in)",
+  "callable": "encode-base64",
+  "adapter": "raku-op-encode-base64",
+  "rights": {
+    "licence": "Artistic-2.0",
+    "licence_url": "https://www.perlfoundation.org/artistic-license-20.html",
+    "notice": "Artistic License 2.0. Keep the copyright notices of the original package.",
+    "actions": {
+      "fetch": "allowed",
+      "install": "allowed",
+      "run": "allowed",
+      "inspect": "allowed",
+      "send-to-model": "unknown",
+      "adapt": "allowed",
+      "bundle": "allowed",
+      "redistribute": "allowed"
+    },
+    "basis": "The adapter was written by srcpans and is Apache-2.0. What it calls keeps its own licence, read from the licence published with it. A person should confirm it. Sending source to a model is left undecided because the licence does not mention it."
+  },
+  "requires": [
+    "raku"
+  ],
+  "limits": [
+    "Checked on this recipe's own cases, and no more"
+  ],
+  "platforms": [
+    "linux-x86_64"
+  ],
+  "dependencies": [],
+  "template": "# %CREDIT%\nuse v6.d;\nunit module %MODULE%;\n\nmy constant LETTERS = [ |('A' .. 'Z'), |('a' .. 'z'), |('0' .. '9'), '+', '/' ];\n\nsub %ROUTINE% ($text) is export { $text.encode('utf-8').list.rotor(3, :partial).map(&four-letters).join }\n\n#| Three bytes are twenty-four bits, which are four letters.\nsub four-letters(@bytes --> Str) {\n    my $bits    = [+] (|@bytes, 0, 0).head(3) Z* 65536, 256, 1;\n    my @letters = (18, 12, 6, 0).map({ LETTERS[$bits +> $_ +& 63] });\n    @letters.head(@bytes + 1).join ~ '=' x (3 - @bytes);\n}\n"
+}

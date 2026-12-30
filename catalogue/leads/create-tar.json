@@ -1,0 +1,85 @@
+{
+  "capability": "create-tar",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "177ce0506124afbe3ef95836761fb0799c941b87b79bac489bddc6cda860d904",
+        "url": "https://cpan.metacpan.org/authors/id/B/BI/BINGOS/Archive-Tar-3.14.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Archive-Tar",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "4d7c8e054a00fdb15934d0a7d56fb814506883f7f27b25a4ec37752a285a0f56",
+      "package": "pkg:cpan/BINGOS/Archive-Tar@3.14",
+      "page": "https://metacpan.org/dist/Archive-Tar",
+      "publisher": "BINGOS",
+      "released": "2026-10-01",
+      "repository": "https://github.com/jib/archive-tar-new",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Archive-Tar",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Manipulates TAR archives",
+      "version": "3.14"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/A/RC/ARCHIVE_LIBARCHIVE/2deee7f3e40bf10b74d5b01b0f362ab2bdf35e8f.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Archive::Libarchive",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "0de3a34faae69bf1e97f0e82d6ddb4cad17ce5002c4f0b82f6ae42e572152614",
+      "package": "pkg:raku/zef:FRITH/Archive::Libarchive@0.0.17",
+      "page": "https://raku.land/zef:FRITH/Archive::Libarchive",
+      "publisher": "Fernando Santagata",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "High-level bindings to libarchive",
+      "version": "0.0.17"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/A/RC/ARCHIVE_TAR_PP/e89f5b41639825cb52b10d4a2cc31ec1dd4fe160.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Archive::Tar::PP",
+      "language": "raku",
+      "licence": "",
+      "metadata_digest": "338c4897383d1549887da938a2024b9fb1f5ed2af7208e3e126512aa1eed8a93",
+      "package": "pkg:raku/zef:tony-o/Archive::Tar::PP@v0.0.1",
+      "page": "https://raku.land/zef:tony-o/Archive::Tar::PP",
+      "publisher": "zef:tony-o",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "a very basic tar utility for perl6, by perl6",
+      "version": "v0.0.1"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

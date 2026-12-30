@@ -1,0 +1,89 @@
+{
+  "capability": "serve-static-files",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "f723ebb76a112e98816ff80fcea0a6c9b8ecde835f8ddda25df7a30a3c2db6ad",
+        "url": "https://files.pythonhosted.org/packages/cb/2a/55b3f3a4ec326cd077c1c3defeee656b9298372a69229134d930151acd01/whitenoise-6.12.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "whitenoise",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "b2fd60317cbb2c870fb88de485ee00487b8acf3e00b648d10e6e84092861b07a",
+      "package": "pkg:pypi/whitenoise@6.12.0",
+      "page": "https://pypi.org/project/whitenoise/",
+      "publisher": "David Evans",
+      "released": "2026-02-27",
+      "repository": "https://github.com/evansd/whitenoise",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/whitenoise/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Radically simplified static file serving for WSGI applications",
+      "version": "6.12.0"
+    },
+    {
+      "artefact": {
+        "sha256": "6bd8704e31d17e750144dda1f1e9d9f9686ca75ca49c96e8a5c6d4adcdb19c15",
+        "url": "https://cpan.metacpan.org/authors/id/M/MI/MIYAGAWA/Plack-1.0058.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Plack",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "b2b1b2f52821e257aa1b3bffb10fa013ff4bd5107254cf8367f033a4a83eae8a",
+      "package": "pkg:cpan/MIYAGAWA/Plack@1.0058",
+      "page": "https://metacpan.org/dist/Plack",
+      "publisher": "MIYAGAWA",
+      "released": "2026-12-29",
+      "repository": "https://github.com/plack/Plack",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Plack",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl Superglue for Web frameworks and Web Servers (PSGI toolkit)",
+      "version": "1.0058"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/C/RO/CRO_HTTP/3a9832b52924f07d3c66fadcd2309ab8e0cffa41.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Cro::HTTP",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "751dba692bc7a00345be42750ebd26d4612a50222024ba11b146da389d6aa5bc",
+      "package": "pkg:raku/zef:cro/Cro::HTTP@0.8.13",
+      "page": "https://raku.land/zef:cro/Cro::HTTP",
+      "publisher": "Jonathan Worthington",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Asynchronous HTTP, both client and server side. Includes HTTP/2.0 support.",
+      "version": "0.8.13"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "snake-to-camel",
+  "release": "1.0.0",
+  "title": "Turn snake_case into camelCase",
+  "problem": "Changes the way a name is written.",
+  "terms": [
+    "camel case",
+    "naming",
+    "convert"
+  ],
+  "example": {
+    "words": "order_line_total gives orderLineTotal",
+    "input": "order_line_total",
+    "output": "orderLineTotal"
+  },
+  "ingredient": "snake-to-camel",
+  "ingredients": [
+    "snake-to-camel"
+  ],
+  "targets": {
+    "raku": [
+      "raku-snake-to-camel"
+    ],
+    "perl": [
+      "perl-snake-to-camel"
+    ],
+    "python": [
+      "python-snake-to-camel"
+    ]
+  },
+  "code": {
+    "raku": "sub run($name) { $name.split('_').kv.map(-> $place, $word { $place ?? $word.tc !! $word }).join }",
+    "perl": "sub ($name) { return $name =~ s/_(.)/\\U$1/gr };",
+    "python": "def run(name):\n    first, *rest = name.split(\"_\")\n    return first + \"\".join(word[:1].upper() + word[1:] for word in rest)"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

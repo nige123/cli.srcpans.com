@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "split-url",
+  "release": "1.0.0",
+  "title": "Take a web address apart",
+  "problem": "Gives the scheme, host, port, path, query and fragment.",
+  "terms": [
+    "url",
+    "parse",
+    "uri"
+  ],
+  "example": {
+    "words": "https://example.com:8080/a/b?x=1#top gives {\"scheme\": \"https\", \"host\": \"example.com\", \"port\": \"8080\", …",
+    "input": "https://example.com:8080/a/b?x=1#top",
+    "output": "{\"scheme\": \"https\", \"host\": \"example.com\", \"port\": \"8080\", \"path\": \"/a/b\", \"query\": \"x=1\", \"fragment\": \"top\"}"
+  },
+  "ingredient": "split-url",
+  "ingredients": [
+    "split-url"
+  ],
+  "targets": {
+    "raku": [
+      "raku-split-url"
+    ],
+    "perl": [
+      "perl-split-url"
+    ],
+    "python": [
+      "python-split-url"
+    ]
+  },
+  "code": {
+    "raku": "sub run($address) {\n    $address ~~ / ^ $<scheme>=[<[a..z]>+] '://' $<host>=[<-[/:?#\\s]>+] [':' $<port>=[\\d+]]?\n        $<path>=[<-[?#\\s]>*] ['?' $<query>=[<-[#\\s]>*]]? ['#' $<fragment>=[\\S*]]? $ /\n        or die 'INVALID_ADDRESS: that is not a web address';\n    <scheme host port path query fragment>.map({ $_ => ($/{$_} // '').Str }).Hash;\n}",
+    "perl": "sub ($address) {\n    my @parts = $address =~ m{^([a-z]+)://([^/:?#\\s]+)(?::(\\d+))?([^?#\\s]*)(?:\\?([^#\\s]*))?(?:#(\\S*))?$}\n        or die \"INVALID_ADDRESS: that is not a web address\\n\";\n    my %found;\n    @found{qw(scheme host port path query fragment)} = map { $_ // '' } @parts;\n    return \\%found;\n};",
+    "python": "from urllib.parse import urlsplit\n\n\ndef run(address):\n    parts = urlsplit(address)\n    if not parts.scheme or not parts.hostname:\n        raise ValueError(\"INVALID_ADDRESS: that is not a web address\")\n    return {\"scheme\": parts.scheme, \"host\": parts.hostname, \"port\": str(parts.port or \"\"),\n            \"path\": parts.path, \"query\": parts.query, \"fragment\": parts.fragment}"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

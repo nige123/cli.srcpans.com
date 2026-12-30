@@ -7,6 +7,7 @@ use SRCPANS::Document;
 use SRCPANS::Schema;
 use SRCPANS::Contract;
 use SRCPANS::Catalogue;
+use SRCPANS::Catalogue::Capabilities;
 use SRCPANS::Catalogue::Standing;
 use SRCPANS::Provider::Adapter;
 use SRCPANS::Rights;
@@ -22,10 +23,12 @@ method build(--> Hash) {
     my %ingredients = self!documents('ingredients', 'ingredient');
     my %providers   = self!documents('providers', 'provider', :key<id>);
     my %recipes     = self!recipes;
+    take-out-withdrawn(withdrawn-in($!source), %recipes, %providers);
     check-permissive($_) for %providers.values.sort(*<id>);      # nothing else is published
     check-links(%recipes, %ingredients, %providers);
 
-    my %index = schema => 'srcpans.index/1', :%ingredients, :%providers, :%recipes, evidence => self!evidence(%recipes, %providers);
+    my %index = schema => 'srcpans.index/1', :%ingredients, :%providers, :%recipes, evidence => self!evidence(%recipes, %providers),
+        categories => self!categories, capabilities => self!capabilities(%recipes);
     %index<revision> = revision-of(%index);
     %index;
 }
@@ -47,19 +50,36 @@ method !documents(Str $folder, Str $schema, Str :$key = 'slug' --> Hash) {
 }
 
 method !recipes(--> Hash) {
-    my %schema = self!schema('recipe');
-    $!source.add('recipes').dir(test => none(<. ..>)).grep(*.d).sort.map(-> $folder {
+    my %schema   = self!schema('recipe');
+    my @folders  = $!source.add('recipes').dir(test => none(<. ..>)).grep(*.d).sort;
+    my %promises = @folders.hyper(:batch(1), :degree(6)).map({ .basename => &!read-promise(.add('IZ4')) });
+    @folders.map(-> $folder {
         my %recipe = check-against(%schema, read-json-file($folder.add('recipe.json')), what => $folder.basename);
         stop-with(
             'INVALID_DOCUMENT',
             phrase('catalogue.is-about-the-names-should-match', folder => $folder.basename, slug => %recipe<slug>),
         ) if %recipe<slug> ne $folder.basename;
         my $suite = $folder.add('conformance.json');
-        %recipe<promise> = &!read-promise($folder.add('IZ4'));
-        %recipe<iz4>     = $folder.add('IZ4').slurp;
+        %recipe<promise> = %promises{$folder.basename};
         %recipe<cases>   = read-json-file($suite) if $suite.f;
         %recipe<suite>   = digest-of(%recipe<cases> // %recipe<checked_by>);
         %recipe<slug> => %recipe;
+    }).hash;
+}
+
+method !categories(--> Array) { categories-in($!source).map({ %( name => .<category>, title => .<title> ) }).Array }
+
+#| Each capability with the packages found for it.  One that names a recipe
+#| which is not here, because it was withdrawn, is a candidate again.
+method !capabilities(%recipes --> Hash) {
+    my %leads     = leads-in($!source);
+    my @withdrawn = withdrawn-in($!source);
+    capabilities-in($!source).map(-> %capability {
+        my %found = %leads{%capability<slug>} // %();
+        my @leads = (%found<leads> // []).grep({ not is-withdrawn(@withdrawn, .<package>) });
+        my %known = %capability;
+        %known<recipe>:delete unless %recipes{%capability<recipe> // ''};
+        %capability<slug> => %( |%known, leads => @leads.Array, |(reference => $_ with %found<reference>) );
     }).hash;
 }
 
@@ -74,6 +94,16 @@ method !evidence(%recipes, %providers --> Hash) {
         next unless %providers{%e<provider>};
         evidence-key(%e<recipe>, %e<target>, %e<provider>) => %e;
     }).hash;
+}
+
+#| What a maintainer withdrew is in no public index, and nothing here points
+#| to it.
+sub take-out-withdrawn(@withdrawn, %recipes, %providers) {
+    %recipes{$_}:delete   for %recipes.keys.grep({ is-withdrawn(@withdrawn, $_) });
+    %providers{$_}:delete for %providers.keys.grep({ is-withdrawn(@withdrawn, $_) or is-withdrawn(@withdrawn, %providers{$_}<package>) });
+    for %recipes.values -> %recipe {
+        %recipe<targets> = %recipe<targets>.map({ .key => .value.grep({ %providers{$_} }).Array }).grep(*.value.elems).hash;
+    }
 }
 
 sub check-links(%recipes, %ingredients, %providers) {

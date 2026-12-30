@@ -1,0 +1,175 @@
+{
+  "capability": "render-page",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "0137fb05990d35f1275a587e9aee6d56da821fc83491a0fb838183be43f66d6d",
+        "url": "https://files.pythonhosted.org/packages/df/bf/f7da0350254c0ed7c72f3e33cef02e048281fec7ecec5f032d4aac52226b/jinja2-3.1.6.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Jinja2",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "9c28db1f847d35f541aa7f56544b9fa3a7ab17070c184e0b3d02850ac2a4daff",
+      "package": "pkg:pypi/jinja2@3.1.6",
+      "page": "https://pypi.org/project/Jinja2/",
+      "publisher": "",
+      "released": "2025-03-05",
+      "repository": "https://github.com/pallets/jinja",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/Jinja2/json",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A very fast and expressive template engine.",
+      "version": "3.1.6"
+    },
+    {
+      "artefact": {
+        "sha256": "cd6537fe88d5fec315c55c2f8529bc4ce7a9a352ad7db3eeaa6a66e2dd4ec37a",
+        "url": "https://files.pythonhosted.org/packages/5a/09/e07c4b5579a79f4b16f8d4f29f6c54514ac787c4ad506b8c4f28a0e6b0bf/mako-1.4.3.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Mako",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "fe35605ece923c24ed137048bd5335cbc9f18214297cb7f1d3938b9c78a3002e",
+      "package": "pkg:pypi/mako@1.4.3",
+      "page": "https://pypi.org/project/Mako/",
+      "publisher": "Mike Bayer",
+      "released": "2026-09-22",
+      "repository": "https://github.com/sqlalchemy/mako",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/Mako/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A super-fast templating language that borrows the best ideas from the existing templating languages.",
+      "version": "1.4.3"
+    },
+    {
+      "artefact": {
+        "sha256": "bf6fd21c013965fcbd855dfeb2534b074eb75e44e0bb1a17fff79c7b382775f0",
+        "url": "https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/Template-Toolkit-3.107.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Template-Toolkit",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "6f3eeec72a706ac0a4d1355310099af02059bd184a9f0baefcd4cf3209b75319",
+      "package": "pkg:cpan/ATOOMIC/Template-Toolkit@3.107",
+      "page": "https://metacpan.org/dist/Template-Toolkit",
+      "publisher": "ATOOMIC",
+      "released": "2026-12-17",
+      "repository": "https://github.com/abw/Template2",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Template-Toolkit",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "comprehensive template processing system",
+      "version": "3.107"
+    },
+    {
+      "artefact": {
+        "sha256": "40c85c8be10a54994ff3f70daea5e56b62c2ee508b75ab714e7d948db1877480",
+        "url": "https://cpan.metacpan.org/authors/id/S/SK/SKAJI/Text-Xslate-v3.5.9.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text-Xslate",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "ded9e2dc8fcafbd2b11a34033e1c7f8576add27de3f90cb682aa7d7e5f8227e4",
+      "package": "pkg:cpan/SKAJI/Text-Xslate@v3.5.9",
+      "page": "https://metacpan.org/dist/Text-Xslate",
+      "publisher": "SKAJI",
+      "released": "2021-10-31",
+      "repository": "https://github.com/xslate/p5-Text-Xslate",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Text-Xslate",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Scalable template engine for Perl5",
+      "version": "v3.5.9"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/C/RO/CRO_WEBAPP/9ee98631a97f2b48c856a96e3eaff37927aeeb18.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Cro::WebApp",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "42d9478ddd408d1d53e299662812d503651346bdab579f566233792b8959fe3b",
+      "package": "pkg:raku/zef:cro/Cro::WebApp@0.10.1",
+      "page": "https://raku.land/zef:cro/Cro::WebApp",
+      "publisher": "Jonathan Worthington",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Support for building server-side web applications with Cro, including templates and form handling.",
+      "version": "0.10.1"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/T/EM/TEMPLATE6/e249f8b721f65bcd60894ce8c46ee6381d90c5bc.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Template6",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "187f6b9332c8e4cf77eb8efbf36840152a869d64f305b29ef011619aa097e1d0",
+      "others": [
+        "zef:raku-community-modules"
+      ],
+      "package": "pkg:raku/zef:davidromero55/Template6@0.16.0",
+      "page": "https://raku.land/zef:davidromero55/Template6",
+      "publisher": "Timothy Totten",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "A Template Engine for Raku",
+      "version": "0.16.0"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

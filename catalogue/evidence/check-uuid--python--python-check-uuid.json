@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-check-uuid@1+cf8a7e0cd11a86aa",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "python-check-uuid",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:19Z",
+  "recipe": "check-uuid",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "1e17644b6a7062799183d1cf6c3db86b7457189faf0963cebaf35e6318fb2e8e",
+  "target": "python"
+}

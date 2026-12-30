@@ -1,0 +1,63 @@
+{
+  "capability": "partition-list",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "cbf08fd0af284dc69718b9b76a8e6203df624d70209ea511e4219d350c856f63",
+        "url": "https://files.pythonhosted.org/packages/52/b8/c63995bebbb9ac9c059350e0fb8c82c2420c85aeca7d34e40aecf3df9281/more_itertools-11.2.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "more-itertools",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "15167115038e945feed14f8f4744ec2da780ce5c8bc13dbc453cdda6b6d10d6d",
+      "package": "pkg:pypi/more-itertools@11.2.1",
+      "page": "https://pypi.org/project/more-itertools/",
+      "publisher": "Erik Rose",
+      "released": "2026-10-14",
+      "repository": "https://github.com/more-itertools/more-itertools",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://pypi.org/pypi/more-itertools/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:19:58Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "More routines for operating on iterables, beyond itertools",
+      "version": "11.2.1"
+    },
+    {
+      "artefact": {
+        "sha256": "63b1f7842cd42d9b538d1e34e0330de5ff1559e4c2737342506418276f646527",
+        "url": "https://cpan.metacpan.org/authors/id/R/RE/REHSACK/List-MoreUtils-0.430.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "List-MoreUtils",
+      "language": "perl",
+      "licence": "Apache-2.0",
+      "metadata_digest": "334fdd5c58e646a7cd818e729c707e4e9fdfb6ae9f8d9861298fee0671621d2f",
+      "package": "pkg:cpan/REHSACK/List-MoreUtils@0.430",
+      "page": "https://metacpan.org/dist/List-MoreUtils",
+      "publisher": "REHSACK",
+      "released": "2020-10-21",
+      "repository": "https://github.com/perl5-utils/List-MoreUtils",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/List-MoreUtils",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Provide the stuff missing in List::Util",
+      "version": "0.430"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

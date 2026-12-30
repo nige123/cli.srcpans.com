@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-edit-distance@1+0b772f327bff2fbe",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "python-edit-distance",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:18Z",
+  "recipe": "edit-distance",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "b2f2759c9a9561fc030aeb5d160bd9f10b2aec8630fbe859463fb53717d87c3e",
+  "target": "python"
+}

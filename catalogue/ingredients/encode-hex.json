@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "encode-hex",
+  "title": "Encode as hexadecimal",
+  "does": "Turns text into its bytes in hex.",
+  "status": "ready",
+  "catches": "Give two digits for every byte.",
+  "contract": {
+    "id": "encode-hex",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "text",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

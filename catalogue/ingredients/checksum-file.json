@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "checksum-file",
+  "title": "Work out a checksum",
+  "does": "Gives the SHA-256 of some text.",
+  "status": "ready",
+  "catches": "Give the same digest as any other correct SHA-256.",
+  "contract": {
+    "id": "checksum-file",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "content",
+        "type": "text",
+        "error": "INVALID_CONTENT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

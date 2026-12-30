@@ -1,0 +1,63 @@
+{
+  "capability": "compare-snapshot",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "2dee10fc71fd9976a8c2ec25809482341700f713076180e600986a15832e3d16",
+        "url": "https://files.pythonhosted.org/packages/9d/e7/2c934d55d96de39383f67fcec9770ffdf94281aa80c93534cca68ef2a0db/syrupy-8.0.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "syrupy",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "a7aa55a471b2c271a5aaa8e36916cc28aa1595eea6bf15004274c9b47360eba5",
+      "package": "pkg:pypi/syrupy@8.0.2",
+      "page": "https://pypi.org/project/syrupy/",
+      "publisher": "Noah Ulster",
+      "released": "2026-12-29",
+      "repository": "https://github.com/syrupy-project/syrupy",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/syrupy/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Pytest Snapshot Test Utility",
+      "version": "8.0.2"
+    },
+    {
+      "artefact": {
+        "sha256": "06d1ff923d6f12eb2ed0505203f0ebd39334e3bc5e58548a45ed5a3d4da62e83",
+        "url": "https://cpan.metacpan.org/authors/id/E/ET/ETJ/Test-Snapshot-0.061.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Test-Snapshot",
+      "language": "perl",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "c958cb5432fd2833b5a48102ab2bf3dc86741f1d23a8f7a1c5002ea671560957",
+      "package": "pkg:cpan/ETJ/Test-Snapshot@0.061",
+      "page": "https://metacpan.org/dist/Test-Snapshot",
+      "publisher": "ETJ",
+      "released": "2026-08-30",
+      "repository": "https://github.com/mohawk2/Test-Snapshot",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Test-Snapshot",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "test against data stored in automatically-named file",
+      "version": "0.061"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

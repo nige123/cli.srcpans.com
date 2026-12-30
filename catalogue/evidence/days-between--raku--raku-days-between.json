@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-days-between@1+c598f13d78b22b78",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "raku-days-between",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:33Z",
+  "recipe": "days-between",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "4c36546227ac0b4d27a7fccfc8fd13c2691ef6e5ea4624c4bff6738d78e1753e",
+  "target": "raku"
+}

@@ -23,6 +23,8 @@ use SRCPANS::Change::Plan;
 use SRCPANS::Change::Prepare;
 use SRCPANS::Change::Retire;
 use SRCPANS::Change::Review;
+use SRCPANS::Discovery::Fetch;
+use SRCPANS::Discovery::Proposal;
 use SRCPANS::Rights;
 use SRCPANS::Words::Dictionary;
 
@@ -55,17 +57,42 @@ method find() {
     my $language = $!asked.flag('for') ?? self.language($!asked.flag('for')) !! Str;
     my @found    = $.catalogue.find($query, target => $language, from => $!asked.flag('from') // Str, :$all);
     my @recipes  = @found.map({ found-record($.catalogue, $_, |(language => $_ with $language)) });
-    result('FOUND', @recipes ?? "{+@recipes} recipe{'s' if @recipes != 1} for “$query”" !! phrase('actions.nothing-here-for-yet', :$query),
-        :$query, target => $language, recipes => @recipes.Array, revision => $.catalogue.revision);
+    my @untested = $query ?? $.catalogue.find-untested($query).head(MOST-UNTESTED).map({ capability-record($.catalogue, .<capability>) }) !! ();
+    result('FOUND', found-in-words($query, +@recipes, +@untested),
+        :$query, target => $language, recipes => @recipes.Array, untested => @untested.Array, revision => $.catalogue.revision);
+}
+
+sub found-in-words(Str $query, Int $recipes, Int $untested --> Str) {
+    return "$recipes recipe{'s' if $recipes != 1} for “$query”" if $recipes;
+    phrase($untested ?? 'actions.nothing-tested-for-yet' !! 'actions.nothing-here-for-yet', :$query);
 }
 
 method show() {
+    my $untested = self!untested-capability($!asked.word('recipe'));
+    return result('SHOWN', $untested<title>, |capability-record($.catalogue, $untested)) if $untested;
     my %recipe = $.catalogue.wanted-recipe($!asked.word('recipe'));
     result(
         'SHOWN',
         %recipe<title>,
         |recipe-record($.catalogue, %recipe, |($!asked.flag('for') ?? (language => self.language($!asked.flag('for'))) !! ())),
     );
+}
+
+#| A capability with no recipe yet, or nothing.
+method !untested-capability(Str $slug) {
+    return Nil if $.catalogue.recipe($slug);
+    my $capability = $.catalogue.capability($slug) // return Nil;
+    $capability<recipe>.defined ?? Nil !! $capability;
+}
+
+#| For somebody who wrote a package: what it could offer here.  Only the
+#| package's own name is sent, and only to the archive it is in.
+method propose() {
+    stop-with('INVALID_ARGUMENT', phrase('actions.offline-says-not-to-use', command => 'propose')) if $!asked.flag('offline');
+    my $fetch = SRCPANS::Discovery::Fetch.new(folder => private-folder('sources'));
+    my %found = proposal-for($!asked.word('package'), $.catalogue.capabilities, $fetch);
+    my $count = +%found<capabilities>;
+    result('SHOWN', phrase($count ?? 'discovery.it-may-do' !! 'discovery.nothing-it-may-do', package => %found<package><id>, :$count), |%found);
 }
 
 method prompt() {

@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        [
+          [
+            "a",
+            "<b>"
+          ]
+        ]
+      ],
+      "expected": "<table><tr><td>a</td><td>&lt;b&gt;</td></tr></table>"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        []
+      ],
+      "expected": "<table></table>"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        [
+          [
+            "1"
+          ],
+          [
+            "2"
+          ]
+        ]
+      ],
+      "expected": "<table><tr><td>1</td></tr><tr><td>2</td></tr></table>"
+    }
+  ],
+  "invalid": []
+}

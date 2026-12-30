@@ -1,0 +1,6 @@
+{
+  "capability": "parse-tsv",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

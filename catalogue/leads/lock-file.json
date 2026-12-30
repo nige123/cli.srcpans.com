@@ -1,0 +1,120 @@
+{
+  "capability": "lock-file",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "e8bd243a446fc6d5b72beaf66ea9c8fe861b9c9282cd22866c41e9899182c076",
+        "url": "https://files.pythonhosted.org/packages/fd/31/6a97257d2f6c287adae314ac5cdaf20fd89d700497daacbb16b9fa415b73/filelock-4.7.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "filelock",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "1d8dbf8ab1f6e41cb0ce4c7bf5aef20889a8e8eb82e98aea1c2a38935b12fdbc",
+      "package": "pkg:pypi/filelock@4.7.0",
+      "page": "https://pypi.org/project/filelock/",
+      "publisher": "",
+      "released": "2026-12-18",
+      "repository": "https://github.com/tox-dev/filelock",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/filelock/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A platform independent file lock.",
+      "version": "4.7.0"
+    },
+    {
+      "artefact": {
+        "sha256": "80a98b111507da89685729816248e2d52e29fa78fd2523ae1b64b55817690fce",
+        "url": "https://files.pythonhosted.org/packages/22/0e/f2d4cbf18d54a7c0f9e677e2bbdbb9ce2412cd351c46d7fa2c44625a926f/portalocker-4.5.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "portalocker",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "c94763c5f5a0556f6f2209a07f7c357aa96bc160d53b67b8f27858fa5f906b40",
+      "package": "pkg:pypi/portalocker@4.5.0",
+      "page": "https://pypi.org/project/portalocker/",
+      "publisher": "Rick van Hattem",
+      "released": "2026-12-16",
+      "repository": "https://github.com/wolph/portalocker",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/portalocker/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Cross-platform file locking, with Redis, PID-file and bounded-semaphore locks",
+      "version": "4.5.0"
+    },
+    {
+      "artefact": {
+        "sha256": "61d41599b481164edf9b8becabbef2d23f622a9727f6c18365e92b5782d4fa37",
+        "url": "https://cpan.metacpan.org/authors/id/B/BB/BBB/File-NFSLock-1.29.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "File-NFSLock",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "7e1a962af0b4b47f3c570c580a5b388578e71fdd666c8c615c9c010a6e848546",
+      "package": "pkg:cpan/BBB/File-NFSLock@1.29",
+      "page": "https://metacpan.org/dist/File-NFSLock",
+      "publisher": "BBB",
+      "released": "2018-11-03",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/File-NFSLock",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "perl module to do NFS (or not) locking",
+      "version": "1.29"
+    },
+    {
+      "artefact": {
+        "sha256": "45c77896b2a5a0a45f6202a6f813f437ff8b283f84a1c60d0c4f3730802af3a2",
+        "url": "https://cpan.metacpan.org/authors/id/S/SC/SCHWIGON/lockfile-simple/LockFile-Simple-0.208.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "LockFile-Simple",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "bea3cb2e6d0aff1af83f3bed507bb757f9449908a50b41d7cdcb9e5d5cd2d8d0",
+      "package": "pkg:cpan/SCHWIGON/LockFile-Simple@0.208",
+      "page": "https://metacpan.org/dist/LockFile-Simple",
+      "publisher": "SCHWIGON",
+      "released": "2012-06-01",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/LockFile-Simple",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "simple file locking scheme",
+      "version": "0.208"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "parse-cookies",
+  "release": "1.0.0",
+  "title": "Read a Cookie header",
+  "problem": "Turns a Cookie header into names and values.",
+  "terms": [
+    "cookie",
+    "header"
+  ],
+  "example": {
+    "words": "a=1; b=2 gives [[\"a\", \"1\"], [\"b\", \"2\"]]",
+    "input": "a=1; b=2",
+    "output": "[[\"a\", \"1\"], [\"b\", \"2\"]]"
+  },
+  "ingredient": "parse-cookies",
+  "ingredients": [
+    "parse-cookies"
+  ],
+  "targets": {
+    "raku": [
+      "raku-parse-cookies"
+    ],
+    "perl": [
+      "perl-parse-cookies"
+    ],
+    "python": [
+      "python-parse-cookies"
+    ]
+  },
+  "code": {
+    "raku": "sub run($header) { $header.split(/ ';' \\s* /, :skip-empty).grep(*.contains('=')).map({ [ .trim.split('=', 2) ] }).Array }",
+    "perl": "sub ($header) { return [map { [split /=/, $_, 2] } grep { /=/ } split /;\\s*/, $header] };",
+    "python": "def run(header):\n    return [part.strip().split(\"=\", 1) for part in header.split(\";\") if \"=\" in part]"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-make-slug@1+d0eaf5656f5dc0af",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "perl-make-slug",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:24Z",
+  "recipe": "make-slug",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "cd7e7587ad9f484ca2cc74db2dc84c9273d88be2d82d8abe2e8f8515e83112b2",
+  "target": "perl"
+}

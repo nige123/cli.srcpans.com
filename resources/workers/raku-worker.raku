@@ -4,9 +4,35 @@
 # It is given the file, the module and the routine; it answers
 # each question it is asked, in one run.
 use v6.d;
+use MONKEY-SEE-NO-EVAL;
 use JSON::Fast;
 
-sub MAIN(Str $folder) {
+#| An operation that travels with srcpans is handed over as text.
+multi MAIN() {
+    my %question = from-json($*IN.slurp);
+    my &routine  = shipped(%question<sources>)(%question<operation>);
+    print to-json({ answers => %question<many>.map({ answer-of-shipped(&routine, $_) }).Array }, :!pretty);
+}
+
+sub shipped(%sources --> Callable) {
+    my %ready;
+    my &operation = -> Str $name { %ready{$name} //= made-from(%sources{$name}, &operation) };
+    &operation;
+}
+
+sub made-from(Str $text, &operation) { EVAL "$text\n&run" }
+
+sub answer-of-shipped(&routine, @inputs) {
+    CATCH { default { return refusal-in(.message) } }
+    %( result => routine(|@inputs) );
+}
+
+sub refusal-in(Str $words --> Hash) {
+    my $found = $words.match(/ ^ (<[A..Z]> <[A..Z 0..9 _]>+) ': ' (.*) /);
+    $found ?? %( error => ~$found[0], message => ~$found[1] ) !! %( error => 'ADAPTER_FAILED', message => $words );
+}
+
+multi MAIN(Str $folder) {
     my %question = from-json($*IN.slurp);
     my ($module, $routine) = %question<operation>.split('#');
     CompUnit::RepositoryRegistry.use-repository(CompUnit::Repository::FileSystem.new(prefix => copy-of($folder)));

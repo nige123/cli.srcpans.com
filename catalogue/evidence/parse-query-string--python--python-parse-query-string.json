@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-parse-query-string@1+9194f23442ff7b5e",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "python-parse-query-string",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:29Z",
+  "recipe": "parse-query-string",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "d5154aa9a1427e67b4133e9ca8ee252cbd6787cee92e56fecfb6685399a0c7de",
+  "target": "python"
+}

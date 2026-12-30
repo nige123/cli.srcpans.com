@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-encode-hex@1+54db09c226fe13cb",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "perl-encode-hex",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:14:34Z",
+  "recipe": "encode-hex",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "ff3f0717ad033473469a0bc5d220eea9af24107d85081e50cb6d14ea95297413",
+  "target": "perl"
+}

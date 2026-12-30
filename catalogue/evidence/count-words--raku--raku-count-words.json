@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-count-words@1+320f1a752789dbd1",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "raku-count-words",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:35Z",
+  "recipe": "count-words",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "dba9ea9f2b9aa26be791783698ffbd41b57517de7824cf228103e2584215e06b",
+  "target": "raku"
+}

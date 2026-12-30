@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-merge-time-ranges@1+c81aad1ed2672166",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "perl-merge-time-ranges",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:31:36Z",
+  "recipe": "merge-time-ranges",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "82695a4248066325b0ecd77c7ec24995d1e19f6c7d234827184058c920d06614",
+  "target": "perl"
+}

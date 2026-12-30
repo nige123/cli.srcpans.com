@@ -2,6 +2,8 @@
 # A recipe as data, the same for the command, the JSON API and Agent view.
 use v6.d;
 
+use SRCPANS::Catalogue::Maturity;
+
 unit module SRCPANS::Catalogue::Records;
 
 #| A recipe a search found, why, and how it stands in each language asked of.
@@ -15,6 +17,16 @@ sub found-record($catalogue, %found, Str :$language --> Hash) is export {
         problem => %recipe<problem>,
         why     => %found<why>,
         pans    => @pans.map({ %( target => .<target>, standing => .<standing>, words => .<words>, provider => .<provider> // Nil ) }).Array,
+    );
+}
+
+#| A capability, how far it has got, and the packages that may do it.
+sub capability-record($catalogue, %capability --> Hash) is export {
+    %(
+        |(%capability<slug title does terms category takes gives always recipe reference>:p),
+        maturity => maturity-of($catalogue, %capability),
+        leads    => (%capability<leads> // []).Array,
+        revision => $catalogue.revision,
     );
 }
 

@@ -1,0 +1,37 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "export-query",
+  "release": "1.0.0",
+  "title": "Export a query's results",
+  "problem": "Writes rows out as CSV.",
+  "terms": [
+    "export",
+    "csv",
+    "report"
+  ],
+  "example": {
+    "words": "[[\"007\", \"Bond\"], [\"12\", \"Smith, J\"]] gives id,name ⏎ 007,Bond ⏎ 12,\"Smith, J\"",
+    "input": "[[\"007\", \"Bond\"], [\"12\", \"Smith, J\"]]",
+    "output": "id,name\n007,Bond\n12,\"Smith, J\"\n"
+  },
+  "ingredient": "export-query",
+  "ingredients": [
+    "export-query",
+    "write-csv"
+  ],
+  "targets": {
+    "python": [
+      "python-export-query"
+    ],
+    "raku": [
+      "python-export-query"
+    ]
+  },
+  "code": {
+    "python": "# uses: write-csv\nimport sqlite3\n\n\ndef run(rows):\n    with sqlite3.connect(\":memory:\") as database:\n        database.execute(\"CREATE TABLE person (id TEXT, name TEXT)\")\n        database.executemany(\"INSERT INTO person VALUES (?, ?)\", rows)\n        found = database.execute(\"SELECT id, name FROM person ORDER BY id\")\n        heading = [column[0] for column in found.description]\n        return operation(\"write-csv\")([heading, *found])"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

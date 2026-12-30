@@ -1,0 +1,90 @@
+{
+  "capability": "recurring-dates",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06",
+        "url": "https://files.pythonhosted.org/packages/18/39/b3927f3616f6223832f9b760e4208e8a7c7e1dea2b4d9ad7d32a5d214c3a/python_dateutil-4.0.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "python-dateutil",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "0800a92a065bcd9388357f38caa3522aa4b9d2f963828a3d3878bd4fe0aa7d3e",
+      "package": "pkg:pypi/python-dateutil@4.0.0",
+      "page": "https://pypi.org/project/python-dateutil/",
+      "publisher": "Gustavo Niemeyer",
+      "released": "2026-11-01",
+      "repository": "https://github.com/dateutil/dateutil",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/python-dateutil/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Extensions to the standard Python datetime module",
+      "version": "4.0.0"
+    },
+    {
+      "artefact": {
+        "sha256": "53da4384ef5cf30ee87dc0131f4b6eee2121cc0eba347162a328b9bcfaf475ea",
+        "url": "https://cpan.metacpan.org/authors/id/F/FG/FGLOCK/DateTime-Event-ICal-0.13.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DateTime-Event-ICal",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "a3b38cac54912d5a5a069026a19a66bc156708695e2c7e1f2fe5e97d36e1655a",
+      "package": "pkg:cpan/FGLOCK/DateTime-Event-ICal@0.13",
+      "page": "https://metacpan.org/dist/DateTime-Event-ICal",
+      "publisher": "FGLOCK",
+      "released": "2015-10-01",
+      "repository": "https://github.com/fglock/DateTime-Event-ICal",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/DateTime-Event-ICal",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "DateTime rfc2445 recurrences",
+      "version": "0.13"
+    },
+    {
+      "artefact": {
+        "sha256": "f9408789a461107766ca1a232bb3ec1e702eec7ca8167401ea6ec3f4b6d0b5a5",
+        "url": "https://cpan.metacpan.org/authors/id/F/FG/FGLOCK/DateTime-Event-Recurrence-0.19.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DateTime-Event-Recurrence",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "5084891c09e934faf5d8cb7c88d46df5889431b54202d4552a8e7114756fbfba",
+      "package": "pkg:cpan/FGLOCK/DateTime-Event-Recurrence@0.19",
+      "page": "https://metacpan.org/dist/DateTime-Event-Recurrence",
+      "publisher": "FGLOCK",
+      "released": "2017-03-07",
+      "repository": "https://github.com/fglock/DateTime-Event-Recurrence",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/DateTime-Event-Recurrence",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "DateTime base recurrences",
+      "version": "0.19"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

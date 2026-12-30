@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "unescape-html",
+  "title": "Turn HTML entities back into text",
+  "does": "Reads &amp; as an ampersand.",
+  "status": "ready",
+  "catches": "Decode each entity once, never twice.",
+  "contract": {
+    "id": "unescape-html",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "text",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

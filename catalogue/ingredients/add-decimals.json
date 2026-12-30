@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "add-decimals",
+  "title": "Add exact decimal amounts",
+  "does": "Adds amounts without losing a penny.",
+  "status": "ready",
+  "catches": "Give the exact sum; 0.10 and 0.20 make 0.30.",
+  "contract": {
+    "id": "add-decimals",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "amounts",
+        "type": "strings",
+        "error": "INVALID_AMOUNTS"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

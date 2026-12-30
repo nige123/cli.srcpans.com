@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-make-invoice-number@1+cc8f86264e35ee87",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "raku-make-invoice-number",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:42Z",
+  "recipe": "make-invoice-number",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "a852916df54e021db6974b79e6b419706398e40cdd4ff9459ee6b6be58fbef80",
+  "target": "raku"
+}

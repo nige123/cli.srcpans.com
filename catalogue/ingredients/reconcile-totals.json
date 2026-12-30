@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "reconcile-totals",
+  "title": "Check two totals agree",
+  "does": "Compares two lists of amounts and shows the difference.",
+  "status": "ready",
+  "catches": "Hide no difference, however small.",
+  "contract": {
+    "id": "reconcile-totals",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "ours",
+        "type": "strings",
+        "error": "INVALID_OURS"
+      },
+      {
+        "name": "theirs",
+        "type": "strings",
+        "error": "INVALID_THEIRS"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

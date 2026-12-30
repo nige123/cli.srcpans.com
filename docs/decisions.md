@@ -28,3 +28,19 @@
   that switch refuses it. The tool fails if anything else is left out.
 - **Every sentence is in a dictionary.** Commands to type are not sentences,
   and stay where they are used.
+- **Rosetta Code is read as a person would read it.** Its `robots.txt` asks
+  programs to stay out of its API and search, so only the public list of tasks
+  is read, and only a task's name and address are kept.
+- **No AI is called by the pipeline.** AI suggested package names and wrote
+  drafts, as a person might; archives, cases and people decide. The budget
+  for AI in a run is nought.
+- **The workbench is a command, and Git is the review.** The website has no
+  accounts, so there is nobody it could let publish.
+- **Operations are shipped, not fetched.** An index can name an operation and
+  never carry one, so nobody who changes an index can run code on a machine.
+- **Verified means the cases passed.** Most first operations call a language's
+  own library. Third-party packages found by discovery are leads until
+  somebody writes an adapter and it passes.
+- **Checks in a sandbox share the machine's kernel.** That suits operations
+  read by a person first. Unknown native code needs a stronger wall, so
+  packages found by discovery are never installed or run.

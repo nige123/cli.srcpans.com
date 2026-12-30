@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-common-prefix@1+ac16f55991cef0d0",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "perl-common-prefix",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:17Z",
+  "recipe": "common-prefix",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "3dd2defc2e87300b9f9145537e1f5e8290ea72503ba138e2071a37730f372bdf",
+  "target": "perl"
+}

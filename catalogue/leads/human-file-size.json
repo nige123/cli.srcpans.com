@@ -1,0 +1,121 @@
+{
+  "capability": "human-file-size",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "1d6a36c453dbfbb3f0b34601d2e0b4ce5d48d780305cd45714843f0068fde6ac",
+        "url": "https://files.pythonhosted.org/packages/d0/a7/5391f6db94bf16289ca63ce2632eef2eba7b9991e701016ac66f04539d47/humanize-4.17.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "humanize",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "1cdaf21eac0755f397d56b8a309682f4d2cf7e1ca3e1512fba42674f8c690a61",
+      "package": "pkg:pypi/humanize@4.17.0",
+      "page": "https://pypi.org/project/humanize/",
+      "publisher": "Hugo van Kemenade",
+      "released": "2026-11-12",
+      "repository": "https://github.com/python-humanize/humanize",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/humanize/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python humanize utilities",
+      "version": "4.17.0"
+    },
+    {
+      "artefact": {
+        "sha256": "5fc79c49b0b40df780479c43696381343e2b6ad1fe52859f60bc65b66ebe6f2c",
+        "url": "https://cpan.metacpan.org/authors/id/F/FE/FERREIRA/Number-Bytes-Human-0.11.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Number-Bytes-Human",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "4a41a28ac96d568dfdf7b16ff67e0d5bea7b897b09a9a9bd719b938db1b6ef1c",
+      "package": "pkg:cpan/FERREIRA/Number-Bytes-Human@0.11",
+      "page": "https://metacpan.org/dist/Number-Bytes-Human",
+      "publisher": "FERREIRA",
+      "released": "2017-01-09",
+      "repository": "https://github.com/aferreira/cpan-Number-Bytes-Human",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Number-Bytes-Human",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Convert byte count to human readable format",
+      "version": "0.11"
+    },
+    {
+      "artefact": {
+        "sha256": "4d2578073748cc774b755f9805697221753b38154f0f57b7d820140128b4a9b1",
+        "url": "https://cpan.metacpan.org/authors/id/S/SE/SEWI/Format-Human-Bytes-0.06.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Format-Human-Bytes",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "d4b09005d3c1cb9b9e0398efb7933eac8fbd0c1318d69b737c056fb3da78a7c3",
+      "package": "pkg:cpan/SEWI/Format-Human-Bytes@0.06",
+      "page": "https://metacpan.org/dist/Format-Human-Bytes",
+      "publisher": "SEWI",
+      "released": "2010-09-14",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Format-Human-Bytes",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Format a bytecount and make it human readable",
+      "version": "0.06"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/N/UM/NUMBER_BYTES_HUMAN/143aa3e9d5a629e2fcd5b68e7b0e240acfedf577.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Number::Bytes::Human",
+      "language": "raku",
+      "licence": "MIT",
+      "metadata_digest": "c8614479e6b3190508b8730068702d01ac857026c9a3d8d7ffb0a4c62f0c92e7",
+      "package": "pkg:raku/zef:raku-community-modules/Number::Bytes::Human@0.0.4",
+      "page": "https://raku.land/zef:raku-community-modules/Number::Bytes::Human",
+      "publisher": "Douglas L. Jenkins",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Convert byte count into an easy to read format",
+      "version": "0.0.4"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "File size",
+    "url": "https://rosettacode.org/wiki/File_size"
+  },
+  "schema": "srcpans.leads/1"
+}

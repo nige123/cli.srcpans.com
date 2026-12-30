@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-edit-distance@1+aa8827d80c82c1c6",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "perl-edit-distance",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:31:36Z",
+  "recipe": "edit-distance",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "b2f2759c9a9561fc030aeb5d160bd9f10b2aec8630fbe859463fb53717d87c3e",
+  "target": "perl"
+}

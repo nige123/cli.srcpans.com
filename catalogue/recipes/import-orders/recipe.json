@@ -1,0 +1,38 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "import-orders",
+  "release": "1.0.0",
+  "title": "Import orders from a file",
+  "problem": "Reads orders and says which rows are wrong.",
+  "terms": [
+    "orders",
+    "import",
+    "csv"
+  ],
+  "example": {
+    "words": "id,qty ⏎ 007,2 ⏎ 008,x ⏎ 009,1 gives {\"orders\": [{\"id\": \"007\", \"qty\": 2}, {\"id\": \"009\", \"qty\": 1…",
+    "input": "id,qty\n007,2\n008,x\n009,1\n",
+    "output": "{\"orders\": [{\"id\": \"007\", \"qty\": 2}, {\"id\": \"009\", \"qty\": 1}], \"faults\": [\"row 3: x is not a quantity\"]}"
+  },
+  "ingredient": "import-orders",
+  "ingredients": [
+    "import-orders",
+    "parse-csv"
+  ],
+  "targets": {
+    "raku": [
+      "raku-import-orders"
+    ],
+    "python": [
+      "python-import-orders"
+    ]
+  },
+  "code": {
+    "raku": "# uses: parse-csv\nsub run($text) {\n    my @rows = operation('parse-csv')($text).skip;\n    my (@orders, @faults, %seen);\n    for @rows.kv -> $place, ($id, $quantity) {\n        my $fault = fault-in($id, $quantity, %seen);\n        $fault ?? @faults.push(\"row {$place + 2}: $fault\") !! @orders.push(%( :$id, qty => $quantity.Int ));\n        %seen{$id} = True;\n    }\n    %( :@orders, :@faults );\n}\n\nsub fault-in($id, $quantity, %seen --> Str) {\n    return \"$id is there twice\" if %seen{$id};\n    $quantity ~~ / ^ \\d+ $ / ?? '' !! \"$quantity is not a quantity\";\n}",
+    "python": "# uses: parse-csv\ndef run(text):\n    orders, faults, seen = [], [], set()\n    for place, (name, quantity) in enumerate(operation(\"parse-csv\")(text)[1:], start=2):\n        if name in seen:\n            faults.append(f\"row {place}: {name} is there twice\")\n        elif not quantity.isdecimal():\n            faults.append(f\"row {place}: {quantity} is not a quantity\")\n        else:\n            orders.append({\"id\": name, \"qty\": int(quantity)})\n        seen.add(name)\n    return {\"orders\": orders, \"faults\": faults}"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

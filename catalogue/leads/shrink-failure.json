@@ -1,0 +1,6 @@
+{
+  "capability": "shrink-failure",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

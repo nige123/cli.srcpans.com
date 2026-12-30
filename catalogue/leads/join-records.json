@@ -1,0 +1,71 @@
+{
+  "capability": "join-records",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "66c6613dbc2b5e47c1e716d8b74e78849e19ec8ef61b60d4752e725bf61e758b",
+        "url": "https://files.pythonhosted.org/packages/8e/1c/c72c50f6da0283a55096f004c67ecf8f4523eae4dc97fe2b124332ba58f6/pandas-3.1.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "pandas",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "0e20a0986c73b1452c7277d358930f8dcf336b54221e9bafe601b7f5086f5a33",
+      "package": "pkg:pypi/pandas@3.1.2",
+      "page": "https://pypi.org/project/pandas/",
+      "publisher": "The Pandas Development Team",
+      "released": "2026-11-30",
+      "repository": "https://github.com/pandas-dev/pandas",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://pypi.org/pypi/pandas/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:19:11Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Powerful data structures for data analysis, time series, and statistics",
+      "version": "3.1.2"
+    },
+    {
+      "artefact": {
+        "sha256": "fce26202b9b6c3b6f4139dccef29ed46303d9461d30d9dab9965cc552e44c8b1",
+        "url": "https://files.pythonhosted.org/packages/83/a3/69b118378276da546b6721b6b41a35c5a3de87f39c75779e4ef289f1aa56/polars-2.2.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "polars",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "0b52784739ce8610f597bd085f2728275eb75807ed964ddc62637a49be6f66c0",
+      "package": "pkg:pypi/polars@2.2.0",
+      "page": "https://pypi.org/project/polars/",
+      "publisher": "Ritchie Vink",
+      "released": "2026-11-24",
+      "repository": "https://github.com/pola-rs/polars",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/polars/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Blazingly fast DataFrame library",
+      "version": "2.2.0"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Hash join",
+    "url": "https://rosettacode.org/wiki/Hash_join"
+  },
+  "schema": "srcpans.leads/1"
+}

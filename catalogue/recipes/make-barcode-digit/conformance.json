@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "400638133393"
+      ],
+      "expected": "1"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "978030640615"
+      ],
+      "expected": "7"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "000000000000"
+      ],
+      "expected": "0"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        "12345"
+      ],
+      "error": "INVALID_DIGITS"
+    },
+    {
+      "id": "bad-2",
+      "inputs": [
+        "40063813339x"
+      ],
+      "error": "INVALID_DIGITS"
+    }
+  ]
+}

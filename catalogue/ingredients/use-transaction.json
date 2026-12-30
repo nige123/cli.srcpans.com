@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "use-transaction",
+  "title": "Do several changes or none",
+  "does": "Undoes everything when one step fails.",
+  "status": "ready",
+  "catches": "Leave no change behind when any step fails.",
+  "contract": {
+    "id": "use-transaction",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "payments",
+        "type": "json",
+        "error": "INVALID_PAYMENTS"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

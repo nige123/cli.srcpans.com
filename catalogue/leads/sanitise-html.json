@@ -1,0 +1,121 @@
+{
+  "capability": "sanitise-html",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "5c5a315abc2e9d5d78ce1ba6b592a1ef8cbc7e535dfb1e641966768e87870fe3",
+        "url": "https://files.pythonhosted.org/packages/45/45/2e8cb0c4dcb3ce1e8a66469d8367199a3db20555dfbad862c3c3187cf402/nh3-0.3.8.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "nh3",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "afecb48ef8a2ee9fd13f8cb77065f31811dcd61e4336c1e9fc0a0915048b3efe",
+      "package": "pkg:pypi/nh3@0.3.8",
+      "page": "https://pypi.org/project/nh3/",
+      "publisher": "messense",
+      "released": "2026-11-17",
+      "repository": "https://github.com/messense/nh3",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/nh3/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python binding to Ammonia HTML sanitizer Rust crate",
+      "version": "0.3.8"
+    },
+    {
+      "artefact": {
+        "sha256": "4202482733d85cedd04e59fcb2f89f4e4c7c385a78d3c3c23c30446843a37452",
+        "url": "https://files.pythonhosted.org/packages/48/3c/e12ac860709702bd5ebeb9b56a4fe334f1001246ee1b8f2b7ee28912df7d/bleach-6.4.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "bleach",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "44184b3efb940aac78fce9a78592c482fc15a9e5eb3014f60db3f8610251e0f2",
+      "package": "pkg:pypi/bleach@6.4.0",
+      "page": "https://pypi.org/project/bleach/",
+      "publisher": "Will Kahn-Greene",
+      "released": "2026-06-05",
+      "repository": "https://github.com/mozilla/bleach",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/bleach/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+          "GHSA-g75f-g53v-794x"
+        ],
+        "state": "findings"
+      },
+      "source": "pypi",
+      "summary": "An easy safelist-based HTML-sanitizing tool.",
+      "version": "6.4.0"
+    },
+    {
+      "artefact": {
+        "sha256": "ae285578f8565f9154c63e4234704b57b6835f77a2f82ffe724899d453262bb1",
+        "url": "https://cpan.metacpan.org/authors/id/N/NI/NIGELM/HTML-Scrubber-0.19.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "HTML-Scrubber",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "2af4437e8f02e7a8eccbff6eaaf72323d0735bf265a5078537d1f8a4ff093364",
+      "package": "pkg:cpan/NIGELM/HTML-Scrubber@0.19",
+      "page": "https://metacpan.org/dist/HTML-Scrubber",
+      "publisher": "NIGELM",
+      "released": "2019-09-24",
+      "repository": "https://github.com/nigelm/html-scrubber",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/HTML-Scrubber",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl extension for scrubbing/sanitizing HTML",
+      "version": "0.19"
+    },
+    {
+      "artefact": {
+        "sha256": "222bfb7ec1fdfa465e32da3dc4abed2edc7364bbe19e8e3c513c7d585b0109ad",
+        "url": "https://cpan.metacpan.org/authors/id/D/DR/DRTECH/HTML-StripScripts-1.06.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "HTML-StripScripts",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "b8f2ef2df7506338c2bd78fa6b12d2896784b77e8dde421f3d3de251d6646f8f",
+      "package": "pkg:cpan/DRTECH/HTML-StripScripts@1.06",
+      "page": "https://metacpan.org/dist/HTML-StripScripts",
+      "publisher": "DRTECH",
+      "released": "2016-05-12",
+      "repository": "https://github.com/clintongormley/perl-html-stripscripts",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/HTML-StripScripts",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Strip scripting constructs out of HTML",
+      "version": "1.06"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

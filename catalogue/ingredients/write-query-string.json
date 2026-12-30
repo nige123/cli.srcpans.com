@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "write-query-string",
+  "title": "Write a query string",
+  "does": "Turns named values into a safe query string.",
+  "status": "ready",
+  "catches": "Escape every character that would change the meaning.",
+  "contract": {
+    "id": "write-query-string",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "pairs",
+        "type": "records",
+        "error": "INVALID_PAIRS"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

@@ -1,0 +1,90 @@
+{
+  "capability": "convert-units",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "391e5d2fc01fdb121c113b8eb47386688575542c1f5144c465ff318bf5133573",
+        "url": "https://files.pythonhosted.org/packages/d3/b0/cef9c8913ebe959d97b2d57b1fc2a77a4291c4f2bd4dc3fe4d3313c938ea/pint-0.26.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Pint",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "7b0e6348ed89ea0e966c3315ad7e9d01cbc68a064822db617f1ae1dfe38f8e01",
+      "package": "pkg:pypi/pint@0.26.2",
+      "page": "https://pypi.org/project/Pint/",
+      "publisher": "\"Hernan E. Grecco\"",
+      "released": "2026-10-19",
+      "repository": "https://github.com/hgrecco/pint",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/Pint/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Physical quantities module",
+      "version": "0.26.2"
+    },
+    {
+      "artefact": {
+        "sha256": "cae4614c4c0ee52a36c5840471bba7b6d020ece46568ec65319c087b97076557",
+        "url": "https://cpan.metacpan.org/authors/id/J/JB/JBERGER/Physics-Unit-0.60.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Physics-Unit",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "75fdadea7249e3f9cd31c15fc49ff06571398ac941de11b48aa0416ac95512e5",
+      "package": "pkg:cpan/JBERGER/Physics-Unit@0.60",
+      "page": "https://metacpan.org/dist/Physics-Unit",
+      "publisher": "JBERGER",
+      "released": "2024-11-01",
+      "repository": "https://github.com/Klortho/Physics-Unit",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Physics-Unit",
+      "rights": "unresolved",
+      "rights_why": "its archive says “unrestricted”, which names no one licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Manipulate physics units and dimensions.",
+      "version": "0.60"
+    },
+    {
+      "artefact": {
+        "sha256": "704202de3d4a6849cb781206cd3e156d85a2c2a93dd774ab6ab541c821a413ec",
+        "url": "https://cpan.metacpan.org/authors/id/D/DM/DMUEY/Math-Units-1.3.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Math-Units",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "debb8e681de0bd30fd13dcb02e3afa715d45ab00c713b9539dc69bb15917c703",
+      "package": "pkg:cpan/DMUEY/Math-Units@1.3",
+      "page": "https://metacpan.org/dist/Math-Units",
+      "publisher": "DMUEY",
+      "released": "2008-07-25",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Math-Units",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Unit conversion",
+      "version": "1.3"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

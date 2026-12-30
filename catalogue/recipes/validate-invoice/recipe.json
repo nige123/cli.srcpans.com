@@ -1,0 +1,38 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "validate-invoice",
+  "release": "1.0.0",
+  "title": "Check that an invoice adds up",
+  "problem": "Checks lines against the total.",
+  "terms": [
+    "invoice",
+    "validate",
+    "check"
+  ],
+  "example": {
+    "words": "{\"lines\": [{\"qty\": 2, \"price\": \"1.50\", \"total\": \"3.00\"}, {\"… gives []",
+    "input": "{\"lines\": [{\"qty\": 2, \"price\": \"1.50\", \"total\": \"3.00\"}, {\"qty\": 1, \"price\": \"0.10\", \"total\": \"0.10\"}], \"total\": \"3.10\"}",
+    "output": "[]"
+  },
+  "ingredient": "validate-invoice",
+  "ingredients": [
+    "validate-invoice",
+    "add-decimals"
+  ],
+  "targets": {
+    "raku": [
+      "raku-validate-invoice"
+    ],
+    "python": [
+      "python-validate-invoice"
+    ]
+  },
+  "code": {
+    "raku": "# uses: add-decimals\nsub run(%invoice) {\n    my &total = operation('add-decimals');\n    my @faults;\n    for %invoice<lines>.kv -> $place, %line {\n        my $should-be = total([ %line<price> xx %line<qty> ]);\n        @faults.push(\"line {$place + 1} should be $should-be, not %line<total>\") unless $should-be eq %line<total>;\n    }\n    my $sum = total(%invoice<lines>.map(*<total>).Array);\n    @faults.push(\"the total should be $sum, not %invoice<total>\") unless $sum eq %invoice<total>;\n    @faults;\n}",
+    "python": "# uses: add-decimals\ndef run(invoice):\n    total, faults = operation(\"add-decimals\"), []\n    for place, line in enumerate(invoice[\"lines\"], start=1):\n        should_be = total([line[\"price\"]] * line[\"qty\"])\n        if should_be != line[\"total\"]:\n            faults.append(f\"line {place} should be {should_be}, not {line['total']}\")\n    whole = total([line[\"total\"] for line in invoice[\"lines\"]])\n    if whole != invoice[\"total\"]:\n        faults.append(f\"the total should be {whole}, not {invoice['total']}\")\n    return faults"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

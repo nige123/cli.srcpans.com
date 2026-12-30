@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "round-money",
+  "release": "1.0.0",
+  "title": "Round to pennies",
+  "problem": "Rounds half to even, as banks do.",
+  "terms": [
+    "rounding",
+    "banker's rounding",
+    "half even"
+  ],
+  "example": {
+    "words": "2.345 gives 2.34",
+    "input": "2.345",
+    "output": "2.34"
+  },
+  "ingredient": "round-money",
+  "ingredients": [
+    "round-money"
+  ],
+  "targets": {
+    "raku": [
+      "raku-round-money"
+    ],
+    "perl": [
+      "perl-round-money"
+    ],
+    "python": [
+      "python-round-money"
+    ]
+  },
+  "code": {
+    "raku": "sub run($amount) {\n    die \"INVALID_AMOUNT: $amount is not an amount\" unless $amount ~~ / ^ '-'? \\d+ ['.' \\d+]? $ /;\n    my $exact   = $amount.Rat.abs * 100;\n    my $pennies = $exact.floor;\n    my $over    = $exact - $pennies;\n    $pennies++ if $over > 1/2 or ($over == 1/2 and not $pennies %% 2);\n    my $minus = ($amount.starts-with('-') and $pennies) ?? '-' !! '';\n    $minus ~ sprintf '%d.%02d', $pennies div 100, $pennies mod 100;\n}",
+    "perl": "use Math::BigFloat;\n\nsub ($amount) {\n    die \"INVALID_AMOUNT: $amount is not an amount\\n\" unless $amount =~ /^-?\\d+(\\.\\d+)?$/;\n    return Math::BigFloat->new($amount)->bfround(-2, 'even')->bstr;\n};",
+    "python": "from decimal import ROUND_HALF_EVEN, Decimal, InvalidOperation\n\n\ndef run(amount):\n    try:\n        return str(Decimal(amount).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_EVEN))\n    except InvalidOperation:\n        raise ValueError(f\"INVALID_AMOUNT: {amount} is not an amount\")"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

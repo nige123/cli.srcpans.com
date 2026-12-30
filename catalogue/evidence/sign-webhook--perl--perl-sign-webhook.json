@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-sign-webhook@1+185e8f899dec9122",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 2,
+  "provider": "perl-sign-webhook",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:25Z",
+  "recipe": "sign-webhook",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "68d64b3126f1dff8666d5db76621f5df29cec111c94878d43ccc17cd0c9b02a4",
+  "target": "perl"
+}

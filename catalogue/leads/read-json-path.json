@@ -1,0 +1,154 @@
+{
+  "capability": "read-json-path",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "ea3d8ccfa32f16061d78faaae4a159078817a11be64ddd46481f4ff36d2b5be4",
+        "url": "https://files.pythonhosted.org/packages/ad/cc/b4243831f3198f07f20a31342a78a21f8160d740b44886b63c0e8d55395c/jsonpath_ng-1.18.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "jsonpath-ng",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "446fff18673afafa28b83fd8e6d55296f20e80cfdd8ddb7ab1c4f05d25f52269",
+      "package": "pkg:pypi/jsonpath-ng@1.18.0",
+      "page": "https://pypi.org/project/jsonpath-ng/",
+      "publisher": "Kurt McKee",
+      "released": "2026-12-14",
+      "repository": "https://github.com/jsonpath-ng/jsonpath-ng",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/jsonpath-ng/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A final implementation of JSONPath for Python that aims to be standard compliant, including arithmetic and binary comparison operators and providing clear AS…",
+      "version": "1.18.0"
+    },
+    {
+      "artefact": {
+        "sha256": "472c87d80f36026ae83c6ddd0f1d05d4e510134ed462851fd5f754c8c3cbb88d",
+        "url": "https://files.pythonhosted.org/packages/d3/59/322338183ecda247fb5d1763a6cbe46eff7222eaeebafd9fa65d4bf5cb11/jmespath-1.1.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "jmespath",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "3972f78a37c905f0f2023201fea302f59a602c49031def53630299666c8e0f1e",
+      "package": "pkg:pypi/jmespath@1.1.0",
+      "page": "https://pypi.org/project/jmespath/",
+      "publisher": "James Saryerwinnie",
+      "released": "2026-01-22",
+      "repository": "https://github.com/jmespath/jmespath.py",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/jmespath/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "JSON Matching Expressions",
+      "version": "1.1.0"
+    },
+    {
+      "artefact": {
+        "sha256": "b36f3fae91590cb20a6c54f80c6be6b2b2d6ca92247a2a30aab73d88647002ff",
+        "url": "https://cpan.metacpan.org/authors/id/P/PO/POPEFELIX/JSON-Path-1.0.6.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "JSON-Path",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "8067b83765fd43fb08b56f854cb3f0cef54c0db308d58a5351aee3401d7578c0",
+      "package": "pkg:cpan/POPEFELIX/JSON-Path@1.0.6",
+      "page": "https://metacpan.org/dist/JSON-Path",
+      "publisher": "POPEFELIX",
+      "released": "2024-04-26",
+      "repository": "https://github.com/popefelix/p5-json-path",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/JSON-Path",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "search nested hashref/arrayref structures using JSONPath",
+      "version": "1.0.6"
+    },
+    {
+      "artefact": {
+        "sha256": "0e22278717aceb40d16028899a12225e8c10bd3341de143a7685d4e86d2ace23",
+        "url": "https://cpan.metacpan.org/authors/id/Z/ZI/ZIGOROU/JSON-Pointer-0.07.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "JSON-Pointer",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "0fb028d16698214ff9c4e536319afbc50cbfb45496848cbbf80543db6f39c56d",
+      "package": "pkg:cpan/ZIGOROU/JSON-Pointer@0.07",
+      "page": "https://metacpan.org/dist/JSON-Pointer",
+      "publisher": "ZIGOROU",
+      "released": "2015-08-13",
+      "repository": "https://github.com/zigorou/perl-json-pointer",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/JSON-Pointer",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "A Perl implementation of JSON Pointer (RFC6901)",
+      "version": "0.07"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/J/SO/JSON_PATH/923673dac51cad8c2000b692dd030b3e328d75d8.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "JSON::Path",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "dd5c1fa0e15892da4e9418627ce2b93e6a1f28d43ce349b7fdfbb73fb29b167b",
+      "others": [
+        "zef:tony-o"
+      ],
+      "package": "pkg:raku/zef:raku-community-modules/JSON::Path@1.11",
+      "page": "https://raku.land/zef:raku-community-modules/JSON::Path",
+      "publisher": "Jonathan Worthington",
+      "released": "",
+      "repository": "https://github.com/raku-community-modules/JSON-Path",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Implementation of the JSONPath data structure query language",
+      "version": "1.11"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "JSON pointer",
+    "url": "https://rosettacode.org/wiki/JSON_pointer"
+  },
+  "schema": "srcpans.leads/1"
+}

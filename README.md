@@ -97,6 +97,17 @@ the same way.
 `tools/demo` tells the whole story in a throwaway project: a Python package
 adopted, a careless replacement held, a careful one accepted.
 
+## Recipes and leads
+
+A **recipe** was tested here: it names its provider, its licence, its cases and
+when they last passed. A **lead** was not. It names something software often
+needs to do and the packages that may do it, as their archives describe them,
+and srcpans will not put one into a project. `srcpans find` shows both, apart.
+[srcpans.com/browse](https://srcpans.com/browse) has them all, and counts them.
+
+Do you maintain a package? `srcpans propose cpan:Text-CSV_XS` (or `pypi:` or
+`zef:`) says which recipes it might belong in. Nothing is published by asking.
+
 ## Whose software can be an ingredient
 
 Only permissively licensed software, including everything it brings with it.
@@ -116,13 +127,13 @@ Nige Ltd keeps the copyright. The code is licensed to you under the
 too, if you keep its notices, include the licence and say what you changed. The
 licence does not cover the srcpans name, logo or wordmark. See [NOTICE](NOTICE).
 
-Every ingredient still belongs to the people who wrote it.
+Every ingredient still belongs to the people who wrote it. Cook software with care.
 
 ## More
 
 - [docs/cli.md](docs/cli.md): every outcome, exit code and machine form
 - [docs/approving.md](docs/approving.md): who may say yes, and how
-- [docs/adding-a-recipe.md](docs/adding-a-recipe.md): a new recipe, provider or language
+- [docs/adding-a-recipe.md](docs/adding-a-recipe.md): a new task, recipe, provider, language or archive
 - [docs/decisions.md](docs/decisions.md): where this departs from the brief, and why
 - [docs/red-runs.md](docs/red-runs.md): each promise test, seen to fail
 - [docs/releasing.md](docs/releasing.md): what is left before a release

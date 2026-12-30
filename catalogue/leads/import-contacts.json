@@ -1,0 +1,63 @@
+{
+  "capability": "import-contacts",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "e8b94c3bd3e77ba8cf8f4f3cd98528be88602910e7370345fb70517b73620008",
+        "url": "https://files.pythonhosted.org/packages/ed/1a/54232320647d3bcaa3cecbd10878ee8c2da4fc4c4be07c4bdec4b37a8ad7/vobject-0.9.13.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "vobject",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "686ed6fe03258ac8b7a5dee1cec409c08007cfa1d19cb3070baebc548aeb05c8",
+      "package": "pkg:pypi/vobject@0.9.13",
+      "page": "https://pypi.org/project/vobject/",
+      "publisher": "Jeffrey Harris",
+      "released": "2026-12-21",
+      "repository": "https://github.com/py-vobject/vobject",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://pypi.org/pypi/vobject/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:19:58Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A full-featured Python package for parsing and creating iCalendar and vCard files",
+      "version": "0.9.13"
+    },
+    {
+      "artefact": {
+        "sha256": "c1ff3b0b14a86d8146808bdc59d8d207f220120309ccf16decfb0dc236c144b0",
+        "url": "https://cpan.metacpan.org/authors/id/L/LL/LLAP/Text-vCard-3.09.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text-vCard",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "df5ae67d4edd45078fac591d9f56d0125ef14ee06c3a2b6e457b88ea63550090",
+      "package": "pkg:cpan/LLAP/Text-vCard@3.09",
+      "page": "https://metacpan.org/dist/Text-vCard",
+      "publisher": "LLAP",
+      "released": "2016-10-23",
+      "repository": "https://github.com/ranguard/text-vcard",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Text-vCard",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Edit and create vCards (RFC 2426)",
+      "version": "3.09"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

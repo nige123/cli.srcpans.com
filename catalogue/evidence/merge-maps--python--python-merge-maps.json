@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-merge-maps@1+9b2e4795ed45b6de",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "python-merge-maps",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:23Z",
+  "recipe": "merge-maps",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "fc163be89e2820aba570c46bfaf12e8d57f490c14efba333ecc380fae8958870",
+  "target": "python"
+}

@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-round-money@1+9e506eb6460feb1c",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 8,
+  "provider": "perl-round-money",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:25Z",
+  "recipe": "round-money",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "07cab9ed01c7f3d595c0b437b0dcd38f3e09594322ddc1316b3b917c4dc6f562",
+  "target": "perl"
+}

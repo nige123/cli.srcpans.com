@@ -1,0 +1,60 @@
+{
+  "capability": "extract-email-addresses",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "6afb541f6df6b535ccf7642d361ae18d7a95a3f93ace1bc5373f64c2410ca5af",
+        "url": "https://cpan.metacpan.org/authors/id/R/RJ/RJBS/Email-Address-1.913.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Email-Address",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "36722263215051947264a273649df568f27d85c8687bb07376cc21ea57bf9a61",
+      "package": "pkg:cpan/RJBS/Email-Address@1.913",
+      "page": "https://metacpan.org/dist/Email-Address",
+      "publisher": "RJBS",
+      "released": "2023-01-10",
+      "repository": "https://github.com/Perl-Email-Project/Email-Address",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Email-Address",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "RFC 2822 Address Parsing and Creation",
+      "version": "1.913"
+    },
+    {
+      "artefact": {
+        "sha256": "29aaa007d0dea4a8d8db778cf191eadeca91c4e9883ba4a8e2dc4d54e8ccf20e",
+        "url": "https://cpan.metacpan.org/authors/id/M/MI/MIYAGAWA/Email-Find-0.10.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Email-Find",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "97ea10d2661c41736567bae912ac82d37bf5df077d38d09c515be60fc4b0ea35",
+      "package": "pkg:cpan/MIYAGAWA/Email-Find@0.10",
+      "page": "https://metacpan.org/dist/Email-Find",
+      "publisher": "MIYAGAWA",
+      "released": "2007-01-16",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Email-Find",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Find RFC 822 email addresses in plain text",
+      "version": "0.10"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-day-of-week@1+9738f885e6b7491d",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "perl-day-of-week",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:20Z",
+  "recipe": "day-of-week",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "7d2d2ae9bb2b8e4e9f8f2514faa59c4b11a2fd33f1e2c452ee5413a69a1ee30a",
+  "target": "perl"
+}

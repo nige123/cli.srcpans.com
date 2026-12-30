@@ -1,8 +1,10 @@
-"""One question in, one answer out.  Only the operations named here can run."""
+"""One question in, one answer out: an operation named here, or one that
+travels with srcpans and is handed over as text."""
 # Copyright Nige Ltd. Author: Nigel Hamilton.
 import csv
 import io
 import json
+import re
 import sys
 
 
@@ -33,12 +35,38 @@ def answer_to(operation, inputs):
         return {"error": refusal.args[0], "message": refusal.args[1]}
 
 
+def shipped(sources):
+    """Each operation is a file that defines run().  One may ask for another."""
+    ready = {}
+
+    def operation(name):
+        if name not in ready:
+            space = {"operation": operation, "__name__": name}
+            exec(compile(sources[name], f"{name}.py", "exec"), space)
+            ready[name] = space["run"]
+        return ready[name]
+
+    return operation
+
+
+def answer_of_shipped(run, inputs):
+    try:
+        return {"result": run(*inputs)}
+    except Exception as problem:
+        words = str(problem)
+        code = re.match(r"([A-Z][A-Z0-9_]+): (.*)", words, re.S)
+        return {"error": code[1], "message": code[2]} if code else {"error": "ADAPTER_FAILED", "message": words}
+
+
 def main():
     if len(sys.argv) > 1:
         sys.path.insert(0, sys.argv[1])
     question = json.load(sys.stdin)
-    operation = OPERATIONS[question["operation"]]
-    json.dump({"answers": [answer_to(operation, inputs) for inputs in question["many"]]}, sys.stdout)
+    if "sources" in question:
+        answer, operation = answer_of_shipped, shipped(question["sources"])(question["operation"])
+    else:
+        answer, operation = answer_to, OPERATIONS[question["operation"]]
+    json.dump({"answers": [answer(operation, inputs) for inputs in question["many"]]}, sys.stdout)
 
 
 main()

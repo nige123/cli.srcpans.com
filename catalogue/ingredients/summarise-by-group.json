@@ -1,0 +1,36 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "summarise-by-group",
+  "title": "Total by group",
+  "does": "Adds up a number for each group.",
+  "status": "ready",
+  "catches": "Make the totals add up to the whole.",
+  "contract": {
+    "id": "summarise-by-group",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "records",
+        "type": "json",
+        "error": "INVALID_RECORDS"
+      },
+      {
+        "name": "by",
+        "type": "text",
+        "error": "INVALID_BY"
+      },
+      {
+        "name": "amount",
+        "type": "text",
+        "error": "INVALID_AMOUNT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

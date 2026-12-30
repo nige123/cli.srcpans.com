@@ -6,6 +6,60 @@ use v6.d;
 unit module SRCPANS::Words::EN::Catalogue;
 
 my constant %SENTENCES = %(
+    'state-discovered' =>
+        'named, and no more',
+
+    'state-specified' =>
+        'described, with no package found yet',
+
+    'state-providers-identified' =>
+        'packages found',
+
+    'state-not-assessed' =>
+        'not checked',
+
+    'state-passed' =>
+        'passed',
+
+    'state-failed' =>
+        'failed',
+
+    'state-stale' =>
+        'checked too long ago, or on other code',
+
+    'state-inconclusive' =>
+        'the check did not finish',
+
+    'state-permitted' =>
+        'permissive, and recorded for each use',
+
+    'state-permissive-as-stated' =>
+        'at least one says it is permissive; not yet confirmed by a person',
+
+    'state-unresolved' =>
+        'not settled',
+
+    'state-restricted' =>
+        'none is permissive',
+
+    'state-findings-present' =>
+        'known flaws listed',
+
+    'state-none-known' =>
+        'none known',
+
+    'state-partly-assessed' =>
+        'none known for some; the rest not assessed',
+
+    'state-draft' =>
+        'a lead, not a recipe',
+
+    'state-published' =>
+        'published',
+
+    'a-capability-is-there-twice' =>
+        'The capability {slug} is in the catalogue twice',
+
     'its-example' =>
         'its example',
 

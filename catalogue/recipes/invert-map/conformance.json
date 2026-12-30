@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        {
+          "ann": "red",
+          "bob": "blue",
+          "cat": "red"
+        }
+      ],
+      "expected": {
+        "red": [
+          "ann",
+          "cat"
+        ],
+        "blue": [
+          "bob"
+        ]
+      }
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        {}
+      ],
+      "expected": {}
+    }
+  ],
+  "invalid": []
+}

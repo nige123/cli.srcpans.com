@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-parse-cookies@1+8ed2bdc5f0b03874",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "raku-parse-cookies",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:41Z",
+  "recipe": "parse-cookies",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "77a8c7345c0cd5dc519fde1f34495d4c1fe9cbba14a4c05546f35d41945a8031",
+  "target": "raku"
+}

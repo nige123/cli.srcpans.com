@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "a%20b%2Fc"
+      ],
+      "expected": "a b/c"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "caf%C3%A9"
+      ],
+      "expected": "café"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "100%2525"
+      ],
+      "expected": "100%25"
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        "a+b"
+      ],
+      "expected": "a+b"
+    }
+  ],
+  "invalid": []
+}

@@ -1,0 +1,90 @@
+{
+  "capability": "test-endpoint",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "e9e12e333b525156e82a3c852f22016b9158220d2f47454de9cae8a77d371401",
+        "url": "https://files.pythonhosted.org/packages/92/32/587625f91f9a0a3d84688bf9cfc4b2480a7e8ec327cefd0ff2ac891fd2cf/requests-mock-1.12.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "requests-mock",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "14de2e2ee71f16a07e7aa86aa8892f6d47844e4f6a953a138fbfa51114933cbf",
+      "package": "pkg:pypi/requests-mock@1.12.1",
+      "page": "https://pypi.org/project/requests-mock/",
+      "publisher": "Jamie Lennox",
+      "released": "2024-03-29",
+      "repository": "https://github.com/jamielennox/requests-mock",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/requests-mock/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Mock out responses from the requests package",
+      "version": "1.12.1"
+    },
+    {
+      "artefact": {
+        "sha256": "23fd72e7ed1be79de1d02a2d15f0df093415e0eab6fc615ff6bb688741268677",
+        "url": "https://cpan.metacpan.org/authors/id/P/PE/PETDANCE/Test-WWW-Mechanize-1.60.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Test-WWW-Mechanize",
+      "language": "perl",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "c607ccaebac43d6328c51dfa583b4317eaf91860a6e6b270eda426ce94ce8328",
+      "package": "pkg:cpan/PETDANCE/Test-WWW-Mechanize@1.60",
+      "page": "https://metacpan.org/dist/Test-WWW-Mechanize",
+      "publisher": "PETDANCE",
+      "released": "2022-12-05",
+      "repository": "https://github.com/petdance/test-www-mechanize",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Test-WWW-Mechanize",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Testing-specific WWW::Mechanize subclass",
+      "version": "1.60"
+    },
+    {
+      "artefact": {
+        "sha256": "f4b3b1c0c083cc11aa36e4030c67858b4cae95bff76045d8f4d7c5203ef22642",
+        "url": "https://cpan.metacpan.org/authors/id/S/SR/SRI/Mojolicious-9.57.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Mojolicious",
+      "language": "perl",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "fc5fd42543c8fcb28aa4703fb9c3ff594a0d6dafcadce23f39d287e64a720460",
+      "package": "pkg:cpan/SRI/Mojolicious@9.57",
+      "page": "https://metacpan.org/dist/Mojolicious",
+      "publisher": "SRI",
+      "released": "2026-12-27",
+      "repository": "https://github.com/mojolicious/mojo",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Mojolicious",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Real-time web framework",
+      "version": "9.57"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

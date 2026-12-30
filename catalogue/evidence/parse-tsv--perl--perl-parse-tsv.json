@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-parse-tsv@1+b200fb84608c4a32",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "perl-parse-tsv",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:14:43Z",
+  "recipe": "parse-tsv",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "f01f5a4c37523b47556bfe19477cfa708cfb7e385c6aae45ee9aa49364d9fdf8",
+  "target": "perl"
+}

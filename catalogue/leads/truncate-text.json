@@ -1,0 +1,60 @@
+{
+  "capability": "truncate-text",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "1933361ec297253d1dd518068b863dcda131aba1da5ac887040c3d85a2d2a5d2",
+        "url": "https://cpan.metacpan.org/authors/id/I/IL/ILV/Text-Truncate-1.06.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text-Truncate",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "6c8c6a24623552b6dc4266498e784a2e5d0fc58be78341019d7f6c27b1dcd9ef",
+      "package": "pkg:cpan/ILV/Text-Truncate@1.06",
+      "page": "https://metacpan.org/dist/Text-Truncate",
+      "publisher": "ILV",
+      "released": "2014-02-25",
+      "repository": "https://github.com/ileiva/Text-Truncate",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Text-Truncate",
+      "rights": "unresolved",
+      "rights_why": "its archive says “unrestricted”, which names no one licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl module with simple string truncating routine",
+      "version": "1.06"
+    },
+    {
+      "artefact": {
+        "sha256": "db5dd82b1a371a9df0e16bc8cdcaf28c44c9f5ab01ead0f9cdeed60291d3e8c5",
+        "url": "https://cpan.metacpan.org/authors/id/A/AS/ASHLEY/HTML-Truncate-0.20.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "HTML-Truncate",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "70921359d3952425f16317f3df991eade616344598fd81072dba3a4722c450d0",
+      "package": "pkg:cpan/ASHLEY/HTML-Truncate@0.20",
+      "page": "https://metacpan.org/dist/HTML-Truncate",
+      "publisher": "ASHLEY",
+      "released": "2009-07-14",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/HTML-Truncate",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "(beta software) truncate HTML by percentage or character count while preserving well-formedness.",
+      "version": "0.20"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

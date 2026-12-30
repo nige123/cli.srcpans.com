@@ -1,0 +1,65 @@
+{
+  "capability": "make-token",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "ef9f44141073c13573e85b148ff9a9089c45825b7d6608d832e4263899d3a2d4",
+        "url": "https://cpan.metacpan.org/authors/id/D/DD/DDICK/Crypt-URandom-0.55.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Crypt-URandom",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "38e5cb02700868498cd012d3a920ec36ea7d28d300bb663eb019b610527595b9",
+      "package": "pkg:cpan/DDICK/Crypt-URandom@0.55",
+      "page": "https://metacpan.org/dist/Crypt-URandom",
+      "publisher": "DDICK",
+      "released": "2026-02-16",
+      "repository": "https://github.com/david-dick/crypt-urandom",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Crypt-URandom",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Provide non blocking randomness",
+      "version": "0.55"
+    },
+    {
+      "artefact": {
+        "sha256": "53bbd339e6a11efca07c619a615c7c188a68bb2be849a1cb7efc3dd4d9ae85ae",
+        "url": "https://cpan.metacpan.org/authors/id/D/DA/DAVIDO/Bytes-Random-Secure-0.29.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Bytes-Random-Secure",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "5f9afb732754371a52a0eca134b85cb5f79510f367bf03a1955f484d300c575a",
+      "package": "pkg:cpan/DAVIDO/Bytes-Random-Secure@0.29",
+      "page": "https://metacpan.org/dist/Bytes-Random-Secure",
+      "publisher": "DAVIDO",
+      "released": "2015-07-13",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Bytes-Random-Secure",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl extension to generate cryptographically-secure random bytes.",
+      "version": "0.29"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Password generator",
+    "url": "https://rosettacode.org/wiki/Password_generator"
+  },
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "checksum-file",
+  "release": "1.0.0",
+  "title": "Work out a checksum",
+  "problem": "Gives the SHA-256 of some text.",
+  "terms": [
+    "sha256",
+    "checksum",
+    "hash",
+    "integrity"
+  ],
+  "example": {
+    "words": "abc gives ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20…",
+    "input": "abc",
+    "output": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+  },
+  "ingredient": "checksum-file",
+  "ingredients": [
+    "checksum-file"
+  ],
+  "targets": {
+    "raku": [
+      "raku-checksum-file"
+    ],
+    "perl": [
+      "perl-checksum-file"
+    ],
+    "python": [
+      "python-checksum-file"
+    ]
+  },
+  "code": {
+    "raku": "use Digest::SHA256::Native;\n\nsub run($content) { sha256-hex($content) }",
+    "perl": "use Digest::SHA qw(sha256_hex);\nuse Encode qw(encode);\n\nsub ($content) { return sha256_hex(encode('UTF-8', $content)) };",
+    "python": "import hashlib\n\n\ndef run(content):\n    return hashlib.sha256(content.encode()).hexdigest()"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "difference-of-lists",
+  "title": "Say what two lists do not share",
+  "does": "Lists what is only in the first and only in the second.",
+  "status": "ready",
+  "catches": "Put nothing that is in both in either answer.",
+  "contract": {
+    "id": "difference-of-lists",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "first",
+        "type": "strings",
+        "error": "INVALID_FIRST"
+      },
+      {
+        "name": "second",
+        "type": "strings",
+        "error": "INVALID_SECOND"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "records"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

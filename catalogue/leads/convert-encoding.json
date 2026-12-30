@@ -1,0 +1,93 @@
+{
+  "capability": "convert-encoding",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff",
+        "url": "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "charset-normalizer",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "8bf62b08f428dc61c3f474999874ccddbe129b4ef9b784fc329dac87d2b06c1d",
+      "package": "pkg:pypi/charset-normalizer@3.5.3",
+      "page": "https://pypi.org/project/charset-normalizer/",
+      "publisher": "\"Ahmed R. TAHRI\"",
+      "released": "2026-11-23",
+      "repository": "https://github.com/jawah/charset_normalizer",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/charset-normalizer/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "The Real First Universal Charset Detector. Open, modern and actively maintained alternative to Chardet.",
+      "version": "3.5.3"
+    },
+    {
+      "artefact": {
+        "sha256": "6151f924ce02ecd5309740338e8b20968dfdc275ddaa2aa7fc8541ef2c208935",
+        "url": "https://files.pythonhosted.org/packages/56/25/a608572652722e09ece8dcc078b86ecb4a6d21d5b6e8cec99c76ff5c38cf/chardet-7.8.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "chardet",
+      "language": "python",
+      "licence": "0BSD",
+      "metadata_digest": "0011fa03bd3f3ac24b9292b66ab0953a66ede97d5789089c005ae1bde212783d",
+      "package": "pkg:pypi/chardet@7.8.0",
+      "page": "https://pypi.org/project/chardet/",
+      "publisher": "Ian Cordasco",
+      "released": "2026-12-24",
+      "repository": "https://github.com/chardet/chardet",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/chardet/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Universal character encoding detector",
+      "version": "7.8.0"
+    },
+    {
+      "artefact": {
+        "sha256": "e68452a5775f613f4c60f899822bf5231d4e81bc852ca6f38cae6ab318a0b6d4",
+        "url": "https://cpan.metacpan.org/authors/id/D/DA/DANKOGAI/Encode-3.26.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Encode",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "383764139055a30604cf89f7010469599bf23404cc8d6820cb3148ad1c90b55e",
+      "package": "pkg:cpan/DANKOGAI/Encode@3.26",
+      "page": "https://metacpan.org/dist/Encode",
+      "publisher": "DANKOGAI",
+      "released": "2026-12-29",
+      "repository": "https://github.com/dankogai/p5-encode",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Encode",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "character encodings in Perl",
+      "version": "3.26"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,63 @@
+{
+  "capability": "seed-database",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "866862d226128dfac7f2b4160287e899daf54f2612778327dd03d0e2cb1e3d03",
+        "url": "https://files.pythonhosted.org/packages/ba/98/75cacae9945f67cfe323829fc2ac451f64517a8a330b572a06a323997065/factory_boy-3.3.3.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "factory-boy",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "c051bbb08da09069d4c7140d2a24534762a1d89f6cb3daf1900fb08abe92f24a",
+      "package": "pkg:pypi/factory-boy@3.3.3",
+      "page": "https://pypi.org/project/factory-boy/",
+      "publisher": "Mark Sandstrom",
+      "released": "2025-02-03",
+      "repository": "https://github.com/FactoryBoy/factory_boy",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/factory-boy/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A versatile test fixtures replacement based on thoughtbot's factory_bot for Ruby.",
+      "version": "3.3.3"
+    },
+    {
+      "artefact": {
+        "sha256": "8430bdb90da9b5fd963514944fa440913b3822fc65be5dd2d6fb8654ad883c80",
+        "url": "https://cpan.metacpan.org/authors/id/S/SK/SKAUFMAN/DBIx-Class-Fixtures-1.001039.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DBIx-Class-Fixtures",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "72c5d22f8ddf542a103c2a4ed413db835102f16bf1b35edd392b846325022fb8",
+      "package": "pkg:cpan/SKAUFMAN/DBIx-Class-Fixtures@1.001039",
+      "page": "https://metacpan.org/dist/DBIx-Class-Fixtures",
+      "publisher": "SKAUFMAN",
+      "released": "2017-09-25",
+      "repository": "https://github.com/dbsrgits/DBIx-Class-Fixtures",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/DBIx-Class-Fixtures",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Dump data and repopulate a database using rules",
+      "version": "1.001039"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

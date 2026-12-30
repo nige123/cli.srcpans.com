@@ -1,0 +1,198 @@
+{
+  "capability": "parse-toml",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81",
+        "url": "https://files.pythonhosted.org/packages/c9/85/4a7c68111c057a6498f5bc721ef93b388b420bb31d7020759f18a5f0c2ec/tomlkit-0.15.3.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "tomlkit",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "49add5ce0fae5207074c9e032273fa537636338e049ad9e8943f5aa2cf971b40",
+      "package": "pkg:pypi/tomlkit@0.15.3",
+      "page": "https://pypi.org/project/tomlkit/",
+      "publisher": "Sébastien Eustace",
+      "released": "2026-11-24",
+      "repository": "https://github.com/python-poetry/tomlkit",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/tomlkit/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Style preserving TOML library",
+      "version": "0.15.3"
+    },
+    {
+      "artefact": {
+        "sha256": "264507556cd8b8c8e7c6ee037cdf443a463f03f4c958e57195e3d369711b8ff6",
+        "url": "https://files.pythonhosted.org/packages/b0/78/9ad63712633ed3ab5cc1a648d863d7e7da371e9425e209555a0fe711b695/tomli-2.5.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "tomli",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "35551266072c2bb6f50fe23c2fca5d35583406a26449966d37fa14e688eaad3c",
+      "package": "pkg:pypi/tomli@2.5.0",
+      "page": "https://pypi.org/project/tomli/",
+      "publisher": "Taneli Hukkinen",
+      "released": "2026-10-07",
+      "repository": "https://github.com/hukkin/tomli",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/tomli/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A lil' TOML parser",
+      "version": "2.5.0"
+    },
+    {
+      "artefact": {
+        "sha256": "d48064476740f2e9232afba2e0f61a82641b8c3b66a71c398ba1632fa4614b65",
+        "url": "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/TOML-Tiny-0.22.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "TOML-Tiny",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "e9bd15564ed7be102b86f7db74881907d1a47dfc1b5a4d1d6b7579f23e180e7a",
+      "package": "pkg:cpan/OALDERS/TOML-Tiny@0.22",
+      "page": "https://metacpan.org/dist/TOML-Tiny",
+      "publisher": "OALDERS",
+      "released": "2026-06-03",
+      "repository": "https://github.com/sysread/TOML-Tiny",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/TOML-Tiny",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "a minimal, pure perl TOML parser and serializer",
+      "version": "0.22"
+    },
+    {
+      "artefact": {
+        "sha256": "7fd5d02140ec0ca2abba1a7e8d0abc9be025404fc72516f0db4ea1fe2dd51c37",
+        "url": "https://cpan.metacpan.org/authors/id/K/KA/KARUPA/TOML-0.97.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "TOML",
+      "language": "perl",
+      "licence": "GPL-2.0-only",
+      "metadata_digest": "a56c839d60c56b229c5fcff018ec90d5e690d4d0a556687a8d8c08c93136eeec",
+      "package": "pkg:cpan/KARUPA/TOML@0.97",
+      "page": "https://metacpan.org/dist/TOML",
+      "publisher": "KARUPA",
+      "released": "2016-03-20",
+      "repository": "https://github.com/karupanerura/toml",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/TOML",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Parser for Tom's Obvious, Minimal Language.",
+      "version": "0.97"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/T/OM/TOML/bd464ba01277d124c4498ed7932280b377cfabde.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "TOML",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "3424f1e1d6519fb4bccdf4566da491fa538fd1f20f8e026e8d8c93f75cf96497",
+      "package": "pkg:raku/zef:tony-o/TOML@3",
+      "page": "https://raku.land/zef:tony-o/TOML",
+      "publisher": "zef:tony-o",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "TOML 1.0.0 compliant Encoding/Decoding",
+      "version": "3"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/C/ON/CONFIG_TOML/cb692fa3c54ae790cdbee0835650d15d3daff1af.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Config::TOML",
+      "language": "raku",
+      "licence": "Unlicense",
+      "metadata_digest": "5a734c1954d03bf769bf7a06181d24406065173c643e71093b92b90e26c53327",
+      "package": "pkg:raku/zef:raku-community-modules/Config::TOML@0.1.3",
+      "page": "https://raku.land/zef:raku-community-modules/Config::TOML",
+      "publisher": "atweiden",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "TOML file parser and writer",
+      "version": "0.1.3"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/C/ON/CONFIG_PARSER_TOML/2557abdd9172030295fa8c358efd3d34182ce5e2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Config::Parser::toml",
+      "language": "raku",
+      "licence": "AGPL-3.0-only",
+      "metadata_digest": "fa3a551e5370323a138993d74900e5492c0df94fa7dc87bb38ef499d7831f529",
+      "package": "pkg:raku/zef:tyil/Config::Parser::toml@1.0.4",
+      "page": "https://raku.land/zef:tyil/Config::Parser::toml",
+      "publisher": "Patrick Spek",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "TOML parser for Config",
+      "version": "1.0.4"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "invert-map",
+  "title": "Turn a map inside out",
+  "does": "Swaps names and values and keeps every name.",
+  "status": "ready",
+  "catches": "Lose no name when two share a value.",
+  "contract": {
+    "id": "invert-map",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "map",
+        "type": "map",
+        "error": "INVALID_MAP"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

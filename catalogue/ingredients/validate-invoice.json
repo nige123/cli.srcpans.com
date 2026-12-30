@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "validate-invoice",
+  "title": "Check that an invoice adds up",
+  "does": "Checks lines against the total.",
+  "status": "ready",
+  "catches": "Name every line that does not add up.",
+  "contract": {
+    "id": "validate-invoice",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "invoice",
+        "type": "json",
+        "error": "INVALID_INVOICE"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "strings"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

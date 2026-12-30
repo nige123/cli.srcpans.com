@@ -1,0 +1,98 @@
+{
+  "capability": "check-isbn",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "e95fcfa858a703d4a40130cb3eaac133c60d8808a7f3c98efeedac968c2479b9",
+        "url": "https://files.pythonhosted.org/packages/15/7f/96c2b9de6024353177dc6139c33730d5ac25877bc33215515d6b95b84555/python_stdnum-2.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "python-stdnum",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "7152b1dde89ed1df68d44811a2990a7b4a655e59ef62d43f849b71cb18a9d0c2",
+      "package": "pkg:pypi/python-stdnum@2.2",
+      "page": "https://pypi.org/project/python-stdnum/",
+      "publisher": "Arthur de Jong",
+      "released": "2026-01-04",
+      "repository": "https://github.com/arthurdejong/python-stdnum",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://pypi.org/pypi/python-stdnum/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “GNU Lesser General Public License v2 or later (LGPLv2+)”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:19:58Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python module to handle standardized numbers and codes",
+      "version": "2.2"
+    },
+    {
+      "artefact": {
+        "sha256": "96f90864c77b01f55fa11e5bfca9fd909501d9842f3bc710d4eab85195d90539",
+        "url": "https://files.pythonhosted.org/packages/9e/6d/55b9ee89fdfb3aacb92b975a60357c7aa547db358817e16be3b6f8f5d781/isbnlib-3.10.14.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "isbnlib",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "807bf36d411a7101848fb546db074c65ec056a627cd6dbb45c171d93eb256774",
+      "package": "pkg:pypi/isbnlib@3.10.14",
+      "page": "https://pypi.org/project/isbnlib/",
+      "publisher": "Alexandre Lima Conde",
+      "released": "2023-04-26",
+      "repository": "https://github.com/xlcnd/isbnlib",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://pypi.org/pypi/isbnlib/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “GNU Lesser General Public License v3 (LGPLv3)”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:19:58Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Extract, clean, transform, hyphenate and metadata for ISBNs (International Standard Book Number).",
+      "version": "3.10.14"
+    },
+    {
+      "artefact": {
+        "sha256": "91135da48dd97fdbb40ea33306a008a2eae35ac5e3fae15fd420beab106b1e7a",
+        "url": "https://cpan.metacpan.org/authors/id/B/BR/BRIANDFOY/Business-ISBN-3.014.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Business-ISBN",
+      "language": "perl",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "ddf7a8506a03a00b246c1ec4e00b47640837dfd45e5b8067e1290166019c7528",
+      "package": "pkg:cpan/BRIANDFOY/Business-ISBN@3.014",
+      "page": "https://metacpan.org/dist/Business-ISBN",
+      "publisher": "BRIANDFOY",
+      "released": "2026-05-07",
+      "repository": "https://github.com/briandfoy/business-isbn",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Business-ISBN",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "work with International Standard Book Numbers",
+      "version": "3.014"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "ISBN13 check digit",
+    "url": "https://rosettacode.org/wiki/ISBN13_check_digit"
+  },
+  "schema": "srcpans.leads/1"
+}

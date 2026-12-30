@@ -41,19 +41,21 @@ sub sandbox-program() is export { on-path('bwrap') }
 sub isolation(--> Str) is export { sandbox-program() ?? 'bwrap, no network' !! phrase('provider.separate-process-only') }
 
 #| Ask a worker one question and take its one answer.
-sub ask-worker(Str $language, Str $operation, @inputs, IO::Path :$code) is export {
-    my $answer = ask-worker-many($language, $operation, [@inputs,], :$code)[0];
+sub ask-worker(Str $language, Str $operation, @inputs, IO::Path :$code, :%sources) is export {
+    my $answer = ask-worker-many($language, $operation, [@inputs,], :$code, :%sources)[0];
     stop-with($answer<error>, $answer<message> // phrase('provider.the-worker-refused')) if $answer<error>;
     $answer<result>;
 }
 
 #| Ask many questions in one run.  Each answer is { result } or { error }.
-sub ask-worker-many(Str $language, Str $operation, @many, IO::Path :$code --> List) is export {
+#|   code      a folder the worker may read, with an upstream release in it
+#|   sources   the text of an operation that travels with srcpans
+sub ask-worker-many(Str $language, Str $operation, @many, IO::Path :$code, :%sources --> List) is export {
     my $program = program-for($language);
     my @command = |sandbox-around($language, $program, $code),
                   $program.Str, |%WORKERS{$language}<flags>, worker-file($language).Str,
                   |($code ?? $code.Str !! ());
-    my $question = to-json({ :$operation, :@many }, :!pretty);
+    my $question = to-json({ :$operation, :@many, |(:%sources if %sources) }, :!pretty);
     my %ended    = run-bounded(@command, $question, seconds => WORKER-SECONDS, env => worker-environment());
     my @answers  = read-answer($language, %ended)<answers>.list;
     stop-with('ADAPTER_FAILED', phrase('provider.the-worker-did-not-answer', :$language)) if @answers != @many;
@@ -126,11 +128,12 @@ sub worker-environment(--> Hash) {
 sub sandbox-around(Str $language, IO::Path $program, $code --> List) {
     my $bwrap = sandbox-program();
     return () without $bwrap;
+    my @limits = on-path('prlimit') ?? ('prlimit', "--cpu={WORKER-SECONDS}", "--as={MAX-WORKER-MEMORY}", "--fsize={MAX-WORKER-BYTES}", '--') !! ();
 
     my @readable = |(</usr /lib /lib64 /bin>), home-of($program), worker-file($language).parent.Str,
                    |library-folders($language), |($code ?? $code.Str !! ());
     (
-        $bwrap.Str, |(<--unshare-net --unshare-pid --unshare-ipc --die-with-parent --new-session --dev /dev --proc /proc --tmpfs /tmp>), |cache-folder(),
+        |@limits, $bwrap.Str, |(<--unshare-net --unshare-pid --unshare-ipc --die-with-parent --new-session --dev /dev --proc /proc --tmpfs /tmp>), |cache-folder(),
         |@readable.unique.grep(*.IO.e).map({ |('--ro-bind', $_, $_) }),
     ).flat.List;
 }

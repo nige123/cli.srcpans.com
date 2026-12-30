@@ -1,0 +1,231 @@
+{
+  "schema": "srcpans.capabilities/1",
+  "category": "documents",
+  "title": "Documents and reporting",
+  "capabilities": [
+    {
+      "slug": "render-invoice",
+      "title": "Lay out an invoice",
+      "does": "Lays out lines, tax and a total.",
+      "terms": [
+        "invoice",
+        "bill",
+        "template"
+      ]
+    },
+    {
+      "slug": "generate-pdf",
+      "title": "Make a PDF",
+      "does": "Makes a PDF from a page or by drawing.",
+      "terms": [
+        "pdf",
+        "print",
+        "report"
+      ]
+    },
+    {
+      "slug": "extract-pdf-text",
+      "title": "Read the words in a PDF",
+      "does": "Gets the text of each page.",
+      "terms": [
+        "pdf",
+        "extract",
+        "ocr"
+      ]
+    },
+    {
+      "slug": "fill-pdf-form",
+      "title": "Fill in a PDF form",
+      "does": "Puts values in a form's fields.",
+      "terms": [
+        "pdf",
+        "form",
+        "acroform"
+      ]
+    },
+    {
+      "slug": "merge-pdfs",
+      "title": "Join PDFs together",
+      "does": "Puts pages of several files in one.",
+      "terms": [
+        "pdf",
+        "merge",
+        "join"
+      ]
+    },
+    {
+      "slug": "write-spreadsheet",
+      "title": "Make a spreadsheet",
+      "does": "Writes rows to an Excel file.",
+      "terms": [
+        "xlsx",
+        "excel",
+        "export"
+      ]
+    },
+    {
+      "slug": "read-spreadsheet",
+      "title": "Read a spreadsheet",
+      "does": "Reads rows from an Excel file.",
+      "terms": [
+        "xlsx",
+        "excel",
+        "import"
+      ]
+    },
+    {
+      "slug": "write-word-document",
+      "title": "Make a Word document",
+      "does": "Writes paragraphs and tables.",
+      "terms": [
+        "docx",
+        "word"
+      ]
+    },
+    {
+      "slug": "make-qr-code",
+      "title": "Make a QR code",
+      "does": "Turns text into a QR code.",
+      "terms": [
+        "qr code",
+        "barcode"
+      ]
+    },
+    {
+      "slug": "make-barcode-digit",
+      "title": "Work out a barcode's check digit",
+      "does": "Gives the last digit of an EAN-13.",
+      "terms": [
+        "ean",
+        "barcode",
+        "check digit",
+        "gtin"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Follow the GS1 rule.",
+      "recipe": "make-barcode-digit"
+    },
+    {
+      "slug": "draw-chart",
+      "title": "Draw a chart",
+      "does": "Draws numbers as a chart.",
+      "terms": [
+        "chart",
+        "graph",
+        "plot",
+        "svg"
+      ]
+    },
+    {
+      "slug": "text-table",
+      "title": "Lay out a table in plain text",
+      "does": "Lines columns up with spaces.",
+      "terms": [
+        "table",
+        "ascii",
+        "columns"
+      ],
+      "takes": "rows",
+      "gives": "text",
+      "always": "Keep every cell whole."
+    },
+    {
+      "slug": "html-table",
+      "title": "Make an HTML table",
+      "does": "Turns rows into a table and escapes every cell.",
+      "terms": [
+        "table",
+        "html",
+        "report"
+      ],
+      "takes": "rows",
+      "gives": "text",
+      "always": "Escape every cell.",
+      "recipe": "html-table"
+    },
+    {
+      "slug": "markdown-table",
+      "title": "Make a Markdown table",
+      "does": "Turns rows into a Markdown table.",
+      "terms": [
+        "markdown",
+        "table",
+        "report"
+      ],
+      "takes": "rows",
+      "gives": "text",
+      "always": "Escape what would break a row."
+    },
+    {
+      "slug": "summarise-by-group",
+      "title": "Total by group",
+      "does": "Adds up a number for each group.",
+      "terms": [
+        "pivot",
+        "subtotal",
+        "report"
+      ],
+      "takes": "records, field, field",
+      "gives": "totals",
+      "always": "Make the totals add up to the whole.",
+      "recipe": "summarise-by-group"
+    },
+    {
+      "slug": "send-email",
+      "title": "Send an email",
+      "does": "Sends a message with a plain text part.",
+      "terms": [
+        "email",
+        "smtp",
+        "mail"
+      ]
+    },
+    {
+      "slug": "write-email",
+      "title": "Put an email together",
+      "does": "Makes a message with headers and parts.",
+      "terms": [
+        "mime",
+        "email",
+        "attachment"
+      ]
+    },
+    {
+      "slug": "write-calendar-event",
+      "title": "Make a calendar invitation",
+      "does": "Writes an event a calendar can open.",
+      "terms": [
+        "ics",
+        "icalendar",
+        "invite"
+      ],
+      "takes": "event",
+      "gives": "text",
+      "always": "Fold and escape lines as the standard says."
+    },
+    {
+      "slug": "convert-image",
+      "title": "Change an image's size or kind",
+      "does": "Resizes and converts pictures.",
+      "terms": [
+        "image",
+        "resize",
+        "thumbnail"
+      ]
+    },
+    {
+      "slug": "number-to-words",
+      "title": "Write a number in words",
+      "does": "Turns 42 into forty-two.",
+      "terms": [
+        "number",
+        "words",
+        "cheque"
+      ],
+      "takes": "whole number",
+      "gives": "text",
+      "always": "Give each number words of its own."
+    }
+  ]
+}

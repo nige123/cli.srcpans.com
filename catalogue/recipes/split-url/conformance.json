@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "https://example.com:8080/a/b?x=1#top"
+      ],
+      "expected": {
+        "scheme": "https",
+        "host": "example.com",
+        "port": "8080",
+        "path": "/a/b",
+        "query": "x=1",
+        "fragment": "top"
+      }
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "http://example.com"
+      ],
+      "expected": {
+        "scheme": "http",
+        "host": "example.com",
+        "port": "",
+        "path": "",
+        "query": "",
+        "fragment": ""
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        "not an address"
+      ],
+      "error": "INVALID_ADDRESS"
+    }
+  ]
+}

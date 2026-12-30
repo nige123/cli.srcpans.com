@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "compare-json",
+  "title": "Compare two JSON documents",
+  "does": "Lists what was added, removed and changed.",
+  "status": "ready",
+  "catches": "Report every difference and nothing that is equal.",
+  "contract": {
+    "id": "compare-json",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "before",
+        "type": "json",
+        "error": "INVALID_BEFORE"
+      },
+      {
+        "name": "after",
+        "type": "json",
+        "error": "INVALID_AFTER"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "records"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

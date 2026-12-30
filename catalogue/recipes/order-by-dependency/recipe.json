@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "order-by-dependency",
+  "release": "1.0.0",
+  "title": "Put tasks in an order that works",
+  "problem": "Orders things so each comes after what it needs.",
+  "terms": [
+    "topological sort",
+    "dependency",
+    "graph"
+  ],
+  "example": {
+    "words": "{\"serve\": [\"cook\"], \"cook\": [\"shop\"], \"shop\": []} gives [\"shop\", \"cook\", \"serve\"]",
+    "input": "{\"serve\": [\"cook\"], \"cook\": [\"shop\"], \"shop\": []}",
+    "output": "[\"shop\", \"cook\", \"serve\"]"
+  },
+  "ingredient": "order-by-dependency",
+  "ingredients": [
+    "order-by-dependency"
+  ],
+  "targets": {
+    "raku": [
+      "raku-order-by-dependency"
+    ],
+    "perl": [
+      "perl-order-by-dependency"
+    ],
+    "python": [
+      "python-order-by-dependency"
+    ]
+  },
+  "code": {
+    "raku": "sub run(%needs) {\n    my %waiting = %needs.map({ .key => .value.Set });\n    my @order;\n    while %waiting {\n        my @ready = %waiting.keys.grep({ not %waiting{$_} }).sort;\n        die 'CIRCLE: each of these waits for another' unless @ready;\n        @order.append(@ready);\n        %waiting{@ready}:delete;\n        %waiting{$_} = %waiting{$_} (-) @ready for %waiting.keys;\n    }\n    @order;\n}",
+    "perl": "sub ($needs) {\n    my %waiting = map { $_ => [@{ $needs->{$_} }] } keys %$needs;\n    my (@order, %done);\n    while (%waiting) {\n        my @ready = sort grep { !grep { !$done{$_} } @{ $waiting{$_} } } keys %waiting;\n        die \"CIRCLE: each of these waits for another\\n\" unless @ready;\n        push @order, @ready;\n        $done{$_} = 1 for @ready;\n        delete @waiting{@ready};\n    }\n    return \\@order;\n};",
+    "python": "from graphlib import CycleError, TopologicalSorter\n\n\ndef run(needs):\n    work, order = TopologicalSorter(needs), []\n    try:\n        work.prepare()\n    except CycleError:\n        raise ValueError(\"CIRCLE: each of these waits for another\")\n    while work.is_active():\n        ready = sorted(work.get_ready())\n        order += ready\n        work.done(*ready)\n    return order"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

@@ -1,0 +1,60 @@
+{
+  "capability": "write-sitemap",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "18cedc22241e1615ec4af5f78daf58ea10c722a97195a7b9929f9757122dce6b",
+        "url": "https://cpan.metacpan.org/authors/id/J/JA/JASONK/Search-Sitemap-2.13.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Search-Sitemap",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "f7981b6baffe72428d37bc35dfb252844b2dbff6f9a957018220b95a7fc8cd80",
+      "package": "pkg:cpan/JASONK/Search-Sitemap@2.13",
+      "page": "https://metacpan.org/dist/Search-Sitemap",
+      "publisher": "JASONK",
+      "released": "2011-05-27",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Search-Sitemap",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl extension for managing Search Engine Sitemaps",
+      "version": "2.13"
+    },
+    {
+      "artefact": {
+        "sha256": "a40bfd5b232c00e57c3b008fbcdf13f5efbdcddd323fb3c4187924fa3bb7fd8f",
+        "url": "https://cpan.metacpan.org/authors/id/A/AJ/AJGB/WWW-Sitemap-XML-2.02.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "WWW-Sitemap-XML",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "95d19160ae49ac1c9816758e854ec237de7b764d350ad167784483bbb8bc98d5",
+      "package": "pkg:cpan/AJGB/WWW-Sitemap-XML@2.02",
+      "page": "https://metacpan.org/dist/WWW-Sitemap-XML",
+      "publisher": "AJGB",
+      "released": "2014-12-02",
+      "repository": "https://github.com/ajgb/www-sitemap-xml",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/WWW-Sitemap-XML",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "XML Sitemap protocol",
+      "version": "2.02"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

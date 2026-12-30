@@ -1,0 +1,60 @@
+{
+  "capability": "normalise-postcode",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "4f6c5f7eb99cb033cfed9e1b9b0365a0de3e3a5e243c8dd60a87de98661fe40f",
+        "url": "https://cpan.metacpan.org/authors/id/M/MJ/MJEMMESON/Geo-UK-Postcode-0.010.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Geo-UK-Postcode",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "fce48dd064dd0b560382758f3342262344beda582515c1743d32cdb5c331c0ab",
+      "package": "pkg:cpan/MJEMMESON/Geo-UK-Postcode@0.010",
+      "page": "https://metacpan.org/dist/Geo-UK-Postcode",
+      "publisher": "MJEMMESON",
+      "released": "2015-02-11",
+      "repository": "https://github.com/mjemmeson/Geo-UK-Postcode",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Geo-UK-Postcode",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Object and class methods for working with British postcodes.",
+      "version": "0.010"
+    },
+    {
+      "artefact": {
+        "sha256": "44a6933a65e5aa25098876f9a5420c5af65a8f3217dbbc62389a6a3484afc7d6",
+        "url": "https://cpan.metacpan.org/authors/id/L/LL/LLAP/Geo-Postcode-0.17.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Geo-Postcode",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "652849e582fbfeeaebc364a9a4f04cf55632055c8372ea4c8ef6b12b30094056",
+      "package": "pkg:cpan/LLAP/Geo-Postcode@0.17",
+      "page": "https://metacpan.org/dist/Geo-Postcode",
+      "publisher": "LLAP",
+      "released": "2011-01-13",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Geo-Postcode",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "UK Postcode validation and location",
+      "version": "0.17"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -58,6 +58,9 @@ sub in-words(Str $type --> Str) {
         when 'records'          { phrase('checks.a-list-of-lists') }
         when 'text'             { 'text' }
         when 'map'              { 'named values' }
+        when 'json'             { phrase('checks.any-plain-value') }
+        when 'integer'          { phrase('checks.a-whole-number') }
+        when 'boolean'          { phrase('checks.yes-or-no') }
         default                 { $type }
     }
 }
@@ -66,6 +69,9 @@ sub in-words(Str $type --> Str) {
 
 multi plain('text', $v)             { $v ~~ Str:D ?? $v.Str !! Nil }
 multi plain('map', $v)              { $v ~~ Associative:D ?? $v.hash !! Nil }
+multi plain('json', $v)             { $v.defined ?? $v !! Nil }
+multi plain('boolean', $v)          { $v ~~ Bool:D ?? $v !! Nil }
+multi plain('integer', $v)          { is-whole-number($v) ?? $v.Int !! Nil }
 multi plain('positive-integer', $v) { is-whole-number($v) && $v > 0 ?? $v.Int !! Nil }
 multi plain('strings', $v)          { is-a-list($v) ?? all-strings($v) !! Nil }
 multi plain('records', $v)          { is-a-list($v) ?? lists-of-strings($v) !! Nil }

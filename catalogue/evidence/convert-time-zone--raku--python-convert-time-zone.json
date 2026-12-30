@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-convert-time-zone@1+a4a4a374600a9476",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "python-convert-time-zone",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:21:36Z",
+  "recipe": "convert-time-zone",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "fccd06ba14acc86df09a3f6702d155c1a383a886f3be2165e202cb82ceca6b19",
+  "target": "raku"
+}

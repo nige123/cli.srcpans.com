@@ -1,0 +1,6 @@
+{
+  "capability": "charge-once",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

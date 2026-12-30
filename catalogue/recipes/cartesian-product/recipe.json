@@ -1,0 +1,40 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "cartesian-product",
+  "release": "1.0.0",
+  "title": "Pair everything with everything",
+  "problem": "Gives every combination of one item from each list.",
+  "terms": [
+    "cross product",
+    "variants"
+  ],
+  "example": {
+    "words": "[[\"S\", \"M\"], [\"red\", \"blue\"]] gives [[\"S\", \"red\"], [\"S\", \"blue\"], [\"M\", \"red\"], [\"M\", \"blue\"]]",
+    "input": "[[\"S\", \"M\"], [\"red\", \"blue\"]]",
+    "output": "[[\"S\", \"red\"], [\"S\", \"blue\"], [\"M\", \"red\"], [\"M\", \"blue\"]]"
+  },
+  "ingredient": "cartesian-product",
+  "ingredients": [
+    "cartesian-product"
+  ],
+  "targets": {
+    "raku": [
+      "raku-cartesian-product"
+    ],
+    "perl": [
+      "perl-cartesian-product"
+    ],
+    "python": [
+      "python-cartesian-product"
+    ]
+  },
+  "code": {
+    "raku": "sub run(@lists) {\n    my @made = [],;\n    for @lists -> @next { @made = @made.map(-> @so-far { |@next.map({ [ |@so-far, $_ ] }) }) }\n    @made;\n}",
+    "perl": "sub ($lists) {\n    my @made = ([]);\n    for my $next (@$lists) {\n        @made = map { my $so_far = $_; map { [@$so_far, $_] } @$next } @made;\n    }\n    return \\@made;\n};",
+    "python": "from itertools import product\n\n\ndef run(lists):\n    return [list(choice) for choice in product(*lists)]"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

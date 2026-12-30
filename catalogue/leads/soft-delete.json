@@ -1,0 +1,6 @@
+{
+  "capability": "soft-delete",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

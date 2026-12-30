@@ -1,0 +1,117 @@
+#!/usr/bin/env -S raku -I.
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# The maintainer's workbench: look for software, see what was found and what
+# to do next, and publish or withdraw it.  What it finds stays on this
+# machine until `publish` writes it into catalogue/leads, where Git shows a
+# person every line before it goes any further.
+use v6.d;
+use SRCPANS::Catalogue::Capabilities;
+use SRCPANS::Document;
+use SRCPANS::Failure;
+use SRCPANS::Home;
+use SRCPANS::Discovery::Fetch;
+use SRCPANS::Discovery::Pipeline;
+use SRCPANS::Discovery::Priority;
+use SRCPANS::Discovery::Settings;
+use SRCPANS::Discovery::Source::MetaCPAN;
+use SRCPANS::Discovery::Source::PyPI;
+use SRCPANS::Discovery::Source::RosettaCode;
+use SRCPANS::Discovery::Source::Zef;
+use SRCPANS::Discovery::Trail;
+
+my %*SUB-MAIN-OPTS = :named-anywhere;
+
+my $repo  = $?FILE.IO.parent.parent;
+my $trail = SRCPANS::Discovery::Trail.new(file => private-folder('discovery').add('trail.jsonl'));
+
+#| Look for software for every capability, or for those named.
+multi MAIN('discover', *@slugs, Int :$budget = MOST-REQUESTS, Bool :$again) {
+    my $fetch    = SRCPANS::Discovery::Fetch.new(folder => private-folder('sources'), :$budget);
+    my $pipeline = pipeline-with($fetch);
+    my @wanted   = capabilities().grep({ not @slugs or .<slug> eq any(@slugs) });
+    my @unknown  = @slugs.grep({ $_ ne any(@wanted.map(*<slug>)) });
+    die "There is no capability called @unknown[0]" if @unknown;
+    my $done     = 0;
+    for @wanted -> %capability {
+        $pipeline.look-into(%capability, :$again);
+        $done++;
+        CATCH { when X::SRCPANS { say .message; .code eq 'BUDGET_SPENT' ?? last() !! .resume } }
+    }
+    $trail.note('everything', "Looked into $done of {+@wanted} capabilities", requests => $fetch.asked, pence => 0);
+    say "$done of {+@wanted} capabilities looked into, with {$fetch.asked} questions asked and nothing spent on AI";
+}
+
+#| How far everything has got.
+multi MAIN('status') {
+    my %index    = index();
+    my @standing = capabilities().map({ pipeline-with(Nil).standing($_, %index) });
+    for STAGES -> $stage { say sprintf('%-10s %3d of %d', $stage, +@standing.grep({ $stage ∈ .<done>.list }), +@standing) }
+}
+
+#| What to work on next, and why it comes first.
+multi MAIN('queue', Int :$most = 20) {
+    my %index = index();
+    my @waiting = capabilities().grep({ not .<recipe> }).map(-> %capability {
+        my @leads = pipeline-with(Nil).progress(%capability<slug>)<stages><rights><leads> // [];
+        %( :%capability, |priority-of(%capability, %capability<category>, @leads.list, %index) );
+    });
+    for @waiting.sort({ -.<total>, .<capability><slug> }).head($most) {
+        say sprintf('%3d  %-28s %s', .<total>, .<capability><slug>, .<parts>.sort.map({ "{.key} ({.value})" }).join(', '));
+    }
+}
+
+#| Everything known about one capability, and what happened to it.
+multi MAIN('show', Str $slug) {
+    say pretty-json(pipeline-with(Nil).progress($slug));
+    say "{.<at>}  {.<what>}{.<next> ?? "  next: {.<next>}" !! ''}" for $trail.events(about => $slug);
+}
+
+#| Write what was named and looked up into the catalogue, for a person to read
+#| in Git.  What a search turned up stays here until somebody adds its name to
+#| catalogue/suggestions.txt: too much of it is about something else.
+multi MAIN('publish') {
+    my $folder = $repo.add('catalogue/leads');
+    $folder.mkdir;
+    my $written = 0;
+    for capabilities() -> %capability {
+        my %stages = pipeline-with(Nil).progress(%capability<slug>)<stages>;
+        next without %stages<rights>;
+        my @leads = %stages<rights><leads>.list.grep({ .<found_by> eq 'suggestion' and not is-withdrawn(withdrawn(), .<package>) });
+        my %found = schema => 'srcpans.leads/1', capability => %capability<slug>, leads => @leads.Array, |(reference => $_ with %stages<identify><reference>);
+        write-json($folder.add("%capability<slug>.json"), %found);
+        $written++;
+    }
+    $trail.note('everything', "Leads for $written capabilities written into the catalogue", next => 'a person reads them in Git');
+    say "$written files written to catalogue/leads. Read them with git diff, then run tools/build-index.";
+}
+
+#| Take a recipe, a provider or a package out of every public page.
+multi MAIN('withdraw', Str $what, Str :$why!) {
+    my @gone = |withdrawn(), %( :$what, :$why, at => Date.today.Str );
+    write-json($repo.add('catalogue/withdrawn.json'), %( schema => 'srcpans.withdrawn/1', withdrawn => @gone.Array ));
+    $trail.note($what, "Withdrawn: $why", who => 'a maintainer', next => 'tools/build-index');
+    say "$what is withdrawn. Run tools/build-index to take it out of the index.";
+}
+
+sub pipeline-with($fetch) {
+    my constant ARCHIVES = (SRCPANS::Discovery::Source::PyPI, SRCPANS::Discovery::Source::MetaCPAN, SRCPANS::Discovery::Source::Zef);
+    my @sources = $fetch ?? ARCHIVES.map(*.new(:$fetch)) !! ();
+    state $tasks = $fetch ?? SRCPANS::Discovery::Source::RosettaCode.new(:$fetch) !! Nil;
+    SRCPANS::Discovery::Pipeline.new(
+        folder      => private-folder('discovery').add('progress'),
+        :$trail,
+        :@sources,
+        :$tasks,
+        suggestions => named-in('suggestions.txt').map({ .key => .value.words.Array }).hash,
+        references  => named-in('references.txt'),
+    );
+}
+
+#| slug => the rest of its line.
+sub named-in(Str $file --> Hash) {
+    $repo.add("catalogue/$file").lines.grep({ .chars and not .starts-with('#') }).map({ .split(': ', 2) }).map({ .[0] => .[1] }).hash;
+}
+
+sub capabilities(--> List) { capabilities-in($repo.add('catalogue')) }
+sub withdrawn(--> List)    { withdrawn-in($repo.add('catalogue')) }
+sub index(--> Hash)        { read-json-file($repo.add('resources/index.json')) }

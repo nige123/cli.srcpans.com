@@ -1,0 +1,40 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "difference-of-lists",
+  "release": "1.0.0",
+  "title": "Say what two lists do not share",
+  "problem": "Lists what is only in the first and only in the second.",
+  "terms": [
+    "set difference",
+    "diff"
+  ],
+  "example": {
+    "words": "[\"a\", \"b\", \"c\"], [\"b\", \"d\"] gives [[\"a\", \"c\"], [\"d\"]]",
+    "input": "[\"a\", \"b\", \"c\"], [\"b\", \"d\"]",
+    "output": "[[\"a\", \"c\"], [\"d\"]]"
+  },
+  "ingredient": "difference-of-lists",
+  "ingredients": [
+    "difference-of-lists"
+  ],
+  "targets": {
+    "raku": [
+      "raku-difference-of-lists"
+    ],
+    "perl": [
+      "perl-difference-of-lists"
+    ],
+    "python": [
+      "python-difference-of-lists"
+    ]
+  },
+  "code": {
+    "raku": "sub run(@first, @second) {\n    my ($in-first, $in-second) = @first.Set, @second.Set;\n    [ @first.grep({ $_ ∉ $in-second }).Array, @second.grep({ $_ ∉ $in-first }).Array ];\n}",
+    "perl": "sub ($first, $second) {\n    my %in_first  = map { $_ => 1 } @$first;\n    my %in_second = map { $_ => 1 } @$second;\n    return [[grep { !$in_second{$_} } @$first], [grep { !$in_first{$_} } @$second]];\n};",
+    "python": "def run(first, second):\n    in_first, in_second = set(first), set(second)\n    return [[item for item in first if item not in in_second], [item for item in second if item not in in_first]]"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-cartesian-product@1+462e26333e107822",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "perl-cartesian-product",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:15Z",
+  "recipe": "cartesian-product",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "a8c69c1ca0531633ae2a5b46f0a94821b8d7945c1fc135741b62d2b4a40b9156",
+  "target": "perl"
+}

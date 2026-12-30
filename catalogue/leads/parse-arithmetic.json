@@ -1,0 +1,95 @@
+{
+  "capability": "parse-arithmetic",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "b417f869c11f2de034eb919820a825f35d12ce99f63a43971947ce73679eb9ba",
+        "url": "https://files.pythonhosted.org/packages/89/3e/25326f373871a34e78cac231c0d3c18a0a5c3a80aa4813b50b9f26a5d460/simpleeval-1.0.8.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "simpleeval",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "dd9a80055f0f0c828c1e954b77acbd32500dfd4576b16846c6800dee86541783",
+      "package": "pkg:pypi/simpleeval@1.0.8",
+      "page": "https://pypi.org/project/simpleeval/",
+      "publisher": "Daniel Fairhead",
+      "released": "2026-09-12",
+      "repository": "https://github.com/danthedeckie/simpleeval",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/simpleeval/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A simple, safe single expression evaluator library.",
+      "version": "1.0.8"
+    },
+    {
+      "artefact": {
+        "sha256": "99bb0690e191153603e2bf5ea615962743a4ae8a31149ca03b27b13bc2c535aa",
+        "url": "https://cpan.metacpan.org/authors/id/A/AD/ADDW/Math-Expression-1.48.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Math-Expression",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "ac95fce1405417f7e3e6511ee677d6d272f87cd8360b4118458edbf2c212a386",
+      "package": "pkg:cpan/ADDW/Math-Expression@1.48",
+      "page": "https://metacpan.org/dist/Math-Expression",
+      "publisher": "ADDW",
+      "released": "2017-05-19",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Math-Expression",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Safely evaluate arithmetic/string expressions",
+      "version": "1.48"
+    },
+    {
+      "artefact": {
+        "sha256": "1943336a4cb54f1788a733f0827c0c55db4310d5eae15e542639c9dd85656e37",
+        "url": "https://cpan.metacpan.org/authors/id/J/JT/JTBRAUN/Parse-RecDescent-1.967015.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Parse-RecDescent",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "417d49f8ab0ab0f70ef9231b67a82817a70b827c9aacb2acb5ab10c7702130ef",
+      "package": "pkg:cpan/JTBRAUN/Parse-RecDescent@1.967015",
+      "page": "https://metacpan.org/dist/Parse-RecDescent",
+      "publisher": "JTBRAUN",
+      "released": "2017-04-04",
+      "repository": "https://github.com/jtbraun/Parse-RecDescent",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Parse-RecDescent",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Generate Recursive-Descent Parsers",
+      "version": "1.967015"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Arithmetic evaluation",
+    "url": "https://rosettacode.org/wiki/Arithmetic_evaluation"
+  },
+  "schema": "srcpans.leads/1"
+}

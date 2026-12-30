@@ -1,0 +1,42 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "remove-accents",
+  "release": "1.0.0",
+  "title": "Write accented letters plainly",
+  "problem": "Turns é into e.",
+  "terms": [
+    "accents",
+    "diacritics",
+    "ascii",
+    "transliterate"
+  ],
+  "example": {
+    "words": "Crème Brûlée gives Creme Brulee",
+    "input": "Crème Brûlée",
+    "output": "Creme Brulee"
+  },
+  "ingredient": "remove-accents",
+  "ingredients": [
+    "remove-accents"
+  ],
+  "targets": {
+    "raku": [
+      "raku-remove-accents"
+    ],
+    "perl": [
+      "perl-remove-accents"
+    ],
+    "python": [
+      "python-remove-accents"
+    ]
+  },
+  "code": {
+    "raku": "sub run($text) { $text.NFD.grep({ .uniprop ne 'Mn' }).map(*.chr).join }",
+    "perl": "use Unicode::Normalize qw(NFD NFC);\n\nsub ($text) { return NFC(NFD($text) =~ s/\\p{Mn}//gr) };",
+    "python": "import unicodedata\n\n\ndef run(text):\n    apart = unicodedata.normalize(\"NFD\", text)\n    return unicodedata.normalize(\"NFC\", \"\".join(letter for letter in apart if not unicodedata.combining(letter)))"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

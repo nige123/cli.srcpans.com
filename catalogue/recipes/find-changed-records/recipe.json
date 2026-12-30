@@ -1,0 +1,39 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "find-changed-records",
+  "release": "1.0.0",
+  "title": "Say which records changed",
+  "problem": "Compares two copies of a list by key.",
+  "terms": [
+    "delta",
+    "sync",
+    "change detection"
+  ],
+  "example": {
+    "words": "[{\"id\": \"1\", \"n\": \"a\"}, {\"id\": \"2\", \"n\": \"b\"}], [{\"id\": \"2\"… gives {\"added\": [\"3\"], \"removed\": [\"1\"], \"changed\": [\"2\"]}",
+    "input": "[{\"id\": \"1\", \"n\": \"a\"}, {\"id\": \"2\", \"n\": \"b\"}], [{\"id\": \"2\", \"n\": \"c\"}, {\"id\": \"3\", \"n\": \"d\"}], id",
+    "output": "{\"added\": [\"3\"], \"removed\": [\"1\"], \"changed\": [\"2\"]}"
+  },
+  "ingredient": "find-changed-records",
+  "ingredients": [
+    "find-changed-records",
+    "difference-of-lists",
+    "compare-json"
+  ],
+  "targets": {
+    "raku": [
+      "raku-find-changed-records"
+    ],
+    "python": [
+      "python-find-changed-records"
+    ]
+  },
+  "code": {
+    "raku": "# uses: difference-of-lists, compare-json\nsub run(@before, @after, $key) {\n    my %old = @before.map({ .{$key} => $_ });\n    my %new = @after.map({ .{$key} => $_ });\n    my ($removed, $added) = operation('difference-of-lists')(%old.keys.sort.Array, %new.keys.sort.Array);\n    my @changed = %new.keys.sort.grep({ %old{$_} and operation('compare-json')(%old{$_}, %new{$_}) });\n    %( :$added, :$removed, :@changed );\n}",
+    "python": "# uses: difference-of-lists, compare-json\ndef run(before, after, key):\n    old = {record[key]: record for record in before}\n    new = {record[key]: record for record in after}\n    removed, added = operation(\"difference-of-lists\")(sorted(old), sorted(new))\n    changed = [name for name in sorted(new) if name in old and operation(\"compare-json\")(old[name], new[name])]\n    return {\"added\": added, \"removed\": removed, \"changed\": changed}"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

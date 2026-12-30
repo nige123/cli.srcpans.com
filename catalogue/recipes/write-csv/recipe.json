@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "write-csv",
+  "release": "1.0.0",
+  "title": "Write a CSV file",
+  "problem": "Turns rows of fields into CSV text any reader can take back.",
+  "terms": [
+    "csv",
+    "export",
+    "comma separated"
+  ],
+  "example": {
+    "words": "[[\"007\", \"Bath, UK\"], [\"8\", \"say \\\"hi\\\"\"]] gives 007,\"Bath, UK\" ⏎ 8,\"say \"\"hi\"\"\"",
+    "input": "[[\"007\", \"Bath, UK\"], [\"8\", \"say \\\"hi\\\"\"]]",
+    "output": "007,\"Bath, UK\"\n8,\"say \"\"hi\"\"\"\n"
+  },
+  "ingredient": "write-csv",
+  "ingredients": [
+    "write-csv"
+  ],
+  "targets": {
+    "raku": [
+      "raku-write-csv"
+    ],
+    "perl": [
+      "perl-write-csv"
+    ],
+    "python": [
+      "python-write-csv"
+    ]
+  },
+  "code": {
+    "raku": "sub run(@rows) {\n    @rows.map({ .map(&quoted).join(',') ~ \"\\n\" }).join;\n}\n\nsub quoted(Str $field --> Str) {\n    return $field unless $field ~~ / <[,\"\\n\\r]> /;\n    '\"' ~ $field.subst('\"', '\"\"', :g) ~ '\"';\n}",
+    "perl": "sub ($rows) {\n    return join '', map { join(',', map { quoted($_) } @$_) . \"\\n\" } @$rows;\n};\n\nsub quoted ($field) {\n    return $field unless $field =~ /[,\"\\n\\r]/;\n    return '\"' . $field =~ s/\"/\"\"/gr . '\"';\n}",
+    "python": "import csv\nimport io\n\n\ndef run(rows):\n    page = io.StringIO()\n    csv.writer(page, lineterminator=\"\\n\").writerows(rows)\n    return page.getvalue()"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

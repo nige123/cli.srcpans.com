@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-html-table@1+d09caed84546a6f9",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "python-html-table",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:14:35Z",
+  "recipe": "html-table",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "8c0cd4880467d6591d72398133bbb300b0ca11555252441070c7b700f5d6c911",
+  "target": "python"
+}

@@ -1,0 +1,11 @@
+{
+  "capability": "summarise-by-group",
+  "leads": [
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Merge and aggregate datasets",
+    "url": "https://rosettacode.org/wiki/Merge_and_aggregate_datasets"
+  },
+  "schema": "srcpans.leads/1"
+}

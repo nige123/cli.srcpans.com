@@ -1,0 +1,125 @@
+{
+  "capability": "check-iban",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "5ba924c679d1265d05c44ba4bcf0e2b4faee5c2735f011c0761b02bc4f948fbd",
+        "url": "https://files.pythonhosted.org/packages/75/18/12dca33b6cf89068fa7dfa5c841c2febe05ed21004e987f35d17e27cf194/schwifty-2026.11.4.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "schwifty",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "56bdcebb33ab3b60bbeac6421549aec06a3859c03e6f4f71b7e3c70b407d57bd",
+      "package": "pkg:pypi/schwifty@2026.11.4",
+      "page": "https://pypi.org/project/schwifty/",
+      "publisher": "Martin Domke",
+      "released": "2026-11-23",
+      "repository": "https://github.com/mdomke/schwifty",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://pypi.org/pypi/schwifty/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:19:58Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "IBAN parsing and validation",
+      "version": "2026.11.4"
+    },
+    {
+      "artefact": {
+        "sha256": "e95fcfa858a703d4a40130cb3eaac133c60d8808a7f3c98efeedac968c2479b9",
+        "url": "https://files.pythonhosted.org/packages/15/7f/96c2b9de6024353177dc6139c33730d5ac25877bc33215515d6b95b84555/python_stdnum-2.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "python-stdnum",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "7152b1dde89ed1df68d44811a2990a7b4a655e59ef62d43f849b71cb18a9d0c2",
+      "package": "pkg:pypi/python-stdnum@2.2",
+      "page": "https://pypi.org/project/python-stdnum/",
+      "publisher": "Arthur de Jong",
+      "released": "2026-01-04",
+      "repository": "https://github.com/arthurdejong/python-stdnum",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://pypi.org/pypi/python-stdnum/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “GNU Lesser General Public License v2 or later (LGPLv2+)”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:19:58Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python module to handle standardized numbers and codes",
+      "version": "2.2"
+    },
+    {
+      "artefact": {
+        "sha256": "0f2487a8fd1f31b19c51b2650842f2264c1e77d962487a13b521bbe066c4b4bc",
+        "url": "https://cpan.metacpan.org/authors/id/M/MA/MAMAWE/Algorithm-CheckDigits-v1.3.6.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Algorithm-CheckDigits",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "0ebbbee9ca4be81e6e96875ddb20a2dde02a727de29f1ad16106effafa494aec",
+      "package": "pkg:cpan/MAMAWE/Algorithm-CheckDigits@v1.3.6",
+      "page": "https://metacpan.org/dist/Algorithm-CheckDigits",
+      "publisher": "MAMAWE",
+      "released": "2021-11-16",
+      "repository": "https://github.com/matwei-perl/Algorithm-CheckDigits",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Algorithm-CheckDigits",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl extension to generate and test check digits",
+      "version": "v1.3.6"
+    },
+    {
+      "artefact": {
+        "sha256": "c621b8666149b196bd18e930e97a65d3fbd4d15d85f832b76fcc109fbbd1c510",
+        "url": "https://cpan.metacpan.org/authors/id/T/TI/TINITA/Business-IBAN-0.06.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Business-IBAN",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "ab51b188767aa388b91b3c39a132aba080dbe94963293d230864679624dad470",
+      "package": "pkg:cpan/TINITA/Business-IBAN@0.06",
+      "page": "https://metacpan.org/dist/Business-IBAN",
+      "publisher": "TINITA",
+      "released": "2006-10-03",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Business-IBAN",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Validate and generate IBANs",
+      "version": "0.06"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "IBAN",
+    "url": "https://rosettacode.org/wiki/IBAN"
+  },
+  "schema": "srcpans.leads/1"
+}

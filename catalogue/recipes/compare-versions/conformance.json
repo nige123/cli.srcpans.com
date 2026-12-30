@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "1.10.0",
+        "1.9.0"
+      ],
+      "expected": 1
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "1.0.0",
+        "1.0.0"
+      ],
+      "expected": 0
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "1.0.0-rc.1",
+        "1.0.0"
+      ],
+      "expected": -1
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        "2.0.0",
+        "10.0.0"
+      ],
+      "expected": -1
+    },
+    {
+      "id": "case-5",
+      "inputs": [
+        "1.0.0-alpha.2",
+        "1.0.0-alpha.10"
+      ],
+      "expected": -1
+    },
+    {
+      "id": "case-6",
+      "inputs": [
+        "1.0.0-alpha",
+        "1.0.0-1"
+      ],
+      "expected": 1
+    }
+  ],
+  "invalid": []
+}

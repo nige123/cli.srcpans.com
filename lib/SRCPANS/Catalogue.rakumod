@@ -51,6 +51,12 @@ method revision(--> Str) { %!index<revision> }
 
 method recipes(--> List)     { %!index<recipes>.values.sort(*<slug>).List }
 method ingredients(--> List) { %!index<ingredients>.values.sort(*<slug>).List }
+#| What software needs to do, whether or not there is a tested way.  An
+#| index made before these were kept has none.
+method capabilities(--> List)  { (%!index<capabilities> // {}).values.sort(*<slug>).List }
+method capability(Str $slug)   { (%!index<capabilities> // {}){$slug} }
+method categories(--> List)    { (%!index<categories> // []).List }
+
 method provider(Str $id)     { %!index<providers>{$id} }
 method ingredient(Str $slug) { %!index<ingredients>{$slug} }
 
@@ -75,13 +81,13 @@ method contract-of(%recipe --> SRCPANS::Contract) {
 #| How a recipe stands in one language: the provider chosen, why, and what
 #| has been checked.
 method mix(%recipe, Str $target --> Hash) {
-    my @ways = (%recipe<targets>{$target} // []).map({ self!way(%recipe, $target, $_) });
+    my @ways = (%recipe<targets>{$target} // []).map({ self.way(%recipe, $target, $_) });
     my $best = @ways.sort({ RANK{.<standing>} // 9 }).head;
     return %( :$target, standing => 'none', words => 'No mix yet', alternatives => [] ) without $best;
     %( |$best, :$target, alternatives => @ways.grep({ .<provider> ne $best<provider> }).Array );
 }
 
-method !way(%recipe, $target, $provider-id --> Hash) {
+method way(%recipe, $target, $provider-id --> Hash) {
     my %provider = self.provider($provider-id);
     my %evidence = %!index<evidence>{evidence-key(%recipe<slug>, $target, $provider-id)} // {};
     my $standing = standing-of(%recipe, %provider, $target, %evidence, $!now);
@@ -96,7 +102,7 @@ method !way(%recipe, $target, $provider-id --> Hash) {
 
 #| The way this provider cooks it, in the first language where it now works.
 method working-way(%recipe, Str $provider --> Hash) {
-    my @ways = %recipe<targets>.kv.map(-> $target, @ids { $provider eq any(@ids) ?? self!way(%recipe, $target, $provider) !! Empty });
+    my @ways = %recipe<targets>.kv.map(-> $target, @ids { $provider eq any(@ids) ?? self.way(%recipe, $target, $provider) !! Empty });
     @ways.first({ .<standing> eq 'native' | 'bridged' }) // {};
 }
 
@@ -105,6 +111,10 @@ method pans(%recipe --> List) { PANS.map({ self.mix(%recipe, $_) }).List }
 method find(Str $query, Str :$target, Str :$from, Bool :$all --> List) {
     search-recipes(self, $query, :$target, :$from, :$all);
 }
+
+#| Capabilities nobody has checked a way to do yet: worth knowing of, and
+#| never mixed in with those that work.
+method find-untested(Str $query --> List) { search-capabilities(self, $query) }
 
 #| Ingredients by how many public recipes each supports.
 method busiest-ingredients(--> List) {

@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-backoff-delays@1+180aeaeaa68720bb",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "python-backoff-delays",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:17Z",
+  "recipe": "backoff-delays",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "1eae417e1b1a72d407eb27b4e671c382c4c16a18b4ea5b190449bbe8e6ac054b",
+  "target": "python"
+}

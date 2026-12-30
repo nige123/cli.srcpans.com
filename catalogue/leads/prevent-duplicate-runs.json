@@ -1,0 +1,11 @@
+{
+  "capability": "prevent-duplicate-runs",
+  "leads": [
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Determine if only one instance is running",
+    "url": "https://rosettacode.org/wiki/Determine_if_only_one_instance_is_running"
+  },
+  "schema": "srcpans.leads/1"
+}

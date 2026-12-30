@@ -1,0 +1,119 @@
+{
+  "capability": "post-json",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed",
+        "url": "https://files.pythonhosted.org/packages/ac/c3/e2a2b89f2d3e2179abd6d00ebd70bff6273f37fb3e0cc209f48b39d00cbf/requests-2.34.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "requests",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "dfd9e2a4877b4ddfac323985e08f8ba245ea9242342ee03c3c1b89c149d96883",
+      "package": "pkg:pypi/requests@2.34.2",
+      "page": "https://pypi.org/project/requests/",
+      "publisher": "Kenneth Reitz",
+      "released": "2026-05-14",
+      "repository": "https://github.com/psf/requests",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/requests/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python HTTP for Humans.",
+      "version": "2.34.2"
+    },
+    {
+      "artefact": {
+        "sha256": "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593",
+        "url": "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "httpx",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "645a9742affedaac27b1d281d517455af2e1169e94ea856377370529c86a1740",
+      "package": "pkg:pypi/httpx@0.29.0",
+      "page": "https://pypi.org/project/httpx/",
+      "publisher": "Tom Christie",
+      "released": "2026-11-26",
+      "repository": "https://github.com/encode/httpx",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/httpx/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "The next generation HTTP client.",
+      "version": "0.29.0"
+    },
+    {
+      "artefact": {
+        "sha256": "f4b3b1c0c083cc11aa36e4030c67858b4cae95bff76045d8f4d7c5203ef22642",
+        "url": "https://cpan.metacpan.org/authors/id/S/SR/SRI/Mojolicious-9.57.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Mojolicious",
+      "language": "perl",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "fc5fd42543c8fcb28aa4703fb9c3ff594a0d6dafcadce23f39d287e64a720460",
+      "package": "pkg:cpan/SRI/Mojolicious@9.57",
+      "page": "https://metacpan.org/dist/Mojolicious",
+      "publisher": "SRI",
+      "released": "2026-12-27",
+      "repository": "https://github.com/mojolicious/mojo",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Mojolicious",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Real-time web framework",
+      "version": "9.57"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/C/RO/CRO_HTTP/3a9832b52924f07d3c66fadcd2309ab8e0cffa41.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Cro::HTTP",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "751dba692bc7a00345be42750ebd26d4612a50222024ba11b146da389d6aa5bc",
+      "package": "pkg:raku/zef:cro/Cro::HTTP@0.8.13",
+      "page": "https://raku.land/zef:cro/Cro::HTTP",
+      "publisher": "Jonathan Worthington",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Asynchronous HTTP, both client and server side. Includes HTTP/2.0 support.",
+      "version": "0.8.13"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

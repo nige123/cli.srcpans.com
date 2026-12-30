@@ -1,0 +1,176 @@
+{
+  "capability": "count-working-days",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "6e1708204b0abe0c919e6c71472f36abbcbb7aa2afbe895c31ecb041c2278b18",
+        "url": "https://files.pythonhosted.org/packages/cf/78/36a8a5913b8db1c61e6de5e804f224aef9913646749bc03dbcc8aba1898c/holidays-0.111.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "holidays",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "96ffc21e1178c9ca79e7763dd421f230764c0a9d8ceb1c1d11b12e29796c297b",
+      "package": "pkg:pypi/holidays@0.111",
+      "page": "https://pypi.org/project/holidays/",
+      "publisher": "Vacanza Team",
+      "released": "2026-12-15",
+      "repository": "https://github.com/vacanza/holidays",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/holidays/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Open World Holidays Framework",
+      "version": "0.111"
+    },
+    {
+      "artefact": {
+        "sha256": "b82d6024aed452505b01baf06dbe8d6309a3135ff1d39dee07c31b21ece853b4",
+        "url": "https://files.pythonhosted.org/packages/a7/16/e2d59c5a3b2d01519778dc1820daab70054022d88ff8291df602b2620481/workalendar-17.0.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "workalendar",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "1a683d06478be7dc6b064a2d8c5d1f9d2fd96d00f9d2db16d1a32a5d65dcd999",
+      "package": "pkg:pypi/workalendar@17.0.0",
+      "page": "https://pypi.org/project/workalendar/",
+      "publisher": "Bruno Bord",
+      "released": "2023-01-01",
+      "repository": "https://github.com/workalendar/workalendar",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/workalendar/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Worldwide holidays and working days helper and toolkit.",
+      "version": "17.0.0"
+    },
+    {
+      "artefact": {
+        "sha256": "6fcc9ec1756182441386a98badcdda90f3f4146b80732bbb8dd0f46e2e5ac42f",
+        "url": "https://files.pythonhosted.org/packages/fd/66/434d5e79011b6858131da5fe68ec436187e4524c5448d8b070ecfa4b7088/numpy-2.6.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "numpy",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "3a13c9ae995425f6ef9ff4383f160a9128a2b6849be581f5688be1c12ff16420",
+      "package": "pkg:pypi/numpy@2.6.0",
+      "page": "https://pypi.org/project/numpy/",
+      "publisher": "Travis E. Oliphant et al.",
+      "released": "2026-12-28",
+      "repository": "https://github.com/numpy/numpy",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/numpy/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “BSD-3-Clause AND 0BSD AND MIT AND CC0-1.0”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Fundamental package for array computing in Python",
+      "version": "2.6.0"
+    },
+    {
+      "artefact": {
+        "sha256": "7ce137b2e797b7c0901f3adf1a05a19343356cd1f04676aa1c56a9f624f859ad",
+        "url": "https://cpan.metacpan.org/authors/id/S/ST/STBEY/Date-Calc-6.4.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Date-Calc",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "2d837733cde37e92f5a175135211e525f36616f513c565799aedc3b65cc9a3d5",
+      "package": "pkg:cpan/STBEY/Date-Calc@6.4",
+      "page": "https://metacpan.org/dist/Date-Calc",
+      "publisher": "STBEY",
+      "released": "2015-03-07",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Date-Calc",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Gregorian calendar date calculations",
+      "version": "6.4"
+    },
+    {
+      "artefact": {
+        "sha256": "e5462bd1373997ef825bfe57a2a4be809078d4f1f056f9e222965bcf897151ba",
+        "url": "https://cpan.metacpan.org/authors/id/M/MJ/MJEMMESON/Date-Holidays-GB-0.025.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Date-Holidays-GB",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "7da650f6d3d3bdc5d7f1c54f43051a27477f692d80a4285ec8a3ad2e64417158",
+      "package": "pkg:cpan/MJEMMESON/Date-Holidays-GB@0.025",
+      "page": "https://metacpan.org/dist/Date-Holidays-GB",
+      "publisher": "MJEMMESON",
+      "released": "2026-07-07",
+      "repository": "https://github.com/mjemmeson/Date-Holidays-GB",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Date-Holidays-GB",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Determine British holidays - Current UK public and bank holiday dates up to 2028",
+      "version": "0.025"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/D/AT/DATE_WORKDAYCALENDAR/55f9e198f3121a872474b3b790ee41c3a6e8296a.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Date::WorkdayCalendar",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "ee7c61f016027f08e8b3e9804d5dd54482c3ee1771164819498b7f7dc01054ff",
+      "package": "pkg:raku/zef:raku-community-modules/Date::WorkdayCalendar@0.1.3",
+      "page": "https://raku.land/zef:raku-community-modules/Date::WorkdayCalendar",
+      "publisher": "shinobi",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Calendar and Date objects to handle business days, holidays and weekends",
+      "version": "0.1.3"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

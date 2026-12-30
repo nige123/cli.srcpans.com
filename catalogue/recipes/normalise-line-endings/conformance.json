@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "a\r\nb\rc\nd"
+      ],
+      "expected": "a\nb\nc\nd"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "\r\n\r\n"
+      ],
+      "expected": "\n\n"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "none"
+      ],
+      "expected": "none"
+    }
+  ],
+  "invalid": []
+}

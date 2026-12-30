@@ -1,0 +1,90 @@
+{
+  "capability": "checksum-file",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "ee91f8f7db894ee7c6ee003daac10a99056c4948a674ef46acdbb63c81a4abeb",
+        "url": "https://cpan.metacpan.org/authors/id/M/MS/MSHELOR/Digest-SHA-6.04.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Digest-SHA",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "b704df893bdf226ac47aed616e09c831853a837f400a44d696f4fdc684fb8f39",
+      "package": "pkg:cpan/MSHELOR/Digest-SHA@6.04",
+      "page": "https://metacpan.org/dist/Digest-SHA",
+      "publisher": "MSHELOR",
+      "released": "2023-02-25",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Digest-SHA",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl extension for SHA-1/224/256/384/512",
+      "version": "6.04"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/D/IG/DIGEST_SHA256_NATIVE/35539179bc308969e61d79665b5863a82a328415.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Digest::SHA256::Native",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "0defb6d5b8646068247000ead34f88d608ae72146f2b13d8bf7f17dabb2344f2",
+      "package": "pkg:raku/zef:bduggan/Digest::SHA256::Native@1.0.2",
+      "page": "https://raku.land/zef:bduggan/Digest::SHA256::Native",
+      "publisher": "Brian Duggan",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Raku bindings to C implementation of SHA256",
+      "version": "1.0.2"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/D/IG/DIGEST/8f2092538c1c35ea49c3e9d613a82fe2a3ba4708.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Digest",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "a79413a6e2946d2a30f1b69564a45a61a5a83cc5544dbc195e5a51903c578a95",
+      "package": "pkg:raku/zef:grondilu/Digest@1.1.0",
+      "page": "https://raku.land/zef:grondilu/Digest",
+      "publisher": "Lucien Grondin",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Raku implementation of digest algorigthms.",
+      "version": "1.1.0"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "SHA-256",
+    "url": "https://rosettacode.org/wiki/SHA-256"
+  },
+  "schema": "srcpans.leads/1"
+}

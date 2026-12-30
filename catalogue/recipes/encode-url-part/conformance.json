@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "a b/c&d"
+      ],
+      "expected": "a%20b%2Fc%26d"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "café"
+      ],
+      "expected": "caf%C3%A9"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "safe-._~09"
+      ],
+      "expected": "safe-._~09"
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        ""
+      ],
+      "expected": ""
+    }
+  ],
+  "invalid": []
+}

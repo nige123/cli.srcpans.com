@@ -1,0 +1,42 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "make-barcode-digit",
+  "release": "1.0.0",
+  "title": "Work out a barcode's check digit",
+  "problem": "Gives the last digit of an EAN-13.",
+  "terms": [
+    "ean",
+    "barcode",
+    "check digit",
+    "gtin"
+  ],
+  "example": {
+    "words": "400638133393 gives 1",
+    "input": "400638133393",
+    "output": "1"
+  },
+  "ingredient": "make-barcode-digit",
+  "ingredients": [
+    "make-barcode-digit"
+  ],
+  "targets": {
+    "raku": [
+      "raku-make-barcode-digit"
+    ],
+    "perl": [
+      "perl-make-barcode-digit"
+    ],
+    "python": [
+      "python-make-barcode-digit"
+    ]
+  },
+  "code": {
+    "raku": "sub run($digits) {\n    die 'INVALID_DIGITS: a barcode has twelve digits before its last' unless $digits ~~ / ^ <[0..9]> ** 12 $ /;\n    ((10 - ($digits.comb Z* |(1, 3) xx 6).sum % 10) % 10).Str;\n}",
+    "perl": "sub ($digits) {\n    die \"INVALID_DIGITS: a barcode has twelve digits before its last\\n\" unless $digits =~ /\\A[0-9]{12}\\z/;\n    my ($sum, $weight) = (0, 1);\n    for my $digit (split //, $digits) { $sum += $digit * $weight; $weight = 4 - $weight }\n    return '' . (10 - $sum % 10) % 10;\n};",
+    "python": "import re\n\n\ndef run(digits):\n    if not re.fullmatch(r\"[0-9]{12}\", digits):\n        raise ValueError(\"INVALID_DIGITS: a barcode has twelve digits before its last\")\n    total = sum(int(digit) * (3 if place % 2 else 1) for place, digit in enumerate(digits))\n    return str(-total % 10)"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

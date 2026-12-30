@@ -1,0 +1,11 @@
+{
+  "capability": "merge-time-ranges",
+  "leads": [
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Range consolidation",
+    "url": "https://rosettacode.org/wiki/Range_consolidation"
+  },
+  "schema": "srcpans.leads/1"
+}

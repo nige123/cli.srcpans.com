@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "sort-naturally",
+  "title": "Sort names the way people do",
+  "does": "Puts file2 before file10.",
+  "status": "ready",
+  "catches": "Compare runs of digits as numbers.",
+  "contract": {
+    "id": "sort-naturally",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "names",
+        "type": "strings",
+        "error": "INVALID_NAMES"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "strings"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

@@ -1,0 +1,89 @@
+{
+  "capability": "connect-sqlite",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "043e0bd78d32888c0a9ca90fc788b38796843360c855a7262a532813133a0650",
+        "url": "https://files.pythonhosted.org/packages/4e/8a/64761f4005f17809769d23e518d915db74e6310474e733e3593cfc854ef1/aiosqlite-0.22.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "aiosqlite",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "6d536cfb0e6caea302eb41e99e1e811b118a40e0a0368360ae60ddc410dfbcfa",
+      "package": "pkg:pypi/aiosqlite@0.22.1",
+      "page": "https://pypi.org/project/aiosqlite/",
+      "publisher": "Amethyst Reese",
+      "released": "2025-12-23",
+      "repository": "https://github.com/omnilib/aiosqlite",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/aiosqlite/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "asyncio bridge to the standard sqlite3 module",
+      "version": "0.22.1"
+    },
+    {
+      "artefact": {
+        "sha256": "dce3f4b6959992ed8af971042832e736172a0a4e6101e6b98435dca03a36fc2f",
+        "url": "https://cpan.metacpan.org/authors/id/I/IS/ISHIGAKI/DBD-SQLite-1.79.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DBD-SQLite",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "ffcd40ba73de4000688dc1a7e9c7c9560ae46b43093b4fe58b5546454d1ba25a",
+      "package": "pkg:cpan/ISHIGAKI/DBD-SQLite@1.79",
+      "page": "https://metacpan.org/dist/DBD-SQLite",
+      "publisher": "ISHIGAKI",
+      "released": "2026-12-20",
+      "repository": "https://github.com/DBD-SQLite/DBD-SQLite",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/DBD-SQLite",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Self Contained SQLite RDBMS in a DBI Driver",
+      "version": "1.79"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/D/BI/DBIISH/d388fe08ad2b5034a1c0cec64a2d7a7e1c2f67d2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DBIish",
+      "language": "raku",
+      "licence": "BSD-2-Clause",
+      "metadata_digest": "8eaa5dfb2b3e76c803e986ef936dae67590bb3a5918e047f07d5146b84dc7972",
+      "package": "pkg:raku/zef:raku-community-modules/DBIish@0.6.9",
+      "page": "https://raku.land/zef:raku-community-modules/DBIish",
+      "publisher": "",
+      "released": "",
+      "repository": "https://github.com/raku-community-modules/DBIish",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Database connectivity for Raku",
+      "version": "0.6.9"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,120 @@
+{
+  "capability": "remove-accents",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "ce35985008338b676573023acc382d62c264f307c8f7963733405add37ea2b23",
+        "url": "https://files.pythonhosted.org/packages/94/7d/a8a765761bbc0c836e397a2e48d498305a865b70a8600fd7a942e85dcf63/Unidecode-1.4.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Unidecode",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "8d2e1b302eb08a6900481850c30c51d1474148abfe49fd083ff09a503fd91ce4",
+      "package": "pkg:pypi/unidecode@1.4.0",
+      "page": "https://pypi.org/project/Unidecode/",
+      "publisher": "Tomaz Solc",
+      "released": "2025-04-24",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/Unidecode/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “GNU General Public License v2 or later (GPLv2+)”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "ASCII transliterations of Unicode text",
+      "version": "1.4.0"
+    },
+    {
+      "artefact": {
+        "sha256": "c94e9dd9d47b3d9494eca305fef9447d00b4bf1a32aff85aa746fa3ec7fb95c3",
+        "url": "https://files.pythonhosted.org/packages/db/ba/edebda727008390936da4a9bf677c19cd63b32d51e864656d2cbd1028e25/anyascii-0.3.3.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "anyascii",
+      "language": "python",
+      "licence": "ISC",
+      "metadata_digest": "3bf14a4b545f989eaa1064280eeff587c93793d420a28642651eab2fe1af8141",
+      "package": "pkg:pypi/anyascii@0.3.3",
+      "page": "https://pypi.org/project/anyascii/",
+      "publisher": "Hunter WB",
+      "released": "2025-06-29",
+      "repository": "https://github.com/anyascii/anyascii",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/anyascii/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Unicode to ASCII transliteration",
+      "version": "0.3.3"
+    },
+    {
+      "artefact": {
+        "sha256": "6c24f14ddc1d20e26161c207b73ca184eed2ef57f08b5fb2ee196e6e2e88b1c6",
+        "url": "https://cpan.metacpan.org/authors/id/S/SB/SBURKE/Text-Unidecode-1.30.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text-Unidecode",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "bd460b9e9719b778f8267186bd11600a8d00abbb41f88e80189c0ce342bc0f24",
+      "package": "pkg:cpan/SBURKE/Text-Unidecode@1.30",
+      "page": "https://metacpan.org/dist/Text-Unidecode",
+      "publisher": "SBURKE",
+      "released": "2016-11-26",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Text-Unidecode",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Provide plain ASCII transliterations of Unicode text",
+      "version": "1.30"
+    },
+    {
+      "artefact": {
+        "sha256": "d22e63726b4164bdf1a3d7f61192d3b8faa61f4e413c4823dbdd672dba068bf2",
+        "url": "https://cpan.metacpan.org/authors/id/P/PJ/PJACKLAM/Text-Unaccent-PurePerl-0.05.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text-Unaccent-PurePerl",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "96fe85b0c0611bf2a84e69b7dc4b66441597881c09631ed78a415a6d8223584d",
+      "package": "pkg:cpan/PJACKLAM/Text-Unaccent-PurePerl@0.05",
+      "page": "https://metacpan.org/dist/Text-Unaccent-PurePerl",
+      "publisher": "PJACKLAM",
+      "released": "2013-03-02",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Text-Unaccent-PurePerl",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "remove accents from characters",
+      "version": "0.05"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

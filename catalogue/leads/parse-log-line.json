@@ -1,0 +1,90 @@
+{
+  "capability": "parse-log-line",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "706d458feed5a81b02768d3156e8070baf6cee7d150a3a3c0cd43101a875c3b5",
+        "url": "https://files.pythonhosted.org/packages/9e/0f/4bada23d2848aaa61f3577181dbd83895fa49fb9beb406835ed7eaca1b96/parse-1.22.4.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "parse",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "4981754f09ab1bb5212e310c07f381b40c7d7da43c726265da8dbeacc0ce021e",
+      "package": "pkg:pypi/parse@1.22.4",
+      "page": "https://pypi.org/project/parse/",
+      "publisher": "Richard Jones",
+      "released": "2026-10-20",
+      "repository": "https://github.com/r1chardj0n3s/parse",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/parse/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "parse() is the opposite of format()",
+      "version": "1.22.4"
+    },
+    {
+      "artefact": {
+        "sha256": "5a0b9209cc2c15cdfad13bed98f9ce11d1fef3aafbc57c47cad3a99d02751390",
+        "url": "https://cpan.metacpan.org/authors/id/B/BO/BOOK/Regexp-Log-0.06.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Regexp-Log",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "5f77ae8c5d6928303a1024eb9f8a77beed16e48ea86028ce36e4a8fc9467efa8",
+      "package": "pkg:cpan/BOOK/Regexp-Log@0.06",
+      "page": "https://metacpan.org/dist/Regexp-Log",
+      "publisher": "BOOK",
+      "released": "2011-11-10",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Regexp-Log",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "A base class for log files regexp builders",
+      "version": "0.06"
+    },
+    {
+      "artefact": {
+        "sha256": "af68ac9df65f61cebd70154af077aea6950bf46072c606aff274450ad1b425d8",
+        "url": "https://cpan.metacpan.org/authors/id/T/TA/TAGOMORIS/Apache-Log-Parser-0.02.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Apache-Log-Parser",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "981ac1f95b5d665d349de67d20ab90f2ee73accd66819e254d8e2d8f1cdf35c0",
+      "package": "pkg:cpan/TAGOMORIS/Apache-Log-Parser@0.02",
+      "page": "https://metacpan.org/dist/Apache-Log-Parser",
+      "publisher": "TAGOMORIS",
+      "released": "2013-11-11",
+      "repository": "https://github.com/tagomoris/Apache-Log-Parser",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Apache-Log-Parser",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Parser for Apache Log (common, combined, and any other custom styles by LogFormat).",
+      "version": "0.02"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

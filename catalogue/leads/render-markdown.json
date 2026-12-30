@@ -1,0 +1,229 @@
+{
+  "capability": "render-markdown",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "83f67474e06186dd2e60ff10c324dcdb90342479a83d9d16413b39ab3e4899d8",
+        "url": "https://files.pythonhosted.org/packages/5e/95/13b149762bf89b86124cb1938b248dcc7419b6bd0fedc4383704d61fac75/markdown-3.11.5.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Markdown",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "8ebe778d4b1d807b51a7cf39e83d6793252e1ae9c7e16e363583404fc740d8b0",
+      "package": "pkg:pypi/markdown@3.11.5",
+      "page": "https://pypi.org/project/Markdown/",
+      "publisher": "Manfred Stienstra, Yuri Takhteyev",
+      "released": "2026-12-25",
+      "repository": "https://github.com/Python-Markdown/markdown",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/Markdown/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python implementation of John Gruber's Markdown.",
+      "version": "3.11.5"
+    },
+    {
+      "artefact": {
+        "sha256": "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503",
+        "url": "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "markdown-it-py",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "01730a2de84963e591cc904c67ac780ac0021e99817c6df5c1249ba78b30e189",
+      "package": "pkg:pypi/markdown-it-py@4.4.0",
+      "page": "https://pypi.org/project/markdown-it-py/",
+      "publisher": "Chris Sewell",
+      "released": "2026-12-16",
+      "repository": "https://github.com/executablebooks/markdown-it-py",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/markdown-it-py/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python port of markdown-it. Markdown parsing, done right!",
+      "version": "4.4.0"
+    },
+    {
+      "artefact": {
+        "sha256": "2eaf7952af928ca8d33b779762effc1da517b62c6ad85ec8ca957e3b07b9782a",
+        "url": "https://files.pythonhosted.org/packages/96/eb/749a4e69bf7396e751ae37444abe997eff2254e695a8095b84d1c89c1181/mistune-3.4.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "mistune",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "4d071fcfc4db988fc457ecf3eca581a7a901520f10dff6f92611795deaaa14ba",
+      "package": "pkg:pypi/mistune@3.4.0",
+      "page": "https://pypi.org/project/mistune/",
+      "publisher": "Hsiaoming Yang",
+      "released": "2026-10-19",
+      "repository": "https://github.com/sponsors/lepture",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/mistune/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A sane and fast Markdown parser with useful plugins and renderers",
+      "version": "3.4.0"
+    },
+    {
+      "artefact": {
+        "sha256": "c191c6d5eceb8cb75c0565192360662d202d716bad07a233c4b329a4284dc71b",
+        "url": "https://cpan.metacpan.org/authors/id/B/BO/BOBTFISH/Text-Markdown-1.000031.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text-Markdown",
+      "language": "perl",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "ed8179d9b4c2ed48eff9decbcf68259f3b830745e5ef7592620da9317fa51c68",
+      "package": "pkg:cpan/BOBTFISH/Text-Markdown@1.000031",
+      "page": "https://metacpan.org/dist/Text-Markdown",
+      "publisher": "BOBTFISH",
+      "released": "2010-03-20",
+      "repository": "https://github.com/bobtfish/text-markdown/",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Text-Markdown",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Convert Markdown syntax to (X)HTML",
+      "version": "1.000031"
+    },
+    {
+      "artefact": {
+        "sha256": "04f361ee304256c41547d222b9f3b590fa22f0cdbb343f61632261a797816171",
+        "url": "https://cpan.metacpan.org/authors/id/N/NW/NWELLNHOF/CommonMark-0.310100.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "CommonMark",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "c06f5fac6d32a47c02796f5497928dd994c3f9b075c999ab6e78af79d18554f6",
+      "package": "pkg:cpan/NWELLNHOF/CommonMark@0.310100",
+      "page": "https://metacpan.org/dist/CommonMark",
+      "publisher": "NWELLNHOF",
+      "released": "2024-08-13",
+      "repository": "https://github.com/nwellnhof/perl-commonmark",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/CommonMark",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Interface to the CommonMark C library",
+      "version": "0.310100"
+    },
+    {
+      "artefact": {
+        "sha256": "fe65e1e7577125356956cd2a64dc0b3f8d5af9f58807e28812f05f3a3a7dff5f",
+        "url": "https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/Markdent-0.41.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Markdent",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "69c1ed96cabee474881951e5f98fd54b47914832d3b81e27648831f515aa40ab",
+      "package": "pkg:cpan/DROLSKY/Markdent@0.41",
+      "page": "https://metacpan.org/dist/Markdent",
+      "publisher": "DROLSKY",
+      "released": "2026-08-04",
+      "repository": "https://github.com/houseabsolute/Markdent",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Markdent",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "An event-based Markdown parser toolkit",
+      "version": "0.41"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/T/EX/TEXT_MARKDOWN/c6eec0898c20492ae4df105fb253c9b7071f5aca.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text::Markdown",
+      "language": "raku",
+      "licence": "MIT",
+      "metadata_digest": "2612d99521268494b6be140d5efcdd5e935af441f57494851bcab4f3f6efde7f",
+      "package": "pkg:raku/zef:JJMERELO/Text::Markdown@1.1.1",
+      "page": "https://raku.land/zef:JJMERELO/Text::Markdown",
+      "publisher": "Andrew Egeler, JJ Merelo",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Markdown parser / HTML generator",
+      "version": "1.1.1"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/M/AR/MARKDOWN_GRAMMAR/060f9bf1a0834840af38dbb2189e16f291d4b8bc.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Markdown::Grammar",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "0a130fa3a590bd316aac926f3bbe03f4be8ce148953973b9743eea0b39e9baad",
+      "package": "pkg:raku/zef:antononcube/Markdown::Grammar@0.6.4",
+      "page": "https://raku.land/zef:antononcube/Markdown::Grammar",
+      "publisher": "Anton Antonov",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Grammar for parsing Markdown documents and converting them to Jupyter notebooks, Wolfram notebooks, HTML, Org-mode, or Pod6 files.",
+      "version": "0.6.4"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

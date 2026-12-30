@@ -1,0 +1,63 @@
+{
+  "capability": "use-passkeys",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "257daec7a08ec0afb3207616b6f681f58ec6eb283b5694da773a05c6c7a79222",
+        "url": "https://files.pythonhosted.org/packages/0a/a1/33c75a5e3ac769c11ff353812e7186d2111884475ef2e9e88de9fcbbe415/webauthn-3.1.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "webauthn",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "35305d671881197aa962b3abbac6afa606bc4be5ef027ce4d90c802be6e5e9e9",
+      "package": "pkg:pypi/webauthn@3.1.0",
+      "page": "https://pypi.org/project/webauthn/",
+      "publisher": "Duo Labs",
+      "released": "2026-12-18",
+      "repository": "https://github.com/duo-labs/py_webauthn",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/webauthn/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Pythonic WebAuthn",
+      "version": "3.1.0"
+    },
+    {
+      "artefact": {
+        "sha256": "f246d77ffbeb3da118ec844859e5c3b24fde5532e3c17f29326235c43cb9c91e",
+        "url": "https://cpan.metacpan.org/authors/id/M/MB/MBESSON/Authen-WebAuthn-0.006.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Authen-WebAuthn",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "7bf9b145b3774e584238562f3344bcda5589bcd8c23ad5c53f86d94e2d637928",
+      "package": "pkg:cpan/MBESSON/Authen-WebAuthn@0.006",
+      "page": "https://metacpan.org/dist/Authen-WebAuthn",
+      "publisher": "MBESSON",
+      "released": "2026-12-14",
+      "repository": "https://github.com/LemonLDAPNG/Authen-WebAuthn",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Authen-WebAuthn",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "A library to add Web Authentication support to server applications",
+      "version": "0.006"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

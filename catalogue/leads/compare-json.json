@@ -1,0 +1,120 @@
+{
+  "capability": "compare-json",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "9564b630bf16cdd82e1574ba936964dddc1bfe5eb33da75c33bdd39195c9128b",
+        "url": "https://files.pythonhosted.org/packages/de/93/969a24b9afbf3db3a27520d27615bf2142bcb0792a50b9832b490d2b633d/deepdiff-9.3.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "deepdiff",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "8fd5e623e0b673e5625993aa65430070791751d09ed313af618348b9cdc4d0e0",
+      "package": "pkg:pypi/deepdiff@9.3.0",
+      "page": "https://pypi.org/project/deepdiff/",
+      "publisher": "Seperman",
+      "released": "2026-12-11",
+      "repository": "https://github.com/qlustered/deepdiff",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/deepdiff/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Deep Difference and Search of any Python object/data. Recreate objects by adding deltas to each other.",
+      "version": "9.3.0"
+    },
+    {
+      "artefact": {
+        "sha256": "658d162c8a86ba86de26303cd86a7b37e1b2c1ec98b569a60e2ca6180545f7fe",
+        "url": "https://files.pythonhosted.org/packages/35/48/841137f1843fa215ea284834d1514b8e9e20962bda63a636c7417e02f8fb/jsondiff-2.2.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "jsondiff",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "e7273775e95fe632cd2623ccec01dc174e23dfa23b7e50a35f280633651e0bc8",
+      "package": "pkg:pypi/jsondiff@2.2.1",
+      "page": "https://pypi.org/project/jsondiff/",
+      "publisher": "Zoomer Analytics LLC",
+      "released": "2024-08-29",
+      "repository": "https://github.com/xlwings/jsondiff",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/jsondiff/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Diff JSON and JSON-like structures in Python",
+      "version": "2.2.1"
+    },
+    {
+      "artefact": {
+        "sha256": "ba65ca1f004fa859802b7ba6368fe4f1f227630e301102aad470d91b959e806d",
+        "url": "https://cpan.metacpan.org/authors/id/M/MI/MIXAS/JSON-Patch-0.04.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "JSON-Patch",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "4604df847032bb892098b6a17035846a487cbd8f791b6f22bdb95447af460644",
+      "package": "pkg:cpan/MIXAS/JSON-Patch@0.04",
+      "page": "https://metacpan.org/dist/JSON-Patch",
+      "publisher": "MIXAS",
+      "released": "2018-10-25",
+      "repository": "https://github.com/mr-mixas/JSON-Patch.pm",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/JSON-Patch",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "JSON Patch (rfc6902) for perl structures",
+      "version": "0.04"
+    },
+    {
+      "artefact": {
+        "sha256": "53c9db3b93263c88aaa3c4072d819eaded024d7a36b38c0c37737d288d5afa8c",
+        "url": "https://cpan.metacpan.org/authors/id/D/DC/DCANTRELL/Data-Compare-1.29.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Data-Compare",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "debf114abebc912ad302c3a3576cb4617f9efb439d31d77352811306080a3642",
+      "package": "pkg:cpan/DCANTRELL/Data-Compare@1.29",
+      "page": "https://metacpan.org/dist/Data-Compare",
+      "publisher": "DCANTRELL",
+      "released": "2023-04-21",
+      "repository": "https://github.com/DrHyde/perl-modules-Data-Compare",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Data-Compare",
+      "rights": "unresolved",
+      "rights_why": "its archive says both Artistic-1.0-Perl and GPL-2.0-only",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "compare perl data structures",
+      "version": "1.29"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

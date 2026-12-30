@@ -1,0 +1,63 @@
+{
+  "capability": "extract-links",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "55c91403e09f4e1f7d36ba0efb88883e476ef14c8d423bddce098395c90be1d8",
+        "url": "https://files.pythonhosted.org/packages/ed/9d/969140497d96df4238930146c47779b2c9eebe1651c6ea073afd3287da13/urlextract-1.10.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "urlextract",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "e9bf6b8e48f43a09953afab76de9457dcc63f8aa3c6272460ef80284433a1cf0",
+      "package": "pkg:pypi/urlextract@1.10.0",
+      "page": "https://pypi.org/project/urlextract/",
+      "publisher": "Jan Lipovský",
+      "released": "2026-10-02",
+      "repository": "https://github.com/lipoja/URLExtract",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/urlextract/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Collects and extracts URLs from given text.",
+      "version": "1.10.0"
+    },
+    {
+      "artefact": {
+        "sha256": "e213a425a51b5f55324211f37909d78749d0bacdea259ba51a9855d0d19663d6",
+        "url": "https://cpan.metacpan.org/authors/id/M/MS/MSCHWERN/URI-Find-20160806.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "URI-Find",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "650585b649af537dd92b09d2094922cb68f0ebecb5314db99123395f1a5dae98",
+      "package": "pkg:cpan/MSCHWERN/URI-Find@20160806",
+      "page": "https://metacpan.org/dist/URI-Find",
+      "publisher": "MSCHWERN",
+      "released": "2016-08-06",
+      "repository": "https://github.com/schwern/URI-Find/",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/URI-Find",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Find URIs in arbitrary text",
+      "version": "20160806"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

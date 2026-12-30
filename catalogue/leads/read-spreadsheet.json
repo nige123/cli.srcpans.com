@@ -1,0 +1,175 @@
+{
+  "capability": "read-spreadsheet",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "cf0e3cf56142039133628b5acffe8ef0c12bc902d2aadd3e0fe5878dc08d1050",
+        "url": "https://files.pythonhosted.org/packages/3d/f9/88d94a75de065ea32619465d2f77b29a0469500e99012523b91cc4141cd1/openpyxl-3.1.5.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "openpyxl",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "a9762698202d8ca579cbd2fa1f6826eeadee0ff60a8e7353232ce1195ebe63da",
+      "package": "pkg:pypi/openpyxl@3.1.5",
+      "page": "https://pypi.org/project/openpyxl/",
+      "publisher": "See AUTHORS",
+      "released": "2024-06-28",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/openpyxl/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A Python library to read/write Excel 2010 xlsx/xlsm files",
+      "version": "3.1.5"
+    },
+    {
+      "artefact": {
+        "sha256": "e08e660bfced641be9a49cf8c4e87f5a523b7ef8f0fad11ea7d683d6e8439ea3",
+        "url": "https://files.pythonhosted.org/packages/a3/5d/2bdcaa8ad763ae887cf9ce68dcca0c0e642af4837360c738a2e67a3985e5/python_calamine-0.12.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "python-calamine",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "78f7ad4e8acf4dc0d7bff8ccaa161ab7e69941977d5b42c40b76a30fbc0df766",
+      "package": "pkg:pypi/python-calamine@0.12.0",
+      "page": "https://pypi.org/project/python-calamine/",
+      "publisher": "Dmitriy",
+      "released": "2026-12-29",
+      "repository": "https://github.com/dimastbk/python-calamine",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/python-calamine/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python binding for Rust's library for reading excel and odf file - calamine",
+      "version": "0.12.0"
+    },
+    {
+      "artefact": {
+        "sha256": "0d6d93a414601fb410e88186b03524918a4b6aebb8d890432196712fee166398",
+        "url": "https://cpan.metacpan.org/authors/id/N/NU/NUDDLEGG/Spreadsheet-ParseXLSX-0.38.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Spreadsheet-ParseXLSX",
+      "language": "perl",
+      "licence": "MIT",
+      "metadata_digest": "aafe28b058c125202ca1352d445b20743699e82d1de95231aa1cfb0589a4b0df",
+      "package": "pkg:cpan/NUDDLEGG/Spreadsheet-ParseXLSX@0.38",
+      "page": "https://metacpan.org/dist/Spreadsheet-ParseXLSX",
+      "publisher": "NUDDLEGG",
+      "released": "2026-12-02",
+      "repository": "https://github.com/MichaelDaum/spreadsheet-parsexlsx",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Spreadsheet-ParseXLSX",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "parse XLSX files",
+      "version": "0.38"
+    },
+    {
+      "artefact": {
+        "sha256": "99fe77002189b6b90d9a2d502b9c597ac0beb57b4ad8531a356a5912db72107e",
+        "url": "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/Spreadsheet-Read-0.95.tgz"
+      },
+      "found_by": "suggestion",
+      "id": "Spreadsheet-Read",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "0100a3d1bb5948a8bb19b941917b51d25643361f501f222f135d2e113b441b31",
+      "package": "pkg:cpan/HMBRAND/Spreadsheet-Read@0.95",
+      "page": "https://metacpan.org/dist/Spreadsheet-Read",
+      "publisher": "HMBRAND",
+      "released": "2026-01-25",
+      "repository": "https://github.com/Tux/Spreadsheet-Read",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Spreadsheet-Read",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Meta-Wrapper for reading spreadsheet data",
+      "version": "0.95"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/S/PR/SPREADSHEET_XLSX/14cc20bff383d50306982809cb967b3a76b4aa1e.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Spreadsheet::XLSX",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "31ba14af54a92f2dd6bc86bf3f3fc9a625bd973e4ff1b6e834a146bfc81cf751",
+      "others": [
+        "zef:jnthn"
+      ],
+      "package": "pkg:raku/zef:raku-community-modules/Spreadsheet::XLSX@0.3.5",
+      "page": "https://raku.land/zef:raku-community-modules/Spreadsheet::XLSX",
+      "publisher": "Jonathan Worthington Raku Community",
+      "released": "",
+      "repository": "https://github.com/raku-community-modules/Spreadsheet-XLSX",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Work with Excel (XLSX) spreadsheets",
+      "version": "0.3.5"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/S/PR/SPREADSHEET_LIBXLSXIO/46762cf6c0cce9a6e4129d791af678408e3ac887.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Spreadsheet::Libxlsxio",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "89bcc88f31167b50e5a2f00bb387e4db8e0f1223676ce185e3a7763402a0b16c",
+      "package": "pkg:raku/zef:FRITH/Spreadsheet::Libxlsxio@0.0.3",
+      "page": "https://raku.land/zef:FRITH/Spreadsheet::Libxlsxio",
+      "publisher": "Fernando Santagata",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "An interface to libxlsxio, a C library to read and write XLSX files",
+      "version": "0.0.3"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

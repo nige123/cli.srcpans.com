@@ -1,0 +1,66 @@
+{
+  "capability": "detect-flaky-tests",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "47204a81ec905f3d5acfbd61daeabcada8f9d4031616d9bcb0618461729699f5",
+        "url": "https://files.pythonhosted.org/packages/5b/c5/ef69119a01427204ff2db5fc8f98001087bcce719bbb94749dcd7b191365/flaky-3.8.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "flaky",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "2185ccd100befb2a99d70855b00a4d8fb85f1985ed4bc25c677a04f395e4160f",
+      "package": "pkg:pypi/flaky@3.8.1",
+      "page": "https://pypi.org/project/flaky/",
+      "publisher": "Box",
+      "released": "2024-03-12",
+      "repository": "https://github.com/box/flaky",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/flaky/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Plugin for pytest that automatically reruns flaky tests.",
+      "version": "3.8.1"
+    },
+    {
+      "artefact": {
+        "sha256": "6956ddfb65ca1d07e7e3d99e2c5359d82300f4cb062e6049563bd2c106f72d5c",
+        "url": "https://files.pythonhosted.org/packages/d1/b0/6b5337f9d59b26b0069ea3d5e863c31dc04b69e51bbfb1cf2ea6328fba87/pytest_rerunfailures-16.7.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "pytest-rerunfailures",
+      "language": "python",
+      "licence": "MPL-2.0",
+      "metadata_digest": "30a145575bd25e5200fac7acc009ea7905e3a0f1c3c6db1dbc55bb530f1271f7",
+      "package": "pkg:pypi/pytest-rerunfailures@16.7",
+      "page": "https://pypi.org/project/pytest-rerunfailures/",
+      "publisher": "Leah Klearman",
+      "released": "2026-09-17",
+      "repository": "https://github.com/pytest-dev/pytest-rerunfailures",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/pytest-rerunfailures/json",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "pytest plugin to re-run tests to eliminate flaky failures",
+      "version": "16.7"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

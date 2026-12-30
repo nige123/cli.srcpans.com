@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-sliding-windows@1+b6f4ecaea2dbae55",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "perl-sliding-windows",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:35Z",
+  "recipe": "sliding-windows",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "cfcb89c1e46c05a8e6d4b8b05abb3748befd0a2f750840187a50cef3410a947f",
+  "target": "perl"
+}

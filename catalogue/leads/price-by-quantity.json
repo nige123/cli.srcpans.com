@@ -1,0 +1,6 @@
+{
+  "capability": "price-by-quantity",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

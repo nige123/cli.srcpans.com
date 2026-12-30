@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "sort-by-field",
+  "title": "Sort records by a field",
+  "does": "Orders records by one field and leaves equals where they were.",
+  "status": "ready",
+  "catches": "Leave records with equal fields in their original order.",
+  "contract": {
+    "id": "sort-by-field",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "records",
+        "type": "json",
+        "error": "INVALID_RECORDS"
+      },
+      {
+        "name": "field",
+        "type": "text",
+        "error": "INVALID_FIELD"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

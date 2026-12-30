@@ -1,0 +1,38 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "check-webhook-signature",
+  "release": "1.0.0",
+  "title": "Check who sent a webhook",
+  "problem": "Says whether a signature fits a message.",
+  "terms": [
+    "hmac",
+    "webhook",
+    "verify"
+  ],
+  "example": {
+    "words": "Jefe, what do ya want for nothing?, 5bdcc146bf60754e6a04242… gives true",
+    "input": "Jefe, what do ya want for nothing?, 5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843",
+    "output": "true"
+  },
+  "ingredient": "check-webhook-signature",
+  "ingredients": [
+    "check-webhook-signature",
+    "sign-webhook"
+  ],
+  "targets": {
+    "raku": [
+      "raku-check-webhook-signature"
+    ],
+    "python": [
+      "python-check-webhook-signature"
+    ]
+  },
+  "code": {
+    "raku": "# uses: sign-webhook\nsub run($secret, $message, $signature) {\n    my $expected = operation('sign-webhook')($secret, $message);\n    return False unless $signature.chars == $expected.chars;\n    0 == [+|] $signature.ords Z+^ $expected.ords;         # looks at every letter, right or wrong\n}",
+    "python": "# uses: sign-webhook\nfrom hmac import compare_digest\n\n\ndef run(secret, message, signature):\n    return compare_digest(operation(\"sign-webhook\")(secret, message).encode(), signature.encode())"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

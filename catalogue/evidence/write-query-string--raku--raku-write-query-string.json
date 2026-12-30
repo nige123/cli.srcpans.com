@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-write-query-string@1+2f13862baf8c7b08",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "raku-write-query-string",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:45Z",
+  "recipe": "write-query-string",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "b860bd9dc705569722bbdb21fd4dbcddafa60767f3d5d65f78d4f8bcc3b62865",
+  "target": "raku"
+}

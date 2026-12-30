@@ -1,0 +1,120 @@
+{
+  "capability": "normalise-url",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "3e689a0a37ca780e60c119b8d17b104780da207f05e4dbb3aaffaab8cf9de2ba",
+        "url": "https://files.pythonhosted.org/packages/34/31/a861ee3307827bdc21a530d9038344e0cc23c901a436ab2307b482807872/url_normalize-4.1.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "url-normalize",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "b25a00c94ceffc61c73e3e59705e506329f0a4dfa928dc0a8120c890e38c6348",
+      "package": "pkg:pypi/url-normalize@4.1.0",
+      "page": "https://pypi.org/project/url-normalize/",
+      "publisher": "Nikolay Panov",
+      "released": "2026-12-27",
+      "repository": "https://github.com/niksite/url-normalize",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/url-normalize/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "URL normalization for Python",
+      "version": "4.1.0"
+    },
+    {
+      "artefact": {
+        "sha256": "821f78cfdeb9e675c736ffe0b874bd1e50e9e02997e675ce046b373c009f27be",
+        "url": "https://files.pythonhosted.org/packages/c1/4a/76a2b98d6d93eb1d7e69b382faf3290f571547d9eb13f612d5ddab740f60/w3lib-2.6.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "w3lib",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "57ddcc05c48a34dbe6dfd7823b8a42aec0be95111612c8f1a2556ce11d7da8c2",
+      "package": "pkg:pypi/w3lib@2.6.0",
+      "page": "https://pypi.org/project/w3lib/",
+      "publisher": "Scrapy project",
+      "released": "2026-11-05",
+      "repository": "https://github.com/scrapy/w3lib",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/w3lib/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Library of web-related functions",
+      "version": "2.6.0"
+    },
+    {
+      "artefact": {
+        "sha256": "ef5d2ef099a1a24a6e83ffe543de73337805d3d39c00b84fa205d725ad1a1b63",
+        "url": "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/URI-5.40.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "URI",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "2a1b54b8809369df8bbfb8038d3bda2b0ebf5ecfbe5ef20e72805a5d61aee8b0",
+      "package": "pkg:cpan/OALDERS/URI@5.40",
+      "page": "https://metacpan.org/dist/URI",
+      "publisher": "OALDERS",
+      "released": "2026-10-19",
+      "repository": "https://github.com/libwww-perl/URI",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/URI",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Uniform Resource Identifiers (absolute and relative)",
+      "version": "5.40"
+    },
+    {
+      "artefact": {
+        "sha256": "e08b96b53f45bc2e4b1ffb1eddbbf85ae89e6177c7ad79ea112a2b92040b1e83",
+        "url": "https://cpan.metacpan.org/authors/id/H/HA/HANENKAMP/URI-Normalize-0.002.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "URI-Normalize",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "c784aa167aab263486e9133ba233a7d227017418df373c741fa8140c1a529f5f",
+      "package": "pkg:cpan/HANENKAMP/URI-Normalize@0.002",
+      "page": "https://metacpan.org/dist/URI-Normalize",
+      "publisher": "HANENKAMP",
+      "released": "2016-08-10",
+      "repository": "https://github.com/zostay/URI-Normalize",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/URI-Normalize",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Normalize URI paths",
+      "version": "0.002"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

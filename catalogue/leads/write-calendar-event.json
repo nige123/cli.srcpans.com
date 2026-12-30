@@ -1,0 +1,120 @@
+{
+  "capability": "write-calendar-event",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "816a74360ad679c93d2c1db00a44d30cef490f4c3d8d62e4d0e40bd5d1cd5082",
+        "url": "https://files.pythonhosted.org/packages/3a/7a/470fdf5fd6e4b4aadc9e0aa9616562767855f02e454bd0d4e9b9ee2771be/icalendar-7.3.3.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "icalendar",
+      "language": "python",
+      "licence": "BSD-2-Clause",
+      "metadata_digest": "1660c7ad4f8bf32a2e65922f3781912a459927795e686b280243fe69d351402c",
+      "package": "pkg:pypi/icalendar@7.3.3",
+      "page": "https://pypi.org/project/icalendar/",
+      "publisher": "Plone Foundation",
+      "released": "2026-12-08",
+      "repository": "https://github.com/PyCalendar/icalendar",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/icalendar/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "RFC 5545 compatible parser and generator of iCalendar files",
+      "version": "7.3.3"
+    },
+    {
+      "artefact": {
+        "sha256": "2dcd6876e8c913d40db76f1f1ca47bccd1c162178c73f69fbbedca1b844eface",
+        "url": "https://files.pythonhosted.org/packages/45/9d/f1fa704c153351f679245c0f1dc0099df2d5e3ddb94a06810403a8931bef/ics-0.7.3.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "ics",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "4145debb4631ba3801edeb8c79c7d39d6cfdce99aa9b1bec5a20c9b43b325d1d",
+      "package": "pkg:pypi/ics@0.7.3",
+      "page": "https://pypi.org/project/ics/",
+      "publisher": "Nikita Marchant",
+      "released": "2026-04-15",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/ics/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python icalendar (rfc5545) parser",
+      "version": "0.7.3"
+    },
+    {
+      "artefact": {
+        "sha256": "7331c7c84886c53337c0db823615e0e7134a8f13efd284e5c20726d5bcd52dff",
+        "url": "https://cpan.metacpan.org/authors/id/B/BP/BPS/Data-ICal-0.24.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Data-ICal",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "d00bd83986560957afdca2ea38eb587e5a17f7b4c358a1e2cbcd84a6b5dceae3",
+      "package": "pkg:cpan/BPS/Data-ICal@0.24",
+      "page": "https://metacpan.org/dist/Data-ICal",
+      "publisher": "BPS",
+      "released": "2020-01-03",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Data-ICal",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Generates iCalendar (RFC 2445) calendar files",
+      "version": "0.24"
+    },
+    {
+      "artefact": {
+        "sha256": "0d7939a644a8e67017ec7239d3d9604f3986bb9a4ff80be68fe7299ebfd2270c",
+        "url": "https://cpan.metacpan.org/authors/id/R/RI/RIXED/iCal-Parser-1.21.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "iCal-Parser",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "b60486a1ccd5f884c76936275c39e88feb750f0b99a28932d5deeaa147e02d52",
+      "package": "pkg:cpan/RIXED/iCal-Parser@1.21",
+      "page": "https://metacpan.org/dist/iCal-Parser",
+      "publisher": "RIXED",
+      "released": "2016-12-08",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/iCal-Parser",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Parse iCalendar files into a data structure",
+      "version": "1.21"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

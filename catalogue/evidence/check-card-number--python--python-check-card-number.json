@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-check-card-number@1+4f194bcc61540801",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "python-check-card-number",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:15Z",
+  "recipe": "check-card-number",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "fa74971971518aa5e8ccbf2acc497086a517ba26206f7cbcc151d459f57d2459",
+  "target": "python"
+}

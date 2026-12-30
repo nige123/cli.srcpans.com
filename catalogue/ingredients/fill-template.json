@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "fill-template",
+  "title": "Fill in the blanks in a sentence",
+  "does": "Puts named values where {name} stands.",
+  "status": "ready",
+  "catches": "Refuse a blank that has no value; never read a value for blanks of its own.",
+  "contract": {
+    "id": "fill-template",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "template",
+        "type": "text",
+        "error": "INVALID_TEMPLATE"
+      },
+      {
+        "name": "values",
+        "type": "map",
+        "error": "INVALID_VALUES"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

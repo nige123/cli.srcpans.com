@@ -1,0 +1,90 @@
+{
+  "capability": "decode-base64",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "77f73d6f7aeb8d33be08b0d8c2617f9b6c77fb7fc45422d507ca8bafe4246017",
+        "url": "https://cpan.metacpan.org/authors/id/C/CA/CAPOEIRAB/MIME-Base64-3.16.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "MIME-Base64",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "e9b91cc69a45f8f95193d7ced100fed3e16e61987ea4a280ad02505354017c8a",
+      "package": "pkg:cpan/CAPOEIRAB/MIME-Base64@3.16",
+      "page": "https://metacpan.org/dist/MIME-Base64",
+      "publisher": "CAPOEIRAB",
+      "released": "2020-09-27",
+      "repository": "https://github.com/Dual-Life/mime-base64",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/MIME-Base64",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Encoding and decoding of base64 strings",
+      "version": "3.16"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/M/IM/MIME_BASE64/8ee4cee65adf4237aab93a84f97cfb9c12bbc4e0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "MIME::Base64",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "9eee2d918c3b42a842cd6d4c25733478f807a5f30684f1d9ec5f3de61c44d7c6",
+      "package": "pkg:raku/zef:raku-community-modules/MIME::Base64@1.2.5",
+      "page": "https://raku.land/zef:raku-community-modules/MIME::Base64",
+      "publisher": "Adrian White",
+      "released": "",
+      "repository": "https://github.com/raku-community-modules/MIME-Base64",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Encoding and decoding Base64 ASCII strings",
+      "version": "1.2.5"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/B/AS/BASE64_NATIVE/f4a412889f64ab5ab3d5601d5426b3992a53c829.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Base64::Native",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "ad342ae8a8850155e3a28b19b1f23892ddb9a3f4b97d046bcd872eeaf68d4ec1",
+      "package": "pkg:raku/zef:dwarring/Base64::Native@0.0.11",
+      "page": "https://raku.land/zef:dwarring/Base64::Native",
+      "publisher": "David Warring",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Fast Base 64 encoding and decoding (eager)",
+      "version": "0.0.11"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Base64 decode data",
+    "url": "https://rosettacode.org/wiki/Base64_decode_data"
+  },
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "check-card-number",
+  "title": "Check a card number's shape",
+  "does": "Applies the Luhn check.",
+  "status": "ready",
+  "catches": "Say only that the digits fit, never that the card is real.",
+  "contract": {
+    "id": "check-card-number",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "number",
+        "type": "text",
+        "error": "INVALID_NUMBER"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "boolean"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-check-iban@1+05304b9daeab5f84",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "raku-check-iban",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:32Z",
+  "recipe": "check-iban",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "b4918eb4a0b3841abdd34052dd9af830827c2a6a7c10ff926cf423ef77cf93a0",
+  "target": "raku"
+}

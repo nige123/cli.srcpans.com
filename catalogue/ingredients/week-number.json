@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "week-number",
+  "title": "Give the ISO week of a date",
+  "does": "Gives the year and week a date belongs to.",
+  "status": "ready",
+  "catches": "Use the ISO year, which can differ from the date's own.",
+  "contract": {
+    "id": "week-number",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "date",
+        "type": "text",
+        "error": "INVALID_DATE"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

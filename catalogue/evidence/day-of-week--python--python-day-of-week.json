@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-day-of-week@1+1f28c2a141810c41",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "python-day-of-week",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:17Z",
+  "recipe": "day-of-week",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "7d2d2ae9bb2b8e4e9f8f2514faa59c4b11a2fd33f1e2c452ee5413a69a1ee30a",
+  "target": "python"
+}

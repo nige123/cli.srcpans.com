@@ -1,0 +1,120 @@
+{
+  "capability": "add-decimals",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "ac049caf19df9502f7a481d5959fc51b038baaa68c5dcef2070ffbb785729f7d",
+        "url": "https://files.pythonhosted.org/packages/52/9f/642ef475b58588ce28ea93ed370075dcf1ee801bbc764e1adb4c1f2f2235/money-1.3.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "money",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "48f5dba4e6529e26ded0f800d06cf2b50bfb67f4824fe623318893cac4f7d784",
+      "package": "pkg:pypi/money@1.3.0",
+      "page": "https://pypi.org/project/money/",
+      "publisher": "Carlos Palol",
+      "released": "2016-04-17",
+      "repository": "https://github.com/carlospalol/money",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/money/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python Money Class",
+      "version": "1.3.0"
+    },
+    {
+      "artefact": {
+        "sha256": "4906f0f02cf2b91edba2e156f2d4e9a78f224059ab8c8fa2ff26230c75d894e8",
+        "url": "https://files.pythonhosted.org/packages/2c/d9/cb6f113d2b7cf930bb3963d2b84ee245c20f93f9afc2e41adece58d324ae/py-moneyed-3.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "py-moneyed",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "101f0261e75bdd48fb0a20d2b682baa0852160997ff95eae5ca900ca0d544c1a",
+      "package": "pkg:pypi/py-moneyed@3.0",
+      "page": "https://pypi.org/project/py-moneyed/",
+      "publisher": "Kai",
+      "released": "2022-11-27",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/py-moneyed/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “BSD”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Provides Currency and Money classes for use in your Python code.",
+      "version": "3.0"
+    },
+    {
+      "artefact": {
+        "sha256": "c4adc1202349f7fcd14d01e6949fee0ec969049d45c9ca59aa29ec58a65966db",
+        "url": "https://cpan.metacpan.org/authors/id/P/PJ/PJACKLAM/Math-BigInt-2.005003.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Math-BigInt",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "06e8e2c3213411cdf76e651c7504ce858f19cd82626a3174ddcf59a9b71127ae",
+      "package": "pkg:cpan/PJACKLAM/Math-BigInt@2.005003",
+      "page": "https://metacpan.org/dist/Math-BigInt",
+      "publisher": "PJACKLAM",
+      "released": "2025-04-13",
+      "repository": "https://github.com/pjacklam/p5-Math-BigInt",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Math-BigInt",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Pure Perl module to test Math::BigInt with scalars",
+      "version": "2.005003"
+    },
+    {
+      "artefact": {
+        "sha256": "e04534af1be672c58590e0d3e524a19e767af43f75da62906b871b86c84c83db",
+        "url": "https://cpan.metacpan.org/authors/id/M/MS/MSCHOUT/Math-Currency-0.53.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Math-Currency",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "9177d2a95afb4690ea9227e69404fcc9336e849138cf0270e849ea3de663b5f3",
+      "package": "pkg:cpan/MSCHOUT/Math-Currency@0.53",
+      "page": "https://metacpan.org/dist/Math-Currency",
+      "publisher": "MSCHOUT",
+      "released": "2023-07-06",
+      "repository": "https://github.com/mschout/perl-math-currency",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Math-Currency",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Exact Currency Math with Formatting and Rounding",
+      "version": "0.53"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

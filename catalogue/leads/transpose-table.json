@@ -1,0 +1,11 @@
+{
+  "capability": "transpose-table",
+  "leads": [
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Matrix transposition",
+    "url": "https://rosettacode.org/wiki/Matrix_transposition"
+  },
+  "schema": "srcpans.leads/1"
+}

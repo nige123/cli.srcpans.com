@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-import-orders@1+75d3efcc66cadae9",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "raku-import-orders",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:40Z",
+  "recipe": "import-orders",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "9cab1e412d334ba2b1b1a74005dabb639a57620f5be5076f1d295ac45baf64bc",
+  "target": "raku"
+}

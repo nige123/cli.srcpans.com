@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "sliding-windows",
+  "title": "Look at a list through a moving window",
+  "does": "Gives each run of neighbouring items.",
+  "status": "ready",
+  "catches": "Give every full run once, in order.",
+  "contract": {
+    "id": "sliding-windows",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "items",
+        "type": "strings",
+        "error": "INVALID_ITEMS"
+      },
+      {
+        "name": "size",
+        "type": "positive-integer",
+        "error": "INVALID_SIZE"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "records"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

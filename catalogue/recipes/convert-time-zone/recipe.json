@@ -1,0 +1,36 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "convert-time-zone",
+  "release": "1.0.0",
+  "title": "Change a time from one zone to another",
+  "problem": "Gives the same moment as another place's clock shows it.",
+  "terms": [
+    "timezone",
+    "dst",
+    "utc"
+  ],
+  "example": {
+    "words": "2026-07-01T12:00:00+00:00, Europe/London gives 2026-07-01T13:00:00+01:00",
+    "input": "2026-07-01T12:00:00+00:00, Europe/London",
+    "output": "2026-07-01T13:00:00+01:00"
+  },
+  "ingredient": "convert-time-zone",
+  "ingredients": [
+    "convert-time-zone"
+  ],
+  "targets": {
+    "python": [
+      "python-convert-time-zone"
+    ],
+    "raku": [
+      "python-convert-time-zone"
+    ]
+  },
+  "code": {
+    "python": "from datetime import datetime\nfrom zoneinfo import ZoneInfo, ZoneInfoNotFoundError\n\n\ndef run(time, zone):\n    try:\n        return datetime.fromisoformat(time).astimezone(ZoneInfo(zone)).isoformat()\n    except ZoneInfoNotFoundError:\n        raise ValueError(f\"UNKNOWN_ZONE: there is no zone called {zone}\")"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

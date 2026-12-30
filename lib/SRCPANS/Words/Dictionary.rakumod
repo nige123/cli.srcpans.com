@@ -13,9 +13,10 @@ unit module SRCPANS::Words::Dictionary;
 
 my regex slot { '{' ( <[a..z]> <[a..z 0..9 \-]>* ) '}' }
 
-#| The sentences read so far, by part.  Two threads may read a part twice,
-#| which does no harm: both get the same words.
+#| The sentences read so far, by part.  Checks run on several threads, and a
+#| hash changed by two at once can bring Rakudo down, so one goes at a time.
 my %read;
+my $one-at-a-time = Lock.new;
 
 sub phrase(Str $key, *%with --> Str) is export {
     my $template = template-at($key);
@@ -30,7 +31,7 @@ sub slots-at(Str $key --> List) is export {
 
 sub template-at(Str $key --> Str) {
     my ($part, $name) = $key.split('.', 2);
-    my %sentences = %read{$part} //= sentences-of($part);
+    my %sentences = $one-at-a-time.protect({ %read{$part} //= sentences-of($part) });
     %sentences{$name} // die "srcpans has no words for '$key'";
 }
 

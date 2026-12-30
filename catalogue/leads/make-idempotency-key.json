@@ -1,0 +1,6 @@
+{
+  "capability": "make-idempotency-key",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

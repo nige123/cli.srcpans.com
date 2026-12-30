@@ -9,6 +9,7 @@ use SRCPANS::Catalogue::Standing;
 use SRCPANS::Catalogue::Promise;
 use SRCPANS::Contract;
 use SRCPANS::Document;
+use SRCPANS::Failure;
 use SRCPANS::Home;
 use SRCPANS::Evidence::Trial;
 use SRCPANS::Provider::Adapter;
@@ -16,16 +17,47 @@ use SRCPANS::Provider::Worker;
 
 my $repo = $?FILE.IO.parent.parent;
 
-sub MAIN(Str :$web = '/home/s3/web.srcpans.com') {
+my constant HELPERS = 5;                  # processes at once; each starts a sandbox per check
+
+#| Checks what has no current result: a new way to cook, or one whose code,
+#| cases or version changed.  --all checks everything again.
+sub MAIN(Str :$web = '/home/s3/web.srcpans.com', Bool :$all, Str :$keys) {
     my %index = builder().build;
-    my @jobs  = %index<recipes>.values.sort(*<slug>).map: -> %recipe {
-        |%recipe<targets>.kv.map(-> $target, @ids { |@ids.map({ %( :%recipe, :$target, provider => %index<providers>{$_} ) }) });
-    };
-    my @written = @jobs.hyper(:batch(1), :degree(6)).map({ record(%index, $_, $web) });
-    .say for @written.sort;
+    my @jobs  = jobs-in(%index);
+    return do-each(%index, @jobs, $web, $keys.split(',').Set) if $keys;
+
+    my @due = @jobs.grep({ $all or not is-current(%index, $_) }).map(&key-of);
+    say "{+@due} of {+@jobs} to check";
+    share-out(@due, $web) if @due;
 }
 
-sub builder { SRCPANS::Catalogue::Builder.new(source => $repo.add('catalogue'), schemas => $repo.add('contracts/v1'), read-promise => &read-promise) }
+sub jobs-in(%index --> List) {
+    %index<recipes>.values.sort(*<slug>).map(-> %recipe {
+        |%recipe<targets>.kv.map(-> $target, @ids { |@ids.map({ %( :%recipe, :$target, provider => %index<providers>{$_} ) }) });
+    }).List;
+}
+
+sub key-of(%job --> Str) { evidence-key(%job<recipe><slug>, %job<target>, %job<provider><id>) }
+
+sub is-current(%index, %job --> Bool) {
+    my %evidence = %index<evidence>{key-of(%job)} // {};
+    standing-of(%job<recipe>, %job<provider>, %job<target>, %evidence, DateTime.now(:0timezone)) ∈ <native bridged>;
+}
+
+#| Each helper is a process of its own, so one that falls over loses only
+#| its share.
+sub share-out(@due, Str $web) {
+    my @shares  = (^HELPERS).map(-> $n { @due[$n, $n + HELPERS ... *].grep(*.defined).join(',') }).grep(?*);
+    my @helpers = @shares.map({ run($*EXECUTABLE, '-I.', $?FILE, "--web=$web", "--keys=$_", :out, cwd => $repo) });
+    .out.slurp(:close).print for @helpers;
+    exit 1 if @helpers.first(*.exitcode);
+}
+
+sub do-each(%index, @jobs, Str $web, $wanted) {
+    say record(%index, $_, $web) for @jobs.grep({ key-of($_) ∈ $wanted });
+}
+
+sub builder { SRCPANS::Catalogue::Builder.new(source => $repo.add('catalogue'), schemas => $repo.add('contracts/v1'), read-promise => &read-promise-once) }
 
 sub record(%index, %job, $web --> Str) {
     my (%recipe, %provider) := %job<recipe provider>;
@@ -41,15 +73,37 @@ sub record(%index, %job, $web --> Str) {
         ran_at => DateTime.now(:0timezone).truncated-to('second').Str,
         environment => environment-of(%provider), isolation => isolation(), attested_by => 'srcpans maintainers, on a development machine';
     my $name = evidence-key(%recipe<slug>, %job<target>, %provider<id>).subst('/', '--', :g);
-    write-json($repo.add("catalogue/evidence/$name.json"), %evidence);
+    my $file = $repo.add("catalogue/evidence/$name.json");
+    keep-the-last($file, $name, %evidence);
+    write-json($file, %evidence);
     sprintf '%-10s %-58s %d passed, %d failed', $outcome, $name, %evidence<passed>, %evidence<failed>;
 }
 
+#| A result is never lost.  One about other code, other cases or another
+#| outcome goes into the history before the new one takes its place.
+sub keep-the-last(IO::Path $file, Str $name, %new) {
+    return unless $file.f;
+    my %last = read-json-file($file);
+    my $changed = <adapter suite artefact provider_version outcome>.first({ %last{$_} ne %new{$_} });
+    return unless $changed;
+    my $history = $repo.add('catalogue/history');
+    $history.mkdir;
+    $history.add("$name.jsonl").spurt(canonical(%last) ~ "\n", :append);
+}
+
 sub cases-run(%index, %recipe, %provider) {
+    CATCH { when X::SRCPANS { return (could-not-run($_),) } }
     my %where = %provider<artefact> ?? (artefact => kept-artefact(%provider<artefact>)) !! ();
     SRCPANS::Evidence::Trial.new(
         contract => SRCPANS::Contract.from-record(%index<ingredients>{%recipe<ingredient>}<contract>),
         cases => %recipe<cases>, :%provider, |%where).checks.grep(*<required>).List;
+}
+
+#| Code that will not load has failed.  A missing runtime has not: nothing
+#| was learnt about the code.
+sub could-not-run($why) {
+    return omitted('conformance', $why.message) if $why.code eq 'UNASSESSED' | 'RUNTIME_MISSING' | 'ARTEFACT_MISSING';
+    %( name => 'conformance', required => True, passed => 0, failed => 1, outcome => 'fail', discrepancy => %( words => $why.message ) );
 }
 
 #| A recipe that needs a server or a queue is proved by the website's own test.

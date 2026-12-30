@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "INV-0099"
+      ],
+      "expected": "INV-0100"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "INV-9999"
+      ],
+      "expected": "INV-10000"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "2026/007"
+      ],
+      "expected": "2026/008"
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        "1"
+      ],
+      "expected": "2"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        "INVOICE"
+      ],
+      "error": "NO_NUMBER"
+    }
+  ]
+}

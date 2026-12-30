@@ -1,0 +1,36 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "use-transaction",
+  "release": "1.0.0",
+  "title": "Do several changes or none",
+  "problem": "Undoes everything when one step fails.",
+  "terms": [
+    "transaction",
+    "rollback",
+    "atomic"
+  ],
+  "example": {
+    "words": "[[\"a\", \"b\", 30]] gives {\"a\": 70, \"b\": 130}",
+    "input": "[[\"a\", \"b\", 30]]",
+    "output": "{\"a\": 70, \"b\": 130}"
+  },
+  "ingredient": "use-transaction",
+  "ingredients": [
+    "use-transaction"
+  ],
+  "targets": {
+    "python": [
+      "python-use-transaction"
+    ],
+    "raku": [
+      "python-use-transaction"
+    ]
+  },
+  "code": {
+    "python": "import sqlite3\n\n\ndef run(payments):\n    database = sqlite3.connect(\":memory:\")\n    database.execute(\"CREATE TABLE account (name TEXT PRIMARY KEY, held INTEGER CHECK (held >= 0))\")\n    database.executemany(\"INSERT INTO account VALUES (?, ?)\", [(\"a\", 100), (\"b\", 100)])\n    database.commit()\n    try:\n        with database:\n            for giver, taker, amount in payments:\n                database.execute(\"UPDATE account SET held = held - ? WHERE name = ?\", (amount, giver))\n                database.execute(\"UPDATE account SET held = held + ? WHERE name = ?\", (amount, taker))\n    except sqlite3.IntegrityError:\n        pass    # nothing of it was kept\n    return dict(database.execute(\"SELECT name, held FROM account ORDER BY name\"))"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "sw1a1aa"
+      ],
+      "expected": "SW1A 1AA"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        " M1  1AE "
+      ],
+      "expected": "M1 1AE"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "EC1A 1BB"
+      ],
+      "expected": "EC1A 1BB"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        "12345"
+      ],
+      "error": "INVALID_POSTCODE"
+    },
+    {
+      "id": "bad-2",
+      "inputs": [
+        ""
+      ],
+      "error": "INVALID_POSTCODE"
+    }
+  ]
+}

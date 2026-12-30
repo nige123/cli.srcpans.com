@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-parse-ini@1+c07c7230029fdce2",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "perl-parse-ini",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:31:36Z",
+  "recipe": "parse-ini",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "5f7489a3cca222f74a7c471170a80fe51dfa035e8c38e39c9453d921de341d6b",
+  "target": "perl"
+}

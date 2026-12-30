@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "the quick brown fox",
+        10
+      ],
+      "expected": [
+        "the quick",
+        "brown fox"
+      ]
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "one",
+        10
+      ],
+      "expected": [
+        "one"
+      ]
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "",
+        5
+      ],
+      "expected": []
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        "a unbreakable b",
+        5
+      ],
+      "expected": [
+        "a",
+        "unbreakable",
+        "b"
+      ]
+    },
+    {
+      "id": "case-5",
+      "inputs": [
+        "exactly ten",
+        7
+      ],
+      "expected": [
+        "exactly",
+        "ten"
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        "x",
+        0
+      ],
+      "error": "INVALID_WIDTH"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "add-days",
+  "release": "1.0.0",
+  "title": "Add days to a date",
+  "problem": "Gives the date so many days away.",
+  "terms": [
+    "date arithmetic",
+    "days"
+  ],
+  "example": {
+    "words": "2024-02-28, 1 gives 2024-02-29",
+    "input": "2024-02-28, 1",
+    "output": "2024-02-29"
+  },
+  "ingredient": "add-days",
+  "ingredients": [
+    "add-days"
+  ],
+  "targets": {
+    "raku": [
+      "raku-add-days"
+    ],
+    "perl": [
+      "perl-add-days"
+    ],
+    "python": [
+      "python-add-days"
+    ]
+  },
+  "code": {
+    "raku": "sub run($date, $days) { (Date.new($date) + $days).Str }",
+    "perl": "use Time::Local qw(timegm_modern);\n\nsub ($date, $days) { return date_at(days_at($date) + $days) };\n\nsub days_at ($date) {\n    my ($year, $month, $day) = split /-/, $date;\n    return timegm_modern(0, 0, 0, $day, $month - 1, $year) / 86_400;\n}\n\nsub date_at ($days) {\n    my (undef, undef, undef, $day, $month, $year) = gmtime($days * 86_400);\n    return sprintf '%04d-%02d-%02d', $year + 1900, $month + 1, $day;\n}",
+    "python": "from datetime import date, timedelta\n\n\ndef run(start, days):\n    return (date.fromisoformat(start) + timedelta(days=days)).isoformat()"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

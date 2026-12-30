@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "sliding-windows",
+  "release": "1.0.0",
+  "title": "Look at a list through a moving window",
+  "problem": "Gives each run of neighbouring items.",
+  "terms": [
+    "sliding window",
+    "n-gram",
+    "moving"
+  ],
+  "example": {
+    "words": "[\"a\", \"b\", \"c\", \"d\"], 2 gives [[\"a\", \"b\"], [\"b\", \"c\"], [\"c\", \"d\"]]",
+    "input": "[\"a\", \"b\", \"c\", \"d\"], 2",
+    "output": "[[\"a\", \"b\"], [\"b\", \"c\"], [\"c\", \"d\"]]"
+  },
+  "ingredient": "sliding-windows",
+  "ingredients": [
+    "sliding-windows"
+  ],
+  "targets": {
+    "raku": [
+      "raku-sliding-windows"
+    ],
+    "perl": [
+      "perl-sliding-windows"
+    ],
+    "python": [
+      "python-sliding-windows"
+    ]
+  },
+  "code": {
+    "raku": "sub run(@items, $size) { @items.rotor($size => 1 - $size).map(*.Array).Array }",
+    "perl": "sub ($items, $size) { return [map { [@$items[$_ .. $_ + $size - 1]] } 0 .. @$items - $size] };",
+    "python": "def run(items, size):\n    return [items[start:start + size] for start in range(len(items) - size + 1)]"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

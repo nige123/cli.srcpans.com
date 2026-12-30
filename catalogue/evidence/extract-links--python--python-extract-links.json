@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-extract-links@1+77e8bc13502d4c23",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "python-extract-links",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:14:35Z",
+  "recipe": "extract-links",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "fcbb215012d30771cf42a94d6c3f33284adce932f25971eaca4f04eef1302ecf",
+  "target": "python"
+}

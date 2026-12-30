@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-unescape-html@1+485dea7e75be8721",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "python-unescape-html",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:36Z",
+  "recipe": "unescape-html",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "cd3318db7c7a4136163f96429e2771954a700ade923f5ca025fe811a4f7c26ef",
+  "target": "python"
+}

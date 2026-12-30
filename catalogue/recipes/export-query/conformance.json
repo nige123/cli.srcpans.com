@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        [
+          [
+            "007",
+            "Bond"
+          ],
+          [
+            "12",
+            "Smith, J"
+          ]
+        ]
+      ],
+      "expected": "id,name\n007,Bond\n12,\"Smith, J\"\n"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        []
+      ],
+      "expected": "id,name\n"
+    }
+  ],
+  "invalid": []
+}

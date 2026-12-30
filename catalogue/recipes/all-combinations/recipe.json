@@ -1,0 +1,36 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "all-combinations",
+  "release": "1.0.0",
+  "title": "List every combination",
+  "problem": "Gives each way to choose so many items.",
+  "terms": [
+    "combinations",
+    "choose"
+  ],
+  "example": {
+    "words": "[\"a\", \"b\", \"c\"], 2 gives [[\"a\", \"b\"], [\"a\", \"c\"], [\"b\", \"c\"]]",
+    "input": "[\"a\", \"b\", \"c\"], 2",
+    "output": "[[\"a\", \"b\"], [\"a\", \"c\"], [\"b\", \"c\"]]"
+  },
+  "ingredient": "all-combinations",
+  "ingredients": [
+    "all-combinations"
+  ],
+  "targets": {
+    "raku": [
+      "raku-all-combinations"
+    ],
+    "python": [
+      "python-all-combinations"
+    ]
+  },
+  "code": {
+    "raku": "sub run(@items, $count) { @items.combinations($count).map(*.Array).Array }",
+    "python": "from itertools import combinations\n\n\ndef run(items, count):\n    return [list(choice) for choice in combinations(items, count)]"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "all-combinations",
+  "title": "List every combination",
+  "does": "Gives each way to choose so many items.",
+  "status": "ready",
+  "catches": "Give each choice once.",
+  "contract": {
+    "id": "all-combinations",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "items",
+        "type": "strings",
+        "error": "INVALID_ITEMS"
+      },
+      {
+        "name": "count",
+        "type": "positive-integer",
+        "error": "INVALID_COUNT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "records"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

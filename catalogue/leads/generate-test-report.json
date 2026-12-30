@@ -1,0 +1,63 @@
+{
+  "capability": "generate-test-report",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "b6a88cba507500d8709959201e2e757d3941e859fd17cfd4ed87b16fc0c67912",
+        "url": "https://files.pythonhosted.org/packages/c4/08/2076aa09507e51c1119d16a84c6307354d16270558f1a44fc9a2c99fdf1d/pytest_html-4.2.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "pytest-html",
+      "language": "python",
+      "licence": "MPL-2.0",
+      "metadata_digest": "c675b61b23cb5837ac77528cef2060ed8fe52d246a647cdf76e87c4ed1a16fa2",
+      "package": "pkg:pypi/pytest-html@4.2.0",
+      "page": "https://pypi.org/project/pytest-html/",
+      "publisher": "Dave Hunt",
+      "released": "2026-01-19",
+      "repository": "https://github.com/pytest-dev/pytest-html",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/pytest-html/json",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "pytest plugin for generating HTML reports",
+      "version": "4.2.0"
+    },
+    {
+      "artefact": {
+        "sha256": "2203dec33dd98d33f257b6ff38dada3c5e1f5105ef7797973a5a60985c13d933",
+        "url": "https://cpan.metacpan.org/authors/id/S/SC/SCHWIGON/TAP-Formatter-HTML-0.13.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "TAP-Formatter-HTML",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "70dcb40ddc490c8e22ded4f481c119ae78f7ea0810402a5e732935491bef18c7",
+      "package": "pkg:cpan/SCHWIGON/TAP-Formatter-HTML@0.13",
+      "page": "https://metacpan.org/dist/TAP-Formatter-HTML",
+      "publisher": "SCHWIGON",
+      "released": "2023-07-26",
+      "repository": "https://github.com/spurkis/TAP-Formatter-HTML",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/TAP-Formatter-HTML",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "TAP Test Harness output delegate for html output",
+      "version": "0.13"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        [
+          [
+            "007",
+            "Bath, UK"
+          ],
+          [
+            "8",
+            "say \"hi\""
+          ]
+        ]
+      ],
+      "expected": "007,\"Bath, UK\"\n8,\"say \"\"hi\"\"\"\n"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        [
+          [
+            "a",
+            ""
+          ],
+          [
+            "",
+            "b"
+          ]
+        ]
+      ],
+      "expected": "a,\n,b\n"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        [
+          [
+            "two\nlines",
+            "x"
+          ]
+        ]
+      ],
+      "expected": "\"two\nlines\",x\n"
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        []
+      ],
+      "expected": ""
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        "not rows"
+      ],
+      "error": "INVALID_ROWS"
+    }
+  ]
+}

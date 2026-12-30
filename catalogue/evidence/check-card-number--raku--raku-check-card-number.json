@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-check-card-number@1+29abc1e23c31df19",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "raku-check-card-number",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:33Z",
+  "recipe": "check-card-number",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "fa74971971518aa5e8ccbf2acc497086a517ba26206f7cbcc151d459f57d2459",
+  "target": "raku"
+}

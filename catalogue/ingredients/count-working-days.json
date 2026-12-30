@@ -1,0 +1,36 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "count-working-days",
+  "title": "Count working days",
+  "does": "Counts weekdays between two dates, less holidays.",
+  "status": "ready",
+  "catches": "Count neither weekends nor holidays.",
+  "contract": {
+    "id": "count-working-days",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "from",
+        "type": "text",
+        "error": "INVALID_FROM"
+      },
+      {
+        "name": "to",
+        "type": "text",
+        "error": "INVALID_TO"
+      },
+      {
+        "name": "holidays",
+        "type": "strings",
+        "error": "INVALID_HOLIDAYS"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "integer"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

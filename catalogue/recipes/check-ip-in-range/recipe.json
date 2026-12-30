@@ -1,0 +1,42 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "check-ip-in-range",
+  "release": "1.0.0",
+  "title": "Say whether an address is in a range",
+  "problem": "Checks an IPv4 address against a CIDR range.",
+  "terms": [
+    "cidr",
+    "ip",
+    "subnet",
+    "firewall"
+  ],
+  "example": {
+    "words": "192.168.1.7, 192.168.1.0/24 gives true",
+    "input": "192.168.1.7, 192.168.1.0/24",
+    "output": "true"
+  },
+  "ingredient": "check-ip-in-range",
+  "ingredients": [
+    "check-ip-in-range"
+  ],
+  "targets": {
+    "raku": [
+      "raku-check-ip-in-range"
+    ],
+    "perl": [
+      "perl-check-ip-in-range"
+    ],
+    "python": [
+      "python-check-ip-in-range"
+    ]
+  },
+  "code": {
+    "raku": "sub run($address, $range) {\n    my ($network, $bits) = $range.split('/');\n    my $rest = 32 - $bits;\n    as-number($address) +> $rest == as-number($network) +> $rest;\n}\n\nsub as-number(Str $address --> Int) {\n    my @parts = $address.split('.');\n    my $fits  = (@parts == 4 and not @parts.first({ $_ !~~ / ^ \\d ** 1..3 $ / or $_ > 255 }));\n    die \"INVALID_ADDRESS: $address is not an address\" unless $fits;\n    :256[@parts.map(*.Int)];\n}",
+    "perl": "sub ($address, $range) {\n    my ($network, $bits) = split m{/}, $range;\n    my $rest = 32 - $bits;\n    return as_number($address) >> $rest == as_number($network) >> $rest ? JSON::PP::true : JSON::PP::false;\n};\n\nsub as_number ($address) {\n    my @parts = $address =~ /^(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})$/;\n    die \"INVALID_ADDRESS: $address is not an address\\n\" if !@parts or grep { $_ > 255 } @parts;\n    return unpack 'N', pack 'C4', @parts;\n}",
+    "python": "from ipaddress import ip_address, ip_network\n\n\ndef run(address, range):\n    try:\n        return ip_address(address) in ip_network(range)\n    except ValueError as problem:\n        raise ValueError(f\"INVALID_ADDRESS: {problem}\")"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-sliding-windows@1+1daeecf14e51b58e",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "raku-sliding-windows",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:46Z",
+  "recipe": "sliding-windows",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "cfcb89c1e46c05a8e6d4b8b05abb3748befd0a2f750840187a50cef3410a947f",
+  "target": "raku"
+}

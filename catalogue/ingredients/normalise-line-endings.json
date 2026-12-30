@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "normalise-line-endings",
+  "title": "Make line endings the same",
+  "does": "Turns every kind of line ending into one.",
+  "status": "ready",
+  "catches": "Keep the number of lines.",
+  "contract": {
+    "id": "normalise-line-endings",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "text",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

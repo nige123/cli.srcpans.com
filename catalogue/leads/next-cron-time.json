@@ -1,0 +1,120 @@
+{
+  "capability": "next-cron-time",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "87c659e535f9b761726f2d8f116c73f954810d023ea37ba0e95d8b6d5a137b34",
+        "url": "https://files.pythonhosted.org/packages/6c/c7/5a95978dad202f9b403a7f7326c609f6502df4a4bfb0cbe99b4e846004ba/croniter-8.0.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "croniter",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "ad2504aeb37362d1381d0f8ec6e853e68960d3ff5cf384990ed54345f221ce41",
+      "package": "pkg:pypi/croniter@8.0.1",
+      "page": "https://pypi.org/project/croniter/",
+      "publisher": "Matsumoto Taichi",
+      "released": "2026-12-20",
+      "repository": "https://github.com/pallets-eco/croniter",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/croniter/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "croniter provides iteration for datetime object with cron like format",
+      "version": "8.0.1"
+    },
+    {
+      "artefact": {
+        "sha256": "be900efcd4f8e89728d232c8b5726c9a7562099f93a03541028e6bd28948ebaf",
+        "url": "https://files.pythonhosted.org/packages/dc/de/de899bb9e6db0d39198f16745c60e5d87d626e685a92804bd43fccef429a/cron_converter-2.0.3.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "cron-converter",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "64723641056322fc36112ca79ccf53473925e2abccba1c35455be4d200ea653f",
+      "package": "pkg:pypi/cron-converter@2.0.3",
+      "page": "https://pypi.org/project/cron-converter/",
+      "publisher": "Andrea Salvatori",
+      "released": "2026-11-24",
+      "repository": "https://github.com/Sonic0/cron-converter",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/cron-converter/json",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Cron string parser and scheduler for Python",
+      "version": "2.0.3"
+    },
+    {
+      "artefact": {
+        "sha256": "adbc89ffbb758259e8ed18a9b99308ec853cac2f828a7c6530ce636d1056de3b",
+        "url": "https://cpan.metacpan.org/authors/id/P/PE/PEVANS/Algorithm-Cron-0.10.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Algorithm-Cron",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "d1f5508af40fb6fd4c2c03c39232ef27b83fb72bf7c575fee0d2c39a820df8f8",
+      "package": "pkg:cpan/PEVANS/Algorithm-Cron@0.10",
+      "page": "https://metacpan.org/dist/Algorithm-Cron",
+      "publisher": "PEVANS",
+      "released": "2015-05-29",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Algorithm-Cron",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "abstract implementation of the cron(8) scheduling",
+      "version": "0.10"
+    },
+    {
+      "artefact": {
+        "sha256": "98e617ffb9a05d31c8993796ded64f10c352b906f941757985cf48cdcd0cef17",
+        "url": "https://cpan.metacpan.org/authors/id/M/MS/MSISK/DateTime-Event-Cron-0.09.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DateTime-Event-Cron",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "2097238152acf9889fbeb2af322ad0b8a911c128d03861f791bea9ba87f2c4b0",
+      "package": "pkg:cpan/MSISK/DateTime-Event-Cron@0.09",
+      "page": "https://metacpan.org/dist/DateTime-Event-Cron",
+      "publisher": "MSISK",
+      "released": "2017-04-06",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/DateTime-Event-Cron",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "DateTime extension for generating recurrence",
+      "version": "0.09"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

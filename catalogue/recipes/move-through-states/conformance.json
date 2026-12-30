@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "new",
+        [
+          "pay",
+          "ship"
+        ],
+        {
+          "new": {
+            "pay": "paid"
+          },
+          "paid": {
+            "ship": "sent"
+          }
+        }
+      ],
+      "expected": "sent"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "new",
+        [],
+        {}
+      ],
+      "expected": "new"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        "new",
+        [
+          "ship"
+        ],
+        {
+          "new": {
+            "pay": "paid"
+          }
+        }
+      ],
+      "error": "NO_SUCH_MOVE"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "make-invoice-number",
+  "release": "1.0.0",
+  "title": "Give the next invoice number",
+  "problem": "Adds one and keeps the shape.",
+  "terms": [
+    "invoice number",
+    "sequence",
+    "increment"
+  ],
+  "example": {
+    "words": "INV-0099 gives INV-0100",
+    "input": "INV-0099",
+    "output": "INV-0100"
+  },
+  "ingredient": "make-invoice-number",
+  "ingredients": [
+    "make-invoice-number"
+  ],
+  "targets": {
+    "raku": [
+      "raku-make-invoice-number"
+    ],
+    "perl": [
+      "perl-make-invoice-number"
+    ],
+    "python": [
+      "python-make-invoice-number"
+    ]
+  },
+  "code": {
+    "raku": "sub run($last) {\n    $last ~~ / (\\d+) $ / or die 'NO_NUMBER: there is no number at the end';\n    $last.chop($0.chars) ~ sprintf '%0*d', $0.chars, $0 + 1;\n}",
+    "perl": "sub ($last) {\n    my ($before, $number) = $last =~ /^(.*?)(\\d+)$/ or die \"NO_NUMBER: there is no number at the end\\n\";\n    return $before . sprintf '%0*d', length $number, $number + 1;\n};",
+    "python": "import re\n\n\ndef run(last):\n    found = re.fullmatch(r\"(.*?)(\\d+)\", last)\n    if not found:\n        raise ValueError(\"NO_NUMBER: there is no number at the end\")\n    return found[1] + str(int(found[2]) + 1).zfill(len(found[2]))"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

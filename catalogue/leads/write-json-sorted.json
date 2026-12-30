@@ -1,0 +1,89 @@
+{
+  "capability": "write-json-sorted",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "e2fdaef1d7fadc5d9cb59bd3d0d41b064ddda697809ac4325dced721d12f113f",
+        "url": "https://files.pythonhosted.org/packages/a8/f2/2835b7ab464988d1f85e351a19c4d6b2e4c317ba8484ebd2a311850eab8c/canonicaljson-2.0.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "canonicaljson",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "47fc3b5074d8af73661188fec8646071e6e690d546bb39dd2d12499208d2cc7d",
+      "package": "pkg:pypi/canonicaljson@2.0.0",
+      "page": "https://pypi.org/project/canonicaljson/",
+      "publisher": "Matrix.org Team and Contributors",
+      "released": "2023-03-15",
+      "repository": "https://github.com/matrix-org/python-canonicaljson",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/canonicaljson/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Canonical JSON",
+      "version": "2.0.0"
+    },
+    {
+      "artefact": {
+        "sha256": "d5340068c3f64393798fbb77cb792145b8ddbefda6fd389bb5cc7642bf213eff",
+        "url": "https://cpan.metacpan.org/authors/id/I/IS/ISHIGAKI/JSON-PP-4.19.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "JSON-PP",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "15a034abf684117d3c06da8eba10ca0f2f4b691659fbb239b1901ea7cec2cafe",
+      "package": "pkg:cpan/ISHIGAKI/JSON-PP@4.19",
+      "page": "https://metacpan.org/dist/JSON-PP",
+      "publisher": "ISHIGAKI",
+      "released": "2026-12-07",
+      "repository": "https://github.com/makamaka/JSON-PP",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/JSON-PP",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "JSON::XS compatible pure-Perl module.",
+      "version": "4.19"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/J/SO/JSON_FAST/7e7f535b21ee660a228640394ddd1f2a5209a063.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "JSON::Fast",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "7220584f53d8138c5d9854229251388f636e5b6a3e185accead641ed79c98209",
+      "package": "pkg:raku/zef:timo/JSON::Fast@0.21.0",
+      "page": "https://raku.land/zef:timo/JSON::Fast",
+      "publisher": "Timo Paulssen, Tony O'Dell, Wenzel P. P. Peppmeyer, Elizabeth Mattijsen",
+      "released": "",
+      "repository": "https://github.com/timo/json_fast",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "A naive, fast json parser and serializer; drop-in replacement for JSON::Tiny",
+      "version": "0.21.0"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

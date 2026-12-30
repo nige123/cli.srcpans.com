@@ -1,0 +1,115 @@
+{
+  "capability": "parse-msgpack",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "475c44e12f2a5de766a8448783f149c9b33f3f49b88953c6cd739a77d93c732c",
+        "url": "https://files.pythonhosted.org/packages/cc/52/1ec7ead2c7528bf3d1db73e886fa4df10f9e6f0eb7854a448b7090cfcef7/msgpack-1.2.4.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "msgpack",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "93a41755bf5ca2e1bcb5113d63d8541512dfb40af51ffcc9ebef3a1c5b0d675c",
+      "package": "pkg:pypi/msgpack@1.2.4",
+      "page": "https://pypi.org/project/msgpack/",
+      "publisher": "Inada Naoki",
+      "released": "2026-10-26",
+      "repository": "https://github.com/msgpack/msgpack-python",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/msgpack/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "MessagePack serializer",
+      "version": "1.2.4"
+    },
+    {
+      "artefact": {
+        "sha256": "c33db44790aa8d254147882e2378dffe970ad60331350bde062d17953482b1b7",
+        "url": "https://cpan.metacpan.org/authors/id/S/SY/SYOHEX/Data-MessagePack-1.02.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Data-MessagePack",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "3a1305fa42932dad987093fcf3ccc19a6e4bc9e707d5b86f49ba02d74bb803b8",
+      "package": "pkg:cpan/SYOHEX/Data-MessagePack@1.02",
+      "page": "https://metacpan.org/dist/Data-MessagePack",
+      "publisher": "SYOHEX",
+      "released": "2022-03-11",
+      "repository": "https://github.com/msgpack/msgpack-perl",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Data-MessagePack",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "MessagePack serializing/deserializing",
+      "version": "1.02"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/D/AT/DATA_MESSAGEPACK/4a2235edf1ed97fb0b041a07762c93a7b16e876e.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Data::MessagePack",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "80532b6dc64248a15820a388a606f868d637c28b09be2e771dec3573e67ef8cd",
+      "package": "pkg:raku/zef:raku-community-modules/Data::MessagePack@0.1.4",
+      "page": "https://raku.land/zef:raku-community-modules/Data::MessagePack",
+      "publisher": "Pierre Vigier, Timo Paulssen",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Raku implementation of MessagePack",
+      "version": "0.1.4"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/M/ES/MESSAGEPACK_CLASS/603547316e78b8d5119aa98fe6fd46f40a686b74.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "MessagePack::Class",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "587a2c35798fe81b4c34e1c0ba28a99d9b06dd01807896f88228200552bc6006",
+      "package": "pkg:raku/zef:jonathanstowe/MessagePack::Class@0.0.5",
+      "page": "https://raku.land/zef:jonathanstowe/MessagePack::Class",
+      "publisher": "Jonathan Stowe",
+      "released": "",
+      "repository": "https://github.com/jonathanstowe/MessagePack-Class",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Serialize/Deserialize Raku classes to/from MessagePack blobs",
+      "version": "0.0.5"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

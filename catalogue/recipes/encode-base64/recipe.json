@@ -1,0 +1,40 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "encode-base64",
+  "release": "1.0.0",
+  "title": "Encode as Base64",
+  "problem": "Turns text into Base64.",
+  "terms": [
+    "base64",
+    "encode"
+  ],
+  "example": {
+    "words": "\"\" gives \"\"",
+    "input": "\"\"",
+    "output": "\"\""
+  },
+  "ingredient": "encode-base64",
+  "ingredients": [
+    "encode-base64"
+  ],
+  "targets": {
+    "raku": [
+      "raku-encode-base64"
+    ],
+    "perl": [
+      "perl-encode-base64"
+    ],
+    "python": [
+      "python-encode-base64"
+    ]
+  },
+  "code": {
+    "raku": "my constant LETTERS = [ |('A' .. 'Z'), |('a' .. 'z'), |('0' .. '9'), '+', '/' ];\n\nsub run($text) { $text.encode('utf-8').list.rotor(3, :partial).map(&four-letters).join }\n\n#| Three bytes are twenty-four bits, which are four letters.\nsub four-letters(@bytes --> Str) {\n    my $bits    = [+] (|@bytes, 0, 0).head(3) Z* 65536, 256, 1;\n    my @letters = (18, 12, 6, 0).map({ LETTERS[$bits +> $_ +& 63] });\n    @letters.head(@bytes + 1).join ~ '=' x (3 - @bytes);\n}",
+    "perl": "use Encode qw(encode);\nuse MIME::Base64 qw(encode_base64);\n\nsub ($text) { return encode_base64(encode('UTF-8', $text), '') };",
+    "python": "import base64\n\n\ndef run(text):\n    return base64.b64encode(text.encode()).decode()"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

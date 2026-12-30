@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-validate-invoice@1+7b69ab54928d77e0",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "raku-validate-invoice",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:49Z",
+  "recipe": "validate-invoice",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "1e98fb215089331490b8d4f7ceac8377bd3d03f138da7ae6bf0788529181c5a7",
+  "target": "raku"
+}

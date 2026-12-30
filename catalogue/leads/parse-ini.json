@@ -1,0 +1,142 @@
+{
+  "capability": "parse-ini",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "03c881bbf23aa07bccf1b837005975993c4ab4427ba57f959afdd9d1a2386848",
+        "url": "https://files.pythonhosted.org/packages/f5/c4/c7f9e41bc2e5f8eeae4a08a01c91b2aea3dfab40a3e14b25e87e7db8d501/configobj-5.0.9.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "configobj",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "ed6c621b10711a9cb1379e2e7786cd11d78ffe8fa8c80d37f1d2d71688d2562e",
+      "package": "pkg:pypi/configobj@5.0.9",
+      "page": "https://pypi.org/project/configobj/",
+      "publisher": "Rob Dennis, Eli Courtwright (Michael Foord & Nicola Larosa original maintainers)",
+      "released": "2024-09-21",
+      "repository": "https://github.com/DiffSK/configobj",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/configobj/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Config file reading, writing and validation.",
+      "version": "5.0.9"
+    },
+    {
+      "artefact": {
+        "sha256": "b2f7345619b3b8e636dd39ea010731c9dc2bfb8f022bcbd86ae6ad17866e110d",
+        "url": "https://cpan.metacpan.org/authors/id/R/RS/RSAVAGE/Config-Tiny-2.30.tgz"
+      },
+      "found_by": "suggestion",
+      "id": "Config-Tiny",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "f802ad7ed20d53b3f7e4a2142ff6668e53ecee10206d5487f734f0296c6bc581",
+      "package": "pkg:cpan/RSAVAGE/Config-Tiny@2.30",
+      "page": "https://metacpan.org/dist/Config-Tiny",
+      "publisher": "RSAVAGE",
+      "released": "2023-10-12",
+      "repository": "https://github.com/ronsavage/Config-Tiny",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Config-Tiny",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Read/Write .ini style files with as little code as possible",
+      "version": "2.30"
+    },
+    {
+      "artefact": {
+        "sha256": "0bbe797a730210644a907d90cd4aa2b23ad580cb27bd39393bfc6a7ef9fdfdea",
+        "url": "https://cpan.metacpan.org/authors/id/R/RJ/RJBS/Config-INI-0.029.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Config-INI",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "de4894bf8ef60d6f41492fc835767fec1319b0fa5d7e14bc6c1befd5890b56d1",
+      "package": "pkg:cpan/RJBS/Config-INI@0.029",
+      "page": "https://metacpan.org/dist/Config-INI",
+      "publisher": "RJBS",
+      "released": "2023-01-14",
+      "repository": "https://github.com/rjbs/Config-INI",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Config-INI",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "simple .ini-file format",
+      "version": "0.029"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/C/ON/CONFIG_INI/7e9a38a9ba45ffacabfa3800ce5f8c89f85237d7.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Config::INI",
+      "language": "raku",
+      "licence": "",
+      "metadata_digest": "4175dad5ec6c51f2456e61a53cda241fb64ccddc7966447121cb00d3bb93d4b5",
+      "package": "pkg:raku/zef:raku-community-modules/Config::INI@1.2",
+      "page": "https://raku.land/zef:raku-community-modules/Config::INI",
+      "publisher": "Tadeusz Sośnierz, Nobuo Danjou",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “NOASSERTION”, which names no one licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "parse standard configuration files (.ini files)",
+      "version": "1.2"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/C/ON/CONFIG_INI/52ea398f82e9c2e173b59afccaf41c29917b275b.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Config::Ini",
+      "language": "raku",
+      "licence": "",
+      "metadata_digest": "2f18dc2251512f91207a03eea908c2a37a592ff27ac418979c767e2e88883ea6",
+      "package": "pkg:raku/zef:raku-community-modules/Config::Ini@1.1",
+      "page": "https://raku.land/zef:raku-community-modules/Config::Ini",
+      "publisher": "Tadeusz Sośnierz, Nobuo Danjou",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “NOASSERTION”, which names no one licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "parse standard configuration files (.ini files)",
+      "version": "1.1"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

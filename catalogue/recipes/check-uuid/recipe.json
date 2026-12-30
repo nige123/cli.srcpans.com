@@ -1,0 +1,40 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "check-uuid",
+  "release": "1.0.0",
+  "title": "Check an identifier",
+  "problem": "Says whether text is a UUID.",
+  "terms": [
+    "uuid",
+    "validate"
+  ],
+  "example": {
+    "words": "123e4567-e89b-12d3-a456-426614174000 gives true",
+    "input": "123e4567-e89b-12d3-a456-426614174000",
+    "output": "true"
+  },
+  "ingredient": "check-uuid",
+  "ingredients": [
+    "check-uuid"
+  ],
+  "targets": {
+    "raku": [
+      "raku-check-uuid"
+    ],
+    "perl": [
+      "perl-check-uuid"
+    ],
+    "python": [
+      "python-check-uuid"
+    ]
+  },
+  "code": {
+    "raku": "sub run($text) { so $text ~~ / ^ <xdigit> ** 8 ['-' <xdigit> ** 4] ** 3 '-' <xdigit> ** 12 $ / }",
+    "perl": "sub ($text) { return $text =~ /\\A[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\\z/i ? JSON::PP::true : JSON::PP::false };",
+    "python": "import re\n\n\ndef run(text):\n    return bool(re.fullmatch(r\"[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}\", text))"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

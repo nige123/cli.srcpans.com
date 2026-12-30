@@ -1,0 +1,112 @@
+{
+  "capability": "write-email",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "c05d81220782c30343860b3028c4ba872ba11940597de49e20ab36fdd0113c92",
+        "url": "https://cpan.metacpan.org/authors/id/R/RJ/RJBS/Email-MIME-1.956.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Email-MIME",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "61fe8cb562579ae5bdd45d2f572ffcd07c5db701fd0831e6ee2abf49d225142f",
+      "package": "pkg:cpan/RJBS/Email-MIME@1.956",
+      "page": "https://metacpan.org/dist/Email-MIME",
+      "publisher": "RJBS",
+      "released": "2026-12-28",
+      "repository": "https://github.com/rjbs/Email-MIME",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Email-MIME",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "easy MIME message handling",
+      "version": "1.956"
+    },
+    {
+      "artefact": {
+        "sha256": "86cac114e1da372a33ee6b47c3ab7c14db0a78cd0d4af2c8d86ff2c39b4fc5d1",
+        "url": "https://cpan.metacpan.org/authors/id/R/RJ/RJBS/MIME-Lite-3.040.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "MIME-Lite",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "400698722fddce2ac4ba79454f64891568e36bcf0dcd2d74840e45129dbf703b",
+      "package": "pkg:cpan/RJBS/MIME-Lite@3.040",
+      "page": "https://metacpan.org/dist/MIME-Lite",
+      "publisher": "RJBS",
+      "released": "2026-12-28",
+      "repository": "https://github.com/rjbs/MIME-Lite",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/MIME-Lite",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "low-calorie MIME generator",
+      "version": "3.040"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/E/MA/EMAIL_MIME/9f27b45c4c1bb8f8540543683145796779b6603e.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Email::MIME",
+      "language": "raku",
+      "licence": "",
+      "metadata_digest": "1518ac86e11c8f40dd033b177699a9252d44e61631bc9a1bda975cfee786d597",
+      "package": "pkg:raku/zef:rbt/Email::MIME@2.0.7",
+      "page": "https://raku.land/zef:rbt/Email::MIME",
+      "publisher": "github:retupmoca, Rod Taylor",
+      "released": "",
+      "repository": "https://github.com/retupmoca/p6-Email-MIME",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “CC0-1.0”, which names no one licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Simple MIME email parsing module",
+      "version": "2.0.7"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/E/MA/EMAIL_SIMPLE/ac3c6617014940d3a34519d4a74ed166a66b0427.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Email::Simple",
+      "language": "raku",
+      "licence": "",
+      "metadata_digest": "995c7e6f8d03f5b8fbd0fa1775f8f80a2de235932e4b7f2aa9c5cbb2bc6cefcb",
+      "package": "pkg:raku/zef:raku-community-modules/Email::Simple@2.1.4",
+      "page": "https://raku.land/zef:raku-community-modules/Email::Simple",
+      "publisher": "Andrew Egeler",
+      "released": "",
+      "repository": "https://github.com/raku-community-modules/Email-Simple",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “CC0-1.0”, which names no one licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Simple email parsing module",
+      "version": "2.1.4"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "interleave-lists",
+  "release": "1.0.0",
+  "title": "Take turns between lists",
+  "problem": "Takes one item from each list in turn.",
+  "terms": [
+    "round robin",
+    "zip",
+    "interleave"
+  ],
+  "example": {
+    "words": "[[\"a\", \"b\"], [\"1\", \"2\"]] gives [\"a\", \"1\", \"b\", \"2\"]",
+    "input": "[[\"a\", \"b\"], [\"1\", \"2\"]]",
+    "output": "[\"a\", \"1\", \"b\", \"2\"]"
+  },
+  "ingredient": "interleave-lists",
+  "ingredients": [
+    "interleave-lists"
+  ],
+  "targets": {
+    "raku": [
+      "raku-interleave-lists"
+    ],
+    "perl": [
+      "perl-interleave-lists"
+    ],
+    "python": [
+      "python-interleave-lists"
+    ]
+  },
+  "code": {
+    "raku": "sub run(@lists) { roundrobin(@lists.map(*.List)).map(*.Slip).Array }",
+    "perl": "use List::Util qw(max);\n\nsub ($lists) {\n    my $longest = max 0, map { scalar @$_ } @$lists;\n    return [map { my $turn = $_; map { $turn < @$_ ? $_->[$turn] : () } @$lists } 0 .. $longest - 1];\n};",
+    "python": "from itertools import zip_longest\n\nNOTHING = object()\n\n\ndef run(lists):\n    return [item for turn in zip_longest(*lists, fillvalue=NOTHING) for item in turn if item is not NOTHING]"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

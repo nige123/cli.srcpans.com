@@ -1,0 +1,37 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "load-csv-to-database",
+  "release": "1.0.0",
+  "title": "Load a CSV file into a database",
+  "problem": "Puts rows into a table, all or none.",
+  "terms": [
+    "import",
+    "csv",
+    "bulk load"
+  ],
+  "example": {
+    "words": "id,name ⏎ 007,Bond ⏎ 12,\"Smith, J\" gives [[\"007\", \"Bond\"], [\"12\", \"Smith, J\"]]",
+    "input": "id,name\n007,Bond\n12,\"Smith, J\"\n",
+    "output": "[[\"007\", \"Bond\"], [\"12\", \"Smith, J\"]]"
+  },
+  "ingredient": "load-csv-to-database",
+  "ingredients": [
+    "load-csv-to-database",
+    "parse-csv"
+  ],
+  "targets": {
+    "python": [
+      "python-load-csv-to-database"
+    ],
+    "raku": [
+      "python-load-csv-to-database"
+    ]
+  },
+  "code": {
+    "python": "# uses: parse-csv\nimport sqlite3\n\n\ndef run(text):\n    heading, *rows = operation(\"parse-csv\")(text)\n    if any(len(row) != len(heading) for row in rows):\n        raise ValueError(\"UNEVEN_ROWS: a row does not fit the heading\")\n    with sqlite3.connect(\":memory:\") as database:\n        database.execute(\"CREATE TABLE loaded (id TEXT, name TEXT)\")\n        database.executemany(\"INSERT INTO loaded VALUES (?, ?)\", rows)\n        return [list(row) for row in database.execute(\"SELECT id, name FROM loaded ORDER BY rowid\")]"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

@@ -1,0 +1,32 @@
+{
+  "capability": "write-query-string",
+  "leads": [
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/U/RI/URI_QUERY_FROMHASH/c20db1fd76ed49f97114d90331b7d227ebda80b8.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "URI::Query::FromHash",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "fa35d48380d2de673339fc6de717966bd29e0a13295821c678dbec1780eb4eca",
+      "package": "pkg:raku/zef:raku-land/URI::Query::FromHash@0.0.2",
+      "page": "https://raku.land/zef:raku-land/URI::Query::FromHash",
+      "publisher": "José Joaquín Atria, James Raspass",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Construct a query string from a hash",
+      "version": "0.0.2"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

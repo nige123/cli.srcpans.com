@@ -1,0 +1,125 @@
+{
+  "capability": "rate-limit",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "af8a9b64b821529aca09ebaf6d8d279100d766f19e90b5059ac6a718ca6dee42",
+        "url": "https://files.pythonhosted.org/packages/ab/38/ff60c8fc9e002d50d48822cc5095deb8ebbc5f91a6b8fdd9731c87a147c9/ratelimit-2.2.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "ratelimit",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "aa2647c9104bb58e41d63310e6d9207d3d4e785ae647574198fee72824e6dbd1",
+      "package": "pkg:pypi/ratelimit@2.2.1",
+      "page": "https://pypi.org/project/ratelimit/",
+      "publisher": "Tomas Basham",
+      "released": "2018-12-17",
+      "repository": "https://github.com/tomasbasham/ratelimit",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/ratelimit/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "API rate limit decorator",
+      "version": "2.2.1"
+    },
+    {
+      "artefact": {
+        "sha256": "c9e0d74aed837e8f6f50d1fcebcf5fd8130957287206bc3799adaee5092655da",
+        "url": "https://files.pythonhosted.org/packages/71/69/826a5d1f45426c68d8f6539f8d275c0e4fcaa57f0c017ec3100986558a41/limits-5.8.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "limits",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "f0972eee24594de404931c71a06bf0bb83d387968b2d57655d4d05073c77b2f4",
+      "package": "pkg:pypi/limits@5.8.0",
+      "page": "https://pypi.org/project/limits/",
+      "publisher": "Ali-Akber Saifee",
+      "released": "2026-02-05",
+      "repository": "https://github.com/alisaifee/limits",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/limits/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Rate limiting utilities",
+      "version": "5.8.0"
+    },
+    {
+      "artefact": {
+        "sha256": "c8349bb641a62f4226fe891e36365351dc455ea01eaa686889fb89ae863533cd",
+        "url": "https://cpan.metacpan.org/authors/id/K/KA/KAPPA/Algorithm-TokenBucket-0.38.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Algorithm-TokenBucket",
+      "language": "perl",
+      "licence": "GPL-3.0-only",
+      "metadata_digest": "6b6dd3fa53cc8a4d8d47d63b297b1a46540b180cf02b7f8d185f2e9888a32559",
+      "package": "pkg:cpan/KAPPA/Algorithm-TokenBucket@0.38",
+      "page": "https://metacpan.org/dist/Algorithm-TokenBucket",
+      "publisher": "KAPPA",
+      "released": "2016-07-01",
+      "repository": "https://github.com/kappa/Algorithm-TokenBucket",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Algorithm-TokenBucket",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Token bucket rate limiting algorithm",
+      "version": "0.38"
+    },
+    {
+      "artefact": {
+        "sha256": "b2c1e6c7d318f65bff18f5b36b1ebb495294a24ad9620f350e8a8f734c874160",
+        "url": "https://cpan.metacpan.org/authors/id/M/MS/MSCHILLI/Data-Throttler-0.09.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Data-Throttler",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "877518de56e8da3fc7a19f24394f081537577b3529d5f2aab071b9013ffcb316",
+      "package": "pkg:cpan/MSCHILLI/Data-Throttler@0.09",
+      "page": "https://metacpan.org/dist/Data-Throttler",
+      "publisher": "MSCHILLI",
+      "released": "2026-06-02",
+      "repository": "https://github.com/mschilli/data-throttler-perl",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Data-Throttler",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Limit data throughput",
+      "version": "0.09"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Metered concurrency",
+    "url": "https://rosettacode.org/wiki/Metered_concurrency"
+  },
+  "schema": "srcpans.leads/1"
+}

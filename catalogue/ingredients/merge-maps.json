@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "merge-maps",
+  "title": "Merge settings, later ones winning",
+  "does": "Lays one set of names and values over another, at every depth.",
+  "status": "ready",
+  "catches": "Keep every name that only one side has.",
+  "contract": {
+    "id": "merge-maps",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "base",
+        "type": "map",
+        "error": "INVALID_BASE"
+      },
+      {
+        "name": "over",
+        "type": "map",
+        "error": "INVALID_OVER"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

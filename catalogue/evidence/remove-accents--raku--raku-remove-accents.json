@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-remove-accents@1+eecb759acfc410a2",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "raku-remove-accents",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:43Z",
+  "recipe": "remove-accents",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "16bddf70dc6e770f9d3eaa2c526547e42ad73066e7980e109ed34cf11f7b8df4",
+  "target": "raku"
+}

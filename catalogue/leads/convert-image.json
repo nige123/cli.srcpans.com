@@ -1,0 +1,143 @@
+{
+  "capability": "convert-image",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510",
+        "url": "https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "pillow",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "1f2cdd2e8842e9f6070aaf88d944c7aeb3eaf0334b5062d52072acd6ab765d7c",
+      "package": "pkg:pypi/pillow@13.0.0",
+      "page": "https://pypi.org/project/pillow/",
+      "publisher": "Jeffrey 'Alex' Clark",
+      "released": "2026-10-16",
+      "repository": "https://github.com/python-pillow/Pillow",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/pillow/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “MIT-CMU”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+          "GHSA-rr9w-vmjp-9cg9"
+        ],
+        "state": "findings"
+      },
+      "source": "pypi",
+      "summary": "Python Imaging Library (fork)",
+      "version": "13.0.0"
+    },
+    {
+      "artefact": {
+        "sha256": "dea4cf44ab21933012a57a66bb8c9cd12025f14d3c4c06257c6c353eb90509d4",
+        "url": "https://cpan.metacpan.org/authors/id/T/TO/TONYC/Imager-1.041.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Imager",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "438f19c1bb8b1f6f78eb5d8c72d034f33ffbd2e76d345c11f7a12a645a1e9e79",
+      "package": "pkg:cpan/TONYC/Imager@1.041",
+      "page": "https://metacpan.org/dist/Imager",
+      "publisher": "TONYC",
+      "released": "2026-11-10",
+      "repository": "https://github.com/tonycoz/imager",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Imager",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl extension for Generating 24 bit Images",
+      "version": "1.041"
+    },
+    {
+      "artefact": {
+        "sha256": "9ad14a13b8e99cc1c63ed9eec46954f53704f96e513de3934df1cd8fb83684a4",
+        "url": "https://cpan.metacpan.org/authors/id/R/RU/RURBAN/GD-2.92.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "GD",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "e9d6176528931b28d6c3532eb0da69d51edf30df136089a3ef134d4a8ab2805a",
+      "package": "pkg:cpan/RURBAN/GD@2.92",
+      "page": "https://metacpan.org/dist/GD",
+      "publisher": "RURBAN",
+      "released": "2026-12-07",
+      "repository": "https://github.com/lstein/Perl-GD",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/GD",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl interface to the libgd graphics library",
+      "version": "2.92"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/M/AG/MAGICKWAND/064ec312490d38e57f17fc114a8addd9badd1240.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "MagickWand",
+      "language": "raku",
+      "licence": "MIT",
+      "metadata_digest": "bf0391b302e3fed3a8c384dc9100a0ef2bc4d016bf679e3b97a6e31bb5495c3e",
+      "package": "pkg:raku/zef:knarkhov/MagickWand@0.2.0",
+      "page": "https://raku.land/zef:knarkhov/MagickWand",
+      "publisher": "Konstantin Narkhov, Ahmad M. Zawawi",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "ImageMagick's MagickWand API Bindings for Raku",
+      "version": "0.2.0"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/I/MA/IMAGE_RESIZE/4a121befdaafc8d903c287dc7940de5446eaa1cd.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Image::Resize",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "8c34e59233436703578a0d848f881a28501eeb4f7f53890cf5aad4e2c9441a88",
+      "package": "pkg:raku/zef:raku-community-modules/Image::Resize@0.2",
+      "page": "https://raku.land/zef:raku-community-modules/Image::Resize",
+      "publisher": "Dagur Valberg Johannsson, Raku Community",
+      "released": "",
+      "repository": "https://github.com/raku-community-modules/Image-Resize",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Resize images using GD",
+      "version": "0.2"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,90 @@
+{
+  "capability": "parse-accept-language",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "d8280fc8f4b6d277d3cb7b5628f613f52c8670e7b7bad711b5695f28f7cbf236",
+        "url": "https://files.pythonhosted.org/packages/18/ea/893e47463dbdcf08922d3b06b8105a95b7a4a86ae4684fe0573667359fb7/langcodes-3.5.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "langcodes",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "9cb0c673341276fe3e6468c7981e6786aa144258bb84e2c7eace16eb14fecd88",
+      "package": "pkg:pypi/langcodes@3.5.2",
+      "page": "https://pypi.org/project/langcodes/",
+      "publisher": "Elia Robyn Speer",
+      "released": "2026-12-22",
+      "repository": "https://github.com/georgkrause/langcodes",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/langcodes/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Tools for labeling human languages with IETF language tags",
+      "version": "3.5.2"
+    },
+    {
+      "artefact": {
+        "sha256": "2e605f564ec9ebab65548ff5eec93f9c5deabefed7073a729de0ae284e4e42af",
+        "url": "https://cpan.metacpan.org/authors/id/Y/YA/YAPPO/HTTP-AcceptLanguage-0.02.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "HTTP-AcceptLanguage",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "c2efb9f076e48bbc47837612961e55c064d990b8f812a0bda63aaf7751d82fd0",
+      "package": "pkg:cpan/YAPPO/HTTP-AcceptLanguage@0.02",
+      "page": "https://metacpan.org/dist/HTTP-AcceptLanguage",
+      "publisher": "YAPPO",
+      "released": "2013-10-17",
+      "repository": "https://github.com/yappo/p5-HTTP-AcceptLanguage",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/HTTP-AcceptLanguage",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Accept-Language header parser and find available language",
+      "version": "0.02"
+    },
+    {
+      "artefact": {
+        "sha256": "312e41169591fc4c8f6f1e7fe129820f42f7dbe38506d9103ff41aa720f40309",
+        "url": "https://cpan.metacpan.org/authors/id/C/CG/CGILMORE/I18N-AcceptLanguage-1.04.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "I18N-AcceptLanguage",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "05f0f796ff9bdb64d6258b911f9bbfdcb02a0ad2e78dc4526fabbef143a0701b",
+      "package": "pkg:cpan/CGILMORE/I18N-AcceptLanguage@1.04",
+      "page": "https://metacpan.org/dist/I18N-AcceptLanguage",
+      "publisher": "CGILMORE",
+      "released": "2005-04-11",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/I18N-AcceptLanguage",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Matches language preference to available languages",
+      "version": "1.04"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

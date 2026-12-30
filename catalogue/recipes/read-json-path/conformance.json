@@ -1,0 +1,77 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        {
+          "a": [
+            {
+              "b": "x"
+            },
+            {
+              "b": "y"
+            }
+          ]
+        },
+        "a/1/b"
+      ],
+      "expected": "y"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        {
+          "a": 0
+        },
+        "a"
+      ],
+      "expected": 0
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        {
+          "a": {
+            "b": []
+          }
+        },
+        "a/b"
+      ],
+      "expected": []
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        {
+          "a": 1
+        },
+        "b"
+      ],
+      "error": "NOT_FOUND"
+    },
+    {
+      "id": "bad-2",
+      "inputs": [
+        {
+          "a": [
+            1
+          ]
+        },
+        "a/1"
+      ],
+      "error": "NOT_FOUND"
+    },
+    {
+      "id": "bad-3",
+      "inputs": [
+        {
+          "a": 1
+        },
+        "a/b"
+      ],
+      "error": "NOT_FOUND"
+    }
+  ]
+}

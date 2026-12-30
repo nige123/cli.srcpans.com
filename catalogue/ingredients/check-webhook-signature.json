@@ -1,0 +1,36 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "check-webhook-signature",
+  "title": "Check who sent a webhook",
+  "does": "Says whether a signature fits a message.",
+  "status": "ready",
+  "catches": "Say no to any message that was changed.",
+  "contract": {
+    "id": "check-webhook-signature",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "secret",
+        "type": "text",
+        "error": "INVALID_SECRET"
+      },
+      {
+        "name": "message",
+        "type": "text",
+        "error": "INVALID_MESSAGE"
+      },
+      {
+        "name": "signature",
+        "type": "text",
+        "error": "INVALID_SIGNATURE"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "boolean"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

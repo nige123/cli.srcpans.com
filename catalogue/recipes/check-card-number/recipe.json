@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "check-card-number",
+  "release": "1.0.0",
+  "title": "Check a card number's shape",
+  "problem": "Applies the Luhn check.",
+  "terms": [
+    "luhn",
+    "card",
+    "checksum"
+  ],
+  "example": {
+    "words": "4111111111111111 gives true",
+    "input": "4111111111111111",
+    "output": "true"
+  },
+  "ingredient": "check-card-number",
+  "ingredients": [
+    "check-card-number"
+  ],
+  "targets": {
+    "raku": [
+      "raku-check-card-number"
+    ],
+    "perl": [
+      "perl-check-card-number"
+    ],
+    "python": [
+      "python-check-card-number"
+    ]
+  },
+  "code": {
+    "raku": "sub run($number) {\n    my $digits = $number.subst(' ', '', :g);\n    return False unless $digits ~~ / ^ <[0..9]>+ $ /;\n    my @doubled = $digits.flip.comb.kv.map(-> $place, $digit { $place %% 2 ?? $digit !! ($digit * 2).comb.sum });\n    @doubled.sum %% 10;\n}",
+    "perl": "sub ($number) {\n    my @digits = reverse split //, $number =~ tr/ //dr;\n    return JSON::PP::false if !@digits or grep { !/[0-9]/ } @digits;\n    my $sum = 0;\n    for my $place (0 .. $#digits) {\n        my $worth = $digits[$place] * ($place % 2 ? 2 : 1);\n        $sum += $worth > 9 ? $worth - 9 : $worth;\n    }\n    return $sum % 10 == 0 ? JSON::PP::true : JSON::PP::false;\n};",
+    "python": "def run(number):\n    digits = number.replace(\" \", \"\")\n    if not (digits.isascii() and digits.isdigit()):\n        return False\n    worth = [int(digit) * (2 if place % 2 else 1) for place, digit in enumerate(reversed(digits))]\n    return sum(value - 9 if value > 9 else value for value in worth) % 10 == 0"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

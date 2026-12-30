@@ -1,0 +1,338 @@
+{
+  "schema": "srcpans.capabilities/1",
+  "category": "collections",
+  "title": "Collections",
+  "capabilities": [
+    {
+      "slug": "batch-items",
+      "title": "Split a list into groups",
+      "does": "Splits a list into groups and keeps the last short one.",
+      "terms": [
+        "batch",
+        "chunk",
+        "group"
+      ],
+      "takes": "list, size",
+      "gives": "groups",
+      "always": "Keep every item once and in order, including a final short group.",
+      "recipe": "batch-orders"
+    },
+    {
+      "slug": "paginate-list",
+      "title": "Take one page of a list",
+      "does": "Gives one page of an ordered list and says how many there are.",
+      "terms": [
+        "pagination",
+        "page",
+        "offset"
+      ],
+      "takes": "list, page, size",
+      "gives": "page",
+      "always": "Show every item on exactly one page."
+    },
+    {
+      "slug": "remove-duplicates",
+      "title": "Remove duplicates, keep the order",
+      "does": "Keeps the first of each repeated item.",
+      "terms": [
+        "unique",
+        "dedupe",
+        "distinct"
+      ],
+      "takes": "list",
+      "gives": "list",
+      "always": "Keep the first of each item and lose no other.",
+      "recipe": "remove-duplicates"
+    },
+    {
+      "slug": "group-by-key",
+      "title": "Group records by a field",
+      "does": "Puts records that share a value together.",
+      "terms": [
+        "group by",
+        "bucket"
+      ],
+      "takes": "records, field",
+      "gives": "groups",
+      "always": "Put every record in exactly one group, in its original order.",
+      "recipe": "group-by-key"
+    },
+    {
+      "slug": "count-items",
+      "title": "Count how often each item appears",
+      "does": "Tallies the items of a list.",
+      "terms": [
+        "tally",
+        "frequency",
+        "histogram",
+        "counter"
+      ],
+      "takes": "list",
+      "gives": "counts",
+      "always": "Make the counts add up to the length of the list.",
+      "recipe": "count-items"
+    },
+    {
+      "slug": "sort-by-field",
+      "title": "Sort records by a field",
+      "does": "Orders records by one field and leaves equals where they were.",
+      "terms": [
+        "sort",
+        "order by",
+        "stable"
+      ],
+      "takes": "records, field",
+      "gives": "records",
+      "always": "Leave records with equal fields in their original order.",
+      "recipe": "sort-by-field"
+    },
+    {
+      "slug": "sort-naturally",
+      "title": "Sort names the way people do",
+      "does": "Puts file2 before file10.",
+      "terms": [
+        "natural sort",
+        "human sort"
+      ],
+      "takes": "list",
+      "gives": "list",
+      "always": "Compare runs of digits as numbers.",
+      "recipe": "sort-naturally"
+    },
+    {
+      "slug": "flatten-list",
+      "title": "Flatten nested lists",
+      "does": "Turns lists inside lists into one list.",
+      "terms": [
+        "flatten",
+        "nested"
+      ],
+      "takes": "nested list",
+      "gives": "list",
+      "always": "Keep every item, in reading order."
+    },
+    {
+      "slug": "transpose-table",
+      "title": "Swap rows and columns",
+      "does": "Turns rows into columns.",
+      "terms": [
+        "transpose",
+        "pivot",
+        "matrix"
+      ],
+      "takes": "rows",
+      "gives": "rows",
+      "always": "Refuse rows of different lengths; never drop a cell.",
+      "recipe": "transpose-table"
+    },
+    {
+      "slug": "merge-maps",
+      "title": "Merge settings, later ones winning",
+      "does": "Lays one set of names and values over another, at every depth.",
+      "terms": [
+        "deep merge",
+        "defaults",
+        "override"
+      ],
+      "takes": "map, map",
+      "gives": "map",
+      "always": "Keep every name that only one side has.",
+      "recipe": "merge-maps"
+    },
+    {
+      "slug": "difference-of-lists",
+      "title": "Say what two lists do not share",
+      "does": "Lists what is only in the first and only in the second.",
+      "terms": [
+        "set difference",
+        "diff"
+      ],
+      "takes": "list, list",
+      "gives": "only first, only second",
+      "always": "Put nothing that is in both in either answer.",
+      "recipe": "difference-of-lists"
+    },
+    {
+      "slug": "join-records",
+      "title": "Join two tables on a field",
+      "does": "Matches the records of two tables by a shared field.",
+      "terms": [
+        "join",
+        "lookup",
+        "merge"
+      ],
+      "takes": "records, records, field",
+      "gives": "records",
+      "always": "Give one record for every matching pair."
+    },
+    {
+      "slug": "sliding-windows",
+      "title": "Look at a list through a moving window",
+      "does": "Gives each run of neighbouring items.",
+      "terms": [
+        "sliding window",
+        "n-gram",
+        "moving"
+      ],
+      "takes": "list, size",
+      "gives": "windows",
+      "always": "Give every full run once, in order.",
+      "recipe": "sliding-windows"
+    },
+    {
+      "slug": "partition-list",
+      "title": "Split a list in two by a length",
+      "does": "Separates short items from long ones.",
+      "terms": [
+        "partition",
+        "filter",
+        "split"
+      ],
+      "takes": "list, length",
+      "gives": "two lists",
+      "always": "Put every item in exactly one of the two."
+    },
+    {
+      "slug": "running-total",
+      "title": "Keep a running total",
+      "does": "Gives the total so far at each item.",
+      "terms": [
+        "cumulative sum",
+        "accumulate",
+        "scan"
+      ],
+      "takes": "whole numbers",
+      "gives": "whole numbers",
+      "always": "Make the last total the sum of the whole list."
+    },
+    {
+      "slug": "top-items",
+      "title": "Find the few largest",
+      "does": "Gives the largest items without sorting everything.",
+      "terms": [
+        "top n",
+        "largest",
+        "heap"
+      ],
+      "takes": "whole numbers, count",
+      "gives": "whole numbers",
+      "always": "Leave out nothing larger than what is given."
+    },
+    {
+      "slug": "interleave-lists",
+      "title": "Take turns between lists",
+      "does": "Takes one item from each list in turn.",
+      "terms": [
+        "round robin",
+        "zip",
+        "interleave"
+      ],
+      "takes": "lists",
+      "gives": "list",
+      "always": "Keep every item, even when the lists differ in length.",
+      "recipe": "interleave-lists"
+    },
+    {
+      "slug": "invert-map",
+      "title": "Turn a map inside out",
+      "does": "Swaps names and values and keeps every name.",
+      "terms": [
+        "invert",
+        "reverse lookup"
+      ],
+      "takes": "map",
+      "gives": "map of lists",
+      "always": "Lose no name when two share a value.",
+      "recipe": "invert-map"
+    },
+    {
+      "slug": "order-by-dependency",
+      "title": "Put tasks in an order that works",
+      "does": "Orders things so each comes after what it needs.",
+      "terms": [
+        "topological sort",
+        "dependency",
+        "graph"
+      ],
+      "takes": "needs",
+      "gives": "list",
+      "always": "Refuse a circle, and never put a thing before what it needs.",
+      "recipe": "order-by-dependency"
+    },
+    {
+      "slug": "summarise-numbers",
+      "title": "Summarise a list of numbers",
+      "does": "Gives the count, sum, smallest and largest.",
+      "terms": [
+        "aggregate",
+        "statistics",
+        "min",
+        "max"
+      ],
+      "takes": "whole numbers",
+      "gives": "summary",
+      "always": "Refuse an empty list rather than invent a smallest."
+    },
+    {
+      "slug": "median-of-numbers",
+      "title": "Find the middle number",
+      "does": "Gives the median of a list.",
+      "terms": [
+        "median",
+        "average",
+        "statistics"
+      ],
+      "takes": "whole numbers",
+      "gives": "text",
+      "always": "Give the middle of the sorted list, or halfway between the middle two."
+    },
+    {
+      "slug": "all-combinations",
+      "title": "List every combination",
+      "does": "Gives each way to choose so many items.",
+      "terms": [
+        "combinations",
+        "choose"
+      ],
+      "takes": "list, count",
+      "gives": "lists",
+      "always": "Give each choice once.",
+      "recipe": "all-combinations"
+    },
+    {
+      "slug": "cartesian-product",
+      "title": "Pair everything with everything",
+      "does": "Gives every combination of one item from each list.",
+      "terms": [
+        "cross product",
+        "variants"
+      ],
+      "takes": "lists",
+      "gives": "lists",
+      "always": "Give as many as the lengths multiplied together.",
+      "recipe": "cartesian-product"
+    },
+    {
+      "slug": "find-in-sorted",
+      "title": "Find a place in a sorted list",
+      "does": "Says where an item belongs in a sorted list.",
+      "terms": [
+        "binary search",
+        "bisect"
+      ],
+      "takes": "sorted list, item",
+      "gives": "position",
+      "always": "Keep the list sorted when the item is put there."
+    },
+    {
+      "slug": "sample-list",
+      "title": "Pick a fair sample",
+      "does": "Picks items at random, each as likely as any other.",
+      "terms": [
+        "random",
+        "sample",
+        "shuffle"
+      ]
+    }
+  ]
+}

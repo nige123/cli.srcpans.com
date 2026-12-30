@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-flatten-json@1+913d99ac7e33b9c2",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "perl-flatten-json",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:21Z",
+  "recipe": "flatten-json",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "0efebd3634eddd279b25d61d7708c4c6b9bd8a9644cae5f5a82bcb2c8c5f1c60",
+  "target": "perl"
+}

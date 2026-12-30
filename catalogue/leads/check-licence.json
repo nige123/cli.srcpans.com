@@ -1,0 +1,119 @@
+{
+  "capability": "check-licence",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "73448f0aacd8d0808895bdc4b2c8e01a8d67646e4188f887375398c761f340fd",
+        "url": "https://files.pythonhosted.org/packages/40/71/d89bb0e71b1415453980fd32315f2a037aad9f7f70f695c7cec7035feb13/license_expression-30.4.4.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "license-expression",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "e541a8e8c0e29200d2a83871d23dd4584e0aec05d0f8911d2a75af8b046b78f5",
+      "package": "pkg:pypi/license-expression@30.4.4",
+      "page": "https://pypi.org/project/license-expression/",
+      "publisher": "nexB. Inc. and others",
+      "released": "2025-07-22",
+      "repository": "https://github.com/aboutcode-org/license-expression",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/license-expression/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "license-expression is a comprehensive utility library to parse, compare, simplify and normalize license expressions (such as SPDX license expressions) using …",
+      "version": "30.4.4"
+    },
+    {
+      "artefact": {
+        "sha256": "06f77da568f4dc3a4addd2a997f4abfbf2baafcc0d4069931b65b533f6e3fa52",
+        "url": "https://files.pythonhosted.org/packages/34/2e/c72b4db486f8f6e9e0a677d8ce9e3771fc8b1c2ea24cad71d4e9f98ca65d/pip_licenses-6.0.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "pip-licenses",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "1ab143ae38c5f961853d0d9db204cae7bd763b5214b70210f1f286db3a4281ae",
+      "package": "pkg:pypi/pip-licenses@6.0.2",
+      "page": "https://pypi.org/project/pip-licenses/",
+      "publisher": "raimon",
+      "released": "2026-12-12",
+      "repository": "https://github.com/raimon49/pip-licenses",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/pip-licenses/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Dump the software license list of Python packages installed with pip.",
+      "version": "6.0.2"
+    },
+    {
+      "artefact": {
+        "sha256": "81462da3cd9e745901f29ff006c4c804cc9db017ccf45154b3cd9558540bc191",
+        "url": "https://cpan.metacpan.org/authors/id/L/LE/LEONT/Software-License-0.104007.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Software-License",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "7bd64ce48436013879ae5b1a57721396b29220f8c59afd6e23bbed91015fd3e7",
+      "package": "pkg:cpan/LEONT/Software-License@0.104007",
+      "page": "https://metacpan.org/dist/Software-License",
+      "publisher": "LEONT",
+      "released": "2025-05-04",
+      "repository": "https://github.com/Perl-Toolchain-Gang/Software-License",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Software-License",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "packages that provide templated software licenses",
+      "version": "0.104007"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/L/IC/LICENSE_SPDX/f705b94b535d8dd106b6592a1ab13c04bd84a452.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "License::SPDX",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "7dc65a30bf611f73356668f6faa81b5508b511922d21acdefc140d793d902012",
+      "package": "pkg:raku/zef:jonathanstowe/License::SPDX@3.29.0",
+      "page": "https://raku.land/zef:jonathanstowe/License::SPDX",
+      "publisher": "Jonathan Stowe",
+      "released": "",
+      "repository": "https://github.com/jonathanstowe/License-SPDX",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "The SPDX licence list",
+      "version": "3.29.0"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "GB82 WEST 1234 5698 7654 32"
+      ],
+      "expected": true
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "GB82WEST12345698765433"
+      ],
+      "expected": false
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "DE89370400440532013000"
+      ],
+      "expected": true
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        "hello"
+      ],
+      "expected": false
+    }
+  ],
+  "invalid": []
+}

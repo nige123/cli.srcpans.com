@@ -1,0 +1,120 @@
+{
+  "capability": "draw-chart",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "cec596316640f2b394b8f0daa0ea61a8eae82d017b620b9f202befb972a59ea4",
+        "url": "https://files.pythonhosted.org/packages/e7/c8/9aa712a0afb882649424dd8de8ad9aa6235e796e84c6052e8f6dc1598d0d/matplotlib-3.11.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "matplotlib",
+      "language": "python",
+      "licence": "PSF-2.0",
+      "metadata_digest": "264c51c40ae1ea48505b71960189f5b0e92ee5ba03944e2464d227be49a6e8ab",
+      "package": "pkg:pypi/matplotlib@3.11.2",
+      "page": "https://pypi.org/project/matplotlib/",
+      "publisher": "John D. Hunter, Michael Droettboom",
+      "released": "2026-09-11",
+      "repository": "https://github.com/matplotlib/matplotlib",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/matplotlib/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python plotting package",
+      "version": "3.11.2"
+    },
+    {
+      "artefact": {
+        "sha256": "dd119c14cdeb56beb85282e3e2687ece30561225d410a822e6bb68699aa6e7b1",
+        "url": "https://files.pythonhosted.org/packages/dd/b9/58bbfa4d0e2672b0f0baf84047b17d58fda0d9351427e2b6784899924a1b/pygal-3.1.3.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "pygal",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "2c2b3d6c98b91ca3b5d948704bafa7da1e226ae21c768d25f0c7c171e3404e43",
+      "package": "pkg:pypi/pygal@3.1.3",
+      "page": "https://pypi.org/project/pygal/",
+      "publisher": "Kozea",
+      "released": "2026-06-18",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/pygal/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “GNU Lesser General Public License v3 or later (LGPLv3+)”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A Python svg graph plotting library",
+      "version": "3.1.3"
+    },
+    {
+      "artefact": {
+        "sha256": "6f49cc4e59015480db9c9b6b18afd8c50be30886687b69411513d06f38971113",
+        "url": "https://cpan.metacpan.org/authors/id/B/BP/BPS/GDGraph-1.56.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "GDGraph",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "39259dd552199e370c1fd79f1af753ec578f472b5f2a42d80a4b9a6e900ec8b0",
+      "package": "pkg:cpan/BPS/GDGraph@1.56",
+      "page": "https://metacpan.org/dist/GDGraph",
+      "publisher": "BPS",
+      "released": "2023-01-13",
+      "repository": "https://github.com/bestpractical/gdgraph",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/GDGraph",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Produces charts with GD",
+      "version": "1.56"
+    },
+    {
+      "artefact": {
+        "sha256": "17f4c66262fed74889e723b90cde59efa0883accd7d4175d81a8b0f88c85fa9e",
+        "url": "https://cpan.metacpan.org/authors/id/G/GP/GPHAT/Chart-Clicker-2.90.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Chart-Clicker",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "3500b069350b65513e8c40543e2d00d5ab06c0043997b768e8d7318d8c1676a1",
+      "package": "pkg:cpan/GPHAT/Chart-Clicker@2.90",
+      "page": "https://metacpan.org/dist/Chart-Clicker",
+      "publisher": "GPHAT",
+      "released": "2016-12-15",
+      "repository": "https://github.com/gphat/chart-clicker",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Chart-Clicker",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Powerful, extensible charting.",
+      "version": "2.90"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

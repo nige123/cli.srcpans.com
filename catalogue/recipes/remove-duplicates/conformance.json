@@ -1,0 +1,61 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        [
+          "b",
+          "a",
+          "b",
+          "c",
+          "a"
+        ]
+      ],
+      "expected": [
+        "b",
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        [
+          "07",
+          "7"
+        ]
+      ],
+      "expected": [
+        "07",
+        "7"
+      ]
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        [
+          "x"
+        ]
+      ],
+      "expected": [
+        "x"
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        "x"
+      ],
+      "error": "INVALID_ITEMS"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "capability": "prevent-lost-updates",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

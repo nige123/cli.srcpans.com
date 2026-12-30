@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-make-barcode-digit@1+b3ce13622950f035",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "raku-make-barcode-digit",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:37Z",
+  "recipe": "make-barcode-digit",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "ff61e140a2b94db620ab6993da1ed23e50fea3abdbe55205b01b5a966bc2b860",
+  "target": "raku"
+}

@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "Dear {name}, you owe {sum}.",
+        {
+          "name": "Ann",
+          "sum": "5.00"
+        }
+      ],
+      "expected": "Dear Ann, you owe 5.00."
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "{a}",
+        {
+          "a": "{b}",
+          "b": "no"
+        }
+      ],
+      "expected": "{b}"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "none",
+        {}
+      ],
+      "expected": "none"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        "Dear {name}",
+        {}
+      ],
+      "error": "MISSING_VALUE"
+    }
+  ]
+}

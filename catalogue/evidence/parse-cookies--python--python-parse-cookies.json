@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-parse-cookies@1+eb641bb4bf4c863a",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "python-parse-cookies",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:26Z",
+  "recipe": "parse-cookies",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "77a8c7345c0cd5dc519fde1f34495d4c1fe9cbba14a4c05546f35d41945a8031",
+  "target": "python"
+}

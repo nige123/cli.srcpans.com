@@ -1,0 +1,93 @@
+{
+  "capability": "detect-language",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "cbc1fef89f8d062739774bd51eda3da3274006b3661d199c2655f6b3f6d605a0",
+        "url": "https://files.pythonhosted.org/packages/0e/72/a3add0e4eec4eb9e2569554f7c70f4a3c27712f40e3284d483e88094cc0e/langdetect-1.0.9.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "langdetect",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "939fae2912cf6229f10d48eb87dc0fc675b14cd8453513833dcc48943e326f78",
+      "package": "pkg:pypi/langdetect@1.0.9",
+      "page": "https://pypi.org/project/langdetect/",
+      "publisher": "Michal Mimino Danilak",
+      "released": "2021-05-07",
+      "repository": "https://github.com/Mimino666/langdetect",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/langdetect/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Language detection library ported from Google's language-detection.",
+      "version": "1.0.9"
+    },
+    {
+      "artefact": {
+        "sha256": "df29270e5eef3c597e725e11eee778b7111412faab466d390d22ab1d5293bbb8",
+        "url": "https://files.pythonhosted.org/packages/c7/c5/69636ba575cca9f507dd08ffdd4a2d084fdb193aa8e4246a5335bc077678/lingua_language_detector-2.2.0-cp312-cp312-macosx_10_12_x86_64.whl"
+      },
+      "found_by": "suggestion",
+      "id": "lingua-language-detector",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "8c5e3aa8ecf07000460614763cc786a0888666962bf8cb7ebe18bb2d58b94c36",
+      "package": "pkg:pypi/lingua-language-detector@2.2.0",
+      "page": "https://pypi.org/project/lingua-language-detector/",
+      "publisher": "\"Peter M. Stahl\"",
+      "released": "2026-03-09",
+      "repository": "https://github.com/pemistahl/lingua-rs",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/lingua-language-detector/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "An accurate natural language detection library, suitable for short text and mixed-language text",
+      "version": "2.2.0"
+    },
+    {
+      "artefact": {
+        "sha256": "5a47cdb785e6f1f94adf501369365ad35181f0dc199b66dd42aac169848668a5",
+        "url": "https://cpan.metacpan.org/authors/id/A/AM/AMBS/Lingua/Lingua-Identify-0.56.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Lingua-Identify",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "3ec42c0152b271cdea611dbfa27a8144a531cccc7396c6b717e5fe65b97dec3c",
+      "package": "pkg:cpan/AMBS/Lingua-Identify@0.56",
+      "page": "https://metacpan.org/dist/Lingua-Identify",
+      "publisher": "AMBS",
+      "released": "2013-08-17",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Lingua-Identify",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Language identification",
+      "version": "0.56"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

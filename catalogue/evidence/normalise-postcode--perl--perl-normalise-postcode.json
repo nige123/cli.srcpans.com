@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-normalise-postcode@1+6766b8d6b7c2aa9f",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "perl-normalise-postcode",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:26Z",
+  "recipe": "normalise-postcode",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "529cfa58e3aff778c6872a98464f281aa88dd7a2728125d143d6438bdcc917fe",
+  "target": "perl"
+}

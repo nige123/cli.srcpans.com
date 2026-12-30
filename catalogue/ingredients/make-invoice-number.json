@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "make-invoice-number",
+  "title": "Give the next invoice number",
+  "does": "Adds one and keeps the shape.",
+  "status": "ready",
+  "catches": "Keep the width, and grow when it runs out.",
+  "contract": {
+    "id": "make-invoice-number",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "last",
+        "type": "text",
+        "error": "INVALID_LAST"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

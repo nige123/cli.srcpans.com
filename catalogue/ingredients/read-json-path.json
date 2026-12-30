@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "read-json-path",
+  "title": "Pick a value out of nested data",
+  "does": "Finds a value by its path through names and positions.",
+  "status": "ready",
+  "catches": "Say plainly when nothing is there.",
+  "contract": {
+    "id": "read-json-path",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "value",
+        "type": "json",
+        "error": "INVALID_VALUE"
+      },
+      {
+        "name": "path",
+        "type": "text",
+        "error": "INVALID_PATH"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

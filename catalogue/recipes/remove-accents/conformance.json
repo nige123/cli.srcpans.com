@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "Crème Brûlée"
+      ],
+      "expected": "Creme Brulee"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "naïve Ångström"
+      ],
+      "expected": "naive Angstrom"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "plain"
+      ],
+      "expected": "plain"
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        "日本"
+      ],
+      "expected": "日本"
+    }
+  ],
+  "invalid": []
+}

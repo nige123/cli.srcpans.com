@@ -27,6 +27,13 @@ and every source file in the repo is named here.
 | what counts as an alert for a project | `lib/SRCPANS/Project/Alerts.rakumod` | `t/26-alerts.rakutest` | `contracts/v1/alerts.schema.json`; the website makes the list |
 | an outcome's exit code | `lib/SRCPANS/Settings.rakumod` | `t/20-agent-cases.rakutest`, `t/22-agent-decisions.rakutest` | `docs/cli.md` |
 | which licences are allowed | `lib/SRCPANS/Rights.rakumod` | `t/intent/respect-authors.rakutest` | `docs/rights.md`; a person decides |
+| what srcpans lists but nobody has checked | `catalogue/capabilities`, `catalogue/leads` | `t/15-discovery.rakutest` | `tools/catalogue`, then `tools/build-index` |
+| where to look for software, and who suggested it | `catalogue/suggestions.txt`, `catalogue/references.txt` | `t/15-discovery.rakutest` | run `tools/catalogue discover` |
+| an archive that is asked about software | `lib/SRCPANS/Discovery/Source.rakumod` and a class beside it | `t/15-discovery.rakutest` | `tools/catalogue`, `lib/SRCPANS/Discovery/Proposal.rakumod` |
+| how gently archives are asked, and the budget | `lib/SRCPANS/Discovery/Settings.rakumod` | `t/15-discovery.rakutest` | |
+| how a stated licence is read | `lib/SRCPANS/Discovery/Licence.rakumod` | `t/15-discovery.rakutest` | `docs/rights.md` |
+| an operation that travels with srcpans | `resources/operations` | `t/14-operations.rakutest` | its evidence must be gathered again |
+| the counts srcpans quotes | `lib/SRCPANS/Catalogue/Maturity.rakumod` | `t/15-discovery.rakutest` | the website shows the same |
 | a recipe, a provider or an ingredient | `catalogue/recipes`, `catalogue/providers`, `catalogue/ingredients` | `t/13-documents.rakutest` | run `tools/gather-evidence`, then `tools/build-index` |
 | how a provider is joined on | `lib/SRCPANS/Provider/Adapter.rakumod` | `t/10-providers.rakutest` | its evidence must be gathered again |
 | when a mix may be called working | `lib/SRCPANS/Catalogue/Standing.rakumod` | `t/intent/honest-evidence.rakutest` | |
@@ -56,6 +63,24 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Catalogue/Records.rakumod` | A recipe as data, the same for the command, the JSON API and Agent view. |
 | `lib/SRCPANS/Catalogue/Search.rakumod` | Finding a recipe from ordinary words, and saying why each one was found. |
 | `lib/SRCPANS/Catalogue/Standing.rakumod` | INVARIANT honest-evidence.srcpans.com lives here in code: what may be said about a mix, given what was checked, on what, and when. |
+| `lib/SRCPANS/Catalogue/Capabilities.rakumod` | What software needs to do, whether or not anyone has checked a way to do it: the capabilities, the packages that may solve each, and what has been withdrawn. |
+| `lib/SRCPANS/Catalogue/Maturity.rakumod` | INVARIANT honest-evidence.srcpans.com: how far a capability has got, as separate answers to separate questions. |
+| `lib/SRCPANS/Discovery/Fetch.rakumod` | Asks the public archives, gently. |
+| `lib/SRCPANS/Discovery/Licence.rakumod` | INVARIANT respect-authors.srcpans.com lives here in code: what an archive says about a licence, read without guessing. |
+| `lib/SRCPANS/Discovery/Likeness.rakumod` | How like a capability a package sounds, judged on its own words, with the reasons. |
+| `lib/SRCPANS/Discovery/Pipeline.rakumod` | Takes a capability from a name to software somebody could check, a stage at a time. |
+| `lib/SRCPANS/Discovery/Priority.rakumod` | What to work on next, as a sum anyone can check. |
+| `lib/SRCPANS/Discovery/Proposal.rakumod` | From a package to what it might be good for: what its author could offer as ingredients. |
+| `lib/SRCPANS/Discovery/Settings.rakumod` | How gently the public archives are asked, and how much of anything one run may spend. |
+| `lib/SRCPANS/Discovery/Source.rakumod` | What every source of software can be asked. |
+| `lib/SRCPANS/Discovery/Source/MetaCPAN.rakumod` | Perl distributions, from MetaCPAN's public API. |
+| `lib/SRCPANS/Discovery/Source/PyPI.rakumod` | Python packages, from PyPI's JSON API. |
+| `lib/SRCPANS/Discovery/Source/RosettaCode.rakumod` | Programming tasks, from the public list on Rosetta Code. |
+| `lib/SRCPANS/Discovery/Source/Zef.rakumod` | Raku distributions, from zef's own index. |
+| `lib/SRCPANS/Discovery/Trail.rakumod` | What happened to each capability on its way into the catalogue: one line an event, in order, never rewritten. |
+| `lib/SRCPANS/Provider/Shipped.rakumod` | Small operations that travel with srcpans, one file each, in the language they are written in: resources/operations/LANGUAGE/NAME. |
+| `lib/SRCPANS/Words/EN/Discovery.rakumod` | In English: looking for software in the public archives. |
+| `tools/catalogue` | The maintainer's workbench: discover, status, queue, show, publish, withdraw. |
 | `lib/SRCPANS/Change/Accept.rakumod` | Puts an approved change into use, whole, and only while everything it was reviewed against is still so. |
 | `lib/SRCPANS/Change/Authority.rakumod` | Who may say yes. |
 | `lib/SRCPANS/Change/Examine.rakumod` | Tests a candidate: the recipe's cases, the contract's guarantees, what is in use today, and the project's own linked tests with the candidate in. |

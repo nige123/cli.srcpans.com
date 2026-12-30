@@ -1,0 +1,90 @@
+{
+  "capability": "check-email-address",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "be487bc50bc3bd832a98515a55a15649d9bec06d954fa178663190714b6c4ee1",
+        "url": "https://files.pythonhosted.org/packages/c0/4d/f5e9d9de19f4b8f9e33d802fe3efb0ef96e88d4d6d45d604f335bef2f1ef/email_validator-2.4.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "email-validator",
+      "language": "python",
+      "licence": "Unlicense",
+      "metadata_digest": "b675627379b54a9a360eaac9a443d1e1e40f7a6af4e5e5f2a8b3e2b531a611f9",
+      "package": "pkg:pypi/email-validator@2.4.0",
+      "page": "https://pypi.org/project/email-validator/",
+      "publisher": "Joshua Tauberer",
+      "released": "2026-11-14",
+      "repository": "https://github.com/JoshData/python-email-validator",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/email-validator/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A robust email address syntax and deliverability validation library.",
+      "version": "2.4.0"
+    },
+    {
+      "artefact": {
+        "sha256": "1c37a9b1bc76304859572b150a82c26bd4f12ec63d2d0b76505ac392104cb47f",
+        "url": "https://cpan.metacpan.org/authors/id/R/RJ/RJBS/Email-Valid-1.204.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Email-Valid",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "0831440e13fb450c6d2d0dfe48b42b86cee0adf0450a0d0598f86dda2b9c6c25",
+      "package": "pkg:cpan/RJBS/Email-Valid@1.204",
+      "page": "https://metacpan.org/dist/Email-Valid",
+      "publisher": "RJBS",
+      "released": "2024-01-20",
+      "repository": "https://github.com/Perl-Email-Project/Email-Valid",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Email-Valid",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Check validity of Internet email addresses",
+      "version": "1.204"
+    },
+    {
+      "artefact": {
+        "sha256": "d8de14fa522bb7467782616114264781876832dbf047de38f2e024ee2e396abe",
+        "url": "https://cpan.metacpan.org/authors/id/P/PA/PALI/Email-Address-XS-1.06.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Email-Address-XS",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "1ecf6f011a4ca19bcb1c353f8e99c937d2234893768b3871dbecb3cdb657614b",
+      "package": "pkg:cpan/PALI/Email-Address-XS@1.06",
+      "page": "https://metacpan.org/dist/Email-Address-XS",
+      "publisher": "PALI",
+      "released": "2026-11-28",
+      "repository": "https://github.com/pali/Email-Address-XS",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Email-Address-XS",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Parse and format RFC 5322 email addresses and groups",
+      "version": "1.06"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

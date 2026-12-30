@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "normalise-whitespace",
+  "title": "Tidy the spaces in text",
+  "does": "Turns every run of white space into one space.",
+  "status": "ready",
+  "catches": "Change nothing but white space.",
+  "contract": {
+    "id": "normalise-whitespace",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "text",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

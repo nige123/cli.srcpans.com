@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "merge-maps",
+  "release": "1.0.0",
+  "title": "Merge settings, later ones winning",
+  "problem": "Lays one set of names and values over another, at every depth.",
+  "terms": [
+    "deep merge",
+    "defaults",
+    "override"
+  ],
+  "example": {
+    "words": "{\"a\": 1, \"b\": {\"x\": 1, \"y\": 2}}, {\"b\": {\"y\": 3}, \"c\": 4} gives {\"a\": 1, \"b\": {\"x\": 1, \"y\": 3}, \"c\": 4}",
+    "input": "{\"a\": 1, \"b\": {\"x\": 1, \"y\": 2}}, {\"b\": {\"y\": 3}, \"c\": 4}",
+    "output": "{\"a\": 1, \"b\": {\"x\": 1, \"y\": 3}, \"c\": 4}"
+  },
+  "ingredient": "merge-maps",
+  "ingredients": [
+    "merge-maps"
+  ],
+  "targets": {
+    "raku": [
+      "raku-merge-maps"
+    ],
+    "perl": [
+      "perl-merge-maps"
+    ],
+    "python": [
+      "python-merge-maps"
+    ]
+  },
+  "code": {
+    "raku": "sub run(%base, %over) { laid-over(%base, %over) }\n\nsub laid-over(%base, %over --> Hash) {\n    my %both = %base;\n    for %over.kv -> $name, $value {\n        my $deeper = ($value ~~ Associative and %base{$name} ~~ Associative);\n        %both{$name} = $deeper ?? laid-over(%base{$name}, $value) !! $value;\n    }\n    %both;\n}",
+    "perl": "sub ($base, $over) { return laid_over($base, $over) };\n\nsub laid_over ($base, $over) {\n    my %both = %$base;\n    for my $name (keys %$over) {\n        my $deeper = ref $over->{$name} eq 'HASH' && ref $base->{$name} eq 'HASH';\n        $both{$name} = $deeper ? laid_over($base->{$name}, $over->{$name}) : $over->{$name};\n    }\n    return \\%both;\n}",
+    "python": "def run(base, over):\n    both = dict(base)\n    for name, value in over.items():\n        deeper = isinstance(value, dict) and isinstance(base.get(name), dict)\n        both[name] = run(base[name], value) if deeper else value\n    return both"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

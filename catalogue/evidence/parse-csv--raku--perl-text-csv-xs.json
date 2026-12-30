@@ -1,5 +1,5 @@
 {
-  "adapter": "perl-text-csv-xs@1+f22c3ab70e8af7fd",
+  "adapter": "perl-text-csv-xs@1+62a2e552474a96c6",
   "artefact": "",
   "attested_by": "srcpans maintainers, on a development machine",
   "discrepancy": null,
@@ -16,7 +16,7 @@
   "passed": 8,
   "provider": "perl-text-csv-xs",
   "provider_version": "1.65",
-  "ran_at": "2026-12-30T14:06:25Z",
+  "ran_at": "2026-12-30T18:14:40Z",
   "recipe": "parse-csv",
   "release": "1.0.0",
   "schema": "srcpans.evidence/1",

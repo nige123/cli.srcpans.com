@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-redact-text@1+eea33a4cd3aec297",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "perl-redact-text",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:31Z",
+  "recipe": "redact-text",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "43527a47a6084c58f557112f28ef631f10dd2093db513458b5576193714748c5",
+  "target": "perl"
+}

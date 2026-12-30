@@ -1,0 +1,63 @@
+{
+  "capability": "search-text-in-database",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "7ca5633dbfa9e0e0fa400d3151a8a0c4bec53bd2ecedc0a67705b17565c31a83",
+        "url": "https://files.pythonhosted.org/packages/25/2b/6beed2107b148edc1321da0d489afc4617b9ed317ef7b72d4993cad9b684/Whoosh-2.7.4.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Whoosh",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "b4dca67f82eb9f264be95820bc69a5ff7eeded3ca050ee4fcd75af01f919d9a1",
+      "package": "pkg:pypi/whoosh@2.7.4",
+      "page": "https://pypi.org/project/Whoosh/",
+      "publisher": "Matt Chaput",
+      "released": "2016-04-04",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/Whoosh/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “Two-clause BSD license”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Fast, pure-Python full text indexing, search, and spell checking library.",
+      "version": "2.7.4"
+    },
+    {
+      "artefact": {
+        "sha256": "849b138710a9eaec7e1a07af1dfc06559b20d289ff1976c6ea30143374d99d09",
+        "url": "https://cpan.metacpan.org/authors/id/O/OL/OLLY/Search-Xapian-1.2.25.7.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Search-Xapian",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "1f99d3249c8546d41b02fdf891a02b28c0f24914e0d20a3150a973ee2ef047d7",
+      "package": "pkg:cpan/OLLY/Search-Xapian@v1.2.25.7",
+      "page": "https://metacpan.org/dist/Search-Xapian",
+      "publisher": "OLLY",
+      "released": "2026-06-03",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Search-Xapian",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl XS frontend to the Xapian C++ search library.",
+      "version": "v1.2.25.7"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-snake-to-camel@1+11b0458b63b6b205",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "perl-snake-to-camel",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:34Z",
+  "recipe": "snake-to-camel",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "b3586a9fccbd44ea48909cc964392d46abb14a80c19a4b260f01489f5899424c",
+  "target": "perl"
+}

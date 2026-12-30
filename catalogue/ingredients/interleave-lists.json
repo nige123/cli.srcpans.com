@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "interleave-lists",
+  "title": "Take turns between lists",
+  "does": "Takes one item from each list in turn.",
+  "status": "ready",
+  "catches": "Keep every item, even when the lists differ in length.",
+  "contract": {
+    "id": "interleave-lists",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "lists",
+        "type": "records",
+        "error": "INVALID_LISTS"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "strings"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        [
+          [
+            "q",
+            "café au lait"
+          ],
+          [
+            "page",
+            "2"
+          ]
+        ]
+      ],
+      "expected": "q=caf%C3%A9%20au%20lait&page=2"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        [
+          [
+            "a&b",
+            "1=1"
+          ]
+        ]
+      ],
+      "expected": "a%26b=1%3D1"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        []
+      ],
+      "expected": ""
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        [
+          [
+            "path",
+            "a/b~c"
+          ]
+        ]
+      ],
+      "expected": "path=a%2Fb~c"
+    }
+  ],
+  "invalid": []
+}

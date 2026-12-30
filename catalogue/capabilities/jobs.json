@@ -1,0 +1,287 @@
+{
+  "schema": "srcpans.capabilities/1",
+  "category": "jobs",
+  "title": "Jobs, scheduling and reliability",
+  "capabilities": [
+    {
+      "slug": "queue-job",
+      "title": "Put work in a queue",
+      "does": "Hands work to a queue once.",
+      "terms": [
+        "background job",
+        "enqueue",
+        "queue"
+      ],
+      "takes": "task, named values, key",
+      "gives": "job",
+      "always": "Queue the same key once.",
+      "recipe": "queue-job"
+    },
+    {
+      "slug": "perform-job",
+      "title": "Do work from a queue",
+      "does": "Takes a job and does it, once.",
+      "terms": [
+        "worker",
+        "background job"
+      ],
+      "takes": "job",
+      "gives": "result",
+      "always": "Do each job's work once.",
+      "recipe": "perform-job"
+    },
+    {
+      "slug": "job-status",
+      "title": "Say how a job is getting on",
+      "does": "Reports waiting, working, done or failed.",
+      "terms": [
+        "progress",
+        "job status"
+      ]
+    },
+    {
+      "slug": "schedule-task",
+      "title": "Run something at set times",
+      "does": "Starts work by the clock.",
+      "terms": [
+        "cron",
+        "schedule",
+        "timer"
+      ]
+    },
+    {
+      "slug": "next-cron-time",
+      "title": "Say when a schedule next falls due",
+      "does": "Works out the next time from a cron line.",
+      "terms": [
+        "cron",
+        "crontab",
+        "schedule"
+      ],
+      "takes": "text, time",
+      "gives": "time",
+      "always": "Give a time that is after the one given and fits the line."
+    },
+    {
+      "slug": "retry-with-backoff",
+      "title": "Try again, waiting longer each time",
+      "does": "Repeats work that failed, up to a limit.",
+      "terms": [
+        "retry",
+        "backoff",
+        "transient"
+      ]
+    },
+    {
+      "slug": "backoff-delays",
+      "title": "Work out how long to wait between tries",
+      "does": "Gives growing waits up to a limit.",
+      "terms": [
+        "exponential backoff",
+        "retry",
+        "delay"
+      ],
+      "takes": "first, factor, limit, count",
+      "gives": "waits",
+      "always": "Never wait longer than the limit.",
+      "recipe": "backoff-delays"
+    },
+    {
+      "slug": "limit-time",
+      "title": "Give up after so long",
+      "does": "Stops work that takes too long.",
+      "terms": [
+        "timeout",
+        "deadline"
+      ]
+    },
+    {
+      "slug": "cancel-task",
+      "title": "Stop work that is no longer wanted",
+      "does": "Asks running work to stop cleanly.",
+      "terms": [
+        "cancel",
+        "abort"
+      ]
+    },
+    {
+      "slug": "report-progress",
+      "title": "Show how far along work is",
+      "does": "Counts what is done out of how much.",
+      "terms": [
+        "progress bar",
+        "percentage"
+      ],
+      "takes": "done, total",
+      "gives": "text",
+      "always": "Say 100% only when everything is done."
+    },
+    {
+      "slug": "prevent-duplicate-runs",
+      "title": "Do a thing once, however often asked",
+      "does": "Remembers what was done by its key.",
+      "terms": [
+        "idempotency",
+        "exactly once"
+      ]
+    },
+    {
+      "slug": "make-idempotency-key",
+      "title": "Give the same request the same key",
+      "does": "Makes a key from what a request says.",
+      "terms": [
+        "idempotency key",
+        "hash",
+        "dedupe"
+      ],
+      "takes": "named values",
+      "gives": "text",
+      "always": "Give the same key whatever order the names come in.",
+      "recipe": "make-idempotency-key"
+    },
+    {
+      "slug": "rate-limit",
+      "title": "Allow so many in a time",
+      "does": "Says which of a run of requests are within a limit.",
+      "terms": [
+        "rate limit",
+        "token bucket",
+        "throttle"
+      ],
+      "takes": "times, limit, window",
+      "gives": "yes or no list",
+      "always": "Never allow more than the limit in any window."
+    },
+    {
+      "slug": "break-circuit",
+      "title": "Stop calling what is broken",
+      "does": "Pauses calls to a service that keeps failing.",
+      "terms": [
+        "circuit breaker",
+        "resilience"
+      ],
+      "takes": "results, limit",
+      "gives": "states",
+      "always": "Let no call through while the circuit is open."
+    },
+    {
+      "slug": "run-in-parallel",
+      "title": "Do several things at once",
+      "does": "Runs work side by side, up to a limit.",
+      "terms": [
+        "parallel",
+        "concurrency",
+        "workers"
+      ]
+    },
+    {
+      "slug": "process-in-order",
+      "title": "Keep related work in order",
+      "does": "Runs work for one customer one at a time.",
+      "terms": [
+        "ordering",
+        "partition",
+        "queue"
+      ]
+    },
+    {
+      "slug": "resume-work",
+      "title": "Carry on where it stopped",
+      "does": "Saves its place and starts from there.",
+      "terms": [
+        "checkpoint",
+        "resume",
+        "recover"
+      ]
+    },
+    {
+      "slug": "handle-poison-job",
+      "title": "Put aside a job that always fails",
+      "does": "Moves it out of the way after so many tries.",
+      "terms": [
+        "dead letter",
+        "poison message"
+      ]
+    },
+    {
+      "slug": "shut-down-cleanly",
+      "title": "Finish what is in hand before stopping",
+      "does": "Waits for running work when told to stop.",
+      "terms": [
+        "graceful shutdown",
+        "signal",
+        "sigterm"
+      ]
+    },
+    {
+      "slug": "check-health",
+      "title": "Say whether a service is well",
+      "does": "Checks what a service needs.",
+      "terms": [
+        "health check",
+        "liveness",
+        "readiness"
+      ]
+    },
+    {
+      "slug": "elect-leader",
+      "title": "Let one copy do the work",
+      "does": "Chooses one of several copies.",
+      "terms": [
+        "leader election",
+        "lock"
+      ]
+    },
+    {
+      "slug": "debounce-events",
+      "title": "Wait until things settle",
+      "does": "Acts once after a burst.",
+      "terms": [
+        "debounce",
+        "throttle",
+        "events"
+      ],
+      "takes": "times, quiet",
+      "gives": "times",
+      "always": "Give one time for each burst."
+    },
+    {
+      "slug": "run-command",
+      "title": "Run another program safely",
+      "does": "Starts a program without a shell.",
+      "terms": [
+        "subprocess",
+        "exec",
+        "shell injection"
+      ]
+    },
+    {
+      "slug": "keep-heartbeat",
+      "title": "Notice when something goes quiet",
+      "does": "Says who has not been heard from.",
+      "terms": [
+        "heartbeat",
+        "watchdog",
+        "monitor"
+      ],
+      "takes": "last seen, now, limit",
+      "gives": "names",
+      "always": "Name everyone who is late, and nobody who is not."
+    },
+    {
+      "slug": "merge-time-ranges",
+      "title": "Join times that overlap",
+      "does": "Turns overlapping ranges into whole ones.",
+      "terms": [
+        "intervals",
+        "merge",
+        "calendar",
+        "booking"
+      ],
+      "takes": "ranges",
+      "gives": "ranges",
+      "always": "Cover exactly the same time as before.",
+      "recipe": "merge-time-ranges"
+    }
+  ]
+}

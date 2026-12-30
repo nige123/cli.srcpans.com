@@ -1,0 +1,36 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "find-changed-records",
+  "title": "Say which records changed",
+  "does": "Compares two copies of a list by key.",
+  "status": "ready",
+  "catches": "Report every change once.",
+  "contract": {
+    "id": "find-changed-records",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "before",
+        "type": "json",
+        "error": "INVALID_BEFORE"
+      },
+      {
+        "name": "after",
+        "type": "json",
+        "error": "INVALID_AFTER"
+      },
+      {
+        "name": "key",
+        "type": "text",
+        "error": "INVALID_KEY"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

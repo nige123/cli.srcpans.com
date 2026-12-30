@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "978-0-306-40615-7"
+      ],
+      "expected": true
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "9780306406158"
+      ],
+      "expected": false
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "978030640615"
+      ],
+      "expected": false
+    }
+  ],
+  "invalid": []
+}

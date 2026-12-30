@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-encode-base64@1+389b9851ebc1a868",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 7,
+  "provider": "perl-encode-base64",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:20Z",
+  "recipe": "encode-base64",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "d4fa262b5b816898b88bbcaa9e819ada5ed97bc8bdca53f247059b5e1e1f9c54",
+  "target": "perl"
+}

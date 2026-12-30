@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "edit-distance",
+  "title": "Measure how far apart two words are",
+  "does": "Counts the letters to change to turn one into the other.",
+  "status": "ready",
+  "catches": "Give nought only for two equal texts.",
+  "contract": {
+    "id": "edit-distance",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "from",
+        "type": "text",
+        "error": "INVALID_FROM"
+      },
+      {
+        "name": "to",
+        "type": "text",
+        "error": "INVALID_TO"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "integer"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

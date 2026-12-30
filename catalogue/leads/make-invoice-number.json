@@ -1,0 +1,6 @@
+{
+  "capability": "make-invoice-number",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

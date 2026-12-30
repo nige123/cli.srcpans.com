@@ -1,0 +1,42 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "count-items",
+  "release": "1.0.0",
+  "title": "Count how often each item appears",
+  "problem": "Tallies the items of a list.",
+  "terms": [
+    "tally",
+    "frequency",
+    "histogram",
+    "counter"
+  ],
+  "example": {
+    "words": "[\"a\", \"b\", \"a\"] gives {\"a\": 2, \"b\": 1}",
+    "input": "[\"a\", \"b\", \"a\"]",
+    "output": "{\"a\": 2, \"b\": 1}"
+  },
+  "ingredient": "count-items",
+  "ingredients": [
+    "count-items"
+  ],
+  "targets": {
+    "raku": [
+      "raku-count-items"
+    ],
+    "perl": [
+      "perl-count-items"
+    ],
+    "python": [
+      "python-count-items"
+    ]
+  },
+  "code": {
+    "raku": "sub run(@items) { @items.Bag.hash }",
+    "perl": "sub ($items) {\n    my %times;\n    $times{$_}++ for @$items;\n    return \\%times;\n};",
+    "python": "from collections import Counter\n\n\ndef run(items):\n    return dict(Counter(items))"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

@@ -1,0 +1,6 @@
+{
+  "capability": "shut-down-cleanly",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-escape-html@1+f87c0afc15204793",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "raku-escape-html",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:34Z",
+  "recipe": "escape-html",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "c99985d05399e37e2f5cddf8e0eca891dc85c3a47b0d8eae53116150842a04b8",
+  "target": "raku"
+}

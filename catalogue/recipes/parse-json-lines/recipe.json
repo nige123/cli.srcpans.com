@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "parse-json-lines",
+  "release": "1.0.0",
+  "title": "Read JSON Lines",
+  "problem": "Reads one JSON value a line.",
+  "terms": [
+    "jsonl",
+    "ndjson",
+    "log"
+  ],
+  "example": {
+    "words": "{\"n\":1} ⏎ {\"n\":2} gives [{\"n\": 1}, {\"n\": 2}]",
+    "input": "{\"n\":1}\n{\"n\":2}\n",
+    "output": "[{\"n\": 1}, {\"n\": 2}]"
+  },
+  "ingredient": "parse-json-lines",
+  "ingredients": [
+    "parse-json-lines"
+  ],
+  "targets": {
+    "raku": [
+      "raku-parse-json-lines"
+    ],
+    "perl": [
+      "perl-parse-json-lines"
+    ],
+    "python": [
+      "python-parse-json-lines"
+    ]
+  },
+  "code": {
+    "raku": "use JSON::Fast;\n\nsub run($text) {\n    $text.lines.pairs.grep(*.value.trim).map({ value-of(.value, .key + 1) }).Array;\n}\n\nsub value-of(Str $line, Int $number) {\n    my $value = try from-json($line);\n    $! ?? die(\"INVALID_JSON: line $number is not JSON\") !! $value;\n}",
+    "perl": "use JSON::PP;\n\nsub ($text) {\n    my $json   = JSON::PP->new->allow_nonref;\n    my $number = 0;\n    my @values;\n    for my $line (split /\\n/, $text) {\n        $number++;\n        next unless $line =~ /\\S/;\n        push @values, eval { [$json->decode($line)] } // die \"INVALID_JSON: line $number is not JSON\\n\";\n    }\n    return [map { $_->[0] } @values];\n};",
+    "python": "import json\n\n\ndef run(text):\n    values = []\n    for number, line in enumerate(text.splitlines(), start=1):\n        if not line.strip():\n            continue\n        try:\n            values.append(json.loads(line))\n        except ValueError:\n            raise ValueError(f\"INVALID_JSON: line {number} is not JSON\")\n    return values"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

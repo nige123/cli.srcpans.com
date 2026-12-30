@@ -1,0 +1,37 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "parse-date",
+  "release": "1.0.0",
+  "title": "Read a date",
+  "problem": "Checks a date and gives it in the standard form.",
+  "terms": [
+    "date",
+    "parse",
+    "iso 8601"
+  ],
+  "example": {
+    "words": "2026-12-30 gives 2026-12-30",
+    "input": "2026-12-30",
+    "output": "2026-12-30"
+  },
+  "ingredient": "parse-date",
+  "ingredients": [
+    "parse-date"
+  ],
+  "targets": {
+    "raku": [
+      "raku-parse-date"
+    ],
+    "python": [
+      "python-parse-date"
+    ]
+  },
+  "code": {
+    "raku": "sub run($text) {\n    my @parts = do given $text.trim {\n        when / ^ (\\d ** 4) '-' (\\d\\d) '-' (\\d\\d) $ / { $0, $1, $2 }\n        when / ^ (\\d\\d) '/' (\\d\\d) '/' (\\d ** 4) $ / { $2, $1, $0 }\n    }\n    my $date = try Date.new(|@parts.map(*.Int));\n    ($date // die 'INVALID_DATE: there is no such day').Str;\n}",
+    "python": "from datetime import datetime\n\n\ndef run(text):\n    for shape in (\"%Y-%m-%d\", \"%d/%m/%Y\"):\n        try:\n            return datetime.strptime(text.strip(), shape).date().isoformat()\n        except ValueError:\n            continue\n    raise ValueError(\"INVALID_DATE: there is no such day\")"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-one-time-code@1+b24e0d64451fecd9",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "python-one-time-code",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:26Z",
+  "recipe": "one-time-code",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "6e2202d740c5514c225893da0e589d5c80f9158e4baf699536d4d8b5c235b987",
+  "target": "python"
+}

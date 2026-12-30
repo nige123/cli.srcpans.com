@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-round-money@1+f691c6fb463c8184",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 8,
+  "provider": "raku-round-money",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:48Z",
+  "recipe": "round-money",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "07cab9ed01c7f3d595c0b437b0dcd38f3e09594322ddc1316b3b917c4dc6f562",
+  "target": "raku"
+}

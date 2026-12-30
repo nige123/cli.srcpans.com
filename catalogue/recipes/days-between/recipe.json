@@ -1,0 +1,40 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "days-between",
+  "release": "1.0.0",
+  "title": "Count the days between two dates",
+  "problem": "Gives the number of days from one date to another.",
+  "terms": [
+    "date difference",
+    "duration"
+  ],
+  "example": {
+    "words": "2026-12-30, 2027-01-01 gives 2",
+    "input": "2026-12-30, 2027-01-01",
+    "output": "2"
+  },
+  "ingredient": "days-between",
+  "ingredients": [
+    "days-between"
+  ],
+  "targets": {
+    "raku": [
+      "raku-days-between"
+    ],
+    "perl": [
+      "perl-days-between"
+    ],
+    "python": [
+      "python-days-between"
+    ]
+  },
+  "code": {
+    "raku": "sub run($from, $to) { (Date.new($to) - Date.new($from)).Int }",
+    "perl": "use Time::Local qw(timegm_modern);\n\nsub ($from, $to) { return int(days_at($to) - days_at($from)) };\n\nsub days_at ($date) {\n    my ($year, $month, $day) = split /-/, $date;\n    return timegm_modern(0, 0, 0, $day, $month - 1, $year) / 86_400;\n}",
+    "python": "from datetime import date\n\n\ndef run(start, end):\n    return (date.fromisoformat(end) - date.fromisoformat(start)).days"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

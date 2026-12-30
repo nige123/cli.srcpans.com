@@ -1,0 +1,40 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "common-prefix",
+  "release": "1.0.0",
+  "title": "Find how a list of names all begin",
+  "problem": "Gives the longest shared beginning.",
+  "terms": [
+    "prefix",
+    "common"
+  ],
+  "example": {
+    "words": "[\"interstellar\", \"internet\", \"interval\"] gives inter",
+    "input": "[\"interstellar\", \"internet\", \"interval\"]",
+    "output": "inter"
+  },
+  "ingredient": "common-prefix",
+  "ingredients": [
+    "common-prefix"
+  ],
+  "targets": {
+    "raku": [
+      "raku-common-prefix"
+    ],
+    "perl": [
+      "perl-common-prefix"
+    ],
+    "python": [
+      "python-common-prefix"
+    ]
+  },
+  "code": {
+    "raku": "sub run(@names) {\n    return '' unless @names;\n    my ($first, $last) = @names.min, @names.max;\n    my $same = (^min($first.chars, $last.chars)).first({ $first.substr($_, 1) ne $last.substr($_, 1) });\n    $first.substr(0, $same // min($first.chars, $last.chars));\n}",
+    "perl": "sub ($names) {\n    return '' unless @$names;\n    my ($prefix, @rest) = @$names;\n    for my $name (@rest) { chop $prefix while index($name, $prefix) != 0 }\n    return $prefix;\n};",
+    "python": "from os.path import commonprefix\n\n\ndef run(names):\n    return commonprefix(names)"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

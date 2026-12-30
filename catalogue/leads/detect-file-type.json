@@ -1,0 +1,172 @@
+{
+  "capability": "detect-file-type",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "c1ba14b08e4a5f5c31a302b7721239695b2f0f058d125bd5ce1ee36b9d9d3c3b",
+        "url": "https://files.pythonhosted.org/packages/da/db/0b3e28ac047452d079d375ec6798bf76a036a08182dbb39ed38116a49130/python-magic-0.4.27.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "python-magic",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "0cb2a2f6f8b2b5d048213159f4ed6b4433e9d9a03c1cd1b8b93f2427ff212ea8",
+      "package": "pkg:pypi/python-magic@0.4.27",
+      "page": "https://pypi.org/project/python-magic/",
+      "publisher": "Adam Hupp",
+      "released": "2022-06-07",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/python-magic/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "File type identification using libmagic",
+      "version": "0.4.27"
+    },
+    {
+      "artefact": {
+        "sha256": "66b56cd6474bf41d8c54660347d37afcc3f7d1970648de365c102ef77548aadb",
+        "url": "https://files.pythonhosted.org/packages/bb/29/745f7d30d47fe0f251d3ad3dc2978a23141917661998763bebb6da007eb1/filetype-1.2.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "filetype",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "9a9b0c38e41bf0f80546a317da8b27cf1df44cf26e2205324f50160185769bc8",
+      "package": "pkg:pypi/filetype@1.2.0",
+      "page": "https://pypi.org/project/filetype/",
+      "publisher": "Tomas Aparicio",
+      "released": "2022-11-02",
+      "repository": "https://github.com/h2non/filetype.py",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/filetype/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Infer file type and MIME type of any file/buffer. No external dependencies.",
+      "version": "1.2.0"
+    },
+    {
+      "artefact": {
+        "sha256": "52e6b1dc7cb2d87a4cdf439ba145e0b9e8cf28cc26a48a3cf9977c83463967ee",
+        "url": "https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/File-LibMagic-1.23.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "File-LibMagic",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "df0c333239cd2b25ff048255d73610c24d522efdc19a84819fd78737dec0cfbb",
+      "package": "pkg:cpan/DROLSKY/File-LibMagic@1.23",
+      "page": "https://metacpan.org/dist/File-LibMagic",
+      "publisher": "DROLSKY",
+      "released": "2020-08-29",
+      "repository": "https://github.com/houseabsolute/File-LibMagic",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/File-LibMagic",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Determine MIME types of data or files using libmagic",
+      "version": "1.23"
+    },
+    {
+      "artefact": {
+        "sha256": "13e5bbfdd36da8af198913a94ab067312947239020906577b6bf938219b2d06b",
+        "url": "https://cpan.metacpan.org/authors/id/M/MI/MICHIELB/File-MimeInfo-0.37.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "File-MimeInfo",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "eb9654a133416d17bac060ab585a3c4008c37e7626abe55b042a6df13cfa0cd8",
+      "package": "pkg:cpan/MICHIELB/File-MimeInfo@0.37",
+      "page": "https://metacpan.org/dist/File-MimeInfo",
+      "publisher": "MICHIELB",
+      "released": "2026-05-19",
+      "repository": "https://codeberg.org/michielb/File-MimeInfo",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/File-MimeInfo",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Determine file types",
+      "version": "0.37"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/F/IL/FILETYPE_MAGIC/2f88197f8e38b19c156622de37db62262177df26.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Filetype::Magic",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "2b71dd2651474778181149eb0ff717bb12bafa2083d7f52a6f8bca2096a5cda4",
+      "package": "pkg:raku/zef:thundergnat/Filetype::Magic@0.0.5",
+      "page": "https://raku.land/zef:thundergnat/Filetype::Magic",
+      "publisher": "Steve Schulze (thundergnat)",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Guess file type using the libmagic heuristic library",
+      "version": "0.0.5"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/M/IM/MIME_TYPES/5bc8b1c3090a3ea8b4ef6d1e0b2b730cdd8c52f4.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "MIME::Types",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "119c89aa35c88ae8d905967dfaafe6b392b60454f9aed799c8fb2d198beea356",
+      "package": "pkg:raku/zef:raku-community-modules/MIME::Types@0.3",
+      "page": "https://raku.land/zef:raku-community-modules/MIME::Types",
+      "publisher": "Timothy Totten, Sizhe Zhao, Cam Stuart, Raku Community",
+      "released": "",
+      "repository": "https://github.com/raku-community-modules/MIME-Types",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "determine mime type by file extension",
+      "version": "0.3"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

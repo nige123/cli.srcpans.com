@@ -1,0 +1,36 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "compare-json",
+  "release": "1.0.0",
+  "title": "Compare two JSON documents",
+  "problem": "Lists what was added, removed and changed.",
+  "terms": [
+    "json diff",
+    "compare"
+  ],
+  "example": {
+    "words": "{\"a\": 1, \"b\": 2}, {\"a\": 1, \"b\": 3, \"c\": 4} gives [[\"changed\", \"b\"], [\"added\", \"c\"]]",
+    "input": "{\"a\": 1, \"b\": 2}, {\"a\": 1, \"b\": 3, \"c\": 4}",
+    "output": "[[\"changed\", \"b\"], [\"added\", \"c\"]]"
+  },
+  "ingredient": "compare-json",
+  "ingredients": [
+    "compare-json"
+  ],
+  "targets": {
+    "raku": [
+      "raku-compare-json"
+    ],
+    "python": [
+      "python-compare-json"
+    ]
+  },
+  "code": {
+    "raku": "sub run($before, $after) { differences($before, $after, '').Array }\n\nmulti differences(%before, %after, Str $path) {\n    (%before.keys ∪ %after.keys).keys.sort.map(-> $name { |at-one-name(%before, %after, $name, \"$path.$name\") }).List;\n}\n\nsub at-one-name(%before, %after, Str $name, Str $here) {\n    return (['added',   $here.substr(1)],) unless %before{$name}:exists;\n    return (['removed', $here.substr(1)],) unless %after{$name}:exists;\n    differences(%before{$name}, %after{$name}, $here);\n}\n\nmulti differences(@before, @after, Str $path) { differences(@before.pairs.map({ .key.Str => .value }).Hash, @after.pairs.map({ .key.Str => .value }).Hash, $path) }\nmulti differences($before, $after, Str $path) { $before eqv $after ?? () !! (['changed', $path.substr(1)],) }",
+    "python": "def names(value):\n    return dict(value) if isinstance(value, dict) else {str(place): inner for place, inner in enumerate(value)}\n\n\ndef differences(before, after, path):\n    if type(before) is not type(after) or not isinstance(before, (dict, list)):\n        return [] if before == after else [[\"changed\", path[1:]]]\n    old, new, found = names(before), names(after), []\n    for name in sorted(old.keys() | new.keys()):\n        here = f\"{path}.{name}\"\n        if name not in old:\n            found.append([\"added\", here[1:]])\n        elif name not in new:\n            found.append([\"removed\", here[1:]])\n        else:\n            found += differences(old[name], new[name], here)\n    return found\n\n\ndef run(before, after):\n    return differences(before, after, \"\")"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

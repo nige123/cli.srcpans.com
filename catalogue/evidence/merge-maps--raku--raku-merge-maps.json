@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-merge-maps@1+12981c345017a8b8",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "raku-merge-maps",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:38Z",
+  "recipe": "merge-maps",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "fc163be89e2820aba570c46bfaf12e8d57f490c14efba333ecc380fae8958870",
+  "target": "raku"
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "redact-text",
+  "release": "1.0.0",
+  "title": "Hide card numbers in text",
+  "problem": "Covers all but the last four digits of a long number.",
+  "terms": [
+    "redact",
+    "mask",
+    "pii",
+    "card number"
+  ],
+  "example": {
+    "words": "Card 4111 1111 1111 1111 ok gives Card **** **** **** 1111 ok",
+    "input": "Card 4111 1111 1111 1111 ok",
+    "output": "Card **** **** **** 1111 ok"
+  },
+  "ingredient": "redact-text",
+  "ingredients": [
+    "redact-text"
+  ],
+  "targets": {
+    "raku": [
+      "raku-redact-text"
+    ],
+    "perl": [
+      "perl-redact-text"
+    ],
+    "python": [
+      "python-redact-text"
+    ]
+  },
+  "code": {
+    "raku": "sub run($text) {\n    $text.subst(/ <|w> \\d [ <[\\ -]>? \\d ] ** 12..18 <|w> /, { covered(~$_) }, :g);\n}\n\nsub covered(Str $number --> Str) {\n    my $to-hide = $number.comb(/ \\d /).elems - 4;\n    $number.subst(/ \\d /, '*', :x($to-hide));\n}",
+    "perl": "sub ($text) { return $text =~ s/\\b(\\d(?:[ -]?\\d){12,18})\\b/covered($1)/ger };\n\nsub covered ($number) { return $number =~ s/\\d(?=(?:\\D*\\d){4})/*/gr }",
+    "python": "import re\n\n\ndef covered(found):\n    return re.sub(r\"\\d(?=(?:\\D*\\d){4})\", \"*\", found[0])\n\n\ndef run(text):\n    return re.sub(r\"\\b\\d(?:[ -]?\\d){12,18}\\b\", covered, text)"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

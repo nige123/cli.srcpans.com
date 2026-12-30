@@ -1,0 +1,228 @@
+{
+  "capability": "generate-pdf",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "4bb927fdabbff6ec52d4cdf53a2668388c5a9261e509797782772c9cd25a1da2",
+        "url": "https://files.pythonhosted.org/packages/9c/61/0144d3b836aeb225809b3ba98197f5f6c5e8a0241ea31fd8fc5c593ff0a3/reportlab-5.2.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "reportlab",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "05683df4fe2f4a94ab70f8da3a0d79ec9e0db6a5952b185db5178fb666e9ded8",
+      "package": "pkg:pypi/reportlab@5.2.0",
+      "page": "https://pypi.org/project/reportlab/",
+      "publisher": "Andy Robinson, Robin Becker, the ReportLab team and the community",
+      "released": "2026-12-22",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/reportlab/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “BSD license (see license.txt for details), Copyright (c) 200”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "The Reportlab Toolkit",
+      "version": "5.2.0"
+    },
+    {
+      "artefact": {
+        "sha256": "af2e7e06a5a2f9e32e24b146b56f58166142dfff45f55370ab03bfac9c8e3e21",
+        "url": "https://files.pythonhosted.org/packages/ec/be/440da8ede1cf7aaff73be5c5a6d0dc6f2938df6604ffbc313f9c6dc63f55/fpdf2-2.9.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "fpdf2",
+      "language": "python",
+      "licence": "LGPL-3.0-only",
+      "metadata_digest": "4b2dd4d584b1711cb2c491c437be17bcc5e3bf3d27e5a18b1c4e05b5e26f1866",
+      "package": "pkg:pypi/fpdf2@2.9.0",
+      "page": "https://pypi.org/project/fpdf2/",
+      "publisher": "Olivier PLATHEY, Max, Lucas Cimon (@Lucas-C), Georg Mischler (@gmischler), Anderson Herzogenrath da Costa (@andersonhc)",
+      "released": "2026-10-29",
+      "repository": "https://github.com/py-pdf/fpdf2",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/fpdf2/json",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Simple & fast PDF generation for Python",
+      "version": "2.9.0"
+    },
+    {
+      "artefact": {
+        "sha256": "c263abf0e86c747b12af678b67f85f4abbfb97d18a20503031e7ba94e4b8cf8c",
+        "url": "https://files.pythonhosted.org/packages/8d/0e/461aeb736762862b511034933d5b98d68f812431b7393b026d9ace5f6b42/weasyprint-70.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "weasyprint",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "72c4f92a222ef5d5e475e689ffd42366a2218317bc9b19d8ca6fc78692b27218",
+      "package": "pkg:pypi/weasyprint@70.0",
+      "page": "https://pypi.org/project/weasyprint/",
+      "publisher": "Simon Sapin",
+      "released": "2026-09-08",
+      "repository": "https://github.com/Kozea/WeasyPrint",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/weasyprint/json",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "The Awesome Document Factory",
+      "version": "70.0"
+    },
+    {
+      "artefact": {
+        "sha256": "688f3e7c24a97cad42eb9d4a7c8f0b5830191f028d2e94ca2dbc5161070a1cdf",
+        "url": "https://cpan.metacpan.org/authors/id/S/SS/SSIMMS/PDF-API2-2.049.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "PDF-API2",
+      "language": "perl",
+      "licence": "LGPL-2.1-only",
+      "metadata_digest": "5e57897a55b218173c73b67d02f4d1c59fa7552436d2489c549e26e8eca5779b",
+      "package": "pkg:cpan/SSIMMS/PDF-API2@2.049",
+      "page": "https://metacpan.org/dist/PDF-API2",
+      "publisher": "SSIMMS",
+      "released": "2026-11-21",
+      "repository": "https://github.com/ssimms/pdfapi2",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/PDF-API2",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Create, modify, and examine PDF files",
+      "version": "2.049"
+    },
+    {
+      "artefact": {
+        "sha256": "62c5d1b7481b7b3c12c589244316b13e5cab179f6685be80840b5d0487975a8c",
+        "url": "https://cpan.metacpan.org/authors/id/P/PM/PMPERRY/PDF-Builder-3.028.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "PDF-Builder",
+      "language": "perl",
+      "licence": "LGPL-2.1-only",
+      "metadata_digest": "aae94d8b8f02efad1c2e30ba34b2913edde505e59c87ee48b18e23fd1a971a76",
+      "package": "pkg:cpan/PMPERRY/PDF-Builder@3.028",
+      "page": "https://metacpan.org/dist/PDF-Builder",
+      "publisher": "PMPERRY",
+      "released": "2026-01-01",
+      "repository": "https://github.com/PhilterPaper/Perl-PDF-Builder",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/PDF-Builder",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Facilitates the creation and modification of PDF files",
+      "version": "3.028"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/P/DF/PDF/7b67da268f8a664cc57c9c08d04915ca52463c38.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "PDF",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "67d83dd9c2b43c5a625dfb8afbcecf0173543cdd8e37e656be8facf897ea8b04",
+      "package": "pkg:raku/zef:dwarring/PDF@0.6.19",
+      "page": "https://raku.land/zef:dwarring/PDF",
+      "publisher": "David Warring",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Base classes for reading, manipulation and writing of PDF data",
+      "version": "0.6.19"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/P/DF/PDF_API6/996a79e58a0704725fbf768415cb0c9fdc1f3857.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "PDF::API6",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "506c91b558945daae921714a1371466b38bc62aa56e28ae1dc4d510592f7fef7",
+      "package": "pkg:raku/zef:dwarring/PDF::API6@0.2.12",
+      "page": "https://raku.land/zef:dwarring/PDF::API6",
+      "publisher": "David Warring",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Facilitates the creation and modification of PDF files",
+      "version": "0.2.12"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/P/DF/PDF_LITE/5896e36c51e1ca148f7800ab848bc1f242be4940.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "PDF::Lite",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "75b19a19d1d3b9f3c874d18c113f8e1c8c80a068e675eade9189956012c6d018",
+      "package": "pkg:raku/zef:dwarring/PDF::Lite@0.0.15",
+      "page": "https://raku.land/zef:dwarring/PDF::Lite",
+      "publisher": "David Warring",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Minimal class for the creation and editing of PDF documents",
+      "version": "0.0.15"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

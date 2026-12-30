@@ -1,0 +1,89 @@
+{
+  "capability": "fill-pdf-form",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "f1051628b0743fbbb547b7d2a2cfac8a66dafd038605502b8a0f5fd815ce9f59",
+        "url": "https://files.pythonhosted.org/packages/34/eb/29d0fc2724ebf0d78be78e6d3f48b2eb3bb44440136b666a0becc2ce99b9/pypdf-7.4.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "pypdf",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "039e755828ce1f18c9688fd187317b7c6ff4810778b181af9e184510422aafae",
+      "package": "pkg:pypi/pypdf@7.4.2",
+      "page": "https://pypi.org/project/pypdf/",
+      "publisher": "stefan6419846",
+      "released": "2026-12-19",
+      "repository": "https://github.com/py-pdf/pypdf",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/pypdf/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A pure-python PDF library capable of splitting, merging, cropping, and transforming PDF files",
+      "version": "7.4.2"
+    },
+    {
+      "artefact": {
+        "sha256": "e76afc7f38a624924a77c5c988c36c9e388bfa7716e75cd397fef8e1b42ebb89",
+        "url": "https://cpan.metacpan.org/authors/id/C/CD/CDOLAN/CAM-PDF-1.60.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "CAM-PDF",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "dbbd6581399789abb3ad43e024ad00939eac5de5ceb6f6cac5d01c2f89add48e",
+      "package": "pkg:cpan/CDOLAN/CAM-PDF@1.60",
+      "page": "https://metacpan.org/dist/CAM-PDF",
+      "publisher": "CDOLAN",
+      "released": "2013-08-15",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/CAM-PDF",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "PDF manipulation library",
+      "version": "1.60"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/P/DF/PDF_CLASS/305fa1ce7948fd0b9e92670e67a16478c435c61a.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "PDF::Class",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "79a7f17ddaacd0048285cb075c16bbd96f242cbd47f23e6b47a53b5c98af5b96",
+      "package": "pkg:raku/zef:dwarring/PDF::Class@0.6.1",
+      "page": "https://raku.land/zef:dwarring/PDF::Class",
+      "publisher": "David Warring",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "PDF Document Object Model",
+      "version": "0.6.1"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

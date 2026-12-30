@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-flatten-json@1+dd6a059ed156b49d",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "raku-flatten-json",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:35Z",
+  "recipe": "flatten-json",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "0efebd3634eddd279b25d61d7708c4c6b9bd8a9644cae5f5a82bcb2c8c5f1c60",
+  "target": "raku"
+}

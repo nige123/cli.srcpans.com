@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-extract-links@1+52dfd7ced8b2fd83",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "perl-extract-links",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:22Z",
+  "recipe": "extract-links",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "fcbb215012d30771cf42a94d6c3f33284adce932f25971eaca4f04eef1302ecf",
+  "target": "perl"
+}

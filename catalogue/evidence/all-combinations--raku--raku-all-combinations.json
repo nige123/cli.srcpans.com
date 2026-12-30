@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-all-combinations@1+055074c73ba07436",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "raku-all-combinations",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:32Z",
+  "recipe": "all-combinations",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "289e48011f9204220fa63f452079608d4150af45a42a961c881347375648cc52",
+  "target": "raku"
+}

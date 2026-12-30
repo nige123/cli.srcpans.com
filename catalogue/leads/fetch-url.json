@@ -1,0 +1,203 @@
+{
+  "capability": "fetch-url",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed",
+        "url": "https://files.pythonhosted.org/packages/ac/c3/e2a2b89f2d3e2179abd6d00ebd70bff6273f37fb3e0cc209f48b39d00cbf/requests-2.34.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "requests",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "dfd9e2a4877b4ddfac323985e08f8ba245ea9242342ee03c3c1b89c149d96883",
+      "package": "pkg:pypi/requests@2.34.2",
+      "page": "https://pypi.org/project/requests/",
+      "publisher": "Kenneth Reitz",
+      "released": "2026-05-14",
+      "repository": "https://github.com/psf/requests",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/requests/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python HTTP for Humans.",
+      "version": "2.34.2"
+    },
+    {
+      "artefact": {
+        "sha256": "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593",
+        "url": "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "httpx",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "645a9742affedaac27b1d281d517455af2e1169e94ea856377370529c86a1740",
+      "package": "pkg:pypi/httpx@0.29.0",
+      "page": "https://pypi.org/project/httpx/",
+      "publisher": "Tom Christie",
+      "released": "2026-11-26",
+      "repository": "https://github.com/encode/httpx",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/httpx/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "The next generation HTTP client.",
+      "version": "0.29.0"
+    },
+    {
+      "artefact": {
+        "sha256": "1df1a8caecbf97a2cbe002a655e0fe21d4cd5bbee9e40656a3a602423f98eaef",
+        "url": "https://cpan.metacpan.org/authors/id/H/HA/HAARG/HTTP-Tiny-0.096.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "HTTP-Tiny",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "b018d1ed4fe6d9c4d7faffa24fddfc0b9321728545e8506caa9ddb040bc84a98",
+      "package": "pkg:cpan/HAARG/HTTP-Tiny@0.096",
+      "page": "https://metacpan.org/dist/HTTP-Tiny",
+      "publisher": "HAARG",
+      "released": "2026-06-08",
+      "repository": "https://github.com/Perl-Toolchain-Gang/HTTP-Tiny",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/HTTP-Tiny",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "A small, simple, correct HTTP/1.1 client",
+      "version": "0.096"
+    },
+    {
+      "artefact": {
+        "sha256": "e75f0fa9d3c6f0daf5a5a72fa9f8b1c9c0d23e3a84a8522ccb4f835232b95505",
+        "url": "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/libwww-perl-6.83.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "libwww-perl",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "999ebc751aab389eaaa52d071a2f05f1840ee15950703d0d7d7de4d7e3d38135",
+      "package": "pkg:cpan/OALDERS/libwww-perl@6.83",
+      "page": "https://metacpan.org/dist/libwww-perl",
+      "publisher": "OALDERS",
+      "released": "2026-05-12",
+      "repository": "https://github.com/libwww-perl/libwww-perl",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/libwww-perl",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "The World-Wide Web library for Perl",
+      "version": "6.83"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/C/RO/CRO_HTTP/3a9832b52924f07d3c66fadcd2309ab8e0cffa41.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Cro::HTTP",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "751dba692bc7a00345be42750ebd26d4612a50222024ba11b146da389d6aa5bc",
+      "package": "pkg:raku/zef:cro/Cro::HTTP@0.8.13",
+      "page": "https://raku.land/zef:cro/Cro::HTTP",
+      "publisher": "Jonathan Worthington",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Asynchronous HTTP, both client and server side. Includes HTTP/2.0 support.",
+      "version": "0.8.13"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/H/TT/HTTP_TINY/14fe10999d6aadb61aadd64c61a2b3dd3c90e2cb.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "HTTP::Tiny",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "1e19365b73fb6d97c2e723a7733400f680218a4dce80b4e5bce009915391a338",
+      "package": "pkg:raku/zef:jjatria/HTTP::Tiny@0.2.6",
+      "page": "https://raku.land/zef:jjatria/HTTP::Tiny",
+      "publisher": "José Joaquín Atria",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "A small, simple, correct HTTP/1.1 client",
+      "version": "0.2.6"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/H/TT/HTTP_USERAGENT/0b9661d9525e90faac8b597b8e42325dd747fd44.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "HTTP::UserAgent",
+      "language": "raku",
+      "licence": "MIT",
+      "metadata_digest": "c21d110f2294026843b3c6ed5a83df9982778290071914738ebb4baacc8585da",
+      "package": "pkg:raku/zef:raku-community-modules/HTTP::UserAgent@1.2.0",
+      "page": "https://raku.land/zef:raku-community-modules/HTTP::UserAgent",
+      "publisher": "Filip Sergot",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Web user agent",
+      "version": "1.2.0"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "HTTP",
+    "url": "https://rosettacode.org/wiki/HTTP"
+  },
+  "schema": "srcpans.leads/1"
+}

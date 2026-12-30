@@ -1,0 +1,120 @@
+{
+  "capability": "split-sentences",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "cd838939b7b0b185fcf86b0baf6636667dfb6e474743beeff878e9f42e022953",
+        "url": "https://files.pythonhosted.org/packages/48/0a/c99fb7d7e176f8b176ef19704a32e6a9c6aafdf19ef75a187f701fc15801/pysbd-0.3.4-py3-none-any.whl"
+      },
+      "found_by": "suggestion",
+      "id": "pysbd",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "9c67671cff5d8abb724e99a2fe75a942a32b9272aa0e2baad151c1bfd4dccdad",
+      "package": "pkg:pypi/pysbd@0.3.4",
+      "page": "https://pypi.org/project/pysbd/",
+      "publisher": "Nipun Sadvilkar",
+      "released": "2021-02-11",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/pysbd/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "pysbd (Python Sentence Boundary Disambiguation) is a rule-based sentence boundary detection that works out-of-the-box across many languages.",
+      "version": "0.3.4"
+    },
+    {
+      "artefact": {
+        "sha256": "44679f4e9220abfd496d2c8cdb22f8425ccbe557604f9aa5cacb1c44003dabc1",
+        "url": "https://files.pythonhosted.org/packages/3a/cb/bbaa9be58e95d21729c6b9194376610230e0755f6de0bf38b6acc0dce079/nltk-3.10.4.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "nltk",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "6b4f8fde94a298019a98f0d9cdf887334659a27b565412377d1dce08b537b420",
+      "package": "pkg:pypi/nltk@3.10.4",
+      "page": "https://pypi.org/project/nltk/",
+      "publisher": "NLTK Team",
+      "released": "2026-10-21",
+      "repository": "https://github.com/nltk/nltk",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/nltk/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Natural Language Toolkit",
+      "version": "3.10.4"
+    },
+    {
+      "artefact": {
+        "sha256": "5aef213ae0785e7bf854cc6c12530b87cc110843edcab227149cd72fceee34b9",
+        "url": "https://cpan.metacpan.org/authors/id/K/KI/KIMRYAN/Lingua-EN-Sentence-0.34.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Lingua-EN-Sentence",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "f812f8a370f671e254173465150990bb82bd4d30038640c687fe8aee400a756c",
+      "package": "pkg:cpan/KIMRYAN/Lingua-EN-Sentence@0.34",
+      "page": "https://metacpan.org/dist/Lingua-EN-Sentence",
+      "publisher": "KIMRYAN",
+      "released": "2023-06-20",
+      "repository": "https://github.com/kimryan/Lingua-EN-Sentence",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Lingua-EN-Sentence",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Split text into sentences",
+      "version": "0.34"
+    },
+    {
+      "artefact": {
+        "sha256": "fd48def244b882ccc02510ebfc9aea2b57f55a6c47caf824b95d5ac644c53845",
+        "url": "https://cpan.metacpan.org/authors/id/C/CA/CAPOEIRAB/Lingua-Sentence-1.100.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Lingua-Sentence",
+      "language": "perl",
+      "licence": "LGPL-3.0-only",
+      "metadata_digest": "86552b481e16d5ee4e3e08a59bb052a519ceb22e8fed8fca23b4dff90d59ec89",
+      "package": "pkg:cpan/CAPOEIRAB/Lingua-Sentence@1.100",
+      "page": "https://metacpan.org/dist/Lingua-Sentence",
+      "publisher": "CAPOEIRAB",
+      "released": "2017-02-26",
+      "repository": "https://github.com/achimr/corpus-tools",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Lingua-Sentence",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl extension for breaking text paragraphs into sentences",
+      "version": "1.100"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

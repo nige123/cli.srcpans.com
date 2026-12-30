@@ -1,0 +1,94 @@
+{
+  "capability": "run-query-safely",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "fea5643722303be9cd9a9bb18924fb451046522d3a83d9b1dea118411575b182",
+        "url": "https://files.pythonhosted.org/packages/a2/bb/5779a9a9a8557567a51728bcc402c14adbc5fff9d5fdfef4e47224a1d214/sqlalchemy-2.1.10.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "SQLAlchemy",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "23c14fd9df945ab1e3832dedf5194c960790c0933a5039cc98aed1918a3c78e6",
+      "package": "pkg:pypi/sqlalchemy@2.1.10",
+      "page": "https://pypi.org/project/SQLAlchemy/",
+      "publisher": "Mike Bayer",
+      "released": "2026-12-04",
+      "repository": "https://github.com/sqlalchemy/sqlalchemy",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/SQLAlchemy/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Database Abstraction Library",
+      "version": "2.1.10"
+    },
+    {
+      "artefact": {
+        "sha256": "ab5f2b9aef00951ed4598723d6131a00b03e68193478dd5e5f211015520a6ef0",
+        "url": "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/DBI-1.656.tgz"
+      },
+      "found_by": "suggestion",
+      "id": "DBI",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "2a820ab15bb3f4933eb080e184791c0e5d3a3deb3e7b3b774285cd52518f2ee9",
+      "package": "pkg:cpan/HMBRAND/DBI@1.656",
+      "page": "https://metacpan.org/dist/DBI",
+      "publisher": "HMBRAND",
+      "released": "2026-10-18",
+      "repository": "https://github.com/perl5-dbi/dbi",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/DBI",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Database independent interface for Perl",
+      "version": "1.656"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/D/BI/DBIISH/d388fe08ad2b5034a1c0cec64a2d7a7e1c2f67d2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DBIish",
+      "language": "raku",
+      "licence": "BSD-2-Clause",
+      "metadata_digest": "8eaa5dfb2b3e76c803e986ef936dae67590bb3a5918e047f07d5146b84dc7972",
+      "package": "pkg:raku/zef:raku-community-modules/DBIish@0.6.9",
+      "page": "https://raku.land/zef:raku-community-modules/DBIish",
+      "publisher": "",
+      "released": "",
+      "repository": "https://github.com/raku-community-modules/DBIish",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Database connectivity for Raku",
+      "version": "0.6.9"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Parameterized SQL statement",
+    "url": "https://rosettacode.org/wiki/Parameterized_SQL_statement"
+  },
+  "schema": "srcpans.leads/1"
+}

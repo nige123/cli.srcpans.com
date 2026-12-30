@@ -1,0 +1,93 @@
+{
+  "capability": "render-invoice",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "4bb927fdabbff6ec52d4cdf53a2668388c5a9261e509797782772c9cd25a1da2",
+        "url": "https://files.pythonhosted.org/packages/9c/61/0144d3b836aeb225809b3ba98197f5f6c5e8a0241ea31fd8fc5c593ff0a3/reportlab-5.2.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "reportlab",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "05683df4fe2f4a94ab70f8da3a0d79ec9e0db6a5952b185db5178fb666e9ded8",
+      "package": "pkg:pypi/reportlab@5.2.0",
+      "page": "https://pypi.org/project/reportlab/",
+      "publisher": "Andy Robinson, Robin Becker, the ReportLab team and the community",
+      "released": "2026-12-22",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/reportlab/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “BSD license (see license.txt for details), Copyright (c) 200”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "The Reportlab Toolkit",
+      "version": "5.2.0"
+    },
+    {
+      "artefact": {
+        "sha256": "c263abf0e86c747b12af678b67f85f4abbfb97d18a20503031e7ba94e4b8cf8c",
+        "url": "https://files.pythonhosted.org/packages/8d/0e/461aeb736762862b511034933d5b98d68f812431b7393b026d9ace5f6b42/weasyprint-70.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "weasyprint",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "72c4f92a222ef5d5e475e689ffd42366a2218317bc9b19d8ca6fc78692b27218",
+      "package": "pkg:pypi/weasyprint@70.0",
+      "page": "https://pypi.org/project/weasyprint/",
+      "publisher": "Simon Sapin",
+      "released": "2026-09-08",
+      "repository": "https://github.com/Kozea/WeasyPrint",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/weasyprint/json",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "The Awesome Document Factory",
+      "version": "70.0"
+    },
+    {
+      "artefact": {
+        "sha256": "688f3e7c24a97cad42eb9d4a7c8f0b5830191f028d2e94ca2dbc5161070a1cdf",
+        "url": "https://cpan.metacpan.org/authors/id/S/SS/SSIMMS/PDF-API2-2.049.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "PDF-API2",
+      "language": "perl",
+      "licence": "LGPL-2.1-only",
+      "metadata_digest": "5e57897a55b218173c73b67d02f4d1c59fa7552436d2489c549e26e8eca5779b",
+      "package": "pkg:cpan/SSIMMS/PDF-API2@2.049",
+      "page": "https://metacpan.org/dist/PDF-API2",
+      "publisher": "SSIMMS",
+      "released": "2026-11-21",
+      "repository": "https://github.com/ssimms/pdfapi2",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/PDF-API2",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Create, modify, and examine PDF files",
+      "version": "2.049"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

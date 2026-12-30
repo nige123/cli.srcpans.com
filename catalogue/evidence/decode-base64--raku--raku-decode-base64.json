@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-decode-base64@1+94d8487fde14f47b",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 10,
+  "provider": "raku-decode-base64",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:37Z",
+  "recipe": "decode-base64",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "ed5dd5070e87e9009b158d2dc4224b32fb7eeee3dc567bf09168a9befef0f85a",
+  "target": "raku"
+}

@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-camel-to-snake@1+81f13af4a3043d52",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "raku-camel-to-snake",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:32Z",
+  "recipe": "camel-to-snake",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "4e3a10b4401bdbc18083b984869efa154ebf8d7cef347f5b9636553444363886",
+  "target": "raku"
+}

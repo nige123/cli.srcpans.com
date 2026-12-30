@@ -1,0 +1,65 @@
+{
+  "capability": "cartesian-product",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "d0bf24e56aaebe47c9db6d09c257bc3bf5af2d0d69f060fe33c180a9c7199f32",
+        "url": "https://cpan.metacpan.org/authors/id/P/PR/PRBRENAN/Math-Cartesian-Product-1.009.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Math-Cartesian-Product",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "11ff03d6430fe633a2db5dd7f32d31248f090c682f89d41a12008822668ba4f3",
+      "package": "pkg:cpan/PRBRENAN/Math-Cartesian-Product@1.009",
+      "page": "https://metacpan.org/dist/Math-Cartesian-Product",
+      "publisher": "PRBRENAN",
+      "released": "2015-08-18",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Math-Cartesian-Product",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Generate the cartesian product of zero or more lists.",
+      "version": "1.009"
+    },
+    {
+      "artefact": {
+        "sha256": "f9c819219029a8eb474dfb8ac28bc942a5cf4ed9282fc7a8b4f2c8cef5d5872f",
+        "url": "https://cpan.metacpan.org/authors/id/B/BR/BRIANDFOY/Set-CrossProduct-3.001.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Set-CrossProduct",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "bd4ecdb4d46b889a649817519a5497da64992a5a7cfcf17dcc848e9885d8af29",
+      "package": "pkg:cpan/BRIANDFOY/Set-CrossProduct@3.001",
+      "page": "https://metacpan.org/dist/Set-CrossProduct",
+      "publisher": "BRIANDFOY",
+      "released": "2025-01-02",
+      "repository": "https://github.com/briandfoy/set-crossproduct",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Set-CrossProduct",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "work with the cross product of two or more sets",
+      "version": "3.001"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Cartesian product of two or more lists",
+    "url": "https://rosettacode.org/wiki/Cartesian_product_of_two_or_more_lists"
+  },
+  "schema": "srcpans.leads/1"
+}

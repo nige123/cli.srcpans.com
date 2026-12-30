@@ -1,0 +1,36 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "move-through-states",
+  "title": "Allow only the moves that make sense",
+  "does": "Checks each move against a map of states.",
+  "status": "ready",
+  "catches": "Refuse a move the map does not have.",
+  "contract": {
+    "id": "move-through-states",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "state",
+        "type": "text",
+        "error": "INVALID_STATE"
+      },
+      {
+        "name": "moves",
+        "type": "strings",
+        "error": "INVALID_MOVES"
+      },
+      {
+        "name": "map",
+        "type": "map",
+        "error": "INVALID_MAP"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

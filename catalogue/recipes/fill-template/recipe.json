@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "fill-template",
+  "release": "1.0.0",
+  "title": "Fill in the blanks in a sentence",
+  "problem": "Puts named values where {name} stands.",
+  "terms": [
+    "template",
+    "interpolate",
+    "mail merge"
+  ],
+  "example": {
+    "words": "Dear {name}, you owe {sum}., {\"name\": \"Ann\", \"sum\": \"5.00\"} gives Dear Ann, you owe 5.00.",
+    "input": "Dear {name}, you owe {sum}., {\"name\": \"Ann\", \"sum\": \"5.00\"}",
+    "output": "Dear Ann, you owe 5.00."
+  },
+  "ingredient": "fill-template",
+  "ingredients": [
+    "fill-template"
+  ],
+  "targets": {
+    "raku": [
+      "raku-fill-template"
+    ],
+    "perl": [
+      "perl-fill-template"
+    ],
+    "python": [
+      "python-fill-template"
+    ]
+  },
+  "code": {
+    "raku": "sub run($template, %values) {\n    $template.subst(/ '{' (\\w+) '}' /, { %values{~$0} // die \"MISSING_VALUE: nothing was given for $0\" }, :g);\n}",
+    "perl": "sub ($template, $values) {\n    return $template =~ s/\\{(\\w+)\\}/$values->{$1} \\/\\/ die \"MISSING_VALUE: nothing was given for $1\\n\"/ger;\n};",
+    "python": "import re\n\n\ndef run(template, values):\n    def value_for(blank):\n        if blank[1] not in values:\n            raise ValueError(f\"MISSING_VALUE: nothing was given for {blank[1]}\")\n        return values[blank[1]]\n\n    return re.sub(r\"\\{(\\w+)\\}\", value_for, template)"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

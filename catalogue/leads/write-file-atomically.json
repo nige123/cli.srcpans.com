@@ -1,0 +1,90 @@
+{
+  "capability": "write-file-atomically",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "81b2c9071a49367a7f770170e5eec8cb66567cfbbc8c73d20ce5ca4a8d71cf11",
+        "url": "https://files.pythonhosted.org/packages/87/c6/53da25344e3e3a9c01095a89f16dbcda021c609ddb42dd6d7c0528236fb2/atomicwrites-1.4.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "atomicwrites",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "3e797f1df00887fdfcdebe69d3da71cd48b4056a9e976a95bce91f1ce0968fbf",
+      "package": "pkg:pypi/atomicwrites@1.4.1",
+      "page": "https://pypi.org/project/atomicwrites/",
+      "publisher": "Markus Unterwaditzer",
+      "released": "2022-07-08",
+      "repository": "https://github.com/untitaker/python-atomicwrites",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/atomicwrites/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Atomic file writes.",
+      "version": "1.4.1"
+    },
+    {
+      "artefact": {
+        "sha256": "babb82dbe20abc905d5406cd974997dd8ef649465577da17e6087b799859daf9",
+        "url": "https://cpan.metacpan.org/authors/id/J/JM/JMATES/File-AtomicWrite-1.21.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "File-AtomicWrite",
+      "language": "perl",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "c06047ec033ae7998377a19c4356a59e19b6d494363e5aecf50b532047ea2fd6",
+      "package": "pkg:cpan/JMATES/File-AtomicWrite@1.21",
+      "page": "https://metacpan.org/dist/File-AtomicWrite",
+      "publisher": "JMATES",
+      "released": "2018-10-09",
+      "repository": "https://github.com/thrig/File-AtomicWrite",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/File-AtomicWrite",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "writes files atomically via rename()",
+      "version": "1.21"
+    },
+    {
+      "artefact": {
+        "sha256": "7a4f44d4ba238fea57064558a8615317f02795733bcd082a894d47d2ece0a080",
+        "url": "https://cpan.metacpan.org/authors/id/D/DA/DAGOLDEN/Path-Tiny-0.152.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Path-Tiny",
+      "language": "perl",
+      "licence": "Apache-2.0",
+      "metadata_digest": "bb283f599c448e8015318ababacbf4c2da6e9df473fdb67b0d047803f4de6e80",
+      "package": "pkg:cpan/DAGOLDEN/Path-Tiny@0.152",
+      "page": "https://metacpan.org/dist/Path-Tiny",
+      "publisher": "DAGOLDEN",
+      "released": "2026-12-25",
+      "repository": "https://github.com/dagolden/Path-Tiny",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Path-Tiny",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "File path utility",
+      "version": "0.152"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

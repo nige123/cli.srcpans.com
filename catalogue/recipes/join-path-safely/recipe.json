@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "join-path-safely",
+  "release": "1.0.0",
+  "title": "Join a path without leaving the folder",
+  "problem": "Adds a name to a folder and refuses to climb out.",
+  "terms": [
+    "path traversal",
+    "secure",
+    "join"
+  ],
+  "example": {
+    "words": "/srv/files, a/b.txt gives /srv/files/a/b.txt",
+    "input": "/srv/files, a/b.txt",
+    "output": "/srv/files/a/b.txt"
+  },
+  "ingredient": "join-path-safely",
+  "ingredients": [
+    "join-path-safely"
+  ],
+  "targets": {
+    "raku": [
+      "raku-join-path-safely"
+    ],
+    "perl": [
+      "perl-join-path-safely"
+    ],
+    "python": [
+      "python-join-path-safely"
+    ]
+  },
+  "code": {
+    "raku": "sub run($folder, $name) {\n    die 'OUTSIDE: that name leads out of the folder' if leads-out($name);\n    my @place;\n    for steps-in($name) { $_ eq '..' ?? @place.pop !! @place.push($_) }\n    ($folder, |@place).join('/');\n}\n\nsub steps-in(Str $name --> List) { $name.split('/').grep({ $_ ne '' and $_ ne '.' }).List }\n\n#| Whether following the name ever goes above where it began.\nsub leads-out(Str $name --> Bool) {\n    return True if $name.starts-with('/') or $name.contains(\"\\0\");\n    my @depths = [\\+] steps-in($name).map({ $_ eq '..' ?? -1 !! 1 });\n    so @depths.first(* < 0);\n}",
+    "perl": "sub ($folder, $name) {\n    die \"OUTSIDE: that name leads out of the folder\\n\" if $name =~ m{^/|\\0};\n    my @place;\n    for my $step (grep { $_ ne '' && $_ ne '.' } split m{/}, $name) {\n        if ($step ne '..') { push @place, $step; next }\n        die \"OUTSIDE: that name leads out of the folder\\n\" unless @place;\n        pop @place;\n    }\n    return join '/', $folder, @place;\n};",
+    "python": "from posixpath import commonpath, join, normpath\n\n\ndef run(folder, name):\n    path = normpath(join(folder, name))\n    if \"\\0\" in name or commonpath([folder, path]) != folder:\n        raise ValueError(\"OUTSIDE: that name leads out of the folder\")\n    return path"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

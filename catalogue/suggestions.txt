@@ -1,0 +1,231 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Where to look first: packages that may solve a capability.  Suggested by
+# people and by AI, so a line here is a name to look up and nothing more.
+# What a package is, who publishes it and its licence come from its archive.
+parse-csv: pypi:pandas pypi:clevercsv cpan:Text-CSV cpan:Text-CSV_XS zef:Text::CSV zef:CSV::Parser zef:CSV::Native zef:Duck::CSV
+write-csv: cpan:Text-CSV_XS zef:Text::CSV zef:CSV::Native
+parse-json: pypi:orjson pypi:simplejson cpan:Cpanel-JSON-XS cpan:JSON-XS zef:JSON::Fast zef:JSON::Native zef:JSON-Simd
+write-json-sorted: cpan:JSON-PP zef:JSON::Fast pypi:canonicaljson
+validate-json-schema: pypi:jsonschema pypi:fastjsonschema cpan:JSON-Validator cpan:JSON-Schema-Modern
+parse-yaml: pypi:PyYAML pypi:ruamel.yaml cpan:YAML-LibYAML cpan:YAML-PP zef:YAMLish
+write-yaml: pypi:PyYAML pypi:ruamel.yaml cpan:YAML-PP zef:YAMLish
+parse-xml: pypi:lxml pypi:defusedxml cpan:XML-LibXML cpan:XML-Twig zef:XML zef:LibXML
+write-xml: pypi:lxml cpan:XML-Writer cpan:XML-LibXML zef:XML zef:LibXML
+parse-toml: pypi:tomlkit pypi:tomli cpan:TOML-Tiny cpan:TOML zef:TOML zef:Config::TOML zef:Config::Parser::toml
+parse-ini: pypi:configobj cpan:Config-Tiny cpan:Config-INI zef:Config::INI zef:Config::Ini
+compare-json: pypi:deepdiff pypi:jsondiff cpan:JSON-Patch cpan:Data-Compare
+read-json-path: pypi:jsonpath-ng pypi:jmespath cpan:JSON-Path cpan:JSON-Pointer zef:JSON::Path
+flatten-json: pypi:flatten-json cpan:Hash-Flatten
+parse-json-lines: pypi:jsonlines cpan:JSON-Lines zef:JSONL
+encode-base64: cpan:MIME-Base64 zef:MIME::Base64 zef:Base64::Native
+decode-base64: cpan:MIME-Base64 zef:MIME::Base64 zef:Base64::Native
+parse-msgpack: pypi:msgpack cpan:Data-MessagePack zef:Data::MessagePack zef:MessagePack::Class
+stream-csv: pypi:pandas cpan:Text-CSV_XS zef:Text::CSV
+convert-encoding: pypi:charset-normalizer pypi:chardet cpan:Encode
+read-fixed-width: pypi:pandas cpan:Parse-FixedLength
+batch-items: pypi:more-itertools cpan:List-MoreUtils
+sliding-windows: pypi:more-itertools cpan:List-MoreUtils
+interleave-lists: pypi:more-itertools pypi:toolz cpan:List-MoreUtils
+remove-duplicates: pypi:more-itertools cpan:List-MoreUtils
+sort-naturally: pypi:natsort cpan:Sort-Naturally cpan:Sort-Key zef:Sort::Naturally
+group-by-key: pypi:toolz pypi:more-itertools cpan:List-UtilsBy
+join-records: pypi:pandas pypi:polars
+merge-maps: pypi:deepmerge cpan:Hash-Merge
+order-by-dependency: cpan:Algorithm-Dependency cpan:Graph
+partition-list: pypi:more-itertools cpan:List-MoreUtils
+top-items: cpan:Sort-Key-Top
+summarise-numbers: pypi:numpy cpan:Statistics-Descriptive zef:Statistics
+median-of-numbers: pypi:numpy cpan:Statistics-Descriptive
+all-combinations: pypi:more-itertools cpan:Algorithm-Combinatorics cpan:Math-Combinatorics
+cartesian-product: cpan:Math-Cartesian-Product cpan:Set-CrossProduct
+paginate-list: pypi:paginate cpan:Data-Page cpan:Data-Pageset
+flatten-list: pypi:more-itertools cpan:List-Flatten
+make-slug: pypi:python-slugify cpan:Text-Unidecode cpan:String-Dirify
+escape-html: pypi:MarkupSafe cpan:HTML-Parser zef:HTML::Escape
+unescape-html: cpan:HTML-Parser zef:HTML::Entity
+edit-distance: pypi:rapidfuzz pypi:Levenshtein cpan:Text-Levenshtein cpan:Text-Levenshtein-XS zef:Text::Levenshtein zef:Text::Levenshtein::Damerau
+wrap-text: cpan:Text-Wrap cpan:Text-Autoformat zef:Text::Wrap
+extract-links: pypi:urlextract cpan:URI-Find
+extract-email-addresses: cpan:Email-Address cpan:Email-Find
+remove-accents: pypi:Unidecode pypi:anyascii cpan:Text-Unidecode cpan:Text-Unaccent-PurePerl
+title-case: pypi:titlecase cpan:Lingua-EN-Titlecase cpan:Text-Autoformat
+snake-to-camel: pypi:pyhumps cpan:String-CamelCase cpan:String-CamelSnakeKebab
+camel-to-snake: pypi:pyhumps cpan:String-CamelCase cpan:String-CamelSnakeKebab
+fill-template: pypi:Jinja2 pypi:chevron cpan:Text-Template cpan:Template-Toolkit zef:Template::Mustache zef:Text::Template
+truncate-text: cpan:Text-Truncate cpan:HTML-Truncate
+split-sentences: pypi:pysbd pypi:nltk cpan:Lingua-EN-Sentence cpan:Lingua-Sentence
+compare-texts: pypi:diff-match-patch cpan:Text-Diff cpan:Algorithm-Diff zef:Text::Diff::Sift4 zef:Algorithm::Diff
+render-markdown: pypi:Markdown pypi:markdown-it-py pypi:mistune cpan:Text-Markdown cpan:CommonMark cpan:Markdent zef:Text::Markdown zef:Markdown::Grammar
+parse-arithmetic: pypi:simpleeval cpan:Math-Expression cpan:Parse-RecDescent
+detect-language: pypi:langdetect pypi:lingua-language-detector cpan:Lingua-Identify
+parse-log-line: pypi:parse cpan:Regexp-Log cpan:Apache-Log-Parser
+checksum-file: cpan:Digest-SHA zef:Digest::SHA256::Native zef:Digest
+join-path-safely: pypi:Werkzeug cpan:Path-Tiny zef:IO::Path::ChildSecure
+human-file-size: pypi:humanize cpan:Number-Bytes-Human cpan:Format-Human-Bytes zef:Number::Bytes::Human
+read-config-file: pypi:dynaconf cpan:Config-General cpan:Config-Any zef:Config::Ini
+write-file-atomically: pypi:atomicwrites cpan:File-AtomicWrite cpan:Path-Tiny
+find-files: pypi:pathspec cpan:File-Find-Rule cpan:Path-Iterator-Rule zef:File::Find zef:Path::Finder
+detect-file-type: pypi:python-magic pypi:filetype cpan:File-LibMagic cpan:File-MimeInfo zef:LibMagic zef:Filetype::Magic zef:MIME::Types
+create-zip: cpan:Archive-Zip zef:Archive::SimpleZip zef:Compress::Zlib
+extract-zip-safely: cpan:Archive-Zip cpan:Archive-Extract zef:Archive::Libarchive
+create-tar: cpan:Archive-Tar zef:Archive::Libarchive zef:Archive::Tar::PP
+compress-text: pypi:zstandard pypi:brotli cpan:IO-Compress zef:Compress::Zlib zef:Compress::Zstd
+decompress-text: pypi:zstandard pypi:brotli cpan:IO-Compress zef:Compress::Zlib
+watch-folder: pypi:watchdog pypi:watchfiles cpan:File-ChangeNotify cpan:Filesys-Notify-Simple zef:IO::Directory::Watcher
+use-temporary-file: cpan:File-Temp zef:File::Temp zef:Temp::Path
+lock-file: pypi:filelock pypi:portalocker cpan:File-NFSLock cpan:LockFile-Simple
+tail-file: cpan:File-Tail cpan:File-ReadBackwards
+rotate-logs: cpan:Log-Dispatch-FileRotate cpan:Logfile-Rotate
+fetch-url: pypi:requests pypi:httpx cpan:HTTP-Tiny cpan:libwww-perl zef:Cro::HTTP zef:HTTP::Tiny zef:HTTP::UserAgent
+fetch-json: pypi:requests pypi:httpx cpan:Mojolicious zef:Cro::HTTP zef:HTTP::Tiny
+post-json: pypi:requests pypi:httpx cpan:Mojolicious zef:Cro::HTTP
+split-url: pypi:yarl cpan:URI zef:URI
+join-url: pypi:yarl cpan:URI zef:URI
+encode-url-part: cpan:URI cpan:URI-Escape-XS zef:URI::Encode zef:URI::Escape
+decode-url-part: cpan:URI zef:URI::Encode zef:URI::Escape
+normalise-url: pypi:url-normalize pypi:w3lib cpan:URI cpan:URI-Normalize
+send-webhook: pypi:svix
+parse-http-date: cpan:HTTP-Date
+parse-cookies: pypi:Werkzeug cpan:Cookie-Baker cpan:CGI-Cookie zef:Cro::HTTP
+write-set-cookie: pypi:Werkzeug cpan:Cookie-Baker zef:Cro::HTTP
+parse-accept-language: cpan:HTTP-AcceptLanguage cpan:I18N-AcceptLanguage pypi:langcodes
+parse-link-header: pypi:requests cpan:HTTP-Link-Parser
+check-ip-in-range: pypi:netaddr cpan:NetAddr-IP cpan:Net-CIDR zef:IP::Addr
+retry-http: pypi:urllib3 pypi:tenacity cpan:LWP-UserAgent-Determined
+limit-request-rate: pypi:limits cpan:Algorithm-TokenBucket
+upload-file: pypi:requests cpan:libwww-perl zef:HTTP::UserAgent
+download-file: pypi:requests cpan:libwww-perl zef:LWP::Simple
+look-up-host: pypi:dnspython cpan:Net-DNS zef:DNS::Zone zef:Net::DNS
+serve-static-files: pypi:whitenoise cpan:Plack zef:Cro::HTTP
+render-page: pypi:Jinja2 pypi:Mako cpan:Template-Toolkit cpan:Text-Xslate zef:Cro::WebApp zef:Template6
+submit-form: pypi:MechanicalSoup cpan:WWW-Mechanize
+validate-form: pypi:WTForms pypi:pydantic cpan:Validate-Tiny cpan:Data-FormValidator cpan:FormValidator-Lite zef:Cro::WebApp
+flash-message: pypi:Flask cpan:Mojolicious
+guard-route: pypi:Flask-Login cpan:Mojolicious
+prevent-forged-forms: pypi:Flask-WTF cpan:Plack-Middleware-CSRFBlock cpan:Mojolicious
+keep-session: pypi:Flask-Session cpan:Plack-Middleware-Session zef:Cro::HTTP
+write-sitemap: cpan:Search-Sitemap cpan:WWW-Sitemap-XML
+write-feed: pypi:feedgen cpan:XML-Feed cpan:XML-RSS
+read-feed: pypi:feedparser cpan:XML-Feed cpan:XML-RSS
+set-security-headers: pypi:secure pypi:flask-talisman
+compress-responses: pypi:Flask-Compress cpan:Plack-Middleware-Deflater
+cache-pages: pypi:Flask-Caching cpan:CHI
+handle-uploads: pypi:python-multipart cpan:Plack cpan:HTTP-Entity-Parser zef:Cro::HTTP
+push-updates: pypi:sse-starlette cpan:Mojolicious
+use-websocket: pypi:websockets cpan:Protocol-WebSocket cpan:Mojolicious zef:Cro::WebSocket
+translate-page: pypi:Babel cpan:Locale-Maketext cpan:Locale-TextDomain
+sanitise-html: pypi:nh3 pypi:bleach cpan:HTML-Scrubber cpan:HTML-StripScripts
+page-links: pypi:paginate cpan:Data-Pageset
+connect-sqlite: pypi:aiosqlite cpan:DBD-SQLite zef:DBIish
+run-query-safely: pypi:SQLAlchemy cpan:DBI zef:DBIish
+use-transaction: pypi:SQLAlchemy cpan:DBI cpan:DBIx-Class zef:DBIish
+migrate-schema: pypi:alembic pypi:yoyo-migrations cpan:App-Sqitch cpan:DBIx-Migration zef:DB::Migration::Simple zef:DB::Migration::Declare
+upsert-records: pypi:SQLAlchemy cpan:DBIx-Class
+pool-connections: pypi:SQLAlchemy pypi:psycopg-pool cpan:DBIx-Connector zef:DBIish::Pool
+connect-postgres: pypi:asyncpg pypi:pg8000 pypi:psycopg cpan:DBD-Pg cpan:Mojo-Pg zef:DBIish
+listen-for-changes: pypi:asyncpg cpan:Mojo-Pg
+search-text-in-database: pypi:Whoosh cpan:Search-Xapian
+build-query: pypi:SQLAlchemy pypi:PyPika cpan:SQL-Abstract cpan:SQL-Maker zef:SQL::Abstract zef:SQL::Builder
+map-rows-to-objects: pypi:SQLAlchemy pypi:peewee cpan:DBIx-Class cpan:Rose-DB-Object zef:Red zef:ORM::ActiveRecord
+quote-identifier: cpan:DBI
+cache-query: pypi:cachetools pypi:dogpile.cache cpan:CHI
+seed-database: pypi:factory-boy cpan:DBIx-Class-Fixtures
+compare-schemas: pypi:migra cpan:SQL-Translator cpan:DBIx-Class-DeploymentHandler
+export-query: pypi:pandas pypi:csvkit
+parse-date: pypi:python-dateutil pypi:dateparser cpan:DateTime-Format-ISO8601 cpan:Date-Manip zef:DateTime::Format
+add-days: pypi:python-dateutil cpan:DateTime cpan:Date-Calc
+days-between: cpan:DateTime cpan:Date-Calc
+add-months: pypi:python-dateutil cpan:DateTime cpan:Date-Calc
+count-working-days: pypi:holidays pypi:workalendar pypi:numpy cpan:Date-Calc cpan:Date-Holidays-GB zef:Date::WorkdayCalendar
+recurring-dates: pypi:python-dateutil cpan:DateTime-Event-ICal cpan:DateTime-Event-Recurrence
+convert-time-zone: pypi:pytz pypi:tzdata cpan:DateTime-TimeZone zef:DateTime::Timezones zef:DateTime::TimeZone
+format-duration: pypi:humanize cpan:Time-Duration cpan:DateTime-Format-Human-Duration zef:Time::Duration
+parse-duration: pypi:pytimeparse pypi:isodate cpan:Time-Duration-Parse cpan:DateTime-Format-Duration-ISO8601 zef:Time::Duration::Parser
+relative-time: pypi:humanize pypi:arrow cpan:Time-Ago cpan:DateTime-Format-Human-Duration
+add-decimals: pypi:money pypi:py-moneyed cpan:Math-BigInt cpan:Math-Currency
+format-money: pypi:Babel cpan:Number-Format cpan:Locale-Currency-Format zef:Intl::Format::Number
+convert-currency: pypi:CurrencyConverter cpan:Finance-Currency-Convert
+convert-units: pypi:Pint cpan:Physics-Unit cpan:Math-Units
+add-tax: cpan:Business-Tax-VAT
+queue-job: pypi:celery pypi:rq pypi:huey cpan:Minion cpan:TheSchwartz
+perform-job: pypi:celery pypi:rq pypi:huey cpan:Minion
+job-status: pypi:celery pypi:rq cpan:Minion
+schedule-task: pypi:APScheduler pypi:schedule cpan:Schedule-Cron zef:Cron
+next-cron-time: pypi:croniter pypi:cron-converter cpan:Algorithm-Cron cpan:DateTime-Event-Cron
+retry-with-backoff: pypi:tenacity pypi:backoff cpan:Retry cpan:Action-Retry cpan:Sub-Retry
+limit-time: pypi:wrapt-timeout-decorator pypi:async-timeout cpan:Time-Out cpan:Sys-SigAction
+report-progress: pypi:tqdm pypi:rich cpan:Term-ProgressBar cpan:Term-ProgressBar-Simple zef:Terminal::Spinners
+rate-limit: pypi:ratelimit pypi:limits cpan:Algorithm-TokenBucket cpan:Data-Throttler
+break-circuit: pypi:pybreaker pypi:circuitbreaker cpan:Action-CircuitBreaker
+run-in-parallel: pypi:joblib cpan:Parallel-ForkManager cpan:MCE cpan:Forks-Super
+run-command: pypi:sh cpan:IPC-Run cpan:IPC-System-Simple cpan:Capture-Tiny zef:Shell::Command
+elect-leader: pypi:kazoo pypi:python-etcd
+check-health: pypi:py-healthcheck
+make-token: cpan:Crypt-URandom cpan:Bytes-Random-Secure zef:Crypt::Random
+hash-password: pypi:argon2-cffi pypi:bcrypt cpan:Crypt-Argon2 cpan:Crypt-Passphrase zef:Crypt::Argon2 zef:Crypt::Bcrypt zef:Crypt::AnyPasswordHash zef:Crypt::SodiumPasswordHash
+check-password: pypi:argon2-cffi pypi:bcrypt cpan:Crypt-Argon2 cpan:Crypt-Passphrase zef:Crypt::Argon2 zef:Crypt::Bcrypt zef:Crypt::AnyPasswordHash zef:Crypt::SodiumPasswordHash
+sign-data: pypi:cryptography pypi:PyNaCl cpan:Crypt-Ed25519 cpan:CryptX zef:Digest::HMAC
+make-uuid: pypi:uuid-utils cpan:Data-UUID cpan:UUID-Tiny zef:UUID zef:LibUUID
+check-uuid: cpan:UUID-Tiny zef:UUID
+sign-token: pypi:PyJWT pypi:itsdangerous cpan:Crypt-JWT cpan:Mojo-JWT zef:JSON::JWT
+check-token: pypi:PyJWT pypi:itsdangerous cpan:Crypt-JWT cpan:Mojo-JWT zef:JSON::JWT
+encrypt-data: pypi:cryptography pypi:PyNaCl cpan:CryptX zef:Crypt::TweetNacl
+check-certificate: pypi:cryptography pypi:certifi cpan:Crypt-OpenSSL-X509 cpan:IO-Socket-SSL
+keep-secrets: pypi:keyring pypi:python-dotenv cpan:Passwd-Keyring-Auto
+one-time-code: pypi:pyotp cpan:Authen-OATH cpan:Auth-GoogleAuth
+use-passkeys: pypi:webauthn cpan:Authen-WebAuthn
+sign-in-with-oauth: pypi:Authlib pypi:requests-oauthlib cpan:Net-OAuth2 cpan:LWP-Authen-OAuth2
+check-permission: pypi:casbin
+password-strength: pypi:zxcvbn cpan:Data-Password-zxcvbn
+check-email-address: pypi:email-validator cpan:Email-Valid cpan:Email-Address-XS
+scan-for-secrets: pypi:detect-secrets
+compare-results: pypi:deepdiff cpan:Test-Deep cpan:Test-Differences cpan:Test2-Suite
+test-endpoint: pypi:requests-mock cpan:Test-WWW-Mechanize cpan:Mojolicious zef:Cro::HTTP::Test
+make-test-data: pypi:Faker pypi:mimesis cpan:Data-Faker cpan:Data-Random
+test-properties: pypi:hypothesis cpan:Test-LectroTest cpan:Test-QuickCheck zef:Test::Laws
+replay-requests: pypi:vcrpy pypi:responses cpan:LWP-UserAgent-Mockable cpan:HTTP-Recorder
+measure-time: pypi:pyperf cpan:Benchmark-Timer cpan:Dumbbench zef:Bench
+measure-coverage: pypi:coverage cpan:Devel-Cover zef:App::RaCoCo
+stand-in-for-service: pypi:responses pypi:respx cpan:Test-LWP-UserAgent cpan:Test-MockModule
+freeze-time: pypi:freezegun pypi:time-machine cpan:Test-MockTime cpan:Test-Time
+compare-snapshot: pypi:syrupy cpan:Test-Snapshot
+parse-tap: pypi:tap.py cpan:Test-Harness zef:TAP
+write-junit-report: pypi:junit-xml cpan:TAP-Formatter-JUnit
+check-links-on-page: pypi:LinkChecker cpan:W3C-LinkChecker
+load-test: pypi:locust
+compare-versions: pypi:packaging pypi:semver cpan:SemVer cpan:Version-Next
+check-licence: pypi:license-expression pypi:pip-licenses cpan:Software-License zef:License::SPDX
+detect-flaky-tests: pypi:flaky pypi:pytest-rerunfailures
+lint-code: pypi:ruff pypi:flake8 pypi:pylint cpan:Perl-Critic
+format-code: pypi:black pypi:ruff cpan:Perl-Tidy
+generate-test-report: pypi:pytest-html cpan:TAP-Formatter-HTML
+render-invoice: pypi:reportlab pypi:weasyprint cpan:PDF-API2
+generate-pdf: pypi:reportlab pypi:fpdf2 pypi:weasyprint cpan:PDF-API2 cpan:PDF-Builder zef:PDF zef:PDF::API6 zef:PDF::Lite
+extract-pdf-text: pypi:pypdf pypi:pdfminer.six pypi:pdfplumber cpan:CAM-PDF zef:PDF::Extract
+fill-pdf-form: pypi:pypdf cpan:CAM-PDF zef:PDF::Class
+merge-pdfs: pypi:pypdf pypi:pikepdf cpan:PDF-API2 cpan:PDF-Reuse zef:PDF::API6
+write-spreadsheet: pypi:openpyxl pypi:XlsxWriter cpan:Excel-Writer-XLSX cpan:Spreadsheet-WriteExcel zef:Spreadsheet::XLSX zef:Spreadsheet::Libxlsxio
+read-spreadsheet: pypi:openpyxl pypi:python-calamine cpan:Spreadsheet-ParseXLSX cpan:Spreadsheet-Read zef:Spreadsheet::XLSX zef:Spreadsheet::Libxlsxio
+write-word-document: pypi:python-docx cpan:MsOffice-Word-Template
+make-qr-code: pypi:qrcode pypi:segno cpan:Text-QRCode cpan:Imager-QRCode
+make-barcode-digit: pypi:python-barcode cpan:Algorithm-CheckDigits
+draw-chart: pypi:matplotlib pypi:pygal cpan:GDGraph cpan:Chart-Clicker
+text-table: pypi:tabulate pypi:prettytable cpan:Text-Table cpan:Text-ASCIITable cpan:Text-Table-Tiny zef:Prettier::Table
+html-table: pypi:pandas cpan:HTML-Table cpan:HTML-Tiny
+markdown-table: pypi:tabulate cpan:Text-Table-Tiny
+send-email: pypi:aiosmtplib cpan:Email-Sender cpan:Email-Stuffer zef:Net::SMTP zef:Email::Simple
+write-email: cpan:Email-MIME cpan:MIME-Lite zef:Email::MIME zef:Email::Simple
+write-calendar-event: pypi:icalendar pypi:ics cpan:Data-ICal cpan:iCal-Parser
+convert-image: pypi:pillow cpan:Imager cpan:GD zef:MagickWand zef:Image::Resize
+number-to-words: pypi:num2words pypi:inflect cpan:Lingua-EN-Numbers cpan:Number-Spell zef:Lingua::EN::Numbers
+match-records: pypi:dedupe pypi:recordlinkage pypi:rapidfuzz cpan:Text-Fuzzy
+check-card-number: pypi:python-stdnum cpan:Business-CreditCard cpan:Algorithm-LUHN zef:Business::CreditCard
+check-iban: pypi:schwifty pypi:python-stdnum cpan:Algorithm-CheckDigits cpan:Business-IBAN
+check-isbn: pypi:python-stdnum pypi:isbnlib cpan:Business-ISBN
+normalise-phone-number: pypi:phonenumbers cpan:Number-Phone cpan:Number-Phone-Normalize
+normalise-postcode: cpan:Geo-UK-Postcode cpan:Geo-Postcode
+move-through-states: pypi:transitions pypi:python-statemachine cpan:FSA-Rules cpan:Class-StateMachine zef:DSL::FiniteStateMachines
+import-contacts: pypi:vobject cpan:Text-vCard
+check-port-open: zef:CheckSocket
+encode-hex: zef:HexDump::Tiny
+write-query-string: zef:URI::Query::FromHash

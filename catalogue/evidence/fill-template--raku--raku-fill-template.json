@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-fill-template@1+b864cba655f7bbaf",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "raku-fill-template",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:34Z",
+  "recipe": "fill-template",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "bc76c1726060c7ffdfa1f5f5364acf5f5e0e9b193c737093b34854a92b04e797",
+  "target": "raku"
+}

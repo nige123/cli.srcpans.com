@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "normalise-postcode",
+  "title": "Write a UK postcode one way",
+  "does": "Puts the space where it belongs.",
+  "status": "ready",
+  "catches": "Refuse what does not have the shape of a postcode.",
+  "contract": {
+    "id": "normalise-postcode",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "text",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

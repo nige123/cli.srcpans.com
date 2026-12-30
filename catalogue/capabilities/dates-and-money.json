@@ -1,0 +1,266 @@
+{
+  "schema": "srcpans.capabilities/1",
+  "category": "dates-and-money",
+  "title": "Dates, money and arithmetic",
+  "capabilities": [
+    {
+      "slug": "parse-date",
+      "title": "Read a date",
+      "does": "Checks a date and gives it in the standard form.",
+      "terms": [
+        "date",
+        "parse",
+        "iso 8601"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Refuse a day that does not exist, such as 30 February.",
+      "recipe": "parse-date"
+    },
+    {
+      "slug": "add-days",
+      "title": "Add days to a date",
+      "does": "Gives the date so many days away.",
+      "terms": [
+        "date arithmetic",
+        "days"
+      ],
+      "takes": "date, whole number",
+      "gives": "date",
+      "always": "Count leap days.",
+      "recipe": "add-days"
+    },
+    {
+      "slug": "days-between",
+      "title": "Count the days between two dates",
+      "does": "Gives the number of days from one date to another.",
+      "terms": [
+        "date difference",
+        "duration"
+      ],
+      "takes": "date, date",
+      "gives": "whole number",
+      "always": "Give the same number both ways, but for its sign.",
+      "recipe": "days-between"
+    },
+    {
+      "slug": "day-of-week",
+      "title": "Say what day a date falls on",
+      "does": "Gives the name of the day.",
+      "terms": [
+        "weekday",
+        "calendar"
+      ],
+      "takes": "date",
+      "gives": "text",
+      "always": "Agree with the calendar for every date.",
+      "recipe": "day-of-week"
+    },
+    {
+      "slug": "add-months",
+      "title": "Add months to a date",
+      "does": "Keeps the day, or takes the last one there is.",
+      "terms": [
+        "month arithmetic",
+        "billing",
+        "recurring"
+      ],
+      "takes": "date, whole number",
+      "gives": "date",
+      "always": "Stay inside the month that was asked for.",
+      "recipe": "add-months"
+    },
+    {
+      "slug": "count-working-days",
+      "title": "Count working days",
+      "does": "Counts weekdays between two dates, less holidays.",
+      "terms": [
+        "business days",
+        "weekdays",
+        "holidays"
+      ],
+      "takes": "date, date, dates",
+      "gives": "whole number",
+      "always": "Count neither weekends nor holidays.",
+      "recipe": "count-working-days"
+    },
+    {
+      "slug": "recurring-dates",
+      "title": "List the dates a thing repeats on",
+      "does": "Gives the next dates every so many days.",
+      "terms": [
+        "recurrence",
+        "schedule",
+        "rrule"
+      ],
+      "takes": "date, step, count",
+      "gives": "dates",
+      "always": "Keep the same step every time."
+    },
+    {
+      "slug": "convert-time-zone",
+      "title": "Change a time from one zone to another",
+      "does": "Gives the same moment as another place's clock shows it.",
+      "terms": [
+        "timezone",
+        "dst",
+        "utc"
+      ],
+      "takes": "time, zone",
+      "gives": "time",
+      "always": "Mean the same moment before and after.",
+      "recipe": "convert-time-zone"
+    },
+    {
+      "slug": "format-duration",
+      "title": "Say how long something took",
+      "does": "Turns 3725 seconds into 1h 2m 5s.",
+      "terms": [
+        "duration",
+        "elapsed",
+        "human readable"
+      ],
+      "takes": "seconds",
+      "gives": "text",
+      "always": "Lose no seconds."
+    },
+    {
+      "slug": "parse-duration",
+      "title": "Read a length of time",
+      "does": "Turns 1h 30m into seconds.",
+      "terms": [
+        "duration",
+        "timeout",
+        "interval"
+      ],
+      "takes": "text",
+      "gives": "seconds",
+      "always": "Refuse a unit it does not know."
+    },
+    {
+      "slug": "relative-time",
+      "title": "Say when in plain words",
+      "does": "Says \"3 days ago\".",
+      "terms": [
+        "time ago",
+        "relative",
+        "human readable"
+      ]
+    },
+    {
+      "slug": "week-number",
+      "title": "Give the ISO week of a date",
+      "does": "Gives the year and week a date belongs to.",
+      "terms": [
+        "iso week",
+        "calendar"
+      ],
+      "takes": "date",
+      "gives": "text",
+      "always": "Use the ISO year, which can differ from the date's own.",
+      "recipe": "week-number"
+    },
+    {
+      "slug": "add-decimals",
+      "title": "Add exact decimal amounts",
+      "does": "Adds amounts without losing a penny.",
+      "terms": [
+        "decimal",
+        "money",
+        "precision"
+      ],
+      "takes": "amounts",
+      "gives": "amount",
+      "always": "Give the exact sum; 0.10 and 0.20 make 0.30.",
+      "recipe": "add-decimals"
+    },
+    {
+      "slug": "round-money",
+      "title": "Round to pennies",
+      "does": "Rounds half to even, as banks do.",
+      "terms": [
+        "rounding",
+        "banker's rounding",
+        "half even"
+      ],
+      "takes": "amount",
+      "gives": "amount",
+      "always": "Use the rule that was named, for negative amounts too.",
+      "recipe": "round-money"
+    },
+    {
+      "slug": "format-money",
+      "title": "Write an amount of money",
+      "does": "Puts in the commas and the pennies.",
+      "terms": [
+        "currency",
+        "format",
+        "thousands"
+      ],
+      "takes": "amount",
+      "gives": "text",
+      "always": "Change no digit of the amount."
+    },
+    {
+      "slug": "split-bill",
+      "title": "Split an amount so nothing is lost",
+      "does": "Shares an amount and hands out the odd pennies.",
+      "terms": [
+        "allocate",
+        "split",
+        "remainder",
+        "pennies"
+      ],
+      "takes": "pennies, people",
+      "gives": "pennies",
+      "always": "Make the shares add up to the amount.",
+      "recipe": "split-bill"
+    },
+    {
+      "slug": "add-tax",
+      "title": "Work out tax from a given rate",
+      "does": "Gives the net, the tax and the total.",
+      "terms": [
+        "vat",
+        "sales tax",
+        "invoice"
+      ],
+      "takes": "pennies, rate",
+      "gives": "net, tax, total",
+      "always": "Make the net and the tax add up to the total."
+    },
+    {
+      "slug": "apply-discount",
+      "title": "Take a percentage off",
+      "does": "Gives the price after a discount.",
+      "terms": [
+        "discount",
+        "percentage",
+        "price"
+      ],
+      "takes": "pennies, percent",
+      "gives": "pennies",
+      "always": "Never go below nothing."
+    },
+    {
+      "slug": "convert-currency",
+      "title": "Change money at a given rate",
+      "does": "Converts with a rate that is handed in.",
+      "terms": [
+        "exchange rate",
+        "fx",
+        "currency"
+      ]
+    },
+    {
+      "slug": "convert-units",
+      "title": "Change between units",
+      "does": "Turns miles into kilometres and the like.",
+      "terms": [
+        "units",
+        "metric",
+        "imperial"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "capability": "schedule-task",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "057fc1520780346156f980dfb74e67ac37a447f09ae0502d0acf814b2d157ed8",
+        "url": "https://files.pythonhosted.org/packages/9a/3d/963e2e1cbda552fe468cf4cf4012d2578b284329b97d1cd8689afdb13636/apscheduler-3.11.4.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "APScheduler",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "ec22740ac19d2d71611633fbf17478c0146b1b4ff2b964786dd1d76268759531",
+      "package": "pkg:pypi/apscheduler@3.11.4",
+      "page": "https://pypi.org/project/APScheduler/",
+      "publisher": "Alex Grönholm",
+      "released": "2026-12-21",
+      "repository": "https://github.com/agronholm/apscheduler",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/APScheduler/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "In-process task scheduler with Cron-like capabilities",
+      "version": "3.11.4"
+    },
+    {
+      "artefact": {
+        "sha256": "15fe9c75fe5fd9b9627f3f19cc0ef1420508f9f9a46f45cd0769ef75ede5f0b7",
+        "url": "https://files.pythonhosted.org/packages/0c/91/b525790063015759f34447d4cf9d2ccb52cdee0f1dd6ff8764e863bcb74c/schedule-1.2.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "schedule",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "a195f43b5bcc3ca65e6814c70dd4a3e59f66a32c578b819ff47150b48d5dbea7",
+      "package": "pkg:pypi/schedule@1.2.2",
+      "page": "https://pypi.org/project/schedule/",
+      "publisher": "Daniel Bader",
+      "released": "2024-06-18",
+      "repository": "https://github.com/dbader/schedule",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/schedule/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Job scheduling for humans.",
+      "version": "1.2.2"
+    },
+    {
+      "artefact": {
+        "sha256": "c516d16b6e7f48dcf18ca8060fa360b66744d35dd2b5d652111f40ed40590194",
+        "url": "https://cpan.metacpan.org/authors/id/N/NH/NHUBBARD/Schedule-Cron-1.07.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Schedule-Cron",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "40a4e22c9f138e91ff8e4927d0e0b9eddbf54f4b37ed6fff85a7bb2df3cef590",
+      "package": "pkg:cpan/NHUBBARD/Schedule-Cron@1.07",
+      "page": "https://metacpan.org/dist/Schedule-Cron",
+      "publisher": "NHUBBARD",
+      "released": "2026-07-31",
+      "repository": "https://github.com/rhuss/schedule-cron",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Schedule-Cron",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Cron-like scheduler for Perl subroutines",
+      "version": "1.07"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

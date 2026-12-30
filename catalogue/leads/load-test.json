@@ -1,0 +1,36 @@
+{
+  "capability": "load-test",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "5dc0d86902126346663a917798c54534b732700cc1b075a3b17f03bfd2ee1f9a",
+        "url": "https://files.pythonhosted.org/packages/3b/2c/76393dbef8f01fe19c39f5f8b0c9505a76f46b81cf79510dfb2d5797a5c0/locust-2.49.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "locust",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "545ffb206a0fbd531715fa33863607f31147acd715d9a45dcf448ef041c53f0f",
+      "package": "pkg:pypi/locust@2.49.0",
+      "page": "https://pypi.org/project/locust/",
+      "publisher": "Jonatan Heyman, Lars Holmberg",
+      "released": "2026-12-29",
+      "repository": "https://github.com/locustio/locust",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/locust/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Developer-friendly load testing framework",
+      "version": "2.49.0"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

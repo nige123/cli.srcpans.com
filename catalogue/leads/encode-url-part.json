@@ -1,0 +1,91 @@
+{
+  "capability": "encode-url-part",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "ef5d2ef099a1a24a6e83ffe543de73337805d3d39c00b84fa205d725ad1a1b63",
+        "url": "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/URI-5.40.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "URI",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "2a1b54b8809369df8bbfb8038d3bda2b0ebf5ecfbe5ef20e72805a5d61aee8b0",
+      "package": "pkg:cpan/OALDERS/URI@5.40",
+      "page": "https://metacpan.org/dist/URI",
+      "publisher": "OALDERS",
+      "released": "2026-10-19",
+      "repository": "https://github.com/libwww-perl/URI",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/URI",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Uniform Resource Identifiers (absolute and relative)",
+      "version": "5.40"
+    },
+    {
+      "artefact": {
+        "sha256": "4f3ffb42e930e0d60410f29f0529952fb38bf93c03a5bcbb445daf92b5906d31",
+        "url": "https://cpan.metacpan.org/authors/id/D/DA/DANKOGAI/URI-Escape-XS-0.15.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "URI-Escape-XS",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "c0f84048992ebc569a92d3d473e43a6ba7824e8b6f6a4dd3c8a35cc10d02b2bd",
+      "package": "pkg:cpan/DANKOGAI/URI-Escape-XS@0.15",
+      "page": "https://metacpan.org/dist/URI-Escape-XS",
+      "publisher": "DANKOGAI",
+      "released": "2026-11-10",
+      "repository": "https://github.com/dankogai/p5-uri-escape-xs",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/URI-Escape-XS",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Drop-In replacement for URI::Escape",
+      "version": "0.15"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/U/RI/URI_ENCODE/d532d58720a987fddde51690b560bc2f423e56c9.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "URI::Encode",
+      "language": "raku",
+      "licence": "",
+      "metadata_digest": "70de2896ee06ee964b251d4019529339d68279997038f40e25dee198fd4adf65",
+      "package": "pkg:raku/zef:raku-community-modules/URI::Encode@1.0",
+      "page": "https://raku.land/zef:raku-community-modules/URI::Encode",
+      "publisher": "David Farrell, Raku community",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “BSD-2-Clause-FreeBSD”, which names no one licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "a Raku module for encoding / decoding URIs",
+      "version": "1.0"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "URL encoding",
+    "url": "https://rosettacode.org/wiki/URL_encoding"
+  },
+  "schema": "srcpans.leads/1"
+}

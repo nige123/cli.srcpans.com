@@ -1,0 +1,38 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "parse-arithmetic",
+  "release": "1.0.0",
+  "title": "Work out a sum written as text",
+  "problem": "Reads 2 + 3 * 4 and gives the answer.",
+  "terms": [
+    "calculator",
+    "expression",
+    "grammar",
+    "parser"
+  ],
+  "example": {
+    "words": "2 + 3 * 4 gives 14",
+    "input": "2 + 3 * 4",
+    "output": "14"
+  },
+  "ingredient": "parse-arithmetic",
+  "ingredients": [
+    "parse-arithmetic"
+  ],
+  "targets": {
+    "raku": [
+      "raku-parse-arithmetic"
+    ],
+    "python": [
+      "python-parse-arithmetic"
+    ]
+  },
+  "code": {
+    "raku": "grammar Sum {\n    rule TOP     { ^ <expression> $ }\n    rule expression { <term>+ % $<sign>=<[+-]> }\n    rule term    { <factor>+ % '*' }\n    rule factor  { <number> | '(' <expression> ')' }\n    token number { \\d+ }\n}\n\nsub run($sum) {\n    my $read = Sum.parse($sum.trim) // die 'INVALID_SUM: that is not a sum';\n    value-of($read<expression>);\n}\n\nsub value-of($expression --> Int) {\n    my @terms = $expression<term>.map({ [*] .<factor>.map(&factor-value) });\n    my @signs = '+', |$expression<sign>.map(~*);\n    (@signs Z @terms).map(-> ($sign, $term) { $sign eq '-' ?? -$term !! $term }).sum;\n}\n\nsub factor-value($factor --> Int) { $factor<number> ?? $factor<number>.Int !! value-of($factor<expression>) }",
+    "python": "import ast\nimport operator\n\nWAYS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul}\n\n\ndef value_of(node):\n    if isinstance(node, ast.BinOp) and type(node.op) in WAYS:\n        return WAYS[type(node.op)](value_of(node.left), value_of(node.right))\n    if isinstance(node, ast.Constant) and type(node.value) is int:\n        return node.value\n    raise ValueError(\"INVALID_SUM: that is not a sum\")\n\n\ndef run(sum):\n    try:\n        return value_of(ast.parse(sum.strip(), mode=\"eval\").body)\n    except SyntaxError:\n        raise ValueError(\"INVALID_SUM: that is not a sum\")"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

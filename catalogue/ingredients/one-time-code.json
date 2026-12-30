@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "one-time-code",
+  "title": "Make a one-time code",
+  "does": "Makes the six digits an authenticator app shows.",
+  "status": "ready",
+  "catches": "Agree with the published test values of RFC 6238.",
+  "contract": {
+    "id": "one-time-code",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "secret",
+        "type": "text",
+        "error": "INVALID_SECRET"
+      },
+      {
+        "name": "time",
+        "type": "integer",
+        "error": "INVALID_TIME"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

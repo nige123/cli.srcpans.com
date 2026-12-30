@@ -1,0 +1,63 @@
+{
+  "capability": "listen-for-changes",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "45e64e56714d888330b884aad1dfb363d0bf43fb343e3d1a8968525f3bade478",
+        "url": "https://files.pythonhosted.org/packages/80/4e/59dc964f962f09e3ed472e5d2d3ba670a41a2be25080dc62ab3db507ff5e/asyncpg-0.32.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "asyncpg",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "beb249007332450eadd6a836a9d9230c9db0575d4a20aed4515483beb8e1976e",
+      "package": "pkg:pypi/asyncpg@0.32.0",
+      "page": "https://pypi.org/project/asyncpg/",
+      "publisher": "MagicStack Inc",
+      "released": "2026-10-06",
+      "repository": "https://github.com/MagicStack/asyncpg",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/asyncpg/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "An asyncio PostgreSQL driver",
+      "version": "0.32.0"
+    },
+    {
+      "artefact": {
+        "sha256": "9e0c89b6685d2be8f011db1ec04d08dc06d41dddb16fbb3f02b43594214b2bce",
+        "url": "https://cpan.metacpan.org/authors/id/S/SR/SRI/Mojo-Pg-5.02.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Mojo-Pg",
+      "language": "perl",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "ed483e1863c6d5bad08f2ba4becb59fc8a25409cf12f3c37f49a7bdbccf594f7",
+      "package": "pkg:cpan/SRI/Mojo-Pg@5.02",
+      "page": "https://metacpan.org/dist/Mojo-Pg",
+      "publisher": "SRI",
+      "released": "2026-12-28",
+      "repository": "https://github.com/mojolicious/mojo-pg",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Mojo-Pg",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Mojolicious ♥ PostgreSQL",
+      "version": "5.02"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

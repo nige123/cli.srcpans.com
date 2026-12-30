@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "normalise-postcode",
+  "release": "1.0.0",
+  "title": "Write a UK postcode one way",
+  "problem": "Puts the space where it belongs.",
+  "terms": [
+    "postcode",
+    "address",
+    "uk"
+  ],
+  "example": {
+    "words": "sw1a1aa gives SW1A 1AA",
+    "input": "sw1a1aa",
+    "output": "SW1A 1AA"
+  },
+  "ingredient": "normalise-postcode",
+  "ingredients": [
+    "normalise-postcode"
+  ],
+  "targets": {
+    "raku": [
+      "raku-normalise-postcode"
+    ],
+    "perl": [
+      "perl-normalise-postcode"
+    ],
+    "python": [
+      "python-normalise-postcode"
+    ]
+  },
+  "code": {
+    "raku": "sub run($text) {\n    my $code = $text.uc.comb(/ \\S /).join;\n    $code ~~ / ^ (<[A..Z]> ** 1..2 <[0..9]> <[A..Z0..9]>?) (<[0..9]> <[A..Z]> ** 2) $ / or die 'INVALID_POSTCODE: that is not the shape of a postcode';\n    \"$0 $1\";\n}",
+    "perl": "sub ($text) {\n    my $code = uc $text =~ s/\\s//gr;\n    $code =~ /\\A([A-Z]{1,2}[0-9][A-Z0-9]?)([0-9][A-Z]{2})\\z/ or die \"INVALID_POSTCODE: that is not the shape of a postcode\\n\";\n    return \"$1 $2\";\n};",
+    "python": "import re\n\n\ndef run(text):\n    found = re.fullmatch(r\"([A-Z]{1,2}[0-9][A-Z0-9]?)([0-9][A-Z]{2})\", \"\".join(text.upper().split()))\n    if not found:\n        raise ValueError(\"INVALID_POSTCODE: that is not the shape of a postcode\")\n    return f\"{found[1]} {found[2]}\""
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

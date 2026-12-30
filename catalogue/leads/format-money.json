@@ -1,0 +1,121 @@
+{
+  "capability": "format-money",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "fddd2cbbbac7c299af3c2880be23609c331bd94f0912baca6cb0abfe054dfc27",
+        "url": "https://files.pythonhosted.org/packages/32/44/744169ce3677a541439bc9506ef08bd85674e9d6e3895ebe5a87ff65fb7a/babel-2.19.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "babel",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "41efa4add800f2bce2385e3d5ab64e33c5511982df0c19ac97875d2446456eed",
+      "package": "pkg:pypi/babel@2.19.0",
+      "page": "https://pypi.org/project/babel/",
+      "publisher": "Armin Ronacher",
+      "released": "2026-11-24",
+      "repository": "https://github.com/python-babel/babel",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/Babel/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Internationalization utilities",
+      "version": "2.19.0"
+    },
+    {
+      "artefact": {
+        "sha256": "404b231709b28a41024ae76bedd349145da7e535f94c6013b6bb55eea383e1ad",
+        "url": "https://cpan.metacpan.org/authors/id/R/RJ/RJBS/Number-Format-1.79.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Number-Format",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "ef08ffff4d1e3b6cf644dcc20a6c77440d94fd387a6e81283d0ed888c824657f",
+      "package": "pkg:cpan/RJBS/Number-Format@1.79",
+      "page": "https://metacpan.org/dist/Number-Format",
+      "publisher": "RJBS",
+      "released": "2026-09-17",
+      "repository": "https://github.com/rjbs/Number-Format",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Number-Format",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl extension for formatting numbers",
+      "version": "1.79"
+    },
+    {
+      "artefact": {
+        "sha256": "5d0e051783f04c6c173d5f89ebcc36290ed2eda96ed863c2aafd3b728a2f8588",
+        "url": "https://cpan.metacpan.org/authors/id/T/TN/TNGUYEN/Locale-Currency-Format-1.35.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Locale-Currency-Format",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "40845fb0d7cc44ffee67931601b30edcdda0f679fb5bfd12a884564c8e188560",
+      "package": "pkg:cpan/TNGUYEN/Locale-Currency-Format@1.35",
+      "page": "https://metacpan.org/dist/Locale-Currency-Format",
+      "publisher": "TNGUYEN",
+      "released": "2015-10-26",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Locale-Currency-Format",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl functions for formatting monetary values",
+      "version": "1.35"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/I/NT/INTL_FORMAT_NUMBER/561695cdabd414996639a84920b81bcb3d9751ea.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Intl::Format::Number",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "ff61a976d743033ad80cc4921a59049531692514c03b654845721b4dcd7661f9",
+      "package": "pkg:raku/zef:guifa/Intl::Format::Number@0.4.0",
+      "page": "https://raku.land/zef:guifa/Intl::Format::Number",
+      "publisher": "Matthew Stephen Stuckwisch",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "A module for formatting numbers in a localized manner",
+      "version": "0.4.0"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Currency",
+    "url": "https://rosettacode.org/wiki/Currency"
+  },
+  "schema": "srcpans.leads/1"
+}

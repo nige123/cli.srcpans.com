@@ -1,0 +1,85 @@
+{
+  "capability": "create-zip",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "8ac866983d05205f83ff44900d6aac9ca627b23d02a3caed519f7911e4f9c858",
+        "url": "https://cpan.metacpan.org/authors/id/P/PH/PHRED/Archive-Zip-1.70.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Archive-Zip",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "9a14a8d211f92b8a1525b3a57716b96ffaf83708d1f1a74435aeb45f990dc8b5",
+      "package": "pkg:cpan/PHRED/Archive-Zip@1.70",
+      "page": "https://metacpan.org/dist/Archive-Zip",
+      "publisher": "PHRED",
+      "released": "2026-12-17",
+      "repository": "https://github.com/redhotpenguin/perl-Archive-Zip",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Archive-Zip",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Provide an interface to ZIP archive files.",
+      "version": "1.70"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/A/RC/ARCHIVE_SIMPLEZIP/84fb6e29d250dcd24d9710a9e0fdb9e2ae23c228.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Archive::SimpleZip",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "288181ea2d5a4176e8dbfc3facd4463a65cc359ad072216b5a535cfabe0a224c",
+      "package": "pkg:raku/zef:pmqs/Archive::SimpleZip@0.8.1",
+      "page": "https://raku.land/zef:pmqs/Archive::SimpleZip",
+      "publisher": "Paul Marquess",
+      "released": "",
+      "repository": "https://github.com/pmqs/Archive-SimpleZip",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Write Zip Files.",
+      "version": "0.8.1"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/C/OM/COMPRESS_ZLIB/784f538db87eb369b3f58f3b1f2202d22ffa14da.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Compress::Zlib",
+      "language": "raku",
+      "licence": "MIT",
+      "metadata_digest": "2f5da162e977f797bf2efc61abf68a8ee1c860dbd39ad39a6d833cfdcd74958e",
+      "package": "pkg:raku/zef:apogee/Compress::Zlib@2.0.0",
+      "page": "https://raku.land/zef:apogee/Compress::Zlib",
+      "publisher": "Andrew Egeler, Matt Doughty",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Nicer zlib interface",
+      "version": "2.0.0"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-days-between@1+44e6724fec274b71",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "perl-days-between",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:20Z",
+  "recipe": "days-between",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "4c36546227ac0b4d27a7fccfc8fd13c2691ef6e5ea4624c4bff6738d78e1753e",
+  "target": "perl"
+}

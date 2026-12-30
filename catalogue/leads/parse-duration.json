@@ -1,0 +1,146 @@
+{
+  "capability": "parse-duration",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "ecf0ee613a72cb0b1d3d5404bd398a64266576fc36ccf3149178af6f2ec6f736",
+        "url": "https://files.pythonhosted.org/packages/92/bf/87bd96fd60abf241cae10e6f7fc3882c8a81ebdbe76f49f9c3116b5b38ab/pytimeparse-1.1.10.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "pytimeparse",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "be47eb6ad70b8c937c5e29a7b10721021a6b69c1f17203dbef62b94f0d1f5f4a",
+      "package": "pkg:pypi/pytimeparse@1.1.10",
+      "page": "https://pypi.org/project/pytimeparse/",
+      "publisher": "Will Roberts",
+      "released": "2026-10-17",
+      "repository": "https://github.com/wroberts/pytimeparse",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/pytimeparse/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Time expression parser",
+      "version": "1.1.10"
+    },
+    {
+      "artefact": {
+        "sha256": "4cd1aa0f43ca76f4a6c6c0292a85f40b35ec2e43e315b59f06e6d32171a953e6",
+        "url": "https://files.pythonhosted.org/packages/54/4d/e940025e2ce31a8ce1202635910747e5a87cc3a6a6bb2d00973375014749/isodate-0.7.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "isodate",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "d809c6becde3d6fd7fc093273954401f0497889e89ba70f1b90d8a50b1014757",
+      "package": "pkg:pypi/isodate@0.7.2",
+      "page": "https://pypi.org/project/isodate/",
+      "publisher": "Gerhard Weis",
+      "released": "2024-10-08",
+      "repository": "https://github.com/gweis/isodate",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/isodate/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “Copyright (c) 2021, Hugo van Kemenade and contributors Copyr”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "An ISO 8601 date/time/duration parser and formatter",
+      "version": "0.7.2"
+    },
+    {
+      "artefact": {
+        "sha256": "1084a6463ee2790f99215bd76b135ca45afe2bfa6998fa6fd5470b69e1babc12",
+        "url": "https://cpan.metacpan.org/authors/id/N/NE/NEILB/Time-Duration-Parse-0.16.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Time-Duration-Parse",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "42b17337a33fa22d6869d35c9d4dd048b3cf1f397098b4009b1fb6ebc8886300",
+      "package": "pkg:cpan/NEILB/Time-Duration-Parse@0.16",
+      "page": "https://metacpan.org/dist/Time-Duration-Parse",
+      "publisher": "NEILB",
+      "released": "2021-05-19",
+      "repository": "https://github.com/neilb/Time-Duration-Parse",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Time-Duration-Parse",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Parse string that represents time duration",
+      "version": "0.16"
+    },
+    {
+      "artefact": {
+        "sha256": "2c014f7b2b990ab896b76dfacf2dd5862d5f3759e3e0d24dd18df56b77846c8b",
+        "url": "https://cpan.metacpan.org/authors/id/P/PE/PERLANCAR/DateTime-Format-Duration-ISO8601-0.008.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DateTime-Format-Duration-ISO8601",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "86e8af72b074855e75e6f472a024f976c8bcfe65b7b8c5cc42fb528e5ce19b20",
+      "package": "pkg:cpan/PERLANCAR/DateTime-Format-Duration-ISO8601@0.008",
+      "page": "https://metacpan.org/dist/DateTime-Format-Duration-ISO8601",
+      "publisher": "PERLANCAR",
+      "released": "2018-06-23",
+      "repository": "https://github.com/perlancar/perl-DateTime-Format-Duration-ISO8601",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/DateTime-Format-Duration-ISO8601",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Parse and format ISO8601 duration",
+      "version": "0.008"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/T/IM/TIME_DURATION_PARSER/3bc0e45b2c86358bf11addfa1fa4d786f63a21cf.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Time::Duration::Parser",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "102f00b35e70d996b952ff378cb5090523445f98fb793d7241e010228405fbd0",
+      "package": "pkg:raku/zef:raku-community-modules/Time::Duration::Parser@0.0.3",
+      "page": "https://raku.land/zef:raku-community-modules/Time::Duration::Parser",
+      "publisher": "Jonathan Scott Duff",
+      "released": "",
+      "repository": "https://github.com/raku-community-modules/Time-Duration-Parser",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Parse duration strings into seconds",
+      "version": "0.0.3"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

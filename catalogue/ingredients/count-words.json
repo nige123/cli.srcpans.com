@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "count-words",
+  "title": "Count the words in text",
+  "does": "Counts how often each word is used, whatever its case.",
+  "status": "ready",
+  "catches": "Count every word once for each time it appears.",
+  "contract": {
+    "id": "count-words",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "text",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

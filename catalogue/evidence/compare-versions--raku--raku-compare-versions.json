@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-compare-versions@1+2c9651a72efeb906",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 6,
+  "provider": "raku-compare-versions",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:33Z",
+  "recipe": "compare-versions",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "32f1ec36d03b2cf360c4b5cdeed670b966127cb3d50fc5c2b3bb65bf0a00b6aa",
+  "target": "raku"
+}

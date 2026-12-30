@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-common-prefix@1+b096341af9114c3b",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "raku-common-prefix",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:34Z",
+  "recipe": "common-prefix",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "3dd2defc2e87300b9f9145537e1f5e8290ea72503ba138e2071a37730f372bdf",
+  "target": "raku"
+}

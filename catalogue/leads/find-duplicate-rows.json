@@ -1,0 +1,6 @@
+{
+  "capability": "find-duplicate-rows",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,90 @@
+{
+  "capability": "compare-results",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "9564b630bf16cdd82e1574ba936964dddc1bfe5eb33da75c33bdd39195c9128b",
+        "url": "https://files.pythonhosted.org/packages/de/93/969a24b9afbf3db3a27520d27615bf2142bcb0792a50b9832b490d2b633d/deepdiff-9.3.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "deepdiff",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "8fd5e623e0b673e5625993aa65430070791751d09ed313af618348b9cdc4d0e0",
+      "package": "pkg:pypi/deepdiff@9.3.0",
+      "page": "https://pypi.org/project/deepdiff/",
+      "publisher": "Seperman",
+      "released": "2026-12-11",
+      "repository": "https://github.com/qlustered/deepdiff",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/deepdiff/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Deep Difference and Search of any Python object/data. Recreate objects by adding deltas to each other.",
+      "version": "9.3.0"
+    },
+    {
+      "artefact": {
+        "sha256": "42781e9943a7a215e662c4973b9feafdc019fd16469bdb849a8537ee58956273",
+        "url": "https://cpan.metacpan.org/authors/id/R/RJ/RJBS/Test-Deep-1.205.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Test-Deep",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "8722465f2408b30d619ce02a1e1ccd57a10c497c6aa6408cc6695dee7e4599cc",
+      "package": "pkg:cpan/RJBS/Test-Deep@1.205",
+      "page": "https://metacpan.org/dist/Test-Deep",
+      "publisher": "RJBS",
+      "released": "2025-04-01",
+      "repository": "https://github.com/rjbs/Test-Deep",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Test-Deep",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Extremely flexible deep comparison",
+      "version": "1.205"
+    },
+    {
+      "artefact": {
+        "sha256": "3c113f4e25c38323a3fe5992d30c337264d00ef872aecfd2d9431ca8ea0083e2",
+        "url": "https://cpan.metacpan.org/authors/id/D/DC/DCANTRELL/Test-Differences-0.73.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Test-Differences",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "1fc1e5151b75fd2820a27d24cca001e5075da5dcf7fc23cc18b48960a6448050",
+      "package": "pkg:cpan/DCANTRELL/Test-Differences@0.73",
+      "page": "https://metacpan.org/dist/Test-Differences",
+      "publisher": "DCANTRELL",
+      "released": "2026-10-03",
+      "repository": "https://github.com/DrHyde/Test-Differences",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Test-Differences",
+      "rights": "unresolved",
+      "rights_why": "its archive says both Artistic-1.0-Perl and GPL-1.0-only",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Test strings and data structures and show differences if not ok",
+      "version": "0.73"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

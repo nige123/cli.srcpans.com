@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "merge-time-ranges",
+  "title": "Join times that overlap",
+  "does": "Turns overlapping ranges into whole ones.",
+  "status": "ready",
+  "catches": "Cover exactly the same time as before.",
+  "contract": {
+    "id": "merge-time-ranges",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "ranges",
+        "type": "json",
+        "error": "INVALID_RANGES"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

@@ -1,0 +1,332 @@
+{
+  "schema": "srcpans.capabilities/1",
+  "category": "data-formats",
+  "title": "Data formats",
+  "capabilities": [
+    {
+      "slug": "parse-csv",
+      "title": "Parse a CSV file",
+      "does": "Turns CSV text into rows of fields.",
+      "terms": [
+        "csv",
+        "spreadsheet",
+        "comma separated"
+      ],
+      "takes": "text",
+      "gives": "rows of text",
+      "always": "Return every field as the text it was, so 007 stays 007.",
+      "recipe": "parse-csv"
+    },
+    {
+      "slug": "write-csv",
+      "title": "Write a CSV file",
+      "does": "Turns rows of fields into CSV text any reader can take back.",
+      "terms": [
+        "csv",
+        "export",
+        "comma separated"
+      ],
+      "takes": "rows of text",
+      "gives": "text",
+      "always": "Quote what needs quoting, so reading the text back gives the same rows.",
+      "recipe": "write-csv"
+    },
+    {
+      "slug": "parse-json",
+      "title": "Parse JSON",
+      "does": "Turns JSON text into plain values.",
+      "terms": [
+        "json",
+        "decode",
+        "deserialise"
+      ],
+      "takes": "text",
+      "gives": "value",
+      "always": "Refuse text that is not JSON; never return part of it.",
+      "recipe": "parse-json"
+    },
+    {
+      "slug": "write-json-sorted",
+      "title": "Write JSON the same way every time",
+      "does": "Turns values into JSON with its names in order, ready to compare or sign.",
+      "terms": [
+        "json",
+        "canonical",
+        "stable",
+        "encode"
+      ],
+      "takes": "value",
+      "gives": "text",
+      "always": "Give the same text for the same value every time.",
+      "recipe": "write-json-sorted"
+    },
+    {
+      "slug": "validate-json-schema",
+      "title": "Check JSON against a schema",
+      "does": "Says whether a document fits its JSON Schema, and where it does not.",
+      "terms": [
+        "json schema",
+        "validate"
+      ],
+      "takes": "document, schema",
+      "gives": "faults",
+      "always": "Name every fault, and none that is not there."
+    },
+    {
+      "slug": "parse-yaml",
+      "title": "Parse YAML",
+      "does": "Turns YAML text into plain values without running anything in it.",
+      "terms": [
+        "yaml",
+        "config"
+      ],
+      "takes": "text",
+      "gives": "value",
+      "always": "Never create an object or run code because the text asked for it."
+    },
+    {
+      "slug": "write-yaml",
+      "title": "Write YAML",
+      "does": "Turns plain values into YAML.",
+      "terms": [
+        "yaml",
+        "config"
+      ],
+      "takes": "value",
+      "gives": "text",
+      "always": "Reading the text back gives the same value."
+    },
+    {
+      "slug": "parse-xml",
+      "title": "Parse XML",
+      "does": "Turns XML into elements, attributes and text.",
+      "terms": [
+        "xml",
+        "dom"
+      ],
+      "takes": "text",
+      "gives": "tree",
+      "always": "Never fetch an outside entity."
+    },
+    {
+      "slug": "write-xml",
+      "title": "Write XML",
+      "does": "Turns a tree of elements into well-formed XML.",
+      "terms": [
+        "xml",
+        "export"
+      ],
+      "takes": "tree",
+      "gives": "text",
+      "always": "Escape every value that could be read as markup."
+    },
+    {
+      "slug": "parse-toml",
+      "title": "Parse TOML",
+      "does": "Turns TOML settings into plain values.",
+      "terms": [
+        "toml",
+        "config",
+        "settings"
+      ],
+      "takes": "text",
+      "gives": "value",
+      "always": "Refuse a key that is given twice."
+    },
+    {
+      "slug": "parse-ini",
+      "title": "Parse an INI file",
+      "does": "Turns sections and settings into named values.",
+      "terms": [
+        "ini",
+        "config",
+        "settings",
+        "conf"
+      ],
+      "takes": "text",
+      "gives": "sections of named values",
+      "always": "Keep every value as text.",
+      "recipe": "parse-ini"
+    },
+    {
+      "slug": "parse-query-string",
+      "title": "Read a query string",
+      "does": "Turns a=1&b=2 into named values, keeping repeats.",
+      "terms": [
+        "query string",
+        "url parameters",
+        "form"
+      ],
+      "takes": "text",
+      "gives": "pairs",
+      "always": "Keep every pair in order, repeats included.",
+      "recipe": "parse-query-string"
+    },
+    {
+      "slug": "write-query-string",
+      "title": "Write a query string",
+      "does": "Turns named values into a safe query string.",
+      "terms": [
+        "query string",
+        "url parameters",
+        "encode"
+      ],
+      "takes": "pairs",
+      "gives": "text",
+      "always": "Escape every character that would change the meaning.",
+      "recipe": "write-query-string"
+    },
+    {
+      "slug": "compare-json",
+      "title": "Compare two JSON documents",
+      "does": "Lists what was added, removed and changed.",
+      "terms": [
+        "json diff",
+        "compare"
+      ],
+      "takes": "value, value",
+      "gives": "changes",
+      "always": "Report every difference and nothing that is equal.",
+      "recipe": "compare-json"
+    },
+    {
+      "slug": "flatten-json",
+      "title": "Flatten nested data",
+      "does": "Turns nested values into one level of dotted names.",
+      "terms": [
+        "flatten",
+        "nested",
+        "dotted"
+      ],
+      "takes": "value",
+      "gives": "named values",
+      "always": "Keep every leaf value once.",
+      "recipe": "flatten-json"
+    },
+    {
+      "slug": "read-json-path",
+      "title": "Pick a value out of nested data",
+      "does": "Finds a value by its path through names and positions.",
+      "terms": [
+        "json pointer",
+        "path",
+        "lookup"
+      ],
+      "takes": "value, path",
+      "gives": "value",
+      "always": "Say plainly when nothing is there.",
+      "recipe": "read-json-path"
+    },
+    {
+      "slug": "encode-base64",
+      "title": "Encode as Base64",
+      "does": "Turns text into Base64.",
+      "terms": [
+        "base64",
+        "encode"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Decoding the result gives the same bytes.",
+      "recipe": "encode-base64"
+    },
+    {
+      "slug": "decode-base64",
+      "title": "Decode Base64",
+      "does": "Turns Base64 back into the text it was.",
+      "terms": [
+        "base64",
+        "decode"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Refuse text that is not Base64.",
+      "recipe": "decode-base64"
+    },
+    {
+      "slug": "encode-hex",
+      "title": "Encode as hexadecimal",
+      "does": "Turns text into its bytes in hex.",
+      "terms": [
+        "hex",
+        "hexadecimal",
+        "bytes"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Give two digits for every byte.",
+      "recipe": "encode-hex"
+    },
+    {
+      "slug": "parse-json-lines",
+      "title": "Read JSON Lines",
+      "does": "Reads one JSON value a line.",
+      "terms": [
+        "jsonl",
+        "ndjson",
+        "log"
+      ],
+      "takes": "text",
+      "gives": "values",
+      "always": "Keep the order of the lines, and name the line that is broken.",
+      "recipe": "parse-json-lines"
+    },
+    {
+      "slug": "parse-tsv",
+      "title": "Read tab-separated values",
+      "does": "Turns tab-separated text into rows.",
+      "terms": [
+        "tsv",
+        "tab separated"
+      ],
+      "takes": "text",
+      "gives": "rows of text",
+      "always": "Keep empty fields.",
+      "recipe": "parse-tsv"
+    },
+    {
+      "slug": "read-fixed-width",
+      "title": "Read fixed-width records",
+      "does": "Cuts each line into fields by column.",
+      "terms": [
+        "fixed width",
+        "mainframe",
+        "columns"
+      ],
+      "takes": "text, widths",
+      "gives": "rows of text",
+      "always": "Refuse a line that is too short."
+    },
+    {
+      "slug": "parse-msgpack",
+      "title": "Read MessagePack",
+      "does": "Turns MessagePack bytes into values.",
+      "terms": [
+        "msgpack",
+        "binary"
+      ]
+    },
+    {
+      "slug": "stream-csv",
+      "title": "Read a very large CSV file",
+      "does": "Reads CSV a row at a time without holding it all.",
+      "terms": [
+        "csv",
+        "stream",
+        "large file",
+        "memory"
+      ]
+    },
+    {
+      "slug": "convert-encoding",
+      "title": "Convert text between encodings",
+      "does": "Turns bytes in one encoding into another.",
+      "terms": [
+        "utf-8",
+        "latin-1",
+        "charset",
+        "iconv"
+      ]
+    }
+  ]
+}

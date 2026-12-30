@@ -1,0 +1,146 @@
+{
+  "capability": "watch-folder",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "d7dc3bf0c3417c002ee976e958479c54d8ca18cbb3532fadbe69511fa389da15",
+        "url": "https://files.pythonhosted.org/packages/33/d3/38e18c9559b96fca53df98979e72cafcd498aba41b57f0830fc31008ffc2/watchdog-7.1.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "watchdog",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "d778180a6bfb9d4aa38c6ea5035162eede4e4b289a50c746acb819f956411f49",
+      "package": "pkg:pypi/watchdog@7.1.1",
+      "page": "https://pypi.org/project/watchdog/",
+      "publisher": "Mickaël Schoentgen",
+      "released": "2026-11-21",
+      "repository": "https://github.com/gorakhargosh/watchdog",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/watchdog/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Filesystem events monitoring",
+      "version": "7.1.1"
+    },
+    {
+      "artefact": {
+        "sha256": "99aee4a07847c06820765fd7b1b49ceac4f3f711ccb7d104655a33231de1c207",
+        "url": "https://files.pythonhosted.org/packages/b3/68/e6aa0b77d217b31f8f486ec0cdfe5e00e6e38dc0be657e7d85819b9faf0a/watchfiles-1.3.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "watchfiles",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "2ba5c3477999c82783ce6e96eddf52c368e01e74427607f3b2a0a20727645b07",
+      "package": "pkg:pypi/watchfiles@1.3.0",
+      "page": "https://pypi.org/project/watchfiles/",
+      "publisher": "Samuel Colvin",
+      "released": "2026-09-21",
+      "repository": "https://github.com/samuelcolvin/watchfiles",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/watchfiles/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Simple, modern and high performance file watching and code reload in python.",
+      "version": "1.3.0"
+    },
+    {
+      "artefact": {
+        "sha256": "192bdb1ce76266c6a694a8e962d039e3adeeb829b6ac1e23f5057f2b506392bd",
+        "url": "https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/File-ChangeNotify-0.31.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "File-ChangeNotify",
+      "language": "perl",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "d0f76484ad4df0e9bf0105b04877dd34ba0d305c133de52802014bed5f8fcbd6",
+      "package": "pkg:cpan/DROLSKY/File-ChangeNotify@0.31",
+      "page": "https://metacpan.org/dist/File-ChangeNotify",
+      "publisher": "DROLSKY",
+      "released": "2019-01-09",
+      "repository": "https://github.com/houseabsolute/File-ChangeNotify",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/File-ChangeNotify",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Watch for changes to files, cross-platform style",
+      "version": "0.31"
+    },
+    {
+      "artefact": {
+        "sha256": "1fda712d4ba5e1868159ed35f6f8efbfae9d435d6376f5606d533bcb080555a4",
+        "url": "https://cpan.metacpan.org/authors/id/M/MI/MIYAGAWA/Filesys-Notify-Simple-0.14.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Filesys-Notify-Simple",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "08913f3ba37ed0f4d87b5bb102b66f481ba6ae3f8525faceac31a0648cca4f2a",
+      "package": "pkg:cpan/MIYAGAWA/Filesys-Notify-Simple@0.14",
+      "page": "https://metacpan.org/dist/Filesys-Notify-Simple",
+      "publisher": "MIYAGAWA",
+      "released": "2020-01-03",
+      "repository": "https://github.com/miyagawa/Filesys-Notify-Simple",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Filesys-Notify-Simple",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Simple and dumb file system watcher",
+      "version": "0.14"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/I/O_/IO_DIRECTORY_WATCHER/cc7c62520b2f53091a9b9b388fd88233dbb7a98a.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "IO::Directory::Watcher",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "d585bb923b73b73533879ec98bf11c60343e2867b9e9ded285799b0577130651",
+      "package": "pkg:raku/zef:Scimon/IO::Directory::Watcher@0.0.2",
+      "page": "https://raku.land/zef:Scimon/IO::Directory::Watcher",
+      "publisher": "Simon Proctor",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "File change events for long running systems.",
+      "version": "0.0.2"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

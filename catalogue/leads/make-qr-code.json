@@ -1,0 +1,120 @@
+{
+  "capability": "make-qr-code",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "1cfeaea9b4412af65ed8a9975473e892d00e6e2fee81fa1ba2d4c6e75a103760",
+        "url": "https://files.pythonhosted.org/packages/36/c6/bc72f854906221b32dabed4c1b4b8647870356aeb62b54e3d00758abbd72/qrcode-8.3.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "qrcode",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "1a23eefd3628651e0faa848f6c2d871256688f61bd9fde78a4f233da02c691f5",
+      "package": "pkg:pypi/qrcode@8.3.1",
+      "page": "https://pypi.org/project/qrcode/",
+      "publisher": "Lincoln Loop",
+      "released": "2026-12-16",
+      "repository": "https://github.com/lincolnloop/python-qrcode",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/qrcode/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "QR Code image generator",
+      "version": "8.3.1"
+    },
+    {
+      "artefact": {
+        "sha256": "e60933afc4b52137d323a4434c8340e0ce1e58cec71439e46680d4db188f11b3",
+        "url": "https://files.pythonhosted.org/packages/1c/2e/b396f750c53f570055bf5a9fc1ace09bed2dff013c73b7afec5702a581ba/segno-1.6.6.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "segno",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "c5a641c55807ccb295392d4a6b3f50a259f6b57b02c050c01fa5deea4c2c8773",
+      "package": "pkg:pypi/segno@1.6.6",
+      "page": "https://pypi.org/project/segno/",
+      "publisher": "Lars Heuer",
+      "released": "2025-03-12",
+      "repository": "https://github.com/heuer/segno",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/segno/json",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "QR Code and Micro QR Code generator for Python",
+      "version": "1.6.6"
+    },
+    {
+      "artefact": {
+        "sha256": "0d5471bed596ddcd891df271c1b7983a4e39373c984d0f1ed9cb2ec4d730a173",
+        "url": "https://cpan.metacpan.org/authors/id/K/KU/KURIHARA/Text-QRCode-0.05.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text-QRCode",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "6a720e368333b86fac197f88aa1b81e4522b767e00d3f375e53cbb2c52ce144b",
+      "package": "pkg:cpan/KURIHARA/Text-QRCode@0.05",
+      "page": "https://metacpan.org/dist/Text-QRCode",
+      "publisher": "KURIHARA",
+      "released": "2016-10-12",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Text-QRCode",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Generate text base QR Code",
+      "version": "0.05"
+    },
+    {
+      "artefact": {
+        "sha256": "2a848deba29eb3942c44709a6853e318acab0c468cbfedbb9baae54760032513",
+        "url": "https://cpan.metacpan.org/authors/id/K/KU/KURIHARA/Imager-QRCode-0.035.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Imager-QRCode",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "d412b813a731ec03a2539bfea55dffafd8e16fb95686adeb3cb3f813f6c62cc5",
+      "package": "pkg:cpan/KURIHARA/Imager-QRCode@0.035",
+      "page": "https://metacpan.org/dist/Imager-QRCode",
+      "publisher": "KURIHARA",
+      "released": "2016-10-12",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Imager-QRCode",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Generate QR Code with Imager using libqrencode",
+      "version": "0.035"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

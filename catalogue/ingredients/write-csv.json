@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "write-csv",
+  "title": "Write a CSV file",
+  "does": "Turns rows of fields into CSV text any reader can take back.",
+  "status": "ready",
+  "catches": "Quote what needs quoting, so reading the text back gives the same rows.",
+  "contract": {
+    "id": "write-csv",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "rows",
+        "type": "records",
+        "error": "INVALID_ROWS"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

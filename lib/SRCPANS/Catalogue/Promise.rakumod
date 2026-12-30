@@ -25,6 +25,17 @@ sub read-promise(IO::Path $file --> Hash) is export {
        digest => @promises[0]<digest>, sha256 => %intent<sha256> );
 }
 
+#| The same words always say the same promise, so an IZ4 the tool has read
+#| once is not read again.  The answers are this machine's own, not public.
+sub read-promise-once(IO::Path $file --> Hash) is export {
+    return read-promise($file) unless $file.f;
+    my $known = private-folder('promises').add("{digest-of-file($file)}.json");
+    return read-json-file($known) if $known.f;
+    my %promise = read-promise($file);
+    write-json($known, %promise);
+    %promise;
+}
+
 #| PROTECTS is for showing people; iz4's JSON leaves it out of discover.
 sub card-in(Str $text, Str $id --> Hash) {
     my $card = $text.split("PROMISE $id")[1].split('CHANGES REQUIRE')[0];

@@ -1,0 +1,151 @@
+{
+  "capability": "edit-distance",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "e8605966c19d216f498e28e8f52ff9f9446dfb2df75666869bf5a8140d50216a",
+        "url": "https://files.pythonhosted.org/packages/6a/17/033148c9d1e6564ddd13b942ede94ce389ec21c6034bfcdcc4589e6d3b81/rapidfuzz-4.0.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "RapidFuzz",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "5069a7e9e8e669365dc806a048a379350d1c998afb6eefebe416a8f28f65c6dc",
+      "package": "pkg:pypi/rapidfuzz@4.0.1",
+      "page": "https://pypi.org/project/RapidFuzz/",
+      "publisher": "Max Bachmann",
+      "released": "2026-12-18",
+      "repository": "https://github.com/rapidfuzz/RapidFuzz",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://pypi.org/pypi/rapidfuzz/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:19:58Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "rapid fuzzy string matching",
+      "version": "4.0.1"
+    },
+    {
+      "artefact": {
+        "sha256": "3a465bccb3baf0de3d12a06ea260c0eac7d806170106db58d42489757f4d0c0c",
+        "url": "https://files.pythonhosted.org/packages/03/43/aebdfb138a179bb99e9f7f3e75e19496c2758f4f74e80f2a3f8bda977767/levenshtein-0.28.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Levenshtein",
+      "language": "python",
+      "licence": "GPL-2.0-or-later",
+      "metadata_digest": "3ca150c3487079621744c8541669503afcd17010ec258f66f798c6be2bd45f2c",
+      "package": "pkg:pypi/levenshtein@0.28.0",
+      "page": "https://pypi.org/project/Levenshtein/",
+      "publisher": "David Necas, Mikko Ohtamaa, Antti Haapala",
+      "released": "2026-12-17",
+      "repository": "https://github.com/rapidfuzz/Levenshtein",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/Levenshtein/json",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python extension for computing string edit distances and similarities.",
+      "version": "0.28.0"
+    },
+    {
+      "artefact": {
+        "sha256": "6d2e92232caf7550bd6fa8034b8ebbacccd81a8dcefa7a605a8ca539a15d2f22",
+        "url": "https://cpan.metacpan.org/authors/id/N/NE/NEILB/Text-Levenshtein-0.15.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text-Levenshtein",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "893a91152760507d125423d209b593438b2135b4cd448feff19157d4a28733b8",
+      "package": "pkg:cpan/NEILB/Text-Levenshtein@0.15",
+      "page": "https://metacpan.org/dist/Text-Levenshtein",
+      "publisher": "NEILB",
+      "released": "2022-04-16",
+      "repository": "https://github.com/neilbowers/Text-Levenshtein",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Text-Levenshtein",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "calculate the Levenshtein edit distance between two strings",
+      "version": "0.15"
+    },
+    {
+      "artefact": {
+        "sha256": "cd2541db19999d8bb22792e56b8e003eb0fa3bff4753a3285f49a67f3c35ec7f",
+        "url": "https://cpan.metacpan.org/authors/id/U/UG/UGEXE/Text-Levenshtein-XS-0.503.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text-Levenshtein-XS",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "2128eedddad7aff6930eb19595e5c444622b26ac30fde5c77ced7e9756b407cb",
+      "package": "pkg:cpan/UGEXE/Text-Levenshtein-XS@0.503",
+      "page": "https://metacpan.org/dist/Text-Levenshtein-XS",
+      "publisher": "UGEXE",
+      "released": "2016-01-27",
+      "repository": "https://github.com/ugexe/Text--Levenshtein--XS",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Text-Levenshtein-XS",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Calculate edit distance based on insertion, deletion, and substitution",
+      "version": "0.503"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/T/EX/TEXT_LEVENSHTEIN/e47a9976b4adeff8093fe22bee7d1fce404206bc.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text::Levenshtein",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "d500d87d7ad75a438ed7752aa659e0c6e799ce5f0093a6b575b8b2d5248e2163",
+      "package": "pkg:raku/zef:thundergnat/Text::Levenshtein@0.2.4",
+      "page": "https://raku.land/zef:thundergnat/Text::Levenshtein",
+      "publisher": "Steve Schulze (thundergnat)",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "A port of the Perl 5 Text::Levenshtein",
+      "version": "0.2.4"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Levenshtein distance",
+    "url": "https://rosettacode.org/wiki/Levenshtein_distance"
+  },
+  "schema": "srcpans.leads/1"
+}

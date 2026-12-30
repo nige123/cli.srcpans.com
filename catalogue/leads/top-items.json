@@ -1,0 +1,38 @@
+{
+  "capability": "top-items",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "db7c4de42316d7b0d8f14a720a34f266374109a117efc8b67ea7fc498c4113e4",
+        "url": "https://cpan.metacpan.org/authors/id/S/SA/SALVA/Sort-Key-Top-0.08.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Sort-Key-Top",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "a936fec4523100f876fabb39ded44b651fdb53b9df7fd213034fbdeda2609d02",
+      "package": "pkg:cpan/SALVA/Sort-Key-Top@0.08",
+      "page": "https://metacpan.org/dist/Sort-Key-Top",
+      "publisher": "SALVA",
+      "released": "2014-04-29",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Sort-Key-Top",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "select and sort top n elements",
+      "version": "0.08"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Top rank per group",
+    "url": "https://rosettacode.org/wiki/Top_rank_per_group"
+  },
+  "schema": "srcpans.leads/1"
+}

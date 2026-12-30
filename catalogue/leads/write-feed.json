@@ -1,0 +1,90 @@
+{
+  "capability": "write-feed",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "d9bd51c3b5e956a2a52998c3708c4d2c729f2fcc311188e1e5d3b9726393546a",
+        "url": "https://files.pythonhosted.org/packages/6b/59/be0a6f852b5dfbf19e6c8e962c8f41407697f9f52a7902250ed98683ae89/feedgen-1.0.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "feedgen",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "f7c4ec920954044417c73cfa5dcc99692dfb79be3d0a3dd54cd2ea34e47ac1be",
+      "package": "pkg:pypi/feedgen@1.0.0",
+      "page": "https://pypi.org/project/feedgen/",
+      "publisher": "Lars Kiesow",
+      "released": "2023-12-25",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/feedgen/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “GNU Lesser General Public License v3 or later (LGPLv3+)”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Feed Generator (ATOM, RSS, Podcasts)",
+      "version": "1.0.0"
+    },
+    {
+      "artefact": {
+        "sha256": "3e9d2a78ed84e4637ed192f362653fbbad08a50a970044d1023af9aa63cbc0d8",
+        "url": "https://cpan.metacpan.org/authors/id/D/DA/DAVECROSS/XML-Feed-v1.0.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "XML-Feed",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "c0759301dfe7d1961a1b00e89a9e0d303ffdb0c83494485c57acb00edf0c2ecd",
+      "package": "pkg:cpan/DAVECROSS/XML-Feed@v1.0.2",
+      "page": "https://metacpan.org/dist/XML-Feed",
+      "publisher": "DAVECROSS",
+      "released": "2026-10-11",
+      "repository": "https://github.com/davorg-cpan/xml-feed",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/XML-Feed",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "XML Syndication Feed Support",
+      "version": "v1.0.2"
+    },
+    {
+      "artefact": {
+        "sha256": "bb3b231f5081445912ee866a9046dfacb085cfd317e342e9d89663c85ca680f0",
+        "url": "https://cpan.metacpan.org/authors/id/S/SH/SHLOMIF/XML-RSS-1.65.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "XML-RSS",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "32306bf94e25996fe84fbf7a9feba1ba989db9b4b95993edeaa0dd058b85a2ee",
+      "package": "pkg:cpan/SHLOMIF/XML-RSS@1.65",
+      "page": "https://metacpan.org/dist/XML-RSS",
+      "publisher": "SHLOMIF",
+      "released": "2025-02-23",
+      "repository": "https://github.com/shlomif/perl-XML-RSS",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/XML-RSS",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "creates and updates RSS files",
+      "version": "1.65"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

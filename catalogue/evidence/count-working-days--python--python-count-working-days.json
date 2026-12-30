@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-count-working-days@1+1b2f29972abff7ce",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "python-count-working-days",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:20Z",
+  "recipe": "count-working-days",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "d8782c726a1d4e51211fcef0f1b72cbf639d89dbd49ddb8918b25483d3ee1ec7",
+  "target": "python"
+}

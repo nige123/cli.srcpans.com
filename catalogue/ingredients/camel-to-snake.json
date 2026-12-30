@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "camel-to-snake",
+  "title": "Turn camelCase into snake_case",
+  "does": "Changes the way a name is written.",
+  "status": "ready",
+  "catches": "Keep every letter and digit.",
+  "contract": {
+    "id": "camel-to-snake",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "name",
+        "type": "text",
+        "error": "INVALID_NAME"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

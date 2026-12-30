@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-order-by-dependency@1+2a70e7631b9b6543",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "raku-order-by-dependency",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:40Z",
+  "recipe": "order-by-dependency",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "ac0f2df24cd8aaea8a31b3ac73a3b04d4b2026fafad4ce56ddf0564b0dbbb40c",
+  "target": "raku"
+}

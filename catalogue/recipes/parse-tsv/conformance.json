@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "id\tname\n007\tBond\n"
+      ],
+      "expected": [
+        [
+          "id",
+          "name"
+        ],
+        [
+          "007",
+          "Bond"
+        ]
+      ]
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "a\t\tc\n"
+      ],
+      "expected": [
+        [
+          "a",
+          "",
+          "c"
+        ]
+      ]
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "x\t\n"
+      ],
+      "expected": [
+        [
+          "x",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        ""
+      ],
+      "expected": []
+    }
+  ],
+  "invalid": []
+}

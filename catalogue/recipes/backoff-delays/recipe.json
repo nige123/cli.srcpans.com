@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "backoff-delays",
+  "release": "1.0.0",
+  "title": "Work out how long to wait between tries",
+  "problem": "Gives growing waits up to a limit.",
+  "terms": [
+    "exponential backoff",
+    "retry",
+    "delay"
+  ],
+  "example": {
+    "words": "1, 2, 30, 7 gives [1, 2, 4, 8, 16, 30, 30]",
+    "input": "1, 2, 30, 7",
+    "output": "[1, 2, 4, 8, 16, 30, 30]"
+  },
+  "ingredient": "backoff-delays",
+  "ingredients": [
+    "backoff-delays"
+  ],
+  "targets": {
+    "raku": [
+      "raku-backoff-delays"
+    ],
+    "perl": [
+      "perl-backoff-delays"
+    ],
+    "python": [
+      "python-backoff-delays"
+    ]
+  },
+  "code": {
+    "raku": "sub run($first, $factor, $limit, $count) { (^$count).map({ min($limit, $first * $factor ** $_) }).Array }",
+    "perl": "use List::Util qw(min);\n\nsub ($first, $factor, $limit, $count) { return [map { 0 + min($limit, $first * $factor**$_) } 0 .. $count - 1] };",
+    "python": "def run(first, factor, limit, count):\n    return [min(limit, first * factor**turn) for turn in range(count)]"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

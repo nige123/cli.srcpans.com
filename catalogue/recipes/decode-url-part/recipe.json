@@ -1,0 +1,40 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "decode-url-part",
+  "release": "1.0.0",
+  "title": "Read escaped text from a web address",
+  "problem": "Turns %20 back into a space.",
+  "terms": [
+    "percent decoding",
+    "url decode"
+  ],
+  "example": {
+    "words": "a%20b%2Fc gives a b/c",
+    "input": "a%20b%2Fc",
+    "output": "a b/c"
+  },
+  "ingredient": "decode-url-part",
+  "ingredients": [
+    "decode-url-part"
+  ],
+  "targets": {
+    "raku": [
+      "raku-decode-url-part"
+    ],
+    "perl": [
+      "perl-decode-url-part"
+    ],
+    "python": [
+      "python-decode-url-part"
+    ]
+  },
+  "code": {
+    "raku": "sub run($text) {\n    my $bytes = $text.encode('utf-8').decode('latin-1');\n    $bytes.subst(/ '%' (<xdigit> ** 2) /, { :16(~$0).chr }, :g).encode('latin-1').decode('utf-8');\n}",
+    "perl": "use Encode qw(decode encode);\n\nsub ($text) { return decode('UTF-8', encode('UTF-8', $text) =~ s/%([0-9A-Fa-f]{2})/chr hex $1/ger) };",
+    "python": "from urllib.parse import unquote\n\n\ndef run(text):\n    return unquote(text, errors=\"strict\")"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

@@ -1,0 +1,122 @@
+{
+  "capability": "run-in-parallel",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "2ccc96785b12046c08fd6d55839c12857831b54a3c1673ffadd2f04bfc4eda03",
+        "url": "https://files.pythonhosted.org/packages/d5/1d/537ab090f302b838943a1b56497dd53059b9a9b46a074936470173a2e207/joblib-1.6.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "joblib",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "267636c66c9a0c5e364a7a81761bfc153f057fdd9954284684d98fa23f1cb576",
+      "package": "pkg:pypi/joblib@1.6.0",
+      "page": "https://pypi.org/project/joblib/",
+      "publisher": "Gael Varoquaux",
+      "released": "2026-08-31",
+      "repository": "https://github.com/joblib/joblib",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/joblib/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Lightweight pipelining with Python functions",
+      "version": "1.6.0"
+    },
+    {
+      "artefact": {
+        "sha256": "606894fc2e9f7cd13d9ec099aaac103a8f0943d1d80c2c486bae14730a39b7fc",
+        "url": "https://cpan.metacpan.org/authors/id/Y/YA/YANICK/Parallel-ForkManager-2.04.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Parallel-ForkManager",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "ad5307f05b15d3ac90518424526db76380daefed795b6b4e6e19459d7df702c6",
+      "package": "pkg:cpan/YANICK/Parallel-ForkManager@2.04",
+      "page": "https://metacpan.org/dist/Parallel-ForkManager",
+      "publisher": "YANICK",
+      "released": "2025-08-30",
+      "repository": "https://github.com/dluxhu/perl-parallel-forkmanager",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Parallel-ForkManager",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "A simple parallel processing fork manager",
+      "version": "2.04"
+    },
+    {
+      "artefact": {
+        "sha256": "6fc26ab39f2721294fed08e07c6350aa7e9d6252e915c5a3bc3e43aa6f53707c",
+        "url": "https://cpan.metacpan.org/authors/id/M/MA/MARIOROY/MCE-1.904.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "MCE",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "09dd64e8a82ce49b80684545f716bd7ceafdcc243d528b28b2ee5ce33d7186aa",
+      "package": "pkg:cpan/MARIOROY/MCE@1.904",
+      "page": "https://metacpan.org/dist/MCE",
+      "publisher": "MARIOROY",
+      "released": "2026-08-21",
+      "repository": "https://github.com/marioroy/mce-perl",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/MCE",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Many-Core Engine for Perl providing parallel processing capabilities",
+      "version": "1.904"
+    },
+    {
+      "artefact": {
+        "sha256": "33db4357e12cd6f40f2a58a3ab96feb4fffd25e742dbd48bef907db242d02a4e",
+        "url": "https://cpan.metacpan.org/authors/id/M/MO/MOB/Forks-Super-0.97.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Forks-Super",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "9b20b5839bba0a52a2c628ff4e5eb0005b4ab2d21e9b185682033484555ebb3d",
+      "package": "pkg:cpan/MOB/Forks-Super@0.97",
+      "page": "https://metacpan.org/dist/Forks-Super",
+      "publisher": "MOB",
+      "released": "2018-10-09",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Forks-Super",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "extensions and convenience methods to manage background processes",
+      "version": "0.97"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Parallel calculations",
+    "url": "https://rosettacode.org/wiki/Parallel_calculations"
+  },
+  "schema": "srcpans.leads/1"
+}

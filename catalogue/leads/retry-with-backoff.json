@@ -1,0 +1,147 @@
+{
+  "capability": "retry-with-backoff",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "a606b5c808d0cded4a359d5b9932d867ff2a6a6b64d37350260fd01bbdf83839",
+        "url": "https://files.pythonhosted.org/packages/82/9e/497c1c8ebe5a5b5d1d4a7511aea22c0bb1a97e3170d98abdef0e1b34265a/tenacity-9.2.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "tenacity",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "52dc32cd40d49b8da5098204453327ee4b9d05c9b329a11c8047a7ed8169aadb",
+      "package": "pkg:pypi/tenacity@9.2.1",
+      "page": "https://pypi.org/project/tenacity/",
+      "publisher": "Julien Danjou",
+      "released": "2026-10-07",
+      "repository": "https://github.com/jd/tenacity",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/tenacity/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Retry code until it succeeds",
+      "version": "9.2.1"
+    },
+    {
+      "artefact": {
+        "sha256": "03f829f5bb1923180821643f8753b0502c3b682293992485b0eef2807afa5cba",
+        "url": "https://files.pythonhosted.org/packages/47/d7/5bbeb12c44d7c4f2fb5b56abce497eb5ed9f34d85701de869acedd602619/backoff-2.2.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "backoff",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "0ec6fdab86fe3e94f4a5799986d802614db485637d792c2cf42e745640332af3",
+      "package": "pkg:pypi/backoff@2.2.1",
+      "page": "https://pypi.org/project/backoff/",
+      "publisher": "Bob Green",
+      "released": "2022-10-05",
+      "repository": "https://github.com/litl/backoff",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/backoff/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Function decoration for backoff and retry",
+      "version": "2.2.1"
+    },
+    {
+      "artefact": {
+        "sha256": "bfe044b7b7e3db8235d44107aacbc7e7574000eebe3f0df7acaebe53b8f262d1",
+        "url": "https://cpan.metacpan.org/authors/id/T/TJ/TJC/Retry-1.04.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Retry",
+      "language": "perl",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "3f67c617127f2b67ae589473d5141b5bb509d52dbd534e5ac908f6e1edbe8389",
+      "package": "pkg:cpan/TJC/Retry@1.03",
+      "page": "https://metacpan.org/dist/Retry",
+      "publisher": "TJC",
+      "released": "2018-08-06",
+      "repository": "https://github.com/TJC/Retry",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Retry",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Try an action repeatedly with callback support",
+      "version": "1.03"
+    },
+    {
+      "artefact": {
+        "sha256": "a3759742c5bef2d1975ab73d35499d8113324919b24936130255cff07d0294f7",
+        "url": "https://cpan.metacpan.org/authors/id/D/DA/DAMS/Action-Retry-0.24.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Action-Retry",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "ff00d4239ad1c66fa1f7d272cf699a83b60c6ba1784d68266c961fce42394a56",
+      "package": "pkg:cpan/DAMS/Action-Retry@0.24",
+      "page": "https://metacpan.org/dist/Action-Retry",
+      "publisher": "DAMS",
+      "released": "2014-05-21",
+      "repository": "https://github.com/dams/Action-Retry",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Action-Retry",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Module to try to perform an action, with various ways of retrying and sleeping between retries.",
+      "version": "0.24"
+    },
+    {
+      "artefact": {
+        "sha256": "02402eadef9bc433aa55020e9c3fbdc0a13a2cc92a45b8b6ff7bcb0208279ae4",
+        "url": "https://cpan.metacpan.org/authors/id/T/TO/TOKUHIROM/Sub-Retry-0.08.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Sub-Retry",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "e31123f7c800f7fc0b471e878d170aeebaed7f29f48b8457836bf1bb24ffb86b",
+      "package": "pkg:cpan/TOKUHIROM/Sub-Retry@0.08",
+      "page": "https://metacpan.org/dist/Sub-Retry",
+      "publisher": "TOKUHIROM",
+      "released": "2026-12-22",
+      "repository": "https://github.com/tokuhirom/Sub-Retry",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Sub-Retry",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "retry $n times",
+      "version": "0.08"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

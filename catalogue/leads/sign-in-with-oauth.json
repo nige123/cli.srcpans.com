@@ -1,0 +1,120 @@
+{
+  "capability": "sign-in-with-oauth",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "8c233b38d02c2fbae1da0c88b57f7b2333b433e25f930e06468d96f9c6570db7",
+        "url": "https://files.pythonhosted.org/packages/98/bd/b9a04743846979e3c35dfe06cabebc9ad5ab918d2bc1d97dd850467b0ba6/authlib-1.10.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Authlib",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "8da278152c6c1f38a3d84b4def856b442f3e28acbe258a37f66561625ab3ab80",
+      "package": "pkg:pypi/authlib@1.10.0",
+      "page": "https://pypi.org/project/Authlib/",
+      "publisher": "Hsiaoming Yang",
+      "released": "2026-12-21",
+      "repository": "https://github.com/sponsors/lepture",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/Authlib/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "The ultimate Python library in building OAuth and OpenID Connect servers and clients.",
+      "version": "1.10.0"
+    },
+    {
+      "artefact": {
+        "sha256": "b3dffaebd884d8cd778494369603a9e7b58d29111bf6b41bdc2dcd87203af4e9",
+        "url": "https://files.pythonhosted.org/packages/42/f2/05f29bc3913aea15eb670be136045bf5c5bbf4b99ecb839da9b422bb2c85/requests-oauthlib-2.0.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "requests-oauthlib",
+      "language": "python",
+      "licence": "ISC",
+      "metadata_digest": "6d5482681eca5879d090140eefcef575764926ceaa639d219051b5890c6cdfce",
+      "package": "pkg:pypi/requests-oauthlib@2.0.0",
+      "page": "https://pypi.org/project/requests-oauthlib/",
+      "publisher": "Kenneth Reitz",
+      "released": "2024-03-22",
+      "repository": "https://github.com/requests/requests-oauthlib",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/requests-oauthlib/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "OAuthlib authentication support for Requests.",
+      "version": "2.0.0"
+    },
+    {
+      "artefact": {
+        "sha256": "62344c45a561b15aefb2c6c5d07f3443c0bb0bedbe71aee53da2ceb33a21e7de",
+        "url": "https://cpan.metacpan.org/authors/id/U/UH/UHLE/Net-OAuth2-0.67.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Net-OAuth2",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "ef391e7ea96b52d24a1ba972b7260459e1f2cc3e0adae0087e76b9a4c3e038c8",
+      "package": "pkg:cpan/UHLE/Net-OAuth2@0.67",
+      "page": "https://metacpan.org/dist/Net-OAuth2",
+      "publisher": "UHLE",
+      "released": "2021-09-27",
+      "repository": "https://gitlab.com/uhle/perl-net-oauth2",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Net-OAuth2",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "OAuth2 authenticating client",
+      "version": "0.67"
+    },
+    {
+      "artefact": {
+        "sha256": "87d8db9ebe0213c4d9eb2fa8a01257fe2660e1281144e6cbee978eaf7e1a1bde",
+        "url": "https://cpan.metacpan.org/authors/id/D/DO/DOMM/LWP-Authen-OAuth2-0.20.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "LWP-Authen-OAuth2",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "5cc67bf94c2ea7d4d2d790611dcad3cb6ca32e2050846878c299629726ce54fc",
+      "package": "pkg:cpan/DOMM/LWP-Authen-OAuth2@0.20",
+      "page": "https://metacpan.org/dist/LWP-Authen-OAuth2",
+      "publisher": "DOMM",
+      "released": "2023-01-16",
+      "repository": "https://github.com/domm/perl-oauth2",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/LWP-Authen-OAuth2",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Make requests to OAuth2 APIs.",
+      "version": "0.20"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

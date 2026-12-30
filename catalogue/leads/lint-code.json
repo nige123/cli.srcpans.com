@@ -1,0 +1,123 @@
+{
+  "capability": "lint-code",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "8e95a0096bebf3ac5d6eb70e10ec8c72be80d33591d6edd1c5c6bc999650f248",
+        "url": "https://files.pythonhosted.org/packages/b5/fc/9faf7712666969381e815e9925bd8dccb8b21e81c1f8281de3c3ac0ad1dd/ruff-0.17.8.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "ruff",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "fc5fa929e2a97c1f59930e789a810b036643c873dc4c2ffdf8a7a1fe66913d65",
+      "package": "pkg:pypi/ruff@0.17.8",
+      "page": "https://pypi.org/project/ruff/",
+      "publisher": "Astral Software Inc., OpenAI",
+      "released": "2026-12-17",
+      "repository": "https://github.com/astral-sh/ruff",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/ruff/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "An extremely fast Python linter and code formatter, written in Rust.",
+      "version": "0.17.8"
+    },
+    {
+      "artefact": {
+        "sha256": "0dab7566341aca0d80aa29b5812bdadf256caa6a63e6068e49ac2649918236a4",
+        "url": "https://files.pythonhosted.org/packages/9a/da/b0d00f8c4c676212284edd3cc3d371588ce0e36a349373c3a01e188b5639/flake8-7.5.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "flake8",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "0a85504a89bfc4243ade97fb8704e618c0bdabd10ce7de6dfed859c8e038b64d",
+      "package": "pkg:pypi/flake8@7.5.0",
+      "page": "https://pypi.org/project/flake8/",
+      "publisher": "Tarek Ziade",
+      "released": "2026-10-28",
+      "repository": "https://github.com/pycqa/flake8",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/flake8/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "the modular source code checker: pep8 pyflakes and co",
+      "version": "7.5.0"
+    },
+    {
+      "artefact": {
+        "sha256": "a3ef6a6e0d8028dcc89ca7226e4e52dafd3d1c9fd713142be9e8aeaa1e54bd0f",
+        "url": "https://files.pythonhosted.org/packages/a4/9c/9514cdeb4390fc6b7a681117a6bf31b8ea45b6fe5a44c99d5c46e72dc9ee/pylint-4.2.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "pylint",
+      "language": "python",
+      "licence": "GPL-2.0-or-later",
+      "metadata_digest": "a6b2a45b98c227d3aac6fef9b4bcc2bd7a9b31cc3ee5279c2b68fc1dfbbc36fc",
+      "package": "pkg:pypi/pylint@4.2.1",
+      "page": "https://pypi.org/project/pylint/",
+      "publisher": "Python Code Quality Authority",
+      "released": "2026-12-20",
+      "repository": "https://github.com/pylint-dev/pylint",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/pylint/json",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "python code static checker",
+      "version": "4.2.1"
+    },
+    {
+      "artefact": {
+        "sha256": "572a7c8758ba1c0ab6daf0bd40297c4f0dcf1516f084522df2c2bf04d525e232",
+        "url": "https://cpan.metacpan.org/authors/id/P/PE/PETDANCE/Perl-Critic-1.156.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Perl-Critic",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "432a603f3b0171d319eefcc179ba765bfe7cb48b7ba4ae7fc7ee6a83b99c98be",
+      "package": "pkg:cpan/PETDANCE/Perl-Critic@1.156",
+      "page": "https://metacpan.org/dist/Perl-Critic",
+      "publisher": "PETDANCE",
+      "released": "2024-10-23",
+      "repository": "https://github.com/Perl-Critic/Perl-Critic",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Perl-Critic",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Critique Perl source code for best-practices.",
+      "version": "1.156"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

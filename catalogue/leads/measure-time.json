@@ -1,0 +1,121 @@
+{
+  "capability": "measure-time",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "e53813a2d97dc5a89760cf660dbd1b6a142558fcb6d32b3529c8a6b2d03dbdf8",
+        "url": "https://files.pythonhosted.org/packages/f9/8e/3edccdd1debc4ff534ebb37fd36a2201f3ec58adc333a77b924eddcaec73/pyperf-2.11.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "pyperf",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "24488d015489d6ce1127f3d090a8f9ac977174daa93b550a694e30f31b0548b0",
+      "package": "pkg:pypi/pyperf@2.11.0",
+      "page": "https://pypi.org/project/pyperf/",
+      "publisher": "Victor Stinner",
+      "released": "2026-11-08",
+      "repository": "https://github.com/psf/pyperf",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/pyperf/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python module to run and analyze benchmarks",
+      "version": "2.11.0"
+    },
+    {
+      "artefact": {
+        "sha256": "8462659aefcab99862d825cca9abe6c75a41be7a103498f805226639e68e2529",
+        "url": "https://cpan.metacpan.org/authors/id/D/DC/DCOPPIT/Benchmark-Timer-0.7401.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Benchmark-Timer",
+      "language": "perl",
+      "licence": "GPL-2.0-only",
+      "metadata_digest": "598eae4e0458ce52744e749b13809c9a9a88d60536d2311d7d364b4faef3f7d1",
+      "package": "pkg:cpan/DCOPPIT/Benchmark-Timer@0.7401",
+      "page": "https://metacpan.org/dist/Benchmark-Timer",
+      "publisher": "DCOPPIT",
+      "released": "2026-12-15",
+      "repository": "https://github.com/coppit/benchmark-timer",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Benchmark-Timer",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Benchmarking with statistical confidence",
+      "version": "0.7401"
+    },
+    {
+      "artefact": {
+        "sha256": "7c2b7ed7229fb9752c73f3e194fd966dd3509721d12c3752bf0cbe2dd537c760",
+        "url": "https://cpan.metacpan.org/authors/id/B/BR/BRIANDFOY/Dumbbench-6.001.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Dumbbench",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "9cb70ef8f5726e93a3ff93318772a279412e92f7957ecbd7929bfdf4de6e3707",
+      "package": "pkg:cpan/BRIANDFOY/Dumbbench@6.001",
+      "page": "https://metacpan.org/dist/Dumbbench",
+      "publisher": "BRIANDFOY",
+      "released": "2026-12-21",
+      "repository": "https://github.com/briandfoy/dumbbench",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Dumbbench",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "More reliable benchmarking with the least amount of thinking",
+      "version": "6.001"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/B/EN/BENCH/9efb5a247864a1808ca458f29c185499c9ebbb64.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Bench",
+      "language": "raku",
+      "licence": "",
+      "metadata_digest": "0e194a798cc062f681db33da974b5a6fc1276e17c8d77c8274f809a4d0e98dc5",
+      "package": "pkg:raku/zef:tony-o/Bench@0.2.1",
+      "page": "https://raku.land/zef:tony-o/Bench",
+      "publisher": "zef:tony-o",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Perl6's premier benchmarking utility",
+      "version": "0.2.1"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Time a function",
+    "url": "https://rosettacode.org/wiki/Time_a_function"
+  },
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        [
+          "a",
+          "b",
+          "a"
+        ]
+      ],
+      "expected": {
+        "a": 2,
+        "b": 1
+      }
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        []
+      ],
+      "expected": {}
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        [
+          "07",
+          "7"
+        ]
+      ],
+      "expected": {
+        "07": 1,
+        "7": 1
+      }
+    }
+  ],
+  "invalid": []
+}

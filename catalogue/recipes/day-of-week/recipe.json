@@ -1,0 +1,40 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "day-of-week",
+  "release": "1.0.0",
+  "title": "Say what day a date falls on",
+  "problem": "Gives the name of the day.",
+  "terms": [
+    "weekday",
+    "calendar"
+  ],
+  "example": {
+    "words": "2026-12-30 gives Wednesday",
+    "input": "2026-12-30",
+    "output": "Wednesday"
+  },
+  "ingredient": "day-of-week",
+  "ingredients": [
+    "day-of-week"
+  ],
+  "targets": {
+    "raku": [
+      "raku-day-of-week"
+    ],
+    "perl": [
+      "perl-day-of-week"
+    ],
+    "python": [
+      "python-day-of-week"
+    ]
+  },
+  "code": {
+    "raku": "my constant DAYS = <Monday Tuesday Wednesday Thursday Friday Saturday Sunday>;\n\nsub run($date) { DAYS[Date.new($date).day-of-week - 1] }",
+    "perl": "use Time::Local qw(timegm_modern);\n\nmy @days = qw(Thursday Friday Saturday Sunday Monday Tuesday Wednesday);    # day nought was a Thursday\n\nsub ($date) { return $days[days_at($date) % 7] };\n\nsub days_at ($date) {\n    my ($year, $month, $day) = split /-/, $date;\n    return timegm_modern(0, 0, 0, $day, $month - 1, $year) / 86_400;\n}",
+    "python": "from datetime import date\n\nDAYS = [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"]\n\n\ndef run(day):\n    return DAYS[date.fromisoformat(day).weekday()]"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

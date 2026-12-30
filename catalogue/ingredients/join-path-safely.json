@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "join-path-safely",
+  "title": "Join a path without leaving the folder",
+  "does": "Adds a name to a folder and refuses to climb out.",
+  "status": "ready",
+  "catches": "Never give a path outside the folder.",
+  "contract": {
+    "id": "join-path-safely",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "folder",
+        "type": "text",
+        "error": "INVALID_FOLDER"
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "error": "INVALID_NAME"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

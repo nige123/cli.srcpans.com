@@ -1,0 +1,6 @@
+{
+  "capability": "sign-webhook",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-extract-links@1+2e695b7f61b77482",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "raku-extract-links",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:35Z",
+  "recipe": "extract-links",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "fcbb215012d30771cf42a94d6c3f33284adce932f25971eaca4f04eef1302ecf",
+  "target": "raku"
+}

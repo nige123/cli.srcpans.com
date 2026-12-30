@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-parse-json@1+bc3dfaf8a6b395a5",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 11,
+  "provider": "perl-parse-json",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:24Z",
+  "recipe": "parse-json",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "da61617cf5b032c44b108d9c411977077d17ab6170f12c9998c8c6a363aaeac5",
+  "target": "perl"
+}

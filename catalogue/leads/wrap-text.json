@@ -1,0 +1,64 @@
+{
+  "capability": "wrap-text",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "9dd4f4ce3daec4b4dbf5b59dac4568a8946aed12c28b4e5988c8e8c602c6b771",
+        "url": "https://cpan.metacpan.org/authors/id/N/NE/NEILB/Text-Autoformat-1.75.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text-Autoformat",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "0e345d6194cc3565681cc62aaa8bbfdc18f64ddb7d62ea113586be44fc761803",
+      "package": "pkg:cpan/NEILB/Text-Autoformat@1.75",
+      "page": "https://metacpan.org/dist/Text-Autoformat",
+      "publisher": "NEILB",
+      "released": "2019-08-13",
+      "repository": "https://github.com/neilb/Text-Autoformat",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Text-Autoformat",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Automatic text wrapping and reformatting",
+      "version": "1.75"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/T/EX/TEXT_WRAP/4a2583149ad5300aa8e8f33c4224807879d9af66.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text::Wrap",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "c4eb2a39b66056cd1cce12b462ff62cfe27eedfd117dd27bf5706a3064e81a45",
+      "package": "pkg:raku/zef:jkramer/Text::Wrap@0.0.5",
+      "page": "https://raku.land/zef:jkramer/Text::Wrap",
+      "publisher": "Jonas Kramer",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Wrap texts.",
+      "version": "0.0.5"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Word wrap",
+    "url": "https://rosettacode.org/wiki/Word_wrap"
+  },
+  "schema": "srcpans.leads/1"
+}

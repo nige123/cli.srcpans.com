@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "move-through-states",
+  "release": "1.0.0",
+  "title": "Allow only the moves that make sense",
+  "problem": "Checks each move against a map of states.",
+  "terms": [
+    "state machine",
+    "workflow",
+    "status"
+  ],
+  "example": {
+    "words": "new, [\"pay\", \"ship\"], {\"new\": {\"pay\": \"paid\"}, \"paid\": {\"sh… gives sent",
+    "input": "new, [\"pay\", \"ship\"], {\"new\": {\"pay\": \"paid\"}, \"paid\": {\"ship\": \"sent\"}}",
+    "output": "sent"
+  },
+  "ingredient": "move-through-states",
+  "ingredients": [
+    "move-through-states"
+  ],
+  "targets": {
+    "raku": [
+      "raku-move-through-states"
+    ],
+    "perl": [
+      "perl-move-through-states"
+    ],
+    "python": [
+      "python-move-through-states"
+    ]
+  },
+  "code": {
+    "raku": "sub run($state, @moves, %map) {\n    my $now = $state;\n    $now = %map{$now}{$_} // die \"NO_SUCH_MOVE: $now cannot $_\" for @moves;\n    $now;\n}",
+    "perl": "sub ($state, $moves, $map) {\n    for my $move (@$moves) { $state = $map->{$state}{$move} // die \"NO_SUCH_MOVE: $state cannot $move\\n\" }\n    return $state;\n};",
+    "python": "def run(state, moves, map):\n    for move in moves:\n        if move not in map.get(state, {}):\n            raise ValueError(f\"NO_SUCH_MOVE: {state} cannot {move}\")\n        state = map[state][move]\n    return state"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

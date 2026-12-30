@@ -1,0 +1,64 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# The Rosetta Code task about the same thing, where there is one, for a
+# person to read.  Chosen by hand; the workbench checks that each is there.
+# Only its name and address are used, never its text or its code.
+parse-csv: CSV data manipulation
+html-table: Create an HTML table
+encode-base64: Base64 encode data
+decode-base64: Base64 decode data
+parse-json: JSON
+read-json-path: JSON pointer
+parse-xml: XML/Input
+write-xml: XML/Output
+read-config-file: Read a configuration file
+remove-duplicates: Remove duplicate elements
+sort-by-field: Sort an array of composite structures
+sort-naturally: Natural sorting
+flatten-list: Flatten a list
+transpose-table: Matrix transposition
+difference-of-lists: Symmetric difference
+order-by-dependency: Topological sort
+all-combinations: Combinations
+cartesian-product: Cartesian product of two or more lists
+find-in-sorted: Binary search
+top-items: Top rank per group
+summarise-by-group: Merge and aggregate datasets
+join-records: Hash join
+median-of-numbers: Averages/Median
+summarise-numbers: Averages/Arithmetic mean
+edit-distance: Levenshtein distance
+wrap-text: Word wrap
+snake-to-camel: Camel case and snake case
+camel-to-snake: Camel case and snake case
+count-words: Word frequency
+title-case: String case
+common-prefix: Find common directory path
+parse-arithmetic: Arithmetic evaluation
+checksum-file: SHA-256
+find-files: Walk a directory/Recursively
+use-temporary-file: Secure temporary file
+human-file-size: File size
+fetch-url: HTTP
+split-url: URL parser
+encode-url-part: URL encoding
+decode-url-part: URL decoding
+look-up-host: DNS query
+run-query-safely: Parameterized SQL statement
+day-of-week: Day of the week
+add-days: Date manipulation
+format-duration: Convert seconds to compound duration
+split-bill: Count the coins
+format-money: Currency
+merge-time-ranges: Range consolidation
+rate-limit: Metered concurrency
+run-in-parallel: Parallel calculations
+run-command: Execute a system command
+prevent-duplicate-runs: Determine if only one instance is running
+make-token: Password generator
+check-card-number: Luhn test of credit card numbers
+check-iban: IBAN
+check-isbn: ISBN13 check digit
+send-email: Send email
+number-to-words: Number names
+text-table: Align columns
+measure-time: Time a function

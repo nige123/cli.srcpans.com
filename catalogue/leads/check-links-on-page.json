@@ -1,0 +1,63 @@
+{
+  "capability": "check-links-on-page",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "fb7e8facda7749c2fa5fa5dc241c0adc302da3d31d588964a2570db501aa49e5",
+        "url": "https://files.pythonhosted.org/packages/6e/60/1ad47dd9db638546c4e70b49b5adfddfaadb2c6669a1a9b06a4dcf140d7b/LinkChecker-10.6.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "LinkChecker",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "ee27f2e23b64ffb9edd4a0d5cb67cda0ef3312dde93f8dac385a4cce37cace49",
+      "package": "pkg:pypi/linkchecker@10.6.0",
+      "page": "https://pypi.org/project/LinkChecker/",
+      "publisher": "LinkChecker Authors",
+      "released": "2025-07-28",
+      "repository": "https://github.com/linkchecker/linkchecker",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/LinkChecker/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “GNU General Public License v2 or later (GPLv2+)”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "check links in web documents or full websites",
+      "version": "10.6.0"
+    },
+    {
+      "artefact": {
+        "sha256": "0af758d1950cb304ddaafaa7a039876874d88c2fed78bd8a631eb3906e54fba6",
+        "url": "https://cpan.metacpan.org/authors/id/D/DH/DHM/W3C-LinkChecker-5.0.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "W3C-LinkChecker",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "9ef86400c37d4c2f45b215696d36c634323ea29b431c226e6735ff06fdd6fb9b",
+      "package": "pkg:cpan/DHM/W3C-LinkChecker@v5.0.0",
+      "page": "https://metacpan.org/dist/W3C-LinkChecker",
+      "publisher": "DHM",
+      "released": "2021-06-17",
+      "repository": "https://github.com/w3/link-checker/",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/W3C-LinkChecker",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "W3C Link Checker",
+      "version": "v5.0.0"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

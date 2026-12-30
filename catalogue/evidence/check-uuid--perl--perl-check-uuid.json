@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-check-uuid@1+33333d7c7c822bb2",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "perl-check-uuid",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:17Z",
+  "recipe": "check-uuid",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "1e17644b6a7062799183d1cf6c3db86b7457189faf0963cebaf35e6318fb2e8e",
+  "target": "perl"
+}

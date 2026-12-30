@@ -153,6 +153,9 @@ my constant %SENTENCES = %(
     'which-of-this-project-promises' =>
         'Which of this project\'s promises must {slug} keep? Name it with --promise.',
 
+    'adapted-from-srcpans' =>
+        'Adapted from srcpans, copyright Nige Ltd, under the Apache License 2.0: https://github.com/nige123/cli.srcpans.com',
+
     'written-for-this-project-nothing' =>
         'Written for this project. Nothing was copied from the package it replaces, as declared by whoever offered it.',
 );

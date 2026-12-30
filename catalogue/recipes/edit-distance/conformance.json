@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "kitten",
+        "sitting"
+      ],
+      "expected": 3
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "",
+        "abc"
+      ],
+      "expected": 3
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "same",
+        "same"
+      ],
+      "expected": 0
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        "flaw",
+        "lawn"
+      ],
+      "expected": 2
+    },
+    {
+      "id": "case-5",
+      "inputs": [
+        "é",
+        "e"
+      ],
+      "expected": 1
+    }
+  ],
+  "invalid": []
+}

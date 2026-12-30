@@ -1,0 +1,94 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "{\"id\":\"007\",\"n\":7,\"ok\":true,\"none\":null}"
+      ],
+      "expected": {
+        "id": "007",
+        "n": 7,
+        "ok": true,
+        "none": null
+      }
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "[]"
+      ],
+      "expected": []
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        " [1, [2, \"x\"]] "
+      ],
+      "expected": [
+        1,
+        [
+          2,
+          "x"
+        ]
+      ]
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        "\"caf\\u00e9\""
+      ],
+      "expected": "café"
+    },
+    {
+      "id": "case-5",
+      "inputs": [
+        "\"\\ud83d\\ude00\""
+      ],
+      "expected": "😀"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        "{\"a\":1,}"
+      ],
+      "error": "INVALID_JSON"
+    },
+    {
+      "id": "bad-2",
+      "inputs": [
+        "[1,2"
+      ],
+      "error": "INVALID_JSON"
+    },
+    {
+      "id": "bad-3",
+      "inputs": [
+        "1 2"
+      ],
+      "error": "INVALID_JSON"
+    },
+    {
+      "id": "bad-4",
+      "inputs": [
+        "NaN"
+      ],
+      "error": "INVALID_JSON"
+    },
+    {
+      "id": "bad-5",
+      "inputs": [
+        ""
+      ],
+      "error": "INVALID_JSON"
+    },
+    {
+      "id": "bad-6",
+      "inputs": [
+        "{'a':1}"
+      ],
+      "error": "INVALID_JSON"
+    }
+  ]
+}

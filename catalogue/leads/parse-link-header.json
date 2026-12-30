@@ -1,0 +1,63 @@
+{
+  "capability": "parse-link-header",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed",
+        "url": "https://files.pythonhosted.org/packages/ac/c3/e2a2b89f2d3e2179abd6d00ebd70bff6273f37fb3e0cc209f48b39d00cbf/requests-2.34.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "requests",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "dfd9e2a4877b4ddfac323985e08f8ba245ea9242342ee03c3c1b89c149d96883",
+      "package": "pkg:pypi/requests@2.34.2",
+      "page": "https://pypi.org/project/requests/",
+      "publisher": "Kenneth Reitz",
+      "released": "2026-05-14",
+      "repository": "https://github.com/psf/requests",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/requests/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python HTTP for Humans.",
+      "version": "2.34.2"
+    },
+    {
+      "artefact": {
+        "sha256": "b3dd12eba6033521e802839c04d0f15a09b0244b784469ff8870e3e431ae45d2",
+        "url": "https://cpan.metacpan.org/authors/id/T/TO/TOBYINK/HTTP-Link-Parser-0.200.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "HTTP-Link-Parser",
+      "language": "perl",
+      "licence": "MIT",
+      "metadata_digest": "026b74d10ba1845769a93c55d3b73d400c7f36806729fb25d49c297aac694656",
+      "package": "pkg:cpan/TOBYINK/HTTP-Link-Parser@0.200",
+      "page": "https://metacpan.org/dist/HTTP-Link-Parser",
+      "publisher": "TOBYINK",
+      "released": "2014-01-18",
+      "repository": "https://github.com/tobyink/p5-http-link-parser",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/HTTP-Link-Parser",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "parse HTTP Link headers",
+      "version": "0.200"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

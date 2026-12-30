@@ -1,0 +1,63 @@
+{
+  "capability": "flash-message",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "0ef0e52b8a9cd932855379197dd8f94047b359ca0a78695144304cb45f87c9eb",
+        "url": "https://files.pythonhosted.org/packages/26/00/35d85dcce6c57fdc871f3867d465d780f302a175ea360f62533f12b27e2b/flask-3.1.3.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Flask",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "f15f3cca5229296be007323b95b519a52b3ddc7e85bcb574ed9736d0b02a7fb6",
+      "package": "pkg:pypi/flask@3.1.3",
+      "page": "https://pypi.org/project/Flask/",
+      "publisher": "",
+      "released": "2026-02-19",
+      "repository": "https://github.com/pallets/flask",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/Flask/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A simple framework for building complex web applications.",
+      "version": "3.1.3"
+    },
+    {
+      "artefact": {
+        "sha256": "f4b3b1c0c083cc11aa36e4030c67858b4cae95bff76045d8f4d7c5203ef22642",
+        "url": "https://cpan.metacpan.org/authors/id/S/SR/SRI/Mojolicious-9.57.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Mojolicious",
+      "language": "perl",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "fc5fd42543c8fcb28aa4703fb9c3ff594a0d6dafcadce23f39d287e64a720460",
+      "package": "pkg:cpan/SRI/Mojolicious@9.57",
+      "page": "https://metacpan.org/dist/Mojolicious",
+      "publisher": "SRI",
+      "released": "2026-12-27",
+      "repository": "https://github.com/mojolicious/mojo",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Mojolicious",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Real-time web framework",
+      "version": "9.57"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -23,13 +23,15 @@
   "targets": {
     "raku": [
       "raku-text-csv",
-      "perl-text-csv-xs"
+      "perl-text-csv-xs",
+      "raku-parse-csv"
     ],
     "perl": [
       "perl-text-csv-xs"
     ],
     "python": [
-      "python-csv"
+      "python-csv",
+      "python-parse-csv"
     ]
   },
   "code": {

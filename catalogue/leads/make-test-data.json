@@ -1,0 +1,120 @@
+{
+  "capability": "make-test-data",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "f3eccb1df45a24323b374a7a4c9a3bf2ed3cac6d22b82651a6e0f312cf662c73",
+        "url": "https://files.pythonhosted.org/packages/ec/2d/f340b04ecfbaa0e3e74669eb5b1e5a3a99f2827aabda3fd22115bcb4b998/faker-40.83.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Faker",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "1c0c3e1dad60cadf56a8ba484df78a81b2d5c39f23bc6b29bf9fd6b742cbcb81",
+      "package": "pkg:pypi/faker@40.83.0",
+      "page": "https://pypi.org/project/Faker/",
+      "publisher": "joke2k",
+      "released": "2026-12-17",
+      "repository": "https://github.com/joke2k/faker",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/Faker/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Faker is a Python package that generates fake data for you.",
+      "version": "40.83.0"
+    },
+    {
+      "artefact": {
+        "sha256": "e322f1896dae7b3438813195495c78879f4058949b5f1f21f2fd51a5445d500d",
+        "url": "https://files.pythonhosted.org/packages/96/ef/8a6858cade0cbc0a7ebb2e838cd12189dfe542115e016c39c38478b6b024/mimesis-23.0.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "mimesis",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "40771ba1b334e588c3ce275b222e03c7edca69a7eca155afb8cdc899dc18f181",
+      "package": "pkg:pypi/mimesis@23.0.0",
+      "page": "https://pypi.org/project/mimesis/",
+      "publisher": "Isaak Uchakaev",
+      "released": "2026-12-17",
+      "repository": "https://github.com/lk-geimfari/mimesis",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/mimesis/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Mimesis: Fake Data Generator.",
+      "version": "23.0.0"
+    },
+    {
+      "artefact": {
+        "sha256": "caa5d56e05145ca093735adaaf5fe7389974c4334e44b68aec7a78c089c7443f",
+        "url": "https://cpan.metacpan.org/authors/id/W/WS/WSHELDAHL/Data-Faker-0.10.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Data-Faker",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "5a9c50a60a8347147175e31347d8fc259d09c7113468e165f99cf1670553ff99",
+      "package": "pkg:cpan/WSHELDAHL/Data-Faker@0.10",
+      "page": "https://metacpan.org/dist/Data-Faker",
+      "publisher": "WSHELDAHL",
+      "released": "2013-02-25",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Data-Faker",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl extension for generating fake data",
+      "version": "0.10"
+    },
+    {
+      "artefact": {
+        "sha256": "1b54a6955feab9ea5a56d048803d2eccc69f43cb6a74c0bdff13bc9f38289f23",
+        "url": "https://cpan.metacpan.org/authors/id/B/BA/BAREFOOT/Data-Random-0.15.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Data-Random",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "4555c7979d872c9ab593955e9acce71638049480332f0cf53a3551d456a78ce4",
+      "package": "pkg:cpan/BAREFOOT/Data-Random@0.15",
+      "page": "https://metacpan.org/dist/Data-Random",
+      "publisher": "BAREFOOT",
+      "released": "2026-03-01",
+      "repository": "https://github.com/barefootcoder/Data-Random",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Data-Random",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl module to generate random data",
+      "version": "0.15"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,6 @@
+{
+  "capability": "find-changed-records",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

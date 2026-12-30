@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "split-bill",
+  "title": "Split an amount so nothing is lost",
+  "does": "Shares an amount and hands out the odd pennies.",
+  "status": "ready",
+  "catches": "Make the shares add up to the amount.",
+  "contract": {
+    "id": "split-bill",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "pennies",
+        "type": "integer",
+        "error": "INVALID_PENNIES"
+      },
+      {
+        "name": "people",
+        "type": "positive-integer",
+        "error": "INVALID_PEOPLE"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

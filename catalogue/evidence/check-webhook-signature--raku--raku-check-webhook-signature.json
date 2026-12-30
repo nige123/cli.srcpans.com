@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-check-webhook-signature@1+62e8a6e8db28612a",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "raku-check-webhook-signature",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:33Z",
+  "recipe": "check-webhook-signature",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "2f77ec8d303776c093cefdbf6a1b2c524f38ff3f07466dcf9d8e3fc0471e961b",
+  "target": "raku"
+}

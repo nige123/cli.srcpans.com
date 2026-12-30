@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "parse-json-lines",
+  "title": "Read JSON Lines",
+  "does": "Reads one JSON value a line.",
+  "status": "ready",
+  "catches": "Keep the order of the lines, and name the line that is broken.",
+  "contract": {
+    "id": "parse-json-lines",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "text",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

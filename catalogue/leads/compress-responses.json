@@ -1,0 +1,63 @@
+{
+  "capability": "compress-responses",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "bd5299504e564eac273951811a1c161d893f5d51b8722066fcef1b4da556749f",
+        "url": "https://files.pythonhosted.org/packages/36/60/d6928ccf04c6cde5f66155d0d841f80981b452702e41ddcd23386f3c738f/flask_compress-1.26.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Flask-Compress",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "20a28916434b316c5217e5e35b80578b20bc8438d3e5cb8cbdd282be02c5ddd3",
+      "package": "pkg:pypi/flask-compress@1.26",
+      "page": "https://pypi.org/project/Flask-Compress/",
+      "publisher": "Thomas Mansencal",
+      "released": "2026-10-29",
+      "repository": "https://github.com/colour-science/flask-compress",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/Flask-Compress/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Compress responses in your Flask app with gzip, deflate, brotli or zstandard.",
+      "version": "1.26"
+    },
+    {
+      "artefact": {
+        "sha256": "3be60b383e9e02dc5f32409ba88b37cd7584c275d02832daadd64e7311678586",
+        "url": "https://cpan.metacpan.org/authors/id/M/MI/MIYAGAWA/Plack-Middleware-Deflater-0.14.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Plack-Middleware-Deflater",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "14551ac7082b2cdb14da6bdf8bbde84792bde3988dcd6eafe44dc485057171ae",
+      "package": "pkg:cpan/MIYAGAWA/Plack-Middleware-Deflater@0.14",
+      "page": "https://metacpan.org/dist/Plack-Middleware-Deflater",
+      "publisher": "MIYAGAWA",
+      "released": "2024-05-12",
+      "repository": "https://github.com/miyagawa/Plack-Middleware-Deflater",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Plack-Middleware-Deflater",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Compress response body with Gzip or Deflate",
+      "version": "0.14"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

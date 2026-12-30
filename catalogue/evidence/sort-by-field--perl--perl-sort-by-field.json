@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-sort-by-field@1+1d159b4aaa432054",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "perl-sort-by-field",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:14:44Z",
+  "recipe": "sort-by-field",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "0c41554ff1c3a76659c38fec9157d84a6341eb23ac296d5a2f6d11768b3b00d7",
+  "target": "perl"
+}

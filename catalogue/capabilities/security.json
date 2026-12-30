@@ -1,0 +1,235 @@
+{
+  "schema": "srcpans.capabilities/1",
+  "category": "security",
+  "title": "Security and identity",
+  "capabilities": [
+    {
+      "slug": "make-token",
+      "title": "Make a secret token",
+      "does": "Makes a token nobody can guess.",
+      "terms": [
+        "token",
+        "random",
+        "secret",
+        "secrets"
+      ]
+    },
+    {
+      "slug": "hash-password",
+      "title": "Store a password safely",
+      "does": "Turns a password into something safe to keep.",
+      "terms": [
+        "password",
+        "bcrypt",
+        "argon2",
+        "scrypt"
+      ]
+    },
+    {
+      "slug": "check-password",
+      "title": "Check a password",
+      "does": "Says whether a password fits what was kept.",
+      "terms": [
+        "password",
+        "verify",
+        "login"
+      ]
+    },
+    {
+      "slug": "sign-data",
+      "title": "Sign a message with a shared secret",
+      "does": "Gives an HMAC-SHA-256 signature.",
+      "terms": [
+        "hmac",
+        "sign",
+        "integrity"
+      ],
+      "takes": "secret, message",
+      "gives": "text",
+      "always": "Use the standard; never a scheme of our own."
+    },
+    {
+      "slug": "compare-secrets",
+      "title": "Compare two secrets safely",
+      "does": "Compares without giving away how much matched.",
+      "terms": [
+        "constant time",
+        "timing attack"
+      ],
+      "takes": "text, text",
+      "gives": "yes or no",
+      "always": "Take as long for a near miss as for a far one."
+    },
+    {
+      "slug": "make-uuid",
+      "title": "Make a random identifier",
+      "does": "Makes a version 4 UUID.",
+      "terms": [
+        "uuid",
+        "guid",
+        "identifier"
+      ]
+    },
+    {
+      "slug": "check-uuid",
+      "title": "Check an identifier",
+      "does": "Says whether text is a UUID.",
+      "terms": [
+        "uuid",
+        "validate"
+      ],
+      "takes": "text",
+      "gives": "yes or no",
+      "always": "Accept only the standard form.",
+      "recipe": "check-uuid"
+    },
+    {
+      "slug": "sign-token",
+      "title": "Make a signed token",
+      "does": "Makes a JWT with an end date.",
+      "terms": [
+        "jwt",
+        "token",
+        "sign"
+      ]
+    },
+    {
+      "slug": "check-token",
+      "title": "Check a signed token",
+      "does": "Reads a JWT only when its signature fits.",
+      "terms": [
+        "jwt",
+        "verify",
+        "token"
+      ]
+    },
+    {
+      "slug": "encrypt-data",
+      "title": "Encrypt data",
+      "does": "Encrypts with an established library.",
+      "terms": [
+        "encrypt",
+        "aes",
+        "libsodium"
+      ]
+    },
+    {
+      "slug": "check-certificate",
+      "title": "Check a site's certificate",
+      "does": "Says when a certificate ends and whether it is trusted.",
+      "terms": [
+        "tls",
+        "ssl",
+        "certificate",
+        "expiry"
+      ]
+    },
+    {
+      "slug": "keep-secrets",
+      "title": "Read a secret from where it is kept",
+      "does": "Gets a secret without writing it down.",
+      "terms": [
+        "secrets",
+        "vault",
+        "environment"
+      ]
+    },
+    {
+      "slug": "one-time-code",
+      "title": "Make a one-time code",
+      "does": "Makes the six digits an authenticator app shows.",
+      "terms": [
+        "totp",
+        "2fa",
+        "otp",
+        "mfa"
+      ],
+      "takes": "secret, time",
+      "gives": "text",
+      "always": "Agree with the published test values of RFC 6238.",
+      "recipe": "one-time-code"
+    },
+    {
+      "slug": "use-passkeys",
+      "title": "Sign in with a passkey",
+      "does": "Checks a passkey sign-in.",
+      "terms": [
+        "webauthn",
+        "passkey",
+        "fido"
+      ]
+    },
+    {
+      "slug": "sign-in-with-oauth",
+      "title": "Sign in with another account",
+      "does": "Uses an account from somewhere else.",
+      "terms": [
+        "oauth",
+        "openid",
+        "sso"
+      ]
+    },
+    {
+      "slug": "check-permission",
+      "title": "Say whether somebody may do something",
+      "does": "Looks up what a role allows.",
+      "terms": [
+        "rbac",
+        "permission",
+        "role",
+        "authorisation"
+      ],
+      "takes": "roles, permission, map",
+      "gives": "yes or no",
+      "always": "Say no to anything that is not allowed in so many words."
+    },
+    {
+      "slug": "password-strength",
+      "title": "Say whether a password is long enough",
+      "does": "Checks length and a list of common ones.",
+      "terms": [
+        "password",
+        "strength",
+        "policy"
+      ],
+      "takes": "text, common",
+      "gives": "faults",
+      "always": "Refuse every password on the list."
+    },
+    {
+      "slug": "check-email-address",
+      "title": "Check the shape of an email address",
+      "does": "Says whether text could be an email address.",
+      "terms": [
+        "email",
+        "validate"
+      ],
+      "takes": "text",
+      "gives": "yes or no",
+      "always": "Say only that the shape is right, never that it receives mail."
+    },
+    {
+      "slug": "mask-email",
+      "title": "Show part of an email address",
+      "does": "Turns nige@example.com into n***@example.com.",
+      "terms": [
+        "mask",
+        "privacy",
+        "pii"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Hide every letter of the name but the first."
+    },
+    {
+      "slug": "scan-for-secrets",
+      "title": "Find keys left in code",
+      "does": "Looks for what is shaped like a secret.",
+      "terms": [
+        "secret scanning",
+        "leak",
+        "credentials"
+      ]
+    }
+  ]
+}

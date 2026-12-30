@@ -1,0 +1,90 @@
+{
+  "capability": "compare-schemas",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "0cf0c125d553008d9ff5402663a51703ccc474bb65b5a4f4727906dbf58e217f",
+        "url": "https://files.pythonhosted.org/packages/0e/fb/4761e69d6028909f4b68f175f53ac69c521b75b11e977087b6ce6ec3b006/migra-3.0.1663481299.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "migra",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "c687d0aed1fb2cb65edbbd21a90cbceb86c043b3cf744686a7d4209c877d8def",
+      "package": "pkg:pypi/migra@3.0.1663481299",
+      "page": "https://pypi.org/project/migra/",
+      "publisher": "Robert Lechte",
+      "released": "2022-09-18",
+      "repository": "https://github.com/djrobstep/migra",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/migra/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “Other/Proprietary License”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Like `diff` but for PostgreSQL schemas",
+      "version": "3.0.1663481299"
+    },
+    {
+      "artefact": {
+        "sha256": "f7ff7e369d8293a394cb3783b54b745e7faf44422e8a83bfcc359378a6e56145",
+        "url": "https://cpan.metacpan.org/authors/id/V/VE/VEESH/SQL-Translator-1.66.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "SQL-Translator",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "d174fc4ebcfb608122f500b2c47fe892ba3d6b0810f4cc485fd7f92172562c56",
+      "package": "pkg:cpan/VEESH/SQL-Translator@1.66",
+      "page": "https://metacpan.org/dist/SQL-Translator",
+      "publisher": "VEESH",
+      "released": "2024-11-18",
+      "repository": "https://github.com/dbsrgits/sql-translator/",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/SQL-Translator",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "SQL DDL transformations and more",
+      "version": "1.66"
+    },
+    {
+      "artefact": {
+        "sha256": "141f3a8047af0b32fd804412557f7aabce79a6b1e6e4147e46dea735a839eb2c",
+        "url": "https://cpan.metacpan.org/authors/id/W/WE/WESM/DBIx-Class-DeploymentHandler-0.002235.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DBIx-Class-DeploymentHandler",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "08c5d15b04c03eefbe325e8489dbd99c6a3f2bbd968e48bada385cc9ac82e3fe",
+      "package": "pkg:cpan/WESM/DBIx-Class-DeploymentHandler@0.002235",
+      "page": "https://metacpan.org/dist/DBIx-Class-DeploymentHandler",
+      "publisher": "WESM",
+      "released": "2025-12-12",
+      "repository": "https://github.com/frioux/DBIx-Class-DeploymentHandler",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/DBIx-Class-DeploymentHandler",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Extensible DBIx::Class deployment",
+      "version": "0.002235"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

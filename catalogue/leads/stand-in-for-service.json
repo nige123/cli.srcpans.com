@@ -1,0 +1,120 @@
+{
+  "capability": "stand-in-for-service",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "b0c11ca8131b8b227b8d5108e6ed39772222bd5aab030ed430e8f99057c4c409",
+        "url": "https://files.pythonhosted.org/packages/9f/47/f216a33221db8eff328987661cf18371afee89c62a62b434b963d6b509c9/responses-0.26.3.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "responses",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "037bdcfcf9c2479e447b2d0dff805f28b24a27de50c2b3b08c3e85beec5f8f92",
+      "package": "pkg:pypi/responses@0.26.3",
+      "page": "https://pypi.org/project/responses/",
+      "publisher": "David Cramer",
+      "released": "2026-08-26",
+      "repository": "https://github.com/getsentry/responses",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/responses/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A utility library for mocking out the `requests` Python library.",
+      "version": "0.26.3"
+    },
+    {
+      "artefact": {
+        "sha256": "242dcc6ce6b5b9bf621f5870c82a63997e8e82bc7c947f9ffe272b8f3dd5a780",
+        "url": "https://files.pythonhosted.org/packages/43/98/4e55c9c486404ec12373708d015ebce157966965a5ebe7f28ff2c784d41b/respx-0.23.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "respx",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "0a4ee572dc6c5128ad83e1f91493d1690768cbf36606c130a30a2d0cd9b936a4",
+      "package": "pkg:pypi/respx@0.23.1",
+      "page": "https://pypi.org/project/respx/",
+      "publisher": "Jonas Lundberg",
+      "released": "2026-04-08",
+      "repository": "https://github.com/lundberg/respx",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/respx/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A utility for mocking out the Python HTTPX and HTTP Core libraries.",
+      "version": "0.23.1"
+    },
+    {
+      "artefact": {
+        "sha256": "05327530d346b80a61a6e943fbd749986bdca89211a4eb301c08c2d179314e11",
+        "url": "https://cpan.metacpan.org/authors/id/E/ET/ETHER/Test-LWP-UserAgent-0.036.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Test-LWP-UserAgent",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "b73afdab18005fd13b85a51e73181ebb79b432e84dff50968aaabe79b01855ca",
+      "package": "pkg:cpan/ETHER/Test-LWP-UserAgent@0.036",
+      "page": "https://metacpan.org/dist/Test-LWP-UserAgent",
+      "publisher": "ETHER",
+      "released": "2022-01-16",
+      "repository": "https://github.com/karenetheridge/Test-LWP-UserAgent",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Test-LWP-UserAgent",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "A LWP::UserAgent suitable for simulating and testing network calls",
+      "version": "0.036"
+    },
+    {
+      "artefact": {
+        "sha256": "92e6de1caf40c38d5557ad2192e1a34f7a518a9101bc6af953b23bcfcffc52d3",
+        "url": "https://cpan.metacpan.org/authors/id/G/GF/GFRANKS/Test-MockModule-v0.185.3.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Test-MockModule",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "824d1f52b4526eb4d7d672f87cd73514cccaa0bd1372a5f4b6047d832bf70dbf",
+      "package": "pkg:cpan/GFRANKS/Test-MockModule@v0.185.3",
+      "page": "https://metacpan.org/dist/Test-MockModule",
+      "publisher": "GFRANKS",
+      "released": "2026-06-15",
+      "repository": "https://github.com/geofffranks/test-mockmodule",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Test-MockModule",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Override subroutines in a module for unit testing",
+      "version": "v0.185.3"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "join-url",
+  "release": "1.0.0",
+  "title": "Follow a link from a page",
+  "problem": "Works out where a relative link leads.",
+  "terms": [
+    "url",
+    "relative",
+    "resolve",
+    "uri"
+  ],
+  "example": {
+    "words": "http://a/b/c/d;p?q, ../g gives http://a/b/g",
+    "input": "http://a/b/c/d;p?q, ../g",
+    "output": "http://a/b/g"
+  },
+  "ingredient": "join-url",
+  "ingredients": [
+    "join-url"
+  ],
+  "targets": {
+    "python": [
+      "python-join-url"
+    ],
+    "raku": [
+      "python-join-url"
+    ]
+  },
+  "code": {
+    "python": "from urllib.parse import urljoin\n\n\ndef run(page, link):\n    return urljoin(page, link)"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

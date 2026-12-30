@@ -1,0 +1,11 @@
+{
+  "capability": "sort-by-field",
+  "leads": [
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Sort an array of composite structures",
+    "url": "https://rosettacode.org/wiki/Sort_an_array_of_composite_structures"
+  },
+  "schema": "srcpans.leads/1"
+}

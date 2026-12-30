@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        [
+          "a.csv",
+          "b.txt",
+          "c.csv"
+        ],
+        "*.csv"
+      ],
+      "expected": [
+        "a.csv",
+        "c.csv"
+      ]
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        [
+          "a1",
+          "a22"
+        ],
+        "a?"
+      ],
+      "expected": [
+        "a1"
+      ]
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        [
+          "a.csv",
+          "axcsv"
+        ],
+        "*.csv"
+      ],
+      "expected": [
+        "a.csv"
+      ]
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        [],
+        "*"
+      ],
+      "expected": []
+    }
+  ],
+  "invalid": []
+}

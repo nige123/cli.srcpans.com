@@ -1,0 +1,63 @@
+{
+  "capability": "push-updates",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "78e5b6f2924cc1a2879421048b418fad44e67ed3a099f27154a2ba3628976990",
+        "url": "https://files.pythonhosted.org/packages/36/52/46ebdd901cbd91ff03a000a10ab632d2b97a57aff59c712e981f23f24ee8/sse_starlette-5.0.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "sse-starlette",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "c71de95b669d496ee47a440a580b26b0faad0becaa2a4a9b776311c3d9216c96",
+      "package": "pkg:pypi/sse-starlette@5.0.1",
+      "page": "https://pypi.org/project/sse-starlette/",
+      "publisher": "sysid",
+      "released": "2026-12-30",
+      "repository": "https://github.com/sysid/sse-starlette",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/sse-starlette/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "SSE plugin for Starlette",
+      "version": "5.0.1"
+    },
+    {
+      "artefact": {
+        "sha256": "f4b3b1c0c083cc11aa36e4030c67858b4cae95bff76045d8f4d7c5203ef22642",
+        "url": "https://cpan.metacpan.org/authors/id/S/SR/SRI/Mojolicious-9.57.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Mojolicious",
+      "language": "perl",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "fc5fd42543c8fcb28aa4703fb9c3ff594a0d6dafcadce23f39d287e64a720460",
+      "package": "pkg:cpan/SRI/Mojolicious@9.57",
+      "page": "https://metacpan.org/dist/Mojolicious",
+      "publisher": "SRI",
+      "released": "2026-12-27",
+      "repository": "https://github.com/mojolicious/mojo",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Mojolicious",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Real-time web framework",
+      "version": "9.57"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

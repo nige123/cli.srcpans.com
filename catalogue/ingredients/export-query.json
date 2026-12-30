@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "export-query",
+  "title": "Export a query's results",
+  "does": "Writes rows out as CSV.",
+  "status": "ready",
+  "catches": "Write every row found, with 007 still 007.",
+  "contract": {
+    "id": "export-query",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "rows",
+        "type": "records",
+        "error": "INVALID_ROWS"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

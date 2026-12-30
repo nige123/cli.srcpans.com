@@ -1,0 +1,6 @@
+{
+  "capability": "check-webhook-signature",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

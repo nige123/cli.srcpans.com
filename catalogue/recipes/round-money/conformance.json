@@ -1,0 +1,62 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "2.345"
+      ],
+      "expected": "2.34"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "2.355"
+      ],
+      "expected": "2.36"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "2.3451"
+      ],
+      "expected": "2.35"
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        "-2.345"
+      ],
+      "expected": "-2.34"
+    },
+    {
+      "id": "case-5",
+      "inputs": [
+        "1"
+      ],
+      "expected": "1.00"
+    },
+    {
+      "id": "case-6",
+      "inputs": [
+        "0.005"
+      ],
+      "expected": "0.00"
+    },
+    {
+      "id": "case-7",
+      "inputs": [
+        "0.015"
+      ],
+      "expected": "0.02"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        "two"
+      ],
+      "error": "INVALID_AMOUNT"
+    }
+  ]
+}

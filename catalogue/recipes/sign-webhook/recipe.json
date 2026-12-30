@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "sign-webhook",
+  "release": "1.0.0",
+  "title": "Sign a webhook",
+  "problem": "Gives the signature that proves who sent a message.",
+  "terms": [
+    "hmac",
+    "webhook",
+    "signature"
+  ],
+  "example": {
+    "words": "Jefe, what do ya want for nothing? gives 5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964e…",
+    "input": "Jefe, what do ya want for nothing?",
+    "output": "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843"
+  },
+  "ingredient": "sign-webhook",
+  "ingredients": [
+    "sign-webhook"
+  ],
+  "targets": {
+    "raku": [
+      "raku-sign-webhook"
+    ],
+    "perl": [
+      "perl-sign-webhook"
+    ],
+    "python": [
+      "python-sign-webhook"
+    ]
+  },
+  "code": {
+    "raku": "use Digest::HMAC;\nuse Digest::SHA256::Native;\n\nsub run($secret, $message) { hmac-hex($secret, $message, &sha256) }",
+    "perl": "use Digest::SHA qw(hmac_sha256_hex);\nuse Encode qw(encode);\n\nsub ($secret, $message) { return hmac_sha256_hex(encode('UTF-8', $message), encode('UTF-8', $secret)) };",
+    "python": "import hashlib\nimport hmac\n\n\ndef run(secret, message):\n    return hmac.new(secret.encode(), message.encode(), hashlib.sha256).hexdigest()"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

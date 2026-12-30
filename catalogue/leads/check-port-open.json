@@ -1,0 +1,32 @@
+{
+  "capability": "check-port-open",
+  "leads": [
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/C/HE/CHECKSOCKET/1d6ae3f6b8b896fe2183f77f94fe2620d6acbabb.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "CheckSocket",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "647814aa618f051eb48da47f40e8f9c5c7d3b041b72450f420bbd013493086d7",
+      "package": "pkg:raku/zef:jonathanstowe/CheckSocket@0.0.10",
+      "page": "https://raku.land/zef:jonathanstowe/CheckSocket",
+      "publisher": "Jonathan Stowe",
+      "released": "",
+      "repository": "https://github.com/jonathanstowe/CheckSocket",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "very simple Raku function to test if a TCP or UNIX domain socket is listening on a given address",
+      "version": "0.0.10"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

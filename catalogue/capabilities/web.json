@@ -1,0 +1,288 @@
+{
+  "schema": "srcpans.capabilities/1",
+  "category": "web",
+  "title": "Web applications and templates",
+  "capabilities": [
+    {
+      "slug": "render-page",
+      "title": "Render an HTML page",
+      "does": "Fills a page template and escapes every value.",
+      "terms": [
+        "template",
+        "html",
+        "page",
+        "ssr"
+      ],
+      "takes": "template, named values",
+      "gives": "text",
+      "always": "Escape every value unless the template says otherwise.",
+      "recipe": "render-page"
+    },
+    {
+      "slug": "render-fragment",
+      "title": "Render part of a page",
+      "does": "Fills one piece of a page.",
+      "terms": [
+        "partial",
+        "fragment",
+        "template"
+      ],
+      "takes": "template, named values",
+      "gives": "text",
+      "always": "Give the same piece as the whole page would hold.",
+      "recipe": "render-fragment"
+    },
+    {
+      "slug": "test-page",
+      "title": "Test a page",
+      "does": "Asks an application for a page and checks the answer.",
+      "terms": [
+        "web test",
+        "integration",
+        "http test"
+      ],
+      "takes": "request",
+      "gives": "answer",
+      "always": "Never reach a live service.",
+      "recipe": "test-page"
+    },
+    {
+      "slug": "submit-form",
+      "title": "Accept a form",
+      "does": "Takes a form, checks it and says what is wrong.",
+      "terms": [
+        "form",
+        "post",
+        "submit"
+      ]
+    },
+    {
+      "slug": "validate-form",
+      "title": "Check what somebody typed into a form",
+      "does": "Checks each field against its rules.",
+      "terms": [
+        "form validation",
+        "input",
+        "errors"
+      ],
+      "takes": "fields, rules",
+      "gives": "faults",
+      "always": "Name every field that is wrong, and why."
+    },
+    {
+      "slug": "build-links",
+      "title": "Build a link to a named page",
+      "does": "Makes the address of a page from its name.",
+      "terms": [
+        "url_for",
+        "route",
+        "reverse url"
+      ]
+    },
+    {
+      "slug": "flash-message",
+      "title": "Say something once after a redirect",
+      "does": "Shows a message on the next page only.",
+      "terms": [
+        "flash",
+        "notice",
+        "session"
+      ]
+    },
+    {
+      "slug": "guard-route",
+      "title": "Keep a page for those allowed",
+      "does": "Lets in only who may see a page.",
+      "terms": [
+        "authorisation",
+        "guard",
+        "login required"
+      ]
+    },
+    {
+      "slug": "prevent-forged-forms",
+      "title": "Refuse a form another site sent",
+      "does": "Checks a token that only the real page has.",
+      "terms": [
+        "csrf",
+        "xsrf",
+        "token"
+      ]
+    },
+    {
+      "slug": "keep-session",
+      "title": "Remember a visitor between pages",
+      "does": "Keeps signed session data.",
+      "terms": [
+        "session",
+        "cookie",
+        "login"
+      ]
+    },
+    {
+      "slug": "page-links",
+      "title": "Work out the page numbers to show",
+      "does": "Gives the numbers for a row of page links.",
+      "terms": [
+        "pagination",
+        "pager"
+      ],
+      "takes": "page, pages",
+      "gives": "numbers",
+      "always": "Always include the first, the last and the current page."
+    },
+    {
+      "slug": "breadcrumb-trail",
+      "title": "Show where a page sits",
+      "does": "Turns a path into a trail of links.",
+      "terms": [
+        "breadcrumb",
+        "navigation"
+      ],
+      "takes": "text",
+      "gives": "pairs",
+      "always": "Give every folder in the path once."
+    },
+    {
+      "slug": "write-sitemap",
+      "title": "Write a sitemap",
+      "does": "Lists a site's pages for search engines.",
+      "terms": [
+        "sitemap",
+        "seo",
+        "xml"
+      ],
+      "takes": "addresses",
+      "gives": "text",
+      "always": "Escape every address.",
+      "recipe": "write-sitemap"
+    },
+    {
+      "slug": "write-feed",
+      "title": "Write a news feed",
+      "does": "Publishes entries as Atom.",
+      "terms": [
+        "rss",
+        "atom",
+        "feed"
+      ],
+      "takes": "entries",
+      "gives": "text",
+      "always": "Give every entry an id that never changes."
+    },
+    {
+      "slug": "read-feed",
+      "title": "Read a news feed",
+      "does": "Reads entries from RSS or Atom.",
+      "terms": [
+        "rss",
+        "atom",
+        "feed",
+        "subscribe"
+      ]
+    },
+    {
+      "slug": "choose-content-type",
+      "title": "Name the type of a file for a browser",
+      "does": "Gives the content type for a file name.",
+      "terms": [
+        "mime type",
+        "content-type"
+      ],
+      "takes": "name",
+      "gives": "text",
+      "always": "Say it is plain bytes when the ending is unknown."
+    },
+    {
+      "slug": "set-security-headers",
+      "title": "Send safe headers",
+      "does": "Adds the headers that make a page harder to abuse.",
+      "terms": [
+        "csp",
+        "hsts",
+        "headers"
+      ]
+    },
+    {
+      "slug": "compress-responses",
+      "title": "Send pages compressed",
+      "does": "Compresses what a browser can expand.",
+      "terms": [
+        "gzip",
+        "brotli",
+        "middleware"
+      ]
+    },
+    {
+      "slug": "cache-pages",
+      "title": "Let a browser keep what has not changed",
+      "does": "Answers with \"not modified\" when it can.",
+      "terms": [
+        "etag",
+        "cache",
+        "304"
+      ]
+    },
+    {
+      "slug": "make-etag",
+      "title": "Label a page by its content",
+      "does": "Gives a label that changes only when the page does.",
+      "terms": [
+        "etag",
+        "cache",
+        "hash"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Give the same label for the same content."
+    },
+    {
+      "slug": "handle-uploads",
+      "title": "Take an uploaded file",
+      "does": "Accepts a file within limits.",
+      "terms": [
+        "upload",
+        "multipart"
+      ]
+    },
+    {
+      "slug": "push-updates",
+      "title": "Send news to an open page",
+      "does": "Streams events to a browser.",
+      "terms": [
+        "server-sent events",
+        "sse",
+        "live"
+      ]
+    },
+    {
+      "slug": "use-websocket",
+      "title": "Talk both ways with a page",
+      "does": "Keeps a two-way connection open.",
+      "terms": [
+        "websocket",
+        "realtime"
+      ]
+    },
+    {
+      "slug": "translate-page",
+      "title": "Show a page in the reader's language",
+      "does": "Finds each sentence in the right language.",
+      "terms": [
+        "i18n",
+        "l10n",
+        "translate"
+      ]
+    },
+    {
+      "slug": "sanitise-html",
+      "title": "Make somebody else's HTML safe",
+      "does": "Keeps harmless tags and drops the rest.",
+      "terms": [
+        "sanitize",
+        "xss",
+        "html"
+      ]
+    }
+  ]
+}

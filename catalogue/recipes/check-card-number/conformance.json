@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "4111111111111111"
+      ],
+      "expected": true
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "4111 1111 1111 1112"
+      ],
+      "expected": false
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "79927398713"
+      ],
+      "expected": true
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        ""
+      ],
+      "expected": false
+    },
+    {
+      "id": "case-5",
+      "inputs": [
+        "4111-1111"
+      ],
+      "expected": false
+    }
+  ],
+  "invalid": []
+}

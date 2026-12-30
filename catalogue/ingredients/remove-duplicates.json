@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "remove-duplicates",
+  "title": "Remove duplicates, keep the order",
+  "does": "Keeps the first of each repeated item.",
+  "status": "ready",
+  "catches": "Keep the first of each item and lose no other.",
+  "contract": {
+    "id": "remove-duplicates",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "items",
+        "type": "strings",
+        "error": "INVALID_ITEMS"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "strings"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

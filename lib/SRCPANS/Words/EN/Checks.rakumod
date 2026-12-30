@@ -6,6 +6,15 @@ use v6.d;
 unit module SRCPANS::Words::EN::Checks;
 
 my constant %SENTENCES = %(
+    'any-plain-value' =>
+        'text, a number, yes or no, a list or named values',
+
+    'a-whole-number' =>
+        'a whole number',
+
+    'yes-or-no' =>
+        'yes or no',
+
     'a-finite-list-of-strings' =>
         'a finite list of strings',
 

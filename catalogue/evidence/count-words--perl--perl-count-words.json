@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-count-words@1+306d336b29935177",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "perl-count-words",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:17Z",
+  "recipe": "count-words",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "dba9ea9f2b9aa26be791783698ffbd41b57517de7824cf228103e2584215e06b",
+  "target": "perl"
+}

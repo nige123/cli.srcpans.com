@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "write-query-string",
+  "release": "1.0.0",
+  "title": "Write a query string",
+  "problem": "Turns named values into a safe query string.",
+  "terms": [
+    "query string",
+    "url parameters",
+    "encode"
+  ],
+  "example": {
+    "words": "[[\"q\", \"café au lait\"], [\"page\", \"2\"]] gives q=caf%C3%A9%20au%20lait&page=2",
+    "input": "[[\"q\", \"café au lait\"], [\"page\", \"2\"]]",
+    "output": "q=caf%C3%A9%20au%20lait&page=2"
+  },
+  "ingredient": "write-query-string",
+  "ingredients": [
+    "write-query-string"
+  ],
+  "targets": {
+    "raku": [
+      "raku-write-query-string"
+    ],
+    "perl": [
+      "perl-write-query-string"
+    ],
+    "python": [
+      "python-write-query-string"
+    ]
+  },
+  "code": {
+    "raku": "sub run(@pairs) { @pairs.map({ .map(&escaped).join('=') }).join('&') }\n\nsub escaped(Str $part --> Str) {\n    $part.subst(/ <-[A..Za..z0..9_.~-]> /, { .Str.encode('utf-8').list.fmt('%%%02X', '') }, :g);\n}",
+    "perl": "use Encode qw(encode);\n\nsub ($pairs) { return join '&', map { join '=', map { escaped($_) } @$_ } @$pairs };\n\nsub escaped ($part) { return encode('UTF-8', $part) =~ s/([^A-Za-z0-9_.~-])/sprintf '%%%02X', ord $1/ger }",
+    "python": "from urllib.parse import quote, urlencode\n\n\ndef run(pairs):\n    return urlencode([tuple(pair) for pair in pairs], quote_via=quote, safe=\"\")"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

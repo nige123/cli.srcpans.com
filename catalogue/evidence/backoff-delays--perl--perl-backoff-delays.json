@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-backoff-delays@1+57917438332dff83",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "perl-backoff-delays",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:15Z",
+  "recipe": "backoff-delays",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "1eae417e1b1a72d407eb27b4e671c382c4c16a18b4ea5b190449bbe8e6ac054b",
+  "target": "perl"
+}

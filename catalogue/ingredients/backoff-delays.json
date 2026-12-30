@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "backoff-delays",
+  "title": "Work out how long to wait between tries",
+  "does": "Gives growing waits up to a limit.",
+  "status": "ready",
+  "catches": "Never wait longer than the limit.",
+  "contract": {
+    "id": "backoff-delays",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "first",
+        "type": "integer",
+        "error": "INVALID_FIRST"
+      },
+      {
+        "name": "factor",
+        "type": "positive-integer",
+        "error": "INVALID_FACTOR"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "error": "INVALID_LIMIT"
+      },
+      {
+        "name": "count",
+        "type": "integer",
+        "error": "INVALID_COUNT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

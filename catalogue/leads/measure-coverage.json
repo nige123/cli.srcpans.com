@@ -1,0 +1,89 @@
+{
+  "capability": "measure-coverage",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "27d352937b4b1de611490c8f40576798ca006c8838a7e322d6dd3c03519f6139",
+        "url": "https://files.pythonhosted.org/packages/06/78/3912927ad93c35b2ac2f990c9becbc4957b5ad00bd7d81c2b19672af7757/coverage-7.18.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "coverage",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "e3c545624986e51d8477b1a42db93b1139073b88d066ef21b9be41aca79a7708",
+      "package": "pkg:pypi/coverage@7.18.1",
+      "page": "https://pypi.org/project/coverage/",
+      "publisher": "Ned Batchelder and many others",
+      "released": "2026-12-27",
+      "repository": "https://github.com/sponsors/nedbat",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/coverage/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Code coverage measurement for Python",
+      "version": "7.18.1"
+    },
+    {
+      "artefact": {
+        "sha256": "9d90b44ab602ca373fa221255708de4d19df86026f4d7110bef608846eed44fb",
+        "url": "https://cpan.metacpan.org/authors/id/P/PJ/PJCJ/Devel-Cover-1.52.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Devel-Cover",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "a62256fb0aba15046e4506ab72f8419fe296007247fdde9f8899916b049896f7",
+      "package": "pkg:cpan/PJCJ/Devel-Cover@1.52",
+      "page": "https://metacpan.org/dist/Devel-Cover",
+      "publisher": "PJCJ",
+      "released": "2026-03-07",
+      "repository": "https://github.com/pjcj/Devel--Cover",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Devel-Cover",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Code coverage metrics for Perl",
+      "version": "1.52"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/A/PP/APP_RACOCO/a5e03f95e3cdc154e2c6985afb96d8edd38b4400.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "App::RaCoCo",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "18e4d5b230b8e1fe983b3fc4e89989a452279646888f2d5be494134af2a44688",
+      "package": "pkg:raku/zef:atroxaper/App::RaCoCo@2.0.1",
+      "page": "https://raku.land/zef:atroxaper/App::RaCoCo",
+      "publisher": "Mikhail Khorkov",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Raku Code Coverage tool.",
+      "version": "2.0.1"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

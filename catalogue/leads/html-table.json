@@ -1,0 +1,95 @@
+{
+  "capability": "html-table",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "66c6613dbc2b5e47c1e716d8b74e78849e19ec8ef61b60d4752e725bf61e758b",
+        "url": "https://files.pythonhosted.org/packages/8e/1c/c72c50f6da0283a55096f004c67ecf8f4523eae4dc97fe2b124332ba58f6/pandas-3.1.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "pandas",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "0e20a0986c73b1452c7277d358930f8dcf336b54221e9bafe601b7f5086f5a33",
+      "package": "pkg:pypi/pandas@3.1.2",
+      "page": "https://pypi.org/project/pandas/",
+      "publisher": "The Pandas Development Team",
+      "released": "2026-11-30",
+      "repository": "https://github.com/pandas-dev/pandas",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://pypi.org/pypi/pandas/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:19:11Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Powerful data structures for data analysis, time series, and statistics",
+      "version": "3.1.2"
+    },
+    {
+      "artefact": {
+        "sha256": "f6dd9066cde6a818a2c0eb2bcfdb6e5ef3de030fff6beeadfff3732ef1c32805",
+        "url": "https://cpan.metacpan.org/authors/id/A/AJ/AJPEACOCK/HTML-Table-2.08a.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "HTML-Table",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "dfdad7e32ca4ff0e0472c8c05f9d3c437b1b41ab391c0d47f54fdfc06f24144d",
+      "package": "pkg:cpan/AJPEACOCK/HTML-Table@2.08a",
+      "page": "https://metacpan.org/dist/HTML-Table",
+      "publisher": "AJPEACOCK",
+      "released": "2008-06-23",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/HTML-Table",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "produces HTML tables",
+      "version": "2.08a"
+    },
+    {
+      "artefact": {
+        "sha256": "0f01df0c9fc80b3d9da288baabf8c0a53747444f7ae1eb9600e7afc4a3dcfeb5",
+        "url": "https://cpan.metacpan.org/authors/id/A/AR/ARISTOTLE/HTML-Tiny-1.08.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "HTML-Tiny",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "4d52d49d92d0baa31534d174f88714b9053874cb470bb89be071fc8431bf8861",
+      "package": "pkg:cpan/ARISTOTLE/HTML-Tiny@1.08",
+      "page": "https://metacpan.org/dist/HTML-Tiny",
+      "publisher": "ARISTOTLE",
+      "released": "2022-09-07",
+      "repository": "https://github.com/ap/HTML-Tiny",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/HTML-Tiny",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Lightweight, dependency free HTML/XML generation",
+      "version": "1.08"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Create an HTML table",
+    "url": "https://rosettacode.org/wiki/Create_an_HTML_table"
+  },
+  "schema": "srcpans.leads/1"
+}

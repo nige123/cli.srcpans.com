@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-normalise-whitespace@1+ea90a1b4ff411477",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "raku-normalise-whitespace",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:43Z",
+  "recipe": "normalise-whitespace",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "0df811618ff597a61a09af9b5e912def115a8e715a5c4678e6d3e7004d441929",
+  "target": "raku"
+}

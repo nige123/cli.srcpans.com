@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "extract-links",
+  "release": "1.0.0",
+  "title": "Find the web addresses in text",
+  "problem": "Lists each http and https address.",
+  "terms": [
+    "url",
+    "links",
+    "extract"
+  ],
+  "example": {
+    "words": "See https://srcpans.com/why. Or http://example.com/a?b=1, t… gives [\"https://srcpans.com/why\", \"http://example.com/a?b=1\"]",
+    "input": "See https://srcpans.com/why. Or http://example.com/a?b=1, thanks.",
+    "output": "[\"https://srcpans.com/why\", \"http://example.com/a?b=1\"]"
+  },
+  "ingredient": "extract-links",
+  "ingredients": [
+    "extract-links"
+  ],
+  "targets": {
+    "raku": [
+      "raku-extract-links"
+    ],
+    "perl": [
+      "perl-extract-links"
+    ],
+    "python": [
+      "python-extract-links"
+    ]
+  },
+  "code": {
+    "raku": "sub run($text) {\n    $text.match(/ 'http' s? '://' <-[\\s<>\"()]>+ /, :g).map({ .Str.subst(/ <[.,;:!?]>+ $ /, '') }).Array;\n}",
+    "perl": "sub ($text) { return [map { s/[.,;:!?]+$//r } $text =~ m{https?://[^\\s<>\"()]+}g] };",
+    "python": "import re\n\n\ndef run(text):\n    return [link.rstrip(\".,;:!?\") for link in re.findall(r'https?://[^\\s<>\"()]+', text)]"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

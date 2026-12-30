@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-sort-by-field@1+3c869d091ad161ce",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "raku-sort-by-field",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:46Z",
+  "recipe": "sort-by-field",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "0c41554ff1c3a76659c38fec9157d84a6341eb23ac296d5a2f6d11768b3b00d7",
+  "target": "raku"
+}

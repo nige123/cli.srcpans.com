@@ -1,0 +1,33 @@
+{
+  "capability": "check-uuid",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "6dcd92604d64e96cc6c188194ae16a9d3a46556224f77b6f3d1d1312b68f9a3d",
+        "url": "https://cpan.metacpan.org/authors/id/C/CA/CAUGUSTIN/UUID-Tiny-1.04.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "UUID-Tiny",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "16d6a8ae29892aa592af7c8268fe8822c16f106acb477f9e1273e37fdb9184f4",
+      "package": "pkg:cpan/CAUGUSTIN/UUID-Tiny@1.04",
+      "page": "https://metacpan.org/dist/UUID-Tiny",
+      "publisher": "CAUGUSTIN",
+      "released": "2013-08-22",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/UUID-Tiny",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Pure Perl UUID Support With Functional Interface",
+      "version": "1.04"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

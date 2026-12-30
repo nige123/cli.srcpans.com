@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-parse-json@1+8aaa6cc2e07cb27d",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 11,
+  "provider": "raku-parse-json",
+  "provider_version": "0.21.0",
+  "ran_at": "2026-12-30T18:14:45Z",
+  "recipe": "parse-json",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "da61617cf5b032c44b108d9c411977077d17ab6170f12c9998c8c6a363aaeac5",
+  "target": "raku"
+}

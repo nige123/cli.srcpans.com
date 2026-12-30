@@ -1,0 +1,40 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "count-words",
+  "release": "1.0.0",
+  "title": "Count the words in text",
+  "problem": "Counts how often each word is used, whatever its case.",
+  "terms": [
+    "word count",
+    "frequency"
+  ],
+  "example": {
+    "words": "The cat, the dog gives {\"the\": 2, \"cat\": 1, \"dog\": 1}",
+    "input": "The cat, the dog",
+    "output": "{\"the\": 2, \"cat\": 1, \"dog\": 1}"
+  },
+  "ingredient": "count-words",
+  "ingredients": [
+    "count-words"
+  ],
+  "targets": {
+    "raku": [
+      "raku-count-words"
+    ],
+    "perl": [
+      "perl-count-words"
+    ],
+    "python": [
+      "python-count-words"
+    ]
+  },
+  "code": {
+    "raku": "sub run($text) { $text.lc.comb(/ <[\\w']>+ /).Bag.hash }",
+    "perl": "sub ($text) {\n    my %times;\n    $times{$_}++ for lc($text) =~ /[\\w']+/g;\n    return \\%times;\n};",
+    "python": "import re\nfrom collections import Counter\n\n\ndef run(text):\n    return dict(Counter(re.findall(r\"[\\w']+\", text.lower())))"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

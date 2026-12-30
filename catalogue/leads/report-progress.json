@@ -1,0 +1,120 @@
+{
+  "capability": "report-progress",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "ade66c02b42aad5b97ae4ac56d6a3811e1bba404be081ae325e95d510f39079c",
+        "url": "https://files.pythonhosted.org/packages/68/5d/76f17d96e65e5f163a14e16be5e52e6b86aab549c9fd36a016e731256081/tqdm-4.70.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "tqdm",
+      "language": "python",
+      "licence": "MPL-2.0 AND MIT",
+      "metadata_digest": "00afe8197cd8abf73eec8f87fe61ec4597a003610ead5a34f553fb25922eb5a7",
+      "package": "pkg:pypi/tqdm@4.70.2",
+      "page": "https://pypi.org/project/tqdm/",
+      "publisher": "",
+      "released": "2026-12-15",
+      "repository": "https://github.com/tqdm/tqdm",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/tqdm/json",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Fast, Extensible Progress Meter",
+      "version": "4.70.2"
+    },
+    {
+      "artefact": {
+        "sha256": "edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36",
+        "url": "https://files.pythonhosted.org/packages/c0/8f/0722ca900cc807c13a6a0c696dacf35430f72e0ec571c4275d2371fca3e9/rich-15.0.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "rich",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "59852ea7d4c8907414cdddcd6d582ac881d4d137db00992d7a601d089471f48e",
+      "package": "pkg:pypi/rich@15.0.0",
+      "page": "https://pypi.org/project/rich/",
+      "publisher": "Will McGugan",
+      "released": "2026-04-12",
+      "repository": "https://github.com/Textualize/rich",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/rich/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Render rich text, tables, progress bars, syntax highlighting, markdown and more to the terminal",
+      "version": "15.0.0"
+    },
+    {
+      "artefact": {
+        "sha256": "defc03fb9f4ac1c9df1359d312bff3c0865ddefbf3aba64cd42a69a86215d49d",
+        "url": "https://cpan.metacpan.org/authors/id/M/MA/MANWAR/Term-ProgressBar-2.23.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Term-ProgressBar",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "82937a8a568bfdfcdc3357313dbe8adfd9d9681273af10d971cd083ee8ade950",
+      "package": "pkg:cpan/MANWAR/Term-ProgressBar@2.23",
+      "page": "https://metacpan.org/dist/Term-ProgressBar",
+      "publisher": "MANWAR",
+      "released": "2022-10-08",
+      "repository": "https://github.com/manwar/Term-ProgressBar",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Term-ProgressBar",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "provide a progress meter on a standard terminal",
+      "version": "2.23"
+    },
+    {
+      "artefact": {
+        "sha256": "a20db3c67d5bdfd0c1fab392c6d1c26880a7ee843af602af4f9b53a7043579a6",
+        "url": "https://cpan.metacpan.org/authors/id/E/EV/EVDB/Term-ProgressBar-Simple-0.03.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Term-ProgressBar-Simple",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "d81aa17885823022b705dde45c0f374df9e7b563ebbef73d259a7dc03815b038",
+      "package": "pkg:cpan/EVDB/Term-ProgressBar-Simple@0.03",
+      "page": "https://metacpan.org/dist/Term-ProgressBar-Simple",
+      "publisher": "EVDB",
+      "released": "2009-02-24",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Term-ProgressBar-Simple",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "simpler progress bars",
+      "version": "0.03"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

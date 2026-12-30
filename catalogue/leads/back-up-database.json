@@ -1,0 +1,6 @@
+{
+  "capability": "back-up-database",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

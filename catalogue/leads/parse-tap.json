@@ -1,0 +1,89 @@
+{
+  "capability": "parse-tap",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "d03c9e6af0a56fad994f1c69f14041e676811d73eeeef20bf4077c43d621d608",
+        "url": "https://files.pythonhosted.org/packages/37/d0/28b0c6c7fe464f70664f123e9f64f36acaf92767af98c1a82df6e2b49f41/tap_py-3.2.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "tap.py",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "53aa91ac15340f2b202fa9ab0094d17575f6eacce03af52afd3ecd877a3a8788",
+      "package": "pkg:pypi/tap-py@3.2.1",
+      "page": "https://pypi.org/project/tap.py/",
+      "publisher": "Matt Layman",
+      "released": "2025-01-26",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/tap.py/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “BSD”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Test Anything Protocol (TAP) tools",
+      "version": "3.2.1"
+    },
+    {
+      "artefact": {
+        "sha256": "8fe65cfc0261ed3c8a4395f0524286f5719669fe305f9b03b16cf3684d62cd70",
+        "url": "https://cpan.metacpan.org/authors/id/L/LE/LEONT/Test-Harness-3.52.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Test-Harness",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "8dd97f7c05e48341ab0d6b286f181e7ec7a6af7c8d5ceaca1a625172ea7c610a",
+      "package": "pkg:cpan/LEONT/Test-Harness@3.52",
+      "page": "https://metacpan.org/dist/Test-Harness",
+      "publisher": "LEONT",
+      "released": "2025-05-03",
+      "repository": "https://github.com/Perl-Toolchain-Gang/Test-Harness/tree/master",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Test-Harness",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "contributing to TAP::Harness",
+      "version": "3.52"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/T/AP/TAP/9e61c2435b4e1a51a1d789036265a1f2090c8bb6.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "TAP",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "e295515a4809521bb42deb7f5c08dcd4e976aef1ea43539ee3f94503c9247fd6",
+      "package": "pkg:raku/zef:leont/TAP@0.3.15",
+      "page": "https://raku.land/zef:leont/TAP",
+      "publisher": "Leon Timmermans",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "TAP harness for raku",
+      "version": "0.3.15"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

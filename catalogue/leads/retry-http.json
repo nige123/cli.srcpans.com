@@ -1,0 +1,93 @@
+{
+  "capability": "retry-http",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95",
+        "url": "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "urllib3",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "71ffac9d7a15d598e7857e045234d267250f11b56e444d0e9552b73c837555a4",
+      "package": "pkg:pypi/urllib3@2.8.1",
+      "page": "https://pypi.org/project/urllib3/",
+      "publisher": "Andrey Petrov",
+      "released": "2026-12-15",
+      "repository": "https://github.com/urllib3/urllib3",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/urllib3/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "HTTP library with thread-safe connection pooling, file post, and more.",
+      "version": "2.8.1"
+    },
+    {
+      "artefact": {
+        "sha256": "a606b5c808d0cded4a359d5b9932d867ff2a6a6b64d37350260fd01bbdf83839",
+        "url": "https://files.pythonhosted.org/packages/82/9e/497c1c8ebe5a5b5d1d4a7511aea22c0bb1a97e3170d98abdef0e1b34265a/tenacity-9.2.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "tenacity",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "52dc32cd40d49b8da5098204453327ee4b9d05c9b329a11c8047a7ed8169aadb",
+      "package": "pkg:pypi/tenacity@9.2.1",
+      "page": "https://pypi.org/project/tenacity/",
+      "publisher": "Julien Danjou",
+      "released": "2026-10-07",
+      "repository": "https://github.com/jd/tenacity",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/tenacity/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Retry code until it succeeds",
+      "version": "9.2.1"
+    },
+    {
+      "artefact": {
+        "sha256": "06d8d50e8cd3692a11cb4fb44a2f84e5476a98f0e2e6a4a0dfce9f67e55ddb53",
+        "url": "https://cpan.metacpan.org/authors/id/A/AL/ALEXMV/LWP-UserAgent-Determined-1.07.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "LWP-UserAgent-Determined",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "a36794acf87eeeb8e7aa77d9ae71ddd29d6ca49380917586242e04e1c86aef65",
+      "package": "pkg:cpan/ALEXMV/LWP-UserAgent-Determined@1.07",
+      "page": "https://metacpan.org/dist/LWP-UserAgent-Determined",
+      "publisher": "ALEXMV",
+      "released": "2014-06-24",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/LWP-UserAgent-Determined",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "a virtual browser that retries errors",
+      "version": "1.07"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

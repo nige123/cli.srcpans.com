@@ -1,0 +1,38 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "write-sitemap",
+  "release": "1.0.0",
+  "title": "Write a sitemap",
+  "problem": "Lists a site's pages for search engines.",
+  "terms": [
+    "sitemap",
+    "seo",
+    "xml"
+  ],
+  "example": {
+    "words": "[\"https://example.com/a?b=1&c=2\"] gives <?xml version=\"1.0\" encoding=\"UTF-8\"?> ⏎ <urlset xmlns=\"htt…",
+    "input": "[\"https://example.com/a?b=1&c=2\"]",
+    "output": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url><loc>https://example.com/a?b=1&amp;c=2</loc></url>\n</urlset>\n"
+  },
+  "ingredient": "write-sitemap",
+  "ingredients": [
+    "write-sitemap",
+    "escape-html"
+  ],
+  "targets": {
+    "raku": [
+      "raku-write-sitemap"
+    ],
+    "python": [
+      "python-write-sitemap"
+    ]
+  },
+  "code": {
+    "raku": "# uses: escape-html\nsub run(@addresses) {\n    my @lines = @addresses.map({ \"<url><loc>{operation('escape-html')($_)}</loc></url>\" });\n    ('<?xml version=\"1.0\" encoding=\"UTF-8\"?>', '<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">', |@lines, '</urlset>').map(* ~ \"\\n\").join;\n}",
+    "python": "# uses: escape-html\ndef run(addresses):\n    lines = [f\"<url><loc>{operation('escape-html')(address)}</loc></url>\\n\" for address in addresses]\n    opening = '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\\n'\n    return opening + \"\".join(lines) + \"</urlset>\\n\""
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

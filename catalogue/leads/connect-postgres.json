@@ -1,0 +1,176 @@
+{
+  "capability": "connect-postgres",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "45e64e56714d888330b884aad1dfb363d0bf43fb343e3d1a8968525f3bade478",
+        "url": "https://files.pythonhosted.org/packages/80/4e/59dc964f962f09e3ed472e5d2d3ba670a41a2be25080dc62ab3db507ff5e/asyncpg-0.32.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "asyncpg",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "beb249007332450eadd6a836a9d9230c9db0575d4a20aed4515483beb8e1976e",
+      "package": "pkg:pypi/asyncpg@0.32.0",
+      "page": "https://pypi.org/project/asyncpg/",
+      "publisher": "MagicStack Inc",
+      "released": "2026-10-06",
+      "repository": "https://github.com/MagicStack/asyncpg",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/asyncpg/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "An asyncio PostgreSQL driver",
+      "version": "0.32.0"
+    },
+    {
+      "artefact": {
+        "sha256": "15708af736c94f3949595b34001affb63b7e3b168ff933d019fbc4e0582dbad3",
+        "url": "https://files.pythonhosted.org/packages/6f/b0/487dce1bc2e41bd8b8ad09d0f28c8e19fe2a85a8c9acfd1b050c729e076b/pg8000-1.31.8.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "pg8000",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "851b6ad7757fa2798333cbc2fe72bd87cf429f38aebc7ee17ce2e37f7bc5e02a",
+      "package": "pkg:pypi/pg8000@1.31.8",
+      "page": "https://pypi.org/project/pg8000/",
+      "publisher": "The Contributors",
+      "released": "2026-12-03",
+      "repository": "https://codeberg.org/tlocke/pg8000",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/pg8000/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "PostgreSQL interface library",
+      "version": "1.31.8"
+    },
+    {
+      "artefact": {
+        "sha256": "4def5804265c295cf4ceb25687864f9e1dcb10960d2aa3696f00976e8c4583c4",
+        "url": "https://files.pythonhosted.org/packages/dd/4d/f5955b4ab84f3625b65c54748def895646da82b5c98a89c59680401245c0/psycopg-3.3.11.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "psycopg",
+      "language": "python",
+      "licence": "LGPL-3.0-only",
+      "metadata_digest": "e195b51314cfa16001621eeb5f6bb8f3edd26a340a8d909915af0889b701236b",
+      "package": "pkg:pypi/psycopg@3.3.11",
+      "page": "https://pypi.org/project/psycopg/",
+      "publisher": "Daniele Varrazzo",
+      "released": "2026-12-23",
+      "repository": "https://github.com/psycopg/psycopg",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/psycopg/json",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "PostgreSQL database adapter for Python",
+      "version": "3.3.11"
+    },
+    {
+      "artefact": {
+        "sha256": "d79179255ccb0c87b029db2eecaea56828e581255c48445d5fc0e79fa4e9245b",
+        "url": "https://cpan.metacpan.org/authors/id/T/TU/TURNSTEP/DBD-Pg-3.21.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DBD-Pg",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "046e3bc578d074c2f8a01206a0a7b36464058f52a98a501923aea88619740402",
+      "package": "pkg:cpan/TURNSTEP/DBD-Pg@3.21.2",
+      "page": "https://metacpan.org/dist/DBD-Pg",
+      "publisher": "TURNSTEP",
+      "released": "2026-08-26",
+      "repository": "https://github.com/bucardo/dbdpg",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/DBD-Pg",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "DBI PostgreSQL interface",
+      "version": "3.21.2"
+    },
+    {
+      "artefact": {
+        "sha256": "9e0c89b6685d2be8f011db1ec04d08dc06d41dddb16fbb3f02b43594214b2bce",
+        "url": "https://cpan.metacpan.org/authors/id/S/SR/SRI/Mojo-Pg-5.02.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Mojo-Pg",
+      "language": "perl",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "ed483e1863c6d5bad08f2ba4becb59fc8a25409cf12f3c37f49a7bdbccf594f7",
+      "package": "pkg:cpan/SRI/Mojo-Pg@5.02",
+      "page": "https://metacpan.org/dist/Mojo-Pg",
+      "publisher": "SRI",
+      "released": "2026-12-28",
+      "repository": "https://github.com/mojolicious/mojo-pg",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Mojo-Pg",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Mojolicious ♥ PostgreSQL",
+      "version": "5.02"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/D/BI/DBIISH/d388fe08ad2b5034a1c0cec64a2d7a7e1c2f67d2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DBIish",
+      "language": "raku",
+      "licence": "BSD-2-Clause",
+      "metadata_digest": "8eaa5dfb2b3e76c803e986ef936dae67590bb3a5918e047f07d5146b84dc7972",
+      "package": "pkg:raku/zef:raku-community-modules/DBIish@0.6.9",
+      "page": "https://raku.land/zef:raku-community-modules/DBIish",
+      "publisher": "",
+      "released": "",
+      "repository": "https://github.com/raku-community-modules/DBIish",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Database connectivity for Raku",
+      "version": "0.6.9"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

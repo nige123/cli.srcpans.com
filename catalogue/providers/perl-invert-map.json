@@ -1,0 +1,42 @@
+{
+  "schema": "srcpans.provider/1",
+  "id": "perl-invert-map",
+  "title": "Plain Perl",
+  "package": "pkg:generic/perl@5.42",
+  "archive": "perl",
+  "language": "perl",
+  "version": "5.42",
+  "authors": [
+    "Larry Wall and the Perl authors"
+  ],
+  "source_url": "https://perldoc.perl.org/perlfunc",
+  "imports": "(built in)",
+  "callable": "invert-map",
+  "adapter": "perl-op-invert-map",
+  "rights": {
+    "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+    "licence_url": "https://dev.perl.org/licenses/",
+    "notice": "The same terms as Perl itself: the Artistic License or the GPL, as you choose.",
+    "actions": {
+      "fetch": "allowed",
+      "install": "allowed",
+      "run": "allowed",
+      "inspect": "allowed",
+      "send-to-model": "unknown",
+      "adapt": "allowed",
+      "bundle": "allowed",
+      "redistribute": "allowed"
+    },
+    "basis": "The adapter was written by srcpans and is Apache-2.0. What it calls keeps its own licence, read from the licence published with it. A person should confirm it. Sending source to a model is left undecided because the licence does not mention it."
+  },
+  "requires": [
+    "perl"
+  ],
+  "limits": [
+    "Checked on this recipe's own cases, and no more"
+  ],
+  "platforms": [
+    "linux-x86_64"
+  ],
+  "dependencies": []
+}

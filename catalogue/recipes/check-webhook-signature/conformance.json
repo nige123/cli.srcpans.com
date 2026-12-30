@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "Jefe",
+        "what do ya want for nothing?",
+        "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843"
+      ],
+      "expected": true
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "Jefe",
+        "what do ya want for something?",
+        "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843"
+      ],
+      "expected": false
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "jefe",
+        "what do ya want for nothing?",
+        "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843"
+      ],
+      "expected": false
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        "Jefe",
+        "what do ya want for nothing?",
+        ""
+      ],
+      "expected": false
+    }
+  ],
+  "invalid": []
+}

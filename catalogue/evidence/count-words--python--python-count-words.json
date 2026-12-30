@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-count-words@1+aa038aaa1887f7f1",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "python-count-words",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:14:33Z",
+  "recipe": "count-words",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "dba9ea9f2b9aa26be791783698ffbd41b57517de7824cf228103e2584215e06b",
+  "target": "python"
+}

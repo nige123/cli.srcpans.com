@@ -1,0 +1,172 @@
+{
+  "capability": "migrate-schema",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "83490def1f723413db5096591f7609ac52544805be93849170088ed04f5a2e0b",
+        "url": "https://files.pythonhosted.org/packages/93/1c/00909e0fbebad2121d916fdcab044cae988146680e9ee4387ba25fef8747/alembic-1.20.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "alembic",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "aeb4c6a950c3b84089e91960207669de97a2144b610a1a46782bb15af37f34df",
+      "package": "pkg:pypi/alembic@1.20.1",
+      "page": "https://pypi.org/project/alembic/",
+      "publisher": "Mike Bayer",
+      "released": "2026-10-22",
+      "repository": "https://github.com/sqlalchemy/alembic",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/alembic/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A database migration tool for SQLAlchemy.",
+      "version": "1.20.1"
+    },
+    {
+      "artefact": {
+        "sha256": "fc65d3a6d9449c1c54d64ff2ff98e32a27da356057c60e3471010bfb19ede081",
+        "url": "https://files.pythonhosted.org/packages/8c/5d/9ef7f808ea955eca9f08043c65bdc81a4694e784c978b24ad72022974a97/yoyo_migrations-9.0.0-py3-none-any.whl"
+      },
+      "found_by": "suggestion",
+      "id": "yoyo-migrations",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "aa7837a00bc149b5390c82a049c8da671441991b1f1d02f4b51686b84a1ac554",
+      "package": "pkg:pypi/yoyo-migrations@9.0.0",
+      "page": "https://pypi.org/project/yoyo-migrations/",
+      "publisher": "Oliver Cope",
+      "released": "2024-08-10",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/yoyo-migrations/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Database migrations with SQL",
+      "version": "9.0.0"
+    },
+    {
+      "artefact": {
+        "sha256": "c82faf99128e5b3303ee3c8e85a3190f00bc91502e3919600ddc1f495f713474",
+        "url": "https://cpan.metacpan.org/authors/id/D/DW/DWHEELER/App-Sqitch-v1.6.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "App-Sqitch",
+      "language": "perl",
+      "licence": "MIT",
+      "metadata_digest": "80cf221da39af327e7c27cb2e574f163f5e973e2cd0342d9dbea034f7438888c",
+      "package": "pkg:cpan/DWHEELER/App-Sqitch@v1.6.1",
+      "page": "https://metacpan.org/dist/App-Sqitch",
+      "publisher": "DWHEELER",
+      "released": "2026-01-06",
+      "repository": "https://github.com/sqitchers/sqitch/",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/App-Sqitch",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Sensible database change management",
+      "version": "v1.6.1"
+    },
+    {
+      "artefact": {
+        "sha256": "1f2e7aa926bdb5d58282998b2c71dac1b285d55c93c79e52c4e82ceafdfba898",
+        "url": "https://cpan.metacpan.org/authors/id/S/SV/SVW/DBIx-Migration-0.32.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DBIx-Migration",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "e1a5f821a032debd3be57a1545b2852cb6bc4c096bf5616dd4c5109144752331",
+      "package": "pkg:cpan/SVW/DBIx-Migration@0.32",
+      "page": "https://metacpan.org/dist/DBIx-Migration",
+      "publisher": "SVW",
+      "released": "2026-02-11",
+      "repository": "https://github.com/XSven/perl-dbix-migration",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/DBIx-Migration",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Seamless database schema up- and downgrades",
+      "version": "0.32"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/D/B_/DB_MIGRATION_SIMPLE/7dfcfdbd9c18462857ff72bc842dda7b0d311749.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DB::Migration::Simple",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "e5346443177f1b52047256c674a2b407f93d8daac3712b9045e49aaf5319d523",
+      "package": "pkg:raku/zef:andinus/DB::Migration::Simple@1.1",
+      "page": "https://raku.land/zef:andinus/DB::Migration::Simple",
+      "publisher": "Matthias Bloch",
+      "released": "",
+      "repository": "https://github.com/maettu/db-migration-simple",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Simple DB Migration. Go up and down in versions.",
+      "version": "1.1"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/D/B_/DB_MIGRATION_DECLARE/1abd6ef314c12f40ccc418f50ac347afe2a1153a.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DB::Migration::Declare",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "5b5084a5a46873c19c722ea741e2c68b8069ea8653bf8a07b8918bba6b357b8a",
+      "package": "pkg:raku/zef:jnthn/DB::Migration::Declare@0.1.3",
+      "page": "https://raku.land/zef:jnthn/DB::Migration::Declare",
+      "publisher": "Jonathan Worthington",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Specify database migrations using a Raku DSL. Currently Postgres only.",
+      "version": "0.1.3"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

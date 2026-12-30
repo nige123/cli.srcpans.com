@@ -1,0 +1,120 @@
+{
+  "capability": "replay-requests",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "6a83f2fd75f12fb87758d19cea1e8af91cc59b18b84052f6ae1858db97d06b77",
+        "url": "https://files.pythonhosted.org/packages/4c/79/5a43858af03e70201b2f5ce0598ef566ba94c1c3c1fa421104089ca1839c/vcrpy-10.0.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "vcrpy",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "90405490423d7288b80e30ad3677c125490ef2ef9c689f09f9ea9c422677f614",
+      "package": "pkg:pypi/vcrpy@10.0.0",
+      "page": "https://pypi.org/project/vcrpy/",
+      "publisher": "Kevin McCarthy",
+      "released": "2026-12-20",
+      "repository": "https://github.com/kevin1024/vcrpy",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/vcrpy/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Automatically mock your HTTP interactions to simplify and speed up testing",
+      "version": "10.0.0"
+    },
+    {
+      "artefact": {
+        "sha256": "b0c11ca8131b8b227b8d5108e6ed39772222bd5aab030ed430e8f99057c4c409",
+        "url": "https://files.pythonhosted.org/packages/9f/47/f216a33221db8eff328987661cf18371afee89c62a62b434b963d6b509c9/responses-0.26.3.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "responses",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "037bdcfcf9c2479e447b2d0dff805f28b24a27de50c2b3b08c3e85beec5f8f92",
+      "package": "pkg:pypi/responses@0.26.3",
+      "page": "https://pypi.org/project/responses/",
+      "publisher": "David Cramer",
+      "released": "2026-08-26",
+      "repository": "https://github.com/getsentry/responses",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/responses/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A utility library for mocking out the `requests` Python library.",
+      "version": "0.26.3"
+    },
+    {
+      "artefact": {
+        "sha256": "25864f50e3a5219f89d34a184259854945aeb2c5ed4818f36f0f302128544324",
+        "url": "https://cpan.metacpan.org/authors/id/M/MJ/MJEMMESON/LWP-UserAgent-Mockable-1.18.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "LWP-UserAgent-Mockable",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "61a2f3392f279e7174e3eec79421f4b07206a198256a7a090c82b2f067cbb969",
+      "package": "pkg:cpan/MJEMMESON/LWP-UserAgent-Mockable@1.18",
+      "page": "https://metacpan.org/dist/LWP-UserAgent-Mockable",
+      "publisher": "MJEMMESON",
+      "released": "2017-01-20",
+      "repository": "https://github.com/mjemmeson/lwp-useragent-mockable",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/LWP-UserAgent-Mockable",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Permits recording, and later playing back of LWP requests.",
+      "version": "1.18"
+    },
+    {
+      "artefact": {
+        "sha256": "66fe80d8fd910b6e5fb8ae2d57c0b59682f3b81cc14d242598a84781425ee480",
+        "url": "https://cpan.metacpan.org/authors/id/S/SE/SEMUELF/HTTP-Recorder-0.07.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "HTTP-Recorder",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "0c87ccc5c0ed757241bb3040edeec5a925bd445f998250cbebdbe9a1f8bcad1d",
+      "package": "pkg:cpan/SEMUELF/HTTP-Recorder@0.07",
+      "page": "https://metacpan.org/dist/HTTP-Recorder",
+      "publisher": "SEMUELF",
+      "released": "2013-04-05",
+      "repository": "https://github.com/semuel/perl-cpan-http-recorder",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/HTTP-Recorder",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "record interaction with websites",
+      "version": "0.07"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

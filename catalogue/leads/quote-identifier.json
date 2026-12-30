@@ -1,0 +1,33 @@
+{
+  "capability": "quote-identifier",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "ab5f2b9aef00951ed4598723d6131a00b03e68193478dd5e5f211015520a6ef0",
+        "url": "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/DBI-1.656.tgz"
+      },
+      "found_by": "suggestion",
+      "id": "DBI",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "2a820ab15bb3f4933eb080e184791c0e5d3a3deb3e7b3b774285cd52518f2ee9",
+      "package": "pkg:cpan/HMBRAND/DBI@1.656",
+      "page": "https://metacpan.org/dist/DBI",
+      "publisher": "HMBRAND",
+      "released": "2026-10-18",
+      "repository": "https://github.com/perl5-dbi/dbi",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/DBI",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Database independent interface for Perl",
+      "version": "1.656"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

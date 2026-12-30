@@ -1,0 +1,33 @@
+{
+  "capability": "add-tax",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "24bbb8db20780a858a2d1fdd4917ef331cf71cde6aaa2d498e4a15d188508842",
+        "url": "https://cpan.metacpan.org/authors/id/J/JO/JONASBN/Business-Tax-VAT-1.12.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Business-Tax-VAT",
+      "language": "perl",
+      "licence": "GPL-2.0-only",
+      "metadata_digest": "e832e3ed089c2d0f68198dd042283ef267cc9169ac05b06e93e22989aba7a227",
+      "package": "pkg:cpan/JONASBN/Business-Tax-VAT@1.12",
+      "page": "https://metacpan.org/dist/Business-Tax-VAT",
+      "publisher": "JONASBN",
+      "released": "2021-01-06",
+      "repository": "https://github.com/jonasbn/Business-Tax-VAT",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Business-Tax-VAT",
+      "rights": "restricted",
+      "rights_why": "srcpans takes only permissive licences",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "perform European VAT calculations",
+      "version": "1.12"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

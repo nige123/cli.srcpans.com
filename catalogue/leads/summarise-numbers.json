@@ -1,0 +1,94 @@
+{
+  "capability": "summarise-numbers",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "6fcc9ec1756182441386a98badcdda90f3f4146b80732bbb8dd0f46e2e5ac42f",
+        "url": "https://files.pythonhosted.org/packages/fd/66/434d5e79011b6858131da5fe68ec436187e4524c5448d8b070ecfa4b7088/numpy-2.6.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "numpy",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "3a13c9ae995425f6ef9ff4383f160a9128a2b6849be581f5688be1c12ff16420",
+      "package": "pkg:pypi/numpy@2.6.0",
+      "page": "https://pypi.org/project/numpy/",
+      "publisher": "Travis E. Oliphant et al.",
+      "released": "2026-12-28",
+      "repository": "https://github.com/numpy/numpy",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/numpy/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “BSD-3-Clause AND 0BSD AND MIT AND CC0-1.0”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Fundamental package for array computing in Python",
+      "version": "2.6.0"
+    },
+    {
+      "artefact": {
+        "sha256": "047b70a63fdcaa916168e0ff2d58e155e0ebbc68ed4ccbd73a7213dca3028f65",
+        "url": "https://cpan.metacpan.org/authors/id/S/SH/SHLOMIF/Statistics-Descriptive-3.0801.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Statistics-Descriptive",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "bcf5a541faa50534fdfb73065961085f36352cb0d3289751c02b488a95f61ff8",
+      "package": "pkg:cpan/SHLOMIF/Statistics-Descriptive@3.0801",
+      "page": "https://metacpan.org/dist/Statistics-Descriptive",
+      "publisher": "SHLOMIF",
+      "released": "2023-07-02",
+      "repository": "https://github.com/shlomif/perl-Statistics-Descriptive",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Statistics-Descriptive",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Module of basic descriptive statistical functions.",
+      "version": "3.0801"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/S/TA/STATISTICS/0b1db89f7e634edbc8e8836496743ed02191b1f4.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Statistics",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "88adc45d7543d5fb49cce5b3710c692728c28236304fed87001606a73edb122d",
+      "package": "pkg:raku/zef:sumankhanal/Statistics@0.0.6",
+      "page": "https://raku.land/zef:sumankhanal/Statistics",
+      "publisher": "Suman Khanal",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Doing statistics in Raku",
+      "version": "0.0.6"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Averages/Arithmetic mean",
+    "url": "https://rosettacode.org/wiki/Averages/Arithmetic_mean"
+  },
+  "schema": "srcpans.leads/1"
+}

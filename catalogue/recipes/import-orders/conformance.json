@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "id,qty\n007,2\n008,x\n009,1\n"
+      ],
+      "expected": {
+        "orders": [
+          {
+            "id": "007",
+            "qty": 2
+          },
+          {
+            "id": "009",
+            "qty": 1
+          }
+        ],
+        "faults": [
+          "row 3: x is not a quantity"
+        ]
+      }
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "id,qty\n007,2\n007,2\n"
+      ],
+      "expected": {
+        "orders": [
+          {
+            "id": "007",
+            "qty": 2
+          }
+        ],
+        "faults": [
+          "row 3: 007 is there twice"
+        ]
+      }
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "id,qty\n"
+      ],
+      "expected": {
+        "orders": [],
+        "faults": []
+      }
+    }
+  ],
+  "invalid": []
+}

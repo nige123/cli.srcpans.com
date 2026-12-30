@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-find-changed-records@1+63c811834bf088e0",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 2,
+  "provider": "python-find-changed-records",
+  "provider_version": "3.12",
+  "ran_at": "2026-12-30T18:13:21Z",
+  "recipe": "find-changed-records",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "b66ae7009fdfae81d1a98a8d829e5361fcdb6c1674f3f0e80725e55b99e49612",
+  "target": "python"
+}

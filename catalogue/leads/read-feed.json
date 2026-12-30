@@ -1,0 +1,90 @@
+{
+  "capability": "read-feed",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "088679b0c4b543ee211a820dd544698c76a402122eae7473c04a43425f283d06",
+        "url": "https://files.pythonhosted.org/packages/37/8a/a53da4a77352045d277978a2df322d5379369f9deb1707178899ff7e1121/feedparser-6.0.14.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "feedparser",
+      "language": "python",
+      "licence": "BSD-2-Clause",
+      "metadata_digest": "06ce7bc894c5fa751cb64bb561e7ed540d769d16e8ae766ef2c5ec49947573a8",
+      "package": "pkg:pypi/feedparser@6.0.14",
+      "page": "https://pypi.org/project/feedparser/",
+      "publisher": "Kurt McKee",
+      "released": "2026-07-30",
+      "repository": "https://github.com/kurtmckee/feedparser",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/feedparser/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Universal feed parser, handles RSS 0.9x, RSS 1.0, RSS 2.0, CDF, Atom 0.3, and Atom 1.0 feeds",
+      "version": "6.0.14"
+    },
+    {
+      "artefact": {
+        "sha256": "3e9d2a78ed84e4637ed192f362653fbbad08a50a970044d1023af9aa63cbc0d8",
+        "url": "https://cpan.metacpan.org/authors/id/D/DA/DAVECROSS/XML-Feed-v1.0.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "XML-Feed",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "c0759301dfe7d1961a1b00e89a9e0d303ffdb0c83494485c57acb00edf0c2ecd",
+      "package": "pkg:cpan/DAVECROSS/XML-Feed@v1.0.2",
+      "page": "https://metacpan.org/dist/XML-Feed",
+      "publisher": "DAVECROSS",
+      "released": "2026-10-11",
+      "repository": "https://github.com/davorg-cpan/xml-feed",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/XML-Feed",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "XML Syndication Feed Support",
+      "version": "v1.0.2"
+    },
+    {
+      "artefact": {
+        "sha256": "bb3b231f5081445912ee866a9046dfacb085cfd317e342e9d89663c85ca680f0",
+        "url": "https://cpan.metacpan.org/authors/id/S/SH/SHLOMIF/XML-RSS-1.65.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "XML-RSS",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "32306bf94e25996fe84fbf7a9feba1ba989db9b4b95993edeaa0dd058b85a2ee",
+      "package": "pkg:cpan/SHLOMIF/XML-RSS@1.65",
+      "page": "https://metacpan.org/dist/XML-RSS",
+      "publisher": "SHLOMIF",
+      "released": "2025-02-23",
+      "repository": "https://github.com/shlomif/perl-XML-RSS",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/XML-RSS",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "creates and updates RSS files",
+      "version": "1.65"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

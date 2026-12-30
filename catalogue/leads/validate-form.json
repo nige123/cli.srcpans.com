@@ -1,0 +1,173 @@
+{
+  "capability": "validate-form",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "49bb51d10b7832d497e758736da4d56f7d129a015db24756f36f28992f175404",
+        "url": "https://files.pythonhosted.org/packages/52/3f/742cb21320840bcd80bf9de3d0486126f364664fff12b805086371b1fd1a/wtforms-3.3.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "WTForms",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "51a34db7e0fae419878d5a1d37be2e5821629a932556062364beee1a2ac4f29d",
+      "package": "pkg:pypi/wtforms@3.3.2",
+      "page": "https://pypi.org/project/WTForms/",
+      "publisher": "WTForms",
+      "released": "2026-11-01",
+      "repository": "https://github.com/pallets-eco/wtforms",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/WTForms/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “Copyright 2008 WTForms”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Form validation and rendering for Python web development.",
+      "version": "3.3.2"
+    },
+    {
+      "artefact": {
+        "sha256": "7c19f1d46f8accf55a4617a6116e1ade64840870f397b846a2c53fb9019414ba",
+        "url": "https://files.pythonhosted.org/packages/8e/25/3ec212432a6031b65f043eaca9c820ddf87c0d0aa330023e64f79fcb5db6/pydantic-2.14.4.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "pydantic",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "b9ea73f8c6d2c7b45acdc9f74eaead66161080ab8f0becf81fa52509f912c0d1",
+      "package": "pkg:pypi/pydantic@2.14.4",
+      "page": "https://pypi.org/project/pydantic/",
+      "publisher": "Samuel Colvin",
+      "released": "2026-11-19",
+      "repository": "https://github.com/sponsors/samuelcolvin",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/pydantic/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Data validation using Python type hints",
+      "version": "2.14.4"
+    },
+    {
+      "artefact": {
+        "sha256": "5fafa72f72050405a54c2f2c3e020dcef9fb2ba647d80441e5513d21ccb3e936",
+        "url": "https://cpan.metacpan.org/authors/id/M/MI/MINIMAL/Validate-Tiny-1.6.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Validate-Tiny",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "ba0d5e7e5f0a5c0ee8ea7303c6d11557a6ee5b83608ea7a134ac89e71b7467fa",
+      "package": "pkg:cpan/MINIMAL/Validate-Tiny@1.6",
+      "page": "https://metacpan.org/dist/Validate-Tiny",
+      "publisher": "MINIMAL",
+      "released": "2016-11-09",
+      "repository": "https://github.com/naturalist/Validate--Tiny",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Validate-Tiny",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Minimalistic data validation",
+      "version": "1.6"
+    },
+    {
+      "artefact": {
+        "sha256": "c1a539f91c92cbcd8a8d83597ec9a7643fcd8ccf5a94e15382c3765289170066",
+        "url": "https://cpan.metacpan.org/authors/id/D/DF/DFARRELL/Data-FormValidator-4.88.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Data-FormValidator",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "ccd00cb524f92d2f881b393dc54ba8721d65f31ecba5e3b47bc7ebb8d1c19c8c",
+      "package": "pkg:cpan/DFARRELL/Data-FormValidator@4.88",
+      "page": "https://metacpan.org/dist/Data-FormValidator",
+      "publisher": "DFARRELL",
+      "released": "2017-08-28",
+      "repository": "https://github.com/dnmfarrell/Data-FormValidator",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Data-FormValidator",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Validates user input (usually from an HTML form) based on input profile.",
+      "version": "4.88"
+    },
+    {
+      "artefact": {
+        "sha256": "00ae66e47e5db75eb09b813a24453e1387756e6e090f7a159efc6c6b03d5dc79",
+        "url": "https://cpan.metacpan.org/authors/id/S/SY/SYOHEX/FormValidator-Lite-0.41.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "FormValidator-Lite",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "293a96a578ea0742da966daa01cfb51ae7c0f6aedce970cbe7f4c9e2c6ad4a38",
+      "package": "pkg:cpan/SYOHEX/FormValidator-Lite@0.41",
+      "page": "https://metacpan.org/dist/FormValidator-Lite",
+      "publisher": "SYOHEX",
+      "released": "2021-08-14",
+      "repository": "https://github.com/tokuhirom/FormValidator-Lite",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/FormValidator-Lite",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "lightweight form validation library",
+      "version": "0.41"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/C/RO/CRO_WEBAPP/9ee98631a97f2b48c856a96e3eaff37927aeeb18.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Cro::WebApp",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "42d9478ddd408d1d53e299662812d503651346bdab579f566233792b8959fe3b",
+      "package": "pkg:raku/zef:cro/Cro::WebApp@0.10.1",
+      "page": "https://raku.land/zef:cro/Cro::WebApp",
+      "publisher": "Jonathan Worthington",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Support for building server-side web applications with Cro, including templates and form handling.",
+      "version": "0.10.1"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

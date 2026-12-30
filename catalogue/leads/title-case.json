@@ -1,0 +1,95 @@
+{
+  "capability": "title-case",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "7d83a277ccbbda11a2944e78a63e5ccaf3d32f828c594312e4862f9a07f635f5",
+        "url": "https://files.pythonhosted.org/packages/63/17/04d2d3e30e2bc5a3eefa1060b08e3fb628510440f938eaecabbe08976a26/titlecase-2.4.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "titlecase",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "f64943c214666b9853aef22e4cd58aa99c68bcb0e636578861054b877851c311",
+      "package": "pkg:pypi/titlecase@2.4.1",
+      "page": "https://pypi.org/project/titlecase/",
+      "publisher": "Stuart Colville",
+      "released": "2023-09-23",
+      "repository": "https://github.com/ppannuto/python-titlecase",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/titlecase/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python Port of John Gruber's titlecase.pl",
+      "version": "2.4.1"
+    },
+    {
+      "artefact": {
+        "sha256": "7017b94ef21d16565a60625874a3c579338dac7d84d0ab7d16e9923205d898ad",
+        "url": "https://cpan.metacpan.org/authors/id/A/AS/ASHLEY/Lingua-EN-Titlecase-0.15.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Lingua-EN-Titlecase",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "f0fd3353dfb60f9224dfdf375b63a752ea682f3ac117499cf0c4ee8f6ffc9f77",
+      "package": "pkg:cpan/ASHLEY/Lingua-EN-Titlecase@0.15",
+      "page": "https://metacpan.org/dist/Lingua-EN-Titlecase",
+      "publisher": "ASHLEY",
+      "released": "2012-08-04",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Lingua-EN-Titlecase",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Titlecase English words by traditional editorial rules.",
+      "version": "0.15"
+    },
+    {
+      "artefact": {
+        "sha256": "9dd4f4ce3daec4b4dbf5b59dac4568a8946aed12c28b4e5988c8e8c602c6b771",
+        "url": "https://cpan.metacpan.org/authors/id/N/NE/NEILB/Text-Autoformat-1.75.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Text-Autoformat",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "0e345d6194cc3565681cc62aaa8bbfdc18f64ddb7d62ea113586be44fc761803",
+      "package": "pkg:cpan/NEILB/Text-Autoformat@1.75",
+      "page": "https://metacpan.org/dist/Text-Autoformat",
+      "publisher": "NEILB",
+      "released": "2019-08-13",
+      "repository": "https://github.com/neilb/Text-Autoformat",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Text-Autoformat",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Automatic text wrapping and reformatting",
+      "version": "1.75"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "String case",
+    "url": "https://rosettacode.org/wiki/String_case"
+  },
+  "schema": "srcpans.leads/1"
+}

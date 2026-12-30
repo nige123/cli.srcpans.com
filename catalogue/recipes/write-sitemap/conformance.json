@@ -1,0 +1,21 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        [
+          "https://example.com/a?b=1&c=2"
+        ]
+      ],
+      "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url><loc>https://example.com/a?b=1&amp;c=2</loc></url>\n</urlset>\n"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        []
+      ],
+      "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n</urlset>\n"
+    }
+  ],
+  "invalid": []
+}

@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-decode-url-part@1+e119cd75cfc09a3a",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "raku-decode-url-part",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:34Z",
+  "recipe": "decode-url-part",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "f7d7f1acfdc88e65a908982b8ba9506e3a56e085b5b4e21c5942adc1c34895fb",
+  "target": "raku"
+}

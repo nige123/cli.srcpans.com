@@ -1,0 +1,121 @@
+{
+  "capability": "check-card-number",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "e95fcfa858a703d4a40130cb3eaac133c60d8808a7f3c98efeedac968c2479b9",
+        "url": "https://files.pythonhosted.org/packages/15/7f/96c2b9de6024353177dc6139c33730d5ac25877bc33215515d6b95b84555/python_stdnum-2.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "python-stdnum",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "7152b1dde89ed1df68d44811a2990a7b4a655e59ef62d43f849b71cb18a9d0c2",
+      "package": "pkg:pypi/python-stdnum@2.2",
+      "page": "https://pypi.org/project/python-stdnum/",
+      "publisher": "Arthur de Jong",
+      "released": "2026-01-04",
+      "repository": "https://github.com/arthurdejong/python-stdnum",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://pypi.org/pypi/python-stdnum/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “GNU Lesser General Public License v2 or later (LGPLv2+)”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:19:58Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python module to handle standardized numbers and codes",
+      "version": "2.2"
+    },
+    {
+      "artefact": {
+        "sha256": "c7c8a652d2977c8319ea86cd5e1c5be51bd4a6bfc37a5ec5cc0df4345ff450a2",
+        "url": "https://cpan.metacpan.org/authors/id/I/IV/IVAN/Business-CreditCard-0.39.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Business-CreditCard",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "9435f1ab3d5f98b061795b0994ee1411714a9e5b85da0350f07add3fe94b5dd0",
+      "package": "pkg:cpan/IVAN/Business-CreditCard@0.39",
+      "page": "https://metacpan.org/dist/Business-CreditCard",
+      "publisher": "IVAN",
+      "released": "2022-08-19",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Business-CreditCard",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Validate/generate credit card checksums/names",
+      "version": "0.39"
+    },
+    {
+      "artefact": {
+        "sha256": "e808fbba13e262608d37923efa917e18407453c4af96ab783fc77f9fe159b9c0",
+        "url": "https://cpan.metacpan.org/authors/id/N/NE/NEILB/Algorithm-LUHN-1.02.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Algorithm-LUHN",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "33306e4213f4e3b58b50fbf2b11e26e92bb7405c0788c93968059723956cb5cc",
+      "package": "pkg:cpan/NEILB/Algorithm-LUHN@1.02",
+      "page": "https://metacpan.org/dist/Algorithm-LUHN",
+      "publisher": "NEILB",
+      "released": "2015-11-15",
+      "repository": "https://github.com/neilb/Algorithm-LUHN",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Algorithm-LUHN",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Calculate the Modulus 10 Double Add Double checksum",
+      "version": "1.02"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/B/US/BUSINESS_CREDITCARD/23fb2f85d615c2934cacdf6c86b400b0a714bc5a.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Business::CreditCard",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "5be2a352c09e47ec1edd5441d927199621084fd233356661e02c11e61a09948e",
+      "package": "pkg:raku/zef:raku-community-modules/Business::CreditCard@0.2",
+      "page": "https://raku.land/zef:raku-community-modules/Business::CreditCard",
+      "publisher": "Fayland Lam, Elizabeth Mattijsen",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Validate/generate credit card checksums/names",
+      "version": "0.2"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Luhn test of credit card numbers",
+    "url": "https://rosettacode.org/wiki/Luhn_test_of_credit_card_numbers"
+  },
+  "schema": "srcpans.leads/1"
+}

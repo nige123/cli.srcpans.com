@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-checksum-file@1+cc1f1685147af50d",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 2,
+  "provider": "raku-checksum-file",
+  "provider_version": "1.0.2",
+  "ran_at": "2026-12-30T18:14:33Z",
+  "recipe": "checksum-file",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "5858c15d0e21547049f77160c30026c7e0bc76f423dd2e7ca2d28beae1d19168",
+  "target": "raku"
+}

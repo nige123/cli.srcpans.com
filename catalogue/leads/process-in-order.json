@@ -1,0 +1,6 @@
+{
+  "capability": "process-in-order",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

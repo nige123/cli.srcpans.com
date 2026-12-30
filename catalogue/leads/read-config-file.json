@@ -1,0 +1,121 @@
+{
+  "capability": "read-config-file",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "a08f6ab44025034ef3c9f86b32548ab01efd4039094a74bd9f028a43c63d016f",
+        "url": "https://files.pythonhosted.org/packages/71/e4/723ba469856bb493c948985e5bd562c8a65f2b93e70c896e9764ab76de00/dynaconf-3.3.5.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "dynaconf",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "e1bc4cea35b3a0ff8b64af1751567af26f40f13dc0b6c3d8560bd66c82b53939",
+      "package": "pkg:pypi/dynaconf@3.3.5",
+      "page": "https://pypi.org/project/dynaconf/",
+      "publisher": "Bruno Rocha",
+      "released": "2026-08-05",
+      "repository": "https://github.com/dynaconf/dynaconf",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/dynaconf/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "The dynamic configurator for your Python Project",
+      "version": "3.3.5"
+    },
+    {
+      "artefact": {
+        "sha256": "6538a47e6950bca0b0b6ac4c69a7a5e915fc52cf060346d935f16570fec86d43",
+        "url": "https://cpan.metacpan.org/authors/id/T/TL/TLINDEN/Config-General-2.69.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Config-General",
+      "language": "perl",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "c30d9860e2dd6c676347e9e339e9d077842ab56c82556b10c642373694ddd710",
+      "package": "pkg:cpan/TLINDEN/Config-General@2.69",
+      "page": "https://metacpan.org/dist/Config-General",
+      "publisher": "TLINDEN",
+      "released": "2026-11-18",
+      "repository": "https://codeberg.org/scip/Config-General",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Config-General",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Generic Config Module",
+      "version": "2.69"
+    },
+    {
+      "artefact": {
+        "sha256": "c0668eb5f2cd355bf20557f04dc18a25474b7a0bcfa79562e3165d9a3c789333",
+        "url": "https://cpan.metacpan.org/authors/id/H/HA/HAARG/Config-Any-0.33.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Config-Any",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "e2fc495e04315f5d389c828eef0ea7004f856405f2b8482d42f15074911b0fb9",
+      "package": "pkg:cpan/HAARG/Config-Any@0.33",
+      "page": "https://metacpan.org/dist/Config-Any",
+      "publisher": "HAARG",
+      "released": "2023-05-03",
+      "repository": "https://github.com/p5sagit/Config-Any",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Config-Any",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Load configuration from different file formats, transparently",
+      "version": "0.33"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/C/ON/CONFIG_INI/52ea398f82e9c2e173b59afccaf41c29917b275b.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Config::Ini",
+      "language": "raku",
+      "licence": "",
+      "metadata_digest": "2f18dc2251512f91207a03eea908c2a37a592ff27ac418979c767e2e88883ea6",
+      "package": "pkg:raku/zef:raku-community-modules/Config::Ini@1.1",
+      "page": "https://raku.land/zef:raku-community-modules/Config::Ini",
+      "publisher": "Tadeusz Sośnierz, Nobuo Danjou",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “NOASSERTION”, which names no one licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "parse standard configuration files (.ini files)",
+      "version": "1.1"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Read a configuration file",
+    "url": "https://rosettacode.org/wiki/Read_a_configuration_file"
+  },
+  "schema": "srcpans.leads/1"
+}

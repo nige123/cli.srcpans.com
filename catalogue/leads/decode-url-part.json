@@ -1,0 +1,64 @@
+{
+  "capability": "decode-url-part",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "ef5d2ef099a1a24a6e83ffe543de73337805d3d39c00b84fa205d725ad1a1b63",
+        "url": "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/URI-5.40.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "URI",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "2a1b54b8809369df8bbfb8038d3bda2b0ebf5ecfbe5ef20e72805a5d61aee8b0",
+      "package": "pkg:cpan/OALDERS/URI@5.40",
+      "page": "https://metacpan.org/dist/URI",
+      "publisher": "OALDERS",
+      "released": "2026-10-19",
+      "repository": "https://github.com/libwww-perl/URI",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/URI",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Uniform Resource Identifiers (absolute and relative)",
+      "version": "5.40"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/U/RI/URI_ENCODE/d532d58720a987fddde51690b560bc2f423e56c9.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "URI::Encode",
+      "language": "raku",
+      "licence": "",
+      "metadata_digest": "70de2896ee06ee964b251d4019529339d68279997038f40e25dee198fd4adf65",
+      "package": "pkg:raku/zef:raku-community-modules/URI::Encode@1.0",
+      "page": "https://raku.land/zef:raku-community-modules/URI::Encode",
+      "publisher": "David Farrell, Raku community",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “BSD-2-Clause-FreeBSD”, which names no one licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "a Raku module for encoding / decoding URIs",
+      "version": "1.0"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "URL decoding",
+    "url": "https://rosettacode.org/wiki/URL_decoding"
+  },
+  "schema": "srcpans.leads/1"
+}

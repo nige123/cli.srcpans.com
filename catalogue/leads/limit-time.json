@@ -1,0 +1,120 @@
+{
+  "capability": "limit-time",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "00f15646db89c629aa1b1566f4c1cf00ae6da0beece2905039f1cd7a60506a67",
+        "url": "https://files.pythonhosted.org/packages/de/3d/805cc392da0690fba1d48ae91ee7b5b621a88cace21a8d39500beabc40ca/wrapt_timeout_decorator-1.5.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "wrapt-timeout-decorator",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "04c616acc2392c395ca97c87cb25ee0d17d49ec6382d4b16f1404d24d80cd266",
+      "package": "pkg:pypi/wrapt-timeout-decorator@1.5.1",
+      "page": "https://pypi.org/project/wrapt-timeout-decorator/",
+      "publisher": "Robert Nowotny",
+      "released": "2024-02-28",
+      "repository": "https://github.com/bitranox/wrapt_timeout_decorator",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/wrapt-timeout-decorator/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "The better timout decorator",
+      "version": "1.5.1"
+    },
+    {
+      "artefact": {
+        "sha256": "d9321a7a3d5a6a5e187e824d2fa0793ce379a202935782d555d6e9d2735677d3",
+        "url": "https://files.pythonhosted.org/packages/a5/ae/136395dfbfe00dfc94da3f3e136d0b13f394cba8f4841120e34226265780/async_timeout-5.0.1.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "async-timeout",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "7f7cd88f7cdf9e8aa06b1ba3cdad340974312eb8e6f990237194005bb8c5b5a1",
+      "package": "pkg:pypi/async-timeout@5.0.1",
+      "page": "https://pypi.org/project/async-timeout/",
+      "publisher": "Andrew Svetlov",
+      "released": "2024-11-06",
+      "repository": "https://github.com/aio-libs/async-timeout",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://pypi.org/pypi/async-timeout/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:24:55Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Timeout context manager for asyncio programs",
+      "version": "5.0.1"
+    },
+    {
+      "artefact": {
+        "sha256": "514993f5516c16499bb918f377a07a7988bc4c8771f916dafd3014a2f24a1a06",
+        "url": "https://cpan.metacpan.org/authors/id/S/SV/SVW/Time-Out-1.0.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Time-Out",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "ef2d282f522013e8eab3baefa011ca19874c51908023694a7894d771f7f62636",
+      "package": "pkg:cpan/SVW/Time-Out@1.0.0",
+      "page": "https://metacpan.org/dist/Time-Out",
+      "publisher": "SVW",
+      "released": "2024-10-16",
+      "repository": "https://github.com/XSven/Time-Out",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Time-Out",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Easily timeout long running operations",
+      "version": "1.0.0"
+    },
+    {
+      "artefact": {
+        "sha256": "e04c9a7fdf745d3e9cd9e8b2d5a46d826ba958c5e1e0c48b3cd132bb15396255",
+        "url": "https://cpan.metacpan.org/authors/id/L/LB/LBAXTER/Sys-SigAction-0.24.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Sys-SigAction",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "b1ca0362313670fb11ae831ae0ff2367e14f29eed8345d4328845443de1c51af",
+      "package": "pkg:cpan/LBAXTER/Sys-SigAction@0.24",
+      "page": "https://metacpan.org/dist/Sys-SigAction",
+      "publisher": "LBAXTER",
+      "released": "2025-03-26",
+      "repository": "https://github.com/labaxter/sys-sigaction",
+      "retrieved_at": "2026-12-30T18:24:55Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Sys-SigAction",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl extension for Consistent Signal Handling",
+      "version": "0.24"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

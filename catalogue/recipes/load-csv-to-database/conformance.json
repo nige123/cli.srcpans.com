@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "id,name\n007,Bond\n12,\"Smith, J\"\n"
+      ],
+      "expected": [
+        [
+          "007",
+          "Bond"
+        ],
+        [
+          "12",
+          "Smith, J"
+        ]
+      ]
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "id,name\n"
+      ],
+      "expected": []
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        "id,name\n1\n"
+      ],
+      "error": "UNEVEN_ROWS"
+    }
+  ]
+}

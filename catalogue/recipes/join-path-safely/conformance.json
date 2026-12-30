@@ -1,0 +1,62 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "/srv/files",
+        "a/b.txt"
+      ],
+      "expected": "/srv/files/a/b.txt"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "/srv/files",
+        "a/../b.txt"
+      ],
+      "expected": "/srv/files/b.txt"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "/srv/files",
+        "./c"
+      ],
+      "expected": "/srv/files/c"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        "/srv/files",
+        "../secret"
+      ],
+      "error": "OUTSIDE"
+    },
+    {
+      "id": "bad-2",
+      "inputs": [
+        "/srv/files",
+        "/etc/passwd"
+      ],
+      "error": "OUTSIDE"
+    },
+    {
+      "id": "bad-3",
+      "inputs": [
+        "/srv/files",
+        "a/../../files2/x"
+      ],
+      "error": "OUTSIDE"
+    },
+    {
+      "id": "bad-4",
+      "inputs": [
+        "/srv/files",
+        "a\u0000b"
+      ],
+      "error": "OUTSIDE"
+    }
+  ]
+}

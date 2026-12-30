@@ -1,0 +1,120 @@
+{
+  "capability": "freeze-time",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "ac7742a6cc6c25a2c35e9292dfd554b897b517d2dec26891a2e8debf205cb94a",
+        "url": "https://files.pythonhosted.org/packages/95/dd/23e2f4e357f8fd3bdff613c1fe4466d21bfb00a6177f238079b17f7b1c84/freezegun-1.5.5.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "freezegun",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "ac500bc8e4171d1cc131761c429942efd1d912f2b3a91a76d535f1b32ee59a76",
+      "package": "pkg:pypi/freezegun@1.5.5",
+      "page": "https://pypi.org/project/freezegun/",
+      "publisher": "Steve Pulec",
+      "released": "2025-08-09",
+      "repository": "https://github.com/spulec/freezegun",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/freezegun/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Let your Python tests travel through time",
+      "version": "1.5.5"
+    },
+    {
+      "artefact": {
+        "sha256": "92dfc900bbd50d239ad311473ada2201acdca3c3e14562692fd2e31489b57e24",
+        "url": "https://files.pythonhosted.org/packages/a7/1d/48df18d3b2159ae3f49432622e3d7a23e01404cd6b99ee1361c9a4f37826/time_machine-3.6.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "time-machine",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "053a442b65c6d7d37ed2ac25b13c525fa9d70f55caab1975ddbf674ebcac2a5e",
+      "package": "pkg:pypi/time-machine@3.6.0",
+      "page": "https://pypi.org/project/time-machine/",
+      "publisher": "Adam Johnson",
+      "released": "2026-10-25",
+      "repository": "https://github.com/adamchainz/time-machine",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/time-machine/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Travel through time in your tests.",
+      "version": "3.6.0"
+    },
+    {
+      "artefact": {
+        "sha256": "3363e118b2606f1d6abc956f22b0d09109772b7086155fb5c9c7f983350602f9",
+        "url": "https://cpan.metacpan.org/authors/id/D/DD/DDICK/Test-MockTime-0.17.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Test-MockTime",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "7297a32d8733c5028d62cb537569815601f11071eec0f39487d1e990aa4f638c",
+      "package": "pkg:cpan/DDICK/Test-MockTime@0.17",
+      "page": "https://metacpan.org/dist/Test-MockTime",
+      "publisher": "DDICK",
+      "released": "2018-04-01",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Test-MockTime",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Replaces actual time with simulated time",
+      "version": "0.17"
+    },
+    {
+      "artefact": {
+        "sha256": "30d90f54ce840893c7ba2cac2a4d1eecd4c9cdf805910c595e3ae89dfd644738",
+        "url": "https://cpan.metacpan.org/authors/id/A/AN/ANATOFUZ/Test-Time-0.092.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Test-Time",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "378f8b7397cdcf944847d362063e0d299025330b4fab7c7b7c2323e068930aa8",
+      "package": "pkg:cpan/ANATOFUZ/Test-Time@0.092",
+      "page": "https://metacpan.org/dist/Test-Time",
+      "publisher": "ANATOFUZ",
+      "released": "2022-06-09",
+      "repository": "https://github.com/cho45/Test-Time",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Test-Time",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Overrides the time() and sleep() core functions for testing",
+      "version": "0.092"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

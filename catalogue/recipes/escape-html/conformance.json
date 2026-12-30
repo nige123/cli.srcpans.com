@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "<b>\"Tom\" & 'Jerry'</b>"
+      ],
+      "expected": "&lt;b&gt;&quot;Tom&quot; &amp; &#39;Jerry&#39;&lt;/b&gt;"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "&amp;"
+      ],
+      "expected": "&amp;amp;"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "plain"
+      ],
+      "expected": "plain"
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        ""
+      ],
+      "expected": ""
+    }
+  ],
+  "invalid": []
+}

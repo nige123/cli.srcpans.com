@@ -1,0 +1,90 @@
+{
+  "capability": "normalise-phone-number",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "8d06606ae07b942d7b0824f22ca07e42e434ab13d3fc72a2ae7f4f577c4f0dfb",
+        "url": "https://files.pythonhosted.org/packages/9a/62/cd8ba4905e5432ceea95b997cfeec878b8899d1f82c65ae72f9ef229c358/phonenumbers-9.0.46.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "phonenumbers",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "754da7e02763122f025322366bb9658effe3bcfb98d241278f51c3fb6da249a4",
+      "package": "pkg:pypi/phonenumbers@9.0.46",
+      "page": "https://pypi.org/project/phonenumbers/",
+      "publisher": "David Drysdale",
+      "released": "2026-12-21",
+      "repository": "https://github.com/daviddrysdale/python-phonenumbers",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://pypi.org/pypi/phonenumbers/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:19:58Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python version of Google's common library for parsing, formatting, storing and validating international phone numbers.",
+      "version": "9.0.46"
+    },
+    {
+      "artefact": {
+        "sha256": "dabc589b2de0b08cfbf9b58d3435d466292f535835f1ad43a18c598641231398",
+        "url": "https://cpan.metacpan.org/authors/id/D/DC/DCANTRELL/Number-Phone-4.0014.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Number-Phone",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "7ff863bded5dad677286768bfc229e1a748e9e8c562e118fc05478ad264fcf0f",
+      "package": "pkg:cpan/DCANTRELL/Number-Phone@4.0014",
+      "page": "https://metacpan.org/dist/Number-Phone",
+      "publisher": "DCANTRELL",
+      "released": "2026-12-10",
+      "repository": "https://github.com/DrHyde/perl-modules-Number-Phone",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Number-Phone",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "base class for Number::Phone::* modules",
+      "version": "4.0014"
+    },
+    {
+      "artefact": {
+        "sha256": "c29c1cc703fe357e25768d90fe8e245dcbbd8c8032987ea19370995870ba105e",
+        "url": "https://cpan.metacpan.org/authors/id/C/CF/CFAERBER/Number-Phone-Normalize-0.220.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Number-Phone-Normalize",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "4b0cc5b5b7e9eeae636ba0a97a75712bec047fcb9baa736568a1f13cd15c3b88",
+      "package": "pkg:cpan/CFAERBER/Number-Phone-Normalize@0.220",
+      "page": "https://metacpan.org/dist/Number-Phone-Normalize",
+      "publisher": "CFAERBER",
+      "released": "2010-01-20",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Number-Phone-Normalize",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Normalizes format of Phone Numbers.",
+      "version": "0.220"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

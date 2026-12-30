@@ -1,0 +1,90 @@
+{
+  "capability": "one-time-code",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "523736bbde58bfed2dc08876dbd58fceca051bf8f48ca553063b73f033cda54c",
+        "url": "https://files.pythonhosted.org/packages/8f/0d/ae97f995208666bcf3e2ff671fcdf857e9eecbaee07886dd7fc366f7b17c/pyotp-2.12.5.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "PyOTP",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "fecd1f3ac5f3ee674e9a2b590f6e4369118f5c522dd9351d3108142187780106",
+      "package": "pkg:pypi/pyotp@2.12.5",
+      "page": "https://pypi.org/project/PyOTP/",
+      "publisher": "Andrey Kislyuk",
+      "released": "2026-12-10",
+      "repository": "https://github.com/pyauth/pyotp",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://pypi.org/pypi/pyotp/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:27:07Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python One Time Password Library",
+      "version": "2.12.5"
+    },
+    {
+      "artefact": {
+        "sha256": "b6944cd877848ba9e7c3d3920e946c1f99703d926ca1447ec114ce42545826c8",
+        "url": "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/Authen-OATH-3.000001.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Authen-OATH",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "bc38308d70b9bf89da34a1e1ba579a5e206c445babb2520b5ef3070935e49d01",
+      "package": "pkg:cpan/OALDERS/Authen-OATH@3.000001",
+      "page": "https://metacpan.org/dist/Authen-OATH",
+      "publisher": "OALDERS",
+      "released": "2026-05-26",
+      "repository": "https://github.com/oalders/authen-oath",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Authen-OATH",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "OATH One Time Passwords",
+      "version": "3.000001"
+    },
+    {
+      "artefact": {
+        "sha256": "c90e7688103e68139f86765e85b6621d4e03b371afc193bf7cb34aceb78ca6e7",
+        "url": "https://cpan.metacpan.org/authors/id/G/GR/GRYPHON/Auth-GoogleAuth-1.10.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Auth-GoogleAuth",
+      "language": "perl",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "6556302ef83218dd4d0450166c1ab748e4a426f557eb4cb8b2214ad098e166e3",
+      "package": "pkg:cpan/GRYPHON/Auth-GoogleAuth@1.10",
+      "page": "https://metacpan.org/dist/Auth-GoogleAuth",
+      "publisher": "GRYPHON",
+      "released": "2026-06-24",
+      "repository": "https://github.com/gryphonshafer/Auth-GoogleAuth",
+      "retrieved_at": "2026-12-30T18:27:07Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Auth-GoogleAuth",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Google Authenticator TBOT Abstraction",
+      "version": "1.10"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

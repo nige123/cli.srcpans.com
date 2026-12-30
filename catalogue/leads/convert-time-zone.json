@@ -1,0 +1,145 @@
+{
+  "capability": "convert-time-zone",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "3b0fc2727707663d6e517936f444fd8a8b240f1fc32f4bf7ee03274245945284",
+        "url": "https://files.pythonhosted.org/packages/f5/b0/168030b0bfcc334cf09fa3313afdb888d892c8a0027324683d1de0ec277e/pytz-2026.6.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "pytz",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "38f92d54eb9773cea9af11a355b3e2af24a6a08a411520aceede04d132252802",
+      "package": "pkg:pypi/pytz@2026.6",
+      "page": "https://pypi.org/project/pytz/",
+      "publisher": "Stuart Bishop",
+      "released": "2026-10-29",
+      "repository": "https://github.com/stub42/pytz",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/pytz/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "World timezone definitions, modern and historical",
+      "version": "2026.6"
+    },
+    {
+      "artefact": {
+        "sha256": "85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d",
+        "url": "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "tzdata",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "a8f025ad96783f15e3dd2a17bbf4aeec685cf211e987a97f86268ecc240f280d",
+      "package": "pkg:pypi/tzdata@2026.6",
+      "page": "https://pypi.org/project/tzdata/",
+      "publisher": "Python Software Foundation",
+      "released": "2026-10-28",
+      "repository": "https://github.com/python/tzdata",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/tzdata/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Provider of IANA time zone data",
+      "version": "2026.6"
+    },
+    {
+      "artefact": {
+        "sha256": "1ff634dc8feab5e3f6628bffbece8fd58e9ac4d00bb50a3c0701e94603dc1599",
+        "url": "https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/DateTime-TimeZone-2.73.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DateTime-TimeZone",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "a911d8a00c4576aaa6bd7cdc353ff52bbd1d3089b8ff3977e8dcf6b2cd268f51",
+      "package": "pkg:cpan/DROLSKY/DateTime-TimeZone@2.73",
+      "page": "https://metacpan.org/dist/DateTime-TimeZone",
+      "publisher": "DROLSKY",
+      "released": "2026-12-26",
+      "repository": "https://github.com/houseabsolute/DateTime-TimeZone",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/DateTime-TimeZone",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Time zone object base class and factory",
+      "version": "2.73"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/D/AT/DATETIME_TIMEZONES/05b4011829967f76c965d582725e533b7ac195f7.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DateTime::Timezones",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "bd5f7eecc6f4153e35fdf0951be55b68f7470b19a4cec45961c80be2eb950da8",
+      "package": "pkg:raku/zef:guifa/DateTime::Timezones@0.4.2",
+      "page": "https://raku.land/zef:guifa/DateTime::Timezones",
+      "publisher": "Matthew Stephen STUCKWISCH",
+      "released": "",
+      "repository": "https://github.com/alabamenhu/DateTimeTimezones",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "A module enabling experimental timezone support to DateTime",
+      "version": "0.4.2"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/D/AT/DATETIME_TIMEZONE/34ac3f3d6b15a82fbb0aa960a1a91ba7bec6d775.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DateTime::TimeZone",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "b1dca70c74689778960dff7538e2d6cee01ca1c7ceb9592224f1a6a362f256df",
+      "package": "pkg:raku/zef:raku-community-modules/DateTime::TimeZone@0.10.2",
+      "page": "https://raku.land/zef:raku-community-modules/DateTime::TimeZone",
+      "publisher": "Timothy Totten, Andrew Egeler, Elizabeth Mattijsen",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "A Raku library for working with Time Zones",
+      "version": "0.10.2"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

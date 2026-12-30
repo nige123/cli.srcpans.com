@@ -1,0 +1,6 @@
+{
+  "capability": "parse-query-string",
+  "leads": [
+  ],
+  "schema": "srcpans.leads/1"
+}

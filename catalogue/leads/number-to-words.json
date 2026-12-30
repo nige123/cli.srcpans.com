@@ -1,0 +1,151 @@
+{
+  "capability": "number-to-words",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "b066ec18e56b6616a3b38086b5747daafbaa8868b226a36127e0451c0cf379c6",
+        "url": "https://files.pythonhosted.org/packages/f6/58/ad645bd38b4b648eb2fc2ba1b909398e54eb0cbb6a7dbd2b4953e38c9621/num2words-0.5.14.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "num2words",
+      "language": "python",
+      "licence": "",
+      "metadata_digest": "622af00225aa6d4e1df5e774291028fd07b0bea79ab44d7e8ee92a57a32235d0",
+      "package": "pkg:pypi/num2words@0.5.14",
+      "page": "https://pypi.org/project/num2words/",
+      "publisher": "Taro Ogawa",
+      "released": "2024-12-17",
+      "repository": "https://github.com/savoirfairelinux/num2words",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/num2words/json",
+      "rights": "unresolved",
+      "rights_why": "its archive says “GNU Library or Lesser General Public License (LGPL)”, which names no one licence",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Modules to convert numbers to words. Easily extensible.",
+      "version": "0.5.14"
+    },
+    {
+      "artefact": {
+        "sha256": "b46875b50534a7cd5fcfb5a7c971bb93fe68948c43ca53e9833bd1e1a69221bd",
+        "url": "https://files.pythonhosted.org/packages/9b/4e/2836918b501ac34bf42c14dabc039ed83ce8a81bb5711e3ee4f526deedce/inflect-7.6.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "inflect",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "16460246e1bb8a1601902d2e9fe21be624762610f82140ebec8f9fab859af5cf",
+      "package": "pkg:pypi/inflect@7.6.0",
+      "page": "https://pypi.org/project/inflect/",
+      "publisher": "Paul Dyson",
+      "released": "2026-10-21",
+      "repository": "https://github.com/jaraco/inflect",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/inflect/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Correctly generate plurals, singular nouns, ordinals, indefinite articles",
+      "version": "7.6.0"
+    },
+    {
+      "artefact": {
+        "sha256": "493b909a98798668004a2ae486510dd603f858efbab8c50d931627ee8c40a5ac",
+        "url": "https://cpan.metacpan.org/authors/id/N/NE/NEILB/Lingua-EN-Numbers-2.03.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Lingua-EN-Numbers",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "761f30fc7d8e6d0d586181d396651b7c253f545755d1020324191312180341a0",
+      "package": "pkg:cpan/NEILB/Lingua-EN-Numbers@2.03",
+      "page": "https://metacpan.org/dist/Lingua-EN-Numbers",
+      "publisher": "NEILB",
+      "released": "2015-11-07",
+      "repository": "https://github.com/neilb/Lingua-EN-Numbers",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Lingua-EN-Numbers",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "turn \"407\" into \"four hundred and seven\", etc.",
+      "version": "2.03"
+    },
+    {
+      "artefact": {
+        "sha256": "25a642409b9ebc1500a96d164a0b4df98b72d30dbb5089665253f45858546906",
+        "url": "https://cpan.metacpan.org/authors/id/L/LH/LHOWARD/Number-Spell-0.04.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Number-Spell",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "32b96864256bd97cffa108c9b1f917fc5bb85fabcf1c4854586a06216406f5a8",
+      "package": "pkg:cpan/LHOWARD/Number-Spell@0.04",
+      "page": "https://metacpan.org/dist/Number-Spell",
+      "publisher": "LHOWARD",
+      "released": "2000-03-11",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Number-Spell",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Perl extension for spelling out numbers",
+      "version": "0.04"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/L/IN/LINGUA_EN_NUMBERS/be17994985cb1d14b828037c50763d8221edd590.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Lingua::EN::Numbers",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "edd5446855cca8da13c26a36f324109aae965a2559c3f40cefb31a2a1c41829e",
+      "package": "pkg:raku/zef:thundergnat/Lingua::EN::Numbers@2.8.3",
+      "page": "https://raku.land/zef:thundergnat/Lingua::EN::Numbers",
+      "publisher": "Steve Schulze (thundergnat)",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Various number-string conversion utilities",
+      "version": "2.8.3"
+    }
+  ],
+  "reference": {
+    "retrieved_at": "2026-12-30T18:19:11Z",
+    "title": "Number names",
+    "url": "https://rosettacode.org/wiki/Number_names"
+  },
+  "schema": "srcpans.leads/1"
+}

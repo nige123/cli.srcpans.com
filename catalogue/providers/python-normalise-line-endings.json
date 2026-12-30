@@ -1,0 +1,42 @@
+{
+  "schema": "srcpans.provider/1",
+  "id": "python-normalise-line-endings",
+  "title": "Plain Python",
+  "package": "pkg:generic/python@3.12",
+  "archive": "python",
+  "language": "python",
+  "version": "3.12",
+  "authors": [
+    "The Python Software Foundation"
+  ],
+  "source_url": "https://docs.python.org/3/library/stdtypes.html",
+  "imports": "(built in)",
+  "callable": "normalise-line-endings",
+  "adapter": "python-op-normalise-line-endings",
+  "rights": {
+    "licence": "PSF-2.0",
+    "licence_url": "https://docs.python.org/3/license.html",
+    "notice": "Python Software Foundation License Version 2. Keep the PSF copyright notice.",
+    "actions": {
+      "fetch": "allowed",
+      "install": "allowed",
+      "run": "allowed",
+      "inspect": "allowed",
+      "send-to-model": "unknown",
+      "adapt": "allowed",
+      "bundle": "allowed",
+      "redistribute": "allowed"
+    },
+    "basis": "The adapter was written by srcpans and is Apache-2.0. What it calls keeps its own licence, read from the licence published with it. A person should confirm it. Sending source to a model is left undecided because the licence does not mention it."
+  },
+  "requires": [
+    "python"
+  ],
+  "limits": [
+    "Checked on this recipe's own cases, and no more"
+  ],
+  "platforms": [
+    "linux-x86_64"
+  ],
+  "dependencies": []
+}

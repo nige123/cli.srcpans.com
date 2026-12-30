@@ -1,0 +1,146 @@
+{
+  "capability": "move-through-states",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "881fb75bb1654ed55d86060bb067f2c716f8e155f57bb73fd444e53713aafec8",
+        "url": "https://files.pythonhosted.org/packages/4f/83/9e90f3494057d73c9e6bd8de8488af7c9fa714666ccc2db30fe07d147818/transitions-0.9.3.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "transitions",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "ebb668d6f6fda38170dcaff7b80dd00db0c0f3065fe6cdc018aa000d7ef44cf6",
+      "package": "pkg:pypi/transitions@0.9.3",
+      "page": "https://pypi.org/project/transitions/",
+      "publisher": "Tal Yarkoni",
+      "released": "2025-07-02",
+      "repository": "https://github.com/pytransitions/transitions",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://pypi.org/pypi/transitions/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:19:58Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "A lightweight, object-oriented Python state machine implementation with many extensions.",
+      "version": "0.9.3"
+    },
+    {
+      "artefact": {
+        "sha256": "78a2a8ecb10a00015dd5f0ebc953505404ec25d899f13f473738aa5b104555ad",
+        "url": "https://files.pythonhosted.org/packages/67/bf/50bb5670c06116cd0aab14a304e47de4f8a0a3ac5ed5b91d4b5353d0c68d/python_statemachine-3.2.3.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "python-statemachine",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "c50c51cd953b627c41062a128407685825036c8105d286057b1f074e0e2dec1a",
+      "package": "pkg:pypi/python-statemachine@3.2.3",
+      "page": "https://pypi.org/project/python-statemachine/",
+      "publisher": "Fernando Macedo",
+      "released": "2026-12-29",
+      "repository": "https://github.com/fgmacedo/python-statemachine",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://pypi.org/pypi/python-statemachine/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:19:58Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python Finite State Machines made easy.",
+      "version": "3.2.3"
+    },
+    {
+      "artefact": {
+        "sha256": "e5ab3e6bb140088e2015e771b5a62895a3ea82074b2cedbb52b0f1b0be9b49c8",
+        "url": "https://cpan.metacpan.org/authors/id/D/DW/DWHEELER/FSA-Rules-0.35.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "FSA-Rules",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "e40ad6034f85d0f1a0589ca25fedfd770805bf504323683faf9d13e6390e2f5d",
+      "package": "pkg:cpan/DWHEELER/FSA-Rules@0.35",
+      "page": "https://metacpan.org/dist/FSA-Rules",
+      "publisher": "DWHEELER",
+      "released": "2015-03-16",
+      "repository": "https://github.com/theory/fsa-rules/",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/FSA-Rules",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Build simple rules-based state machines in Perl",
+      "version": "0.35"
+    },
+    {
+      "artefact": {
+        "sha256": "bf4ce4bfb579df3f59af90ef0372cd1dca976507f8718da8b78d3aac6f437470",
+        "url": "https://cpan.metacpan.org/authors/id/S/SA/SALVA/Class-StateMachine-0.24.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Class-StateMachine",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "4cb091e1b97b22e0dcd3d25570b94728dd3e2864fc255a7fac5e647eb1e7f564",
+      "package": "pkg:cpan/SALVA/Class-StateMachine@0.24",
+      "page": "https://metacpan.org/dist/Class-StateMachine",
+      "publisher": "SALVA",
+      "released": "2014-05-06",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:58Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Class-StateMachine",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "define classes for state machines",
+      "version": "0.24"
+    },
+    {
+      "artefact": {
+        "url": "https://360.zef.pm/D/SL/DSL_FINITESTATEMACHINES/358b65b7d0eee1728ebd367f16e6f72631d5ba2b.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DSL::FiniteStateMachines",
+      "language": "raku",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "abd4e497b2c7be03538c38cbc7b1aca3813d8d4a73f29d892ffdb3550c9164c5",
+      "package": "pkg:raku/zef:antononcube/DSL::FiniteStateMachines@0.1.4",
+      "page": "https://raku.land/zef:antononcube/DSL::FiniteStateMachines",
+      "publisher": "Anton Antonov",
+      "released": "",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://360.zef.pm/index.json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "zef",
+      "summary": "Finite State Machines (FSMs) roles and classes for making conversational agents based on Domain Specific Languages (DSLs).",
+      "version": "0.1.4"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

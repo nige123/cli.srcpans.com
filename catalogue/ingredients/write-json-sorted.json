@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "write-json-sorted",
+  "title": "Write JSON the same way every time",
+  "does": "Turns values into JSON with its names in order, ready to compare or sign.",
+  "status": "ready",
+  "catches": "Give the same text for the same value every time.",
+  "contract": {
+    "id": "write-json-sorted",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "value",
+        "type": "json",
+        "error": "INVALID_VALUE"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

@@ -1,0 +1,120 @@
+{
+  "capability": "validate-json-schema",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "0c26707e2efad8aa1bfc5b7ce170f3fccc2e4918ff85989ba9ffa9facb2be326",
+        "url": "https://files.pythonhosted.org/packages/b3/fc/e067678238fa451312d4c62bf6e6cf5ec56375422aee02f9cb5f909b3047/jsonschema-4.26.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "jsonschema",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "adaebf43de8ebbd913dce56f3ef585c1fc12b35f327efe85859d0c1293e95499",
+      "package": "pkg:pypi/jsonschema@4.26.0",
+      "page": "https://pypi.org/project/jsonschema/",
+      "publisher": "Julian Berman",
+      "released": "2026-01-07",
+      "repository": "https://github.com/python-jsonschema/jsonschema",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/jsonschema/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "An implementation of JSON Schema validation for Python",
+      "version": "4.26.0"
+    },
+    {
+      "artefact": {
+        "sha256": "8330c91b027dcf941efcb7b1f0998515ff95d177ea15bbabdfe8671965620901",
+        "url": "https://files.pythonhosted.org/packages/1c/80/cc3c531dd70c8ffa1045aecf33c97c5581cc8fd0e824b3ecb2c1881550c1/fastjsonschema-2.22.3.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "fastjsonschema",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "cda35e99e87283a054c0d95f335b498a336155511ba4b51aa5e32f44dffcf3a0",
+      "package": "pkg:pypi/fastjsonschema@2.22.3",
+      "page": "https://pypi.org/project/fastjsonschema/",
+      "publisher": "Michal Horejsek",
+      "released": "2026-11-01",
+      "repository": "https://github.com/horejsek/python-fastjsonschema",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/fastjsonschema/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Fastest Python implementation of JSON schema",
+      "version": "2.22.3"
+    },
+    {
+      "artefact": {
+        "sha256": "9f1d86f6fef638aaf610e3be28d2027aec4a48e2dc0eeba52ef8cd564515e004",
+        "url": "https://cpan.metacpan.org/authors/id/J/JH/JHTHORSEN/JSON-Validator-5.19.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "JSON-Validator",
+      "language": "perl",
+      "licence": "Artistic-2.0",
+      "metadata_digest": "f479f892623a3bbd60eaf5a3b7b56f610766af19c11367a77816762b3c1f59b8",
+      "package": "pkg:cpan/JHTHORSEN/JSON-Validator@5.19",
+      "page": "https://metacpan.org/dist/JSON-Validator",
+      "publisher": "JHTHORSEN",
+      "released": "2026-06-10",
+      "repository": "https://github.com/jhthorsen/json-validator",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/JSON-Validator",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Validate data against a JSON schema",
+      "version": "5.19"
+    },
+    {
+      "artefact": {
+        "sha256": "c58e820088bde20e395ad6ebcb68c958d72dd374ade0f900f6e6ce5b38184d60",
+        "url": "https://cpan.metacpan.org/authors/id/E/ET/ETHER/JSON-Schema-Modern-0.658.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "JSON-Schema-Modern",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "cee0eb0823c040a7734c7bb785cba897e080c93a25535899519afed79e3c3679",
+      "package": "pkg:cpan/ETHER/JSON-Schema-Modern@0.658",
+      "page": "https://metacpan.org/dist/JSON-Schema-Modern",
+      "publisher": "ETHER",
+      "released": "2026-12-28",
+      "repository": "https://github.com/karenetheridge/JSON-Schema-Modern",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/JSON-Schema-Modern",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Validate data against a schema using a JSON Schema",
+      "version": "0.658"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

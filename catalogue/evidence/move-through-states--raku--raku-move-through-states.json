@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-move-through-states@1+db59923b000cfbd2",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 3,
+  "provider": "raku-move-through-states",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:39Z",
+  "recipe": "move-through-states",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "3601b850c3fea87fd03861f2480d506f19ca0ba9aff035050b45cdcc73dd8b24",
+  "target": "raku"
+}

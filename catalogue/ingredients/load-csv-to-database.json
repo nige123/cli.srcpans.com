@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "load-csv-to-database",
+  "title": "Load a CSV file into a database",
+  "does": "Puts rows into a table, all or none.",
+  "status": "ready",
+  "catches": "Load every row or none, and keep 007 as 007.",
+  "contract": {
+    "id": "load-csv-to-database",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "text",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "records"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

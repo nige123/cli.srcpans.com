@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "camel-to-snake",
+  "release": "1.0.0",
+  "title": "Turn camelCase into snake_case",
+  "problem": "Changes the way a name is written.",
+  "terms": [
+    "snake case",
+    "naming",
+    "convert"
+  ],
+  "example": {
+    "words": "orderLineTotal gives order_line_total",
+    "input": "orderLineTotal",
+    "output": "order_line_total"
+  },
+  "ingredient": "camel-to-snake",
+  "ingredients": [
+    "camel-to-snake"
+  ],
+  "targets": {
+    "raku": [
+      "raku-camel-to-snake"
+    ],
+    "perl": [
+      "perl-camel-to-snake"
+    ],
+    "python": [
+      "python-camel-to-snake"
+    ]
+  },
+  "code": {
+    "raku": "sub run($name) {\n    $name.subst(/ <?after <[a..z0..9]>> <?before <[A..Z]>> | <?after <[A..Z]>> <?before <[A..Z]> <[a..z]>> /, '_', :g).lc;\n}",
+    "perl": "sub ($name) { return lc $name =~ s/(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/_/gr };",
+    "python": "import re\n\n\ndef run(name):\n    return re.sub(r\"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])\", \"_\", name).lower()"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

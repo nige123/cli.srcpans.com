@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-split-bill@1+ea77613b1a5b6c98",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "perl-split-bill",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:36Z",
+  "recipe": "split-bill",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "9a825b0f246f6423fd6937f5f976591c21db7c45a01a5785e4bef07c3d68915d",
+  "target": "perl"
+}

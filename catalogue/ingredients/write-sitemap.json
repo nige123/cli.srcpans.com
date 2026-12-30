@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "write-sitemap",
+  "title": "Write a sitemap",
+  "does": "Lists a site's pages for search engines.",
+  "status": "ready",
+  "catches": "Escape every address.",
+  "contract": {
+    "id": "write-sitemap",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "addresses",
+        "type": "strings",
+        "error": "INVALID_ADDRESSES"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

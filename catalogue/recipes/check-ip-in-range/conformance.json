@@ -1,0 +1,62 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "192.168.1.7",
+        "192.168.1.0/24"
+      ],
+      "expected": true
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "192.168.2.7",
+        "192.168.1.0/24"
+      ],
+      "expected": false
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "10.0.0.1",
+        "0.0.0.0/0"
+      ],
+      "expected": true
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        "10.0.0.1",
+        "10.0.0.1/32"
+      ],
+      "expected": true
+    },
+    {
+      "id": "case-5",
+      "inputs": [
+        "10.0.0.2",
+        "10.0.0.1/32"
+      ],
+      "expected": false
+    }
+  ],
+  "invalid": [
+    {
+      "id": "bad-1",
+      "inputs": [
+        "300.1.1.1",
+        "10.0.0.0/8"
+      ],
+      "error": "INVALID_ADDRESS"
+    },
+    {
+      "id": "bad-2",
+      "inputs": [
+        "1.2.3",
+        "10.0.0.0/8"
+      ],
+      "error": "INVALID_ADDRESS"
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "schema": "srcpans.capabilities/1",
+  "category": "business",
+  "title": "Business workflow",
+  "capabilities": [
+    {
+      "slug": "import-orders",
+      "title": "Import orders from a file",
+      "does": "Reads orders and says which rows are wrong.",
+      "terms": [
+        "orders",
+        "import",
+        "csv"
+      ],
+      "takes": "text",
+      "gives": "orders, faults",
+      "always": "Keep an order number exactly as it was written.",
+      "recipe": "import-orders"
+    },
+    {
+      "slug": "match-records",
+      "title": "Match payments to invoices",
+      "does": "Pairs records that agree on a reference and an amount.",
+      "terms": [
+        "reconcile",
+        "match",
+        "payments"
+      ],
+      "takes": "records, records",
+      "gives": "matched, unmatched",
+      "always": "Use each payment once."
+    },
+    {
+      "slug": "reconcile-totals",
+      "title": "Check two totals agree",
+      "does": "Compares two lists of amounts and shows the difference.",
+      "terms": [
+        "reconciliation",
+        "ledger",
+        "balance"
+      ],
+      "takes": "amounts, amounts",
+      "gives": "summary",
+      "always": "Hide no difference, however small.",
+      "recipe": "reconcile-totals"
+    },
+    {
+      "slug": "validate-invoice",
+      "title": "Check that an invoice adds up",
+      "does": "Checks lines against the total.",
+      "terms": [
+        "invoice",
+        "validate",
+        "check"
+      ],
+      "takes": "invoice",
+      "gives": "faults",
+      "always": "Name every line that does not add up.",
+      "recipe": "validate-invoice"
+    },
+    {
+      "slug": "check-card-number",
+      "title": "Check a card number's shape",
+      "does": "Applies the Luhn check.",
+      "terms": [
+        "luhn",
+        "card",
+        "checksum"
+      ],
+      "takes": "text",
+      "gives": "yes or no",
+      "always": "Say only that the digits fit, never that the card is real.",
+      "recipe": "check-card-number"
+    },
+    {
+      "slug": "check-iban",
+      "title": "Check a bank account number",
+      "does": "Applies the IBAN check.",
+      "terms": [
+        "iban",
+        "bank",
+        "mod 97"
+      ],
+      "takes": "text",
+      "gives": "yes or no",
+      "always": "Say only that the digits fit, never that the account exists.",
+      "recipe": "check-iban"
+    },
+    {
+      "slug": "check-isbn",
+      "title": "Check a book number",
+      "does": "Applies the ISBN-13 check.",
+      "terms": [
+        "isbn",
+        "book",
+        "check digit"
+      ],
+      "takes": "text",
+      "gives": "yes or no",
+      "always": "Follow the published rule.",
+      "recipe": "check-isbn"
+    },
+    {
+      "slug": "normalise-product-code",
+      "title": "Write a product code one way",
+      "does": "Tidies a code and keeps its noughts.",
+      "terms": [
+        "sku",
+        "product",
+        "normalise"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Keep every leading nought."
+    },
+    {
+      "slug": "normalise-phone-number",
+      "title": "Write a phone number one way",
+      "does": "Gives a number in international form.",
+      "terms": [
+        "phone",
+        "e.164",
+        "normalise"
+      ]
+    },
+    {
+      "slug": "normalise-postcode",
+      "title": "Write a UK postcode one way",
+      "does": "Puts the space where it belongs.",
+      "terms": [
+        "postcode",
+        "address",
+        "uk"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Refuse what does not have the shape of a postcode.",
+      "recipe": "normalise-postcode"
+    },
+    {
+      "slug": "make-invoice-number",
+      "title": "Give the next invoice number",
+      "does": "Adds one and keeps the shape.",
+      "terms": [
+        "invoice number",
+        "sequence",
+        "increment"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Keep the width, and grow when it runs out.",
+      "recipe": "make-invoice-number"
+    },
+    {
+      "slug": "find-changed-records",
+      "title": "Say which records changed",
+      "does": "Compares two copies of a list by key.",
+      "terms": [
+        "delta",
+        "sync",
+        "change detection"
+      ],
+      "takes": "records, records, key",
+      "gives": "added, removed, changed",
+      "always": "Report every change once.",
+      "recipe": "find-changed-records"
+    },
+    {
+      "slug": "approval-steps",
+      "title": "Say who approves next",
+      "does": "Works out the next approver from an amount.",
+      "terms": [
+        "approval",
+        "workflow",
+        "threshold"
+      ],
+      "takes": "amount, rules",
+      "gives": "list",
+      "always": "Leave out nobody the rules name."
+    },
+    {
+      "slug": "move-through-states",
+      "title": "Allow only the moves that make sense",
+      "does": "Checks each move against a map of states.",
+      "terms": [
+        "state machine",
+        "workflow",
+        "status"
+      ],
+      "takes": "state, moves, map",
+      "gives": "state",
+      "always": "Refuse a move the map does not have.",
+      "recipe": "move-through-states"
+    },
+    {
+      "slug": "price-by-quantity",
+      "title": "Price by how many are bought",
+      "does": "Applies price breaks.",
+      "terms": [
+        "tiered pricing",
+        "quantity break",
+        "volume"
+      ],
+      "takes": "quantity, bands",
+      "gives": "pennies",
+      "always": "Use exactly one band."
+    },
+    {
+      "slug": "calculate-stock",
+      "title": "Work out what is in stock",
+      "does": "Adds what came in and takes what went out.",
+      "terms": [
+        "inventory",
+        "stock",
+        "movements"
+      ],
+      "takes": "movements",
+      "gives": "counts",
+      "always": "Refuse to go below nothing."
+    },
+    {
+      "slug": "charge-once",
+      "title": "Take a payment once",
+      "does": "Uses a key so a retry never charges twice.",
+      "terms": [
+        "payment",
+        "stripe",
+        "idempotency"
+      ]
+    },
+    {
+      "slug": "prorate-charge",
+      "title": "Charge for part of a month",
+      "does": "Works out the share of a price for some days.",
+      "terms": [
+        "proration",
+        "subscription",
+        "billing"
+      ],
+      "takes": "pennies, days, days",
+      "gives": "pennies",
+      "always": "Never charge more than the whole."
+    },
+    {
+      "slug": "age-debts",
+      "title": "Sort unpaid invoices by how late they are",
+      "does": "Puts amounts into 30, 60 and 90 day columns.",
+      "terms": [
+        "aged debtors",
+        "receivables",
+        "overdue"
+      ],
+      "takes": "invoices, date",
+      "gives": "totals",
+      "always": "Put every invoice in exactly one column."
+    },
+    {
+      "slug": "import-contacts",
+      "title": "Import a list of people",
+      "does": "Reads names and addresses and joins repeats.",
+      "terms": [
+        "contacts",
+        "crm",
+        "vcard"
+      ]
+    }
+  ]
+}

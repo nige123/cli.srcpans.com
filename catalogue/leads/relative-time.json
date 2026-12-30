@@ -1,0 +1,120 @@
+{
+  "capability": "relative-time",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "1d6a36c453dbfbb3f0b34601d2e0b4ce5d48d780305cd45714843f0068fde6ac",
+        "url": "https://files.pythonhosted.org/packages/d0/a7/5391f6db94bf16289ca63ce2632eef2eba7b9991e701016ac66f04539d47/humanize-4.17.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "humanize",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "1cdaf21eac0755f397d56b8a309682f4d2cf7e1ca3e1512fba42674f8c690a61",
+      "package": "pkg:pypi/humanize@4.17.0",
+      "page": "https://pypi.org/project/humanize/",
+      "publisher": "Hugo van Kemenade",
+      "released": "2026-11-12",
+      "repository": "https://github.com/python-humanize/humanize",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/humanize/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python humanize utilities",
+      "version": "4.17.0"
+    },
+    {
+      "artefact": {
+        "sha256": "ed0cc050e98001b8779e84d461b0098c4ac597e88704a655582b21d116e526d7",
+        "url": "https://files.pythonhosted.org/packages/b9/33/032cdc44182491aa708d06a68b62434140d8c50820a087fac7af37703357/arrow-1.4.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "arrow",
+      "language": "python",
+      "licence": "Apache-2.0",
+      "metadata_digest": "6a1c1ed7ca55dc5d9b5728ddcafa323c76f6f0b072c3918cec541f48b82cc772",
+      "package": "pkg:pypi/arrow@1.4.0",
+      "page": "https://pypi.org/project/arrow/",
+      "publisher": "Chris Smith",
+      "released": "2025-10-18",
+      "repository": "https://github.com/arrow-py/arrow",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/arrow/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Better dates & times for Python",
+      "version": "1.4.0"
+    },
+    {
+      "artefact": {
+        "sha256": "6282d3cd714f6b0a812339ddb1c14f80e7d90dde8453704ab6bc6f73105b69f1",
+        "url": "https://cpan.metacpan.org/authors/id/M/MA/MAURICE/Time-Ago-1.00.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Time-Ago",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "4367f709edf75442c83140ed3a853731687484570e592e7e1925aa42b7d7d079",
+      "package": "pkg:cpan/MAURICE/Time-Ago@1.00",
+      "page": "https://metacpan.org/dist/Time-Ago",
+      "publisher": "MAURICE",
+      "released": "2017-05-18",
+      "repository": "https://github.com/mla/time-ago",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Time-Ago",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Approximate duration in words",
+      "version": "1.00"
+    },
+    {
+      "artefact": {
+        "sha256": "9d384cf926051bd6eb511cd9069b296bf33fd3fa699eceae44d56f49e939a076",
+        "url": "https://cpan.metacpan.org/authors/id/M/MS/MSTRAT/DateTime-Format-Human-Duration-0.64.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DateTime-Format-Human-Duration",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "49e41afc46b797d8ab0a1daec602474beb7ffdbe2196083f0f872c1097ea3daf",
+      "package": "pkg:cpan/MSTRAT/DateTime-Format-Human-Duration@0.64",
+      "page": "https://metacpan.org/dist/DateTime-Format-Human-Duration",
+      "publisher": "MSTRAT",
+      "released": "2016-07-21",
+      "repository": "https://github.com/mstratman/DateTime-Format-Human-Duration",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/DateTime-Format-Human-Duration",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Get a locale specific string describing the span of a given duration",
+      "version": "0.64"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

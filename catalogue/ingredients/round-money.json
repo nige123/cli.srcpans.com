@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "round-money",
+  "title": "Round to pennies",
+  "does": "Rounds half to even, as banks do.",
+  "status": "ready",
+  "catches": "Use the rule that was named, for negative amounts too.",
+  "contract": {
+    "id": "round-money",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "amount",
+        "type": "text",
+        "error": "INVALID_AMOUNT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

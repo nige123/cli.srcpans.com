@@ -1,0 +1,41 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "transpose-table",
+  "release": "1.0.0",
+  "title": "Swap rows and columns",
+  "problem": "Turns rows into columns.",
+  "terms": [
+    "transpose",
+    "pivot",
+    "matrix"
+  ],
+  "example": {
+    "words": "[[\"a\", \"b\"], [\"1\", \"2\"]] gives [[\"a\", \"1\"], [\"b\", \"2\"]]",
+    "input": "[[\"a\", \"b\"], [\"1\", \"2\"]]",
+    "output": "[[\"a\", \"1\"], [\"b\", \"2\"]]"
+  },
+  "ingredient": "transpose-table",
+  "ingredients": [
+    "transpose-table"
+  ],
+  "targets": {
+    "raku": [
+      "raku-transpose-table"
+    ],
+    "perl": [
+      "perl-transpose-table"
+    ],
+    "python": [
+      "python-transpose-table"
+    ]
+  },
+  "code": {
+    "raku": "sub run(@rows) {\n    die 'UNEVEN_ROWS: the rows are not all one length' if @rows.map(*.elems).unique > 1;\n    return [] unless @rows;\n    (^@rows[0]).map(-> $column { @rows.map(*[$column]).Array }).Array;\n}",
+    "perl": "sub ($rows) {\n    return [] unless @$rows;\n    my $width = @{ $rows->[0] };\n    die \"UNEVEN_ROWS: the rows are not all one length\\n\" if grep { @$_ != $width } @$rows;\n    return [map { my $column = $_; [map { $_->[$column] } @$rows] } 0 .. $width - 1];\n};",
+    "python": "def run(rows):\n    try:\n        return [list(column) for column in zip(*rows, strict=True)]\n    except ValueError:\n        raise ValueError(\"UNEVEN_ROWS: the rows are not all one length\")"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}

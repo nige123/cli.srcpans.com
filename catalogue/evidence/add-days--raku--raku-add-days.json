@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-add-days@1+a2a281dc621ee6f0",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 6,
+  "provider": "raku-add-days",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:32Z",
+  "recipe": "add-days",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "7d3fca51ef577409a8c85ea8a405bae9fbff24a9d39c6e0561cad6f1ff98c942",
+  "target": "raku"
+}

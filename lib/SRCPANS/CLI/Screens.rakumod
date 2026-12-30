@@ -6,6 +6,7 @@ use SRCPANS::Settings;
 use SRCPANS::CLI::Dress;
 use SRCPANS::CLI::Commands;
 use SRCPANS::Change::Authority;
+use SRCPANS::Catalogue::Maturity;
 use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::CLI::Screens;
@@ -13,7 +14,8 @@ unit module SRCPANS::CLI::Screens;
 sub screen-for(Str $command, %r --> List) is export {
     my @body = do given $command {
         when 'find'              { found(%r)     }
-        when 'show'              { recipe(%r)    }
+        when 'show'              { %r<maturity> ?? capability(%r) !! recipe(%r) }
+        when 'propose'           { proposal(%r)  }
         when 'prompt'            { prompt(%r)    }
         when 'status'            { status(%r)    }
         when 'alerts'            { alerts(%r)    }
@@ -29,14 +31,46 @@ sub screen-for(Str $command, %r --> List) is export {
 }
 
 sub found(%r --> List) {
-    return (phrase('screens.try-fewer-or-plainer-words'), '', 'next:  srcpans find "another way to say it"') unless %r<recipes>;
+    return (phrase('screens.try-fewer-or-plainer-words'), '', 'next:  srcpans find "another way to say it"') if not %r<recipes> and not %r<untested>;
+    return (|leads-found(%r), '', "next:  srcpans show {%r<untested>[0]<slug>}") unless %r<recipes>;
     my @shown = %r<recipes>.head(5);
     my @rows  = @shown.map(-> %f { [%f<recipe>, standing-of(%f), %f<title>] });
     my $more  = %r<recipes> - @shown;
     (
         |table(@rows), |(phrase('screens.and-more-with-json', :$more) if $more > 0), '',
         "found by {@shown[0]<why>.join(', ')}", |legend(@shown.map(*<pans>.Slip)), '',
-        "next:  srcpans show {@shown[0]<slug>}{%r<target> ?? " --for {%r<target>}" !! ''}",
+        |(|leads-found(%r), '' if %r<untested>),
+        "next:  srcpans show {is-only-faint(@shown[0]) && %r<untested> ?? %r<untested>[0]<slug> !! @shown[0]<slug>}{%r<target> ?? " --for {%r<target>}" !! ''}",
+    ).List;
+}
+
+#| A word in the description and nowhere else: a lead may be nearer.
+sub is-only-faint(%found --> Bool) { %found<why>.join eq phrase('catalogue.the-problem-it-solves') }
+
+#| Shown apart from recipes, and never with a tick.
+sub leads-found(%r --> List) {
+    my @rows = %r<untested>.map({ ["? {.<slug>}", phrase('screens.not-tested-yet'), .<title>] });
+    table(@rows).List;
+}
+
+sub capability(%r --> List) {
+    my %state = %r<maturity>;
+    my @found = %r<leads>.head(8).map({ [.<package>.split('@')[0].subst('pkg:', ''), .<version>, .<licence> || .<rights>] });
+    (
+        |folded(%r<does>), '',
+        |("in, out       {%r<takes>} -> {%r<gives>}" if %r<takes>), |('promise       ' ~ %r<always> if %r<always>),
+        "checked       {maturity-in-words(%state<verification>)}", "licences      {maturity-in-words(%state<rights>)}", "known flaws   {maturity-in-words(%state<security>)}", '',
+        |(@found ?? (|table(@found), '', phrase('screens.a-lead-is-a-place-to-start')) !! (phrase('screens.nobody-found-a-package-yet'),)), '',
+        'next:  srcpans find "something close to it"',
+    ).List;
+}
+
+sub proposal(%r --> List) {
+    my @rows = %r<capabilities>.head(8).map({ [.<slug>, .<recipe> ?? 'has a recipe' !! phrase('screens.not-tested-yet'), .<why>] });
+    (
+        "package       {%r<package><package>}", "licence       {%r<package><licence> || %r<package><rights_why>}", '',
+        |(|table(@rows), '' if @rows), phrase('screens.a-proposal-is-a-start'), '',
+        @rows ?? "next:  srcpans show {%r<capabilities>[0]<slug>}" !! 'next:  srcpans find "what it does"',
     ).List;
 }
 

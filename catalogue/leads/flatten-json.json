@@ -1,0 +1,63 @@
+{
+  "capability": "flatten-json",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "4008b1bd81743e6fcdc29ddbb640f5c1589376116e0c8f36cb4a0003d41fe102",
+        "url": "https://files.pythonhosted.org/packages/0f/14/e9b5e4a8dd7edccc9d0791c4ed2180e50b00ab4c19b07081308814dd4e68/flatten_json-0.1.14.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "flatten-json",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "83fa0542b704a7e6f38de792c11d7cec1386815625926903a700272f2d189972",
+      "package": "pkg:pypi/flatten-json@0.1.14",
+      "page": "https://pypi.org/project/flatten-json/",
+      "publisher": "Amir Ziai",
+      "released": "2023-10-27",
+      "repository": "https://github.com/amirziai/flatten",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/flatten-json/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Flatten JSON objects",
+      "version": "0.1.14"
+    },
+    {
+      "artefact": {
+        "sha256": "70c6c49d8b6c460746417a5098edd2a0fd31fd8b86c54bf8492e853c1f4e4b98",
+        "url": "https://cpan.metacpan.org/authors/id/B/BB/BBC/Hash-Flatten-1.19.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Hash-Flatten",
+      "language": "perl",
+      "licence": "",
+      "metadata_digest": "6defbef62d55d54fff66165296f59fb574833ce3349212934cf33c095b781262",
+      "package": "pkg:cpan/BBC/Hash-Flatten@1.19",
+      "page": "https://metacpan.org/dist/Hash-Flatten",
+      "publisher": "BBC",
+      "released": "2010-09-24",
+      "repository": "",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Hash-Flatten",
+      "rights": "unresolved",
+      "rights_why": "its archive names no licence",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "flatten/unflatten complex data hashes",
+      "version": "1.19"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

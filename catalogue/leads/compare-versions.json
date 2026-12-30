@@ -1,0 +1,120 @@
+{
+  "capability": "compare-versions",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a",
+        "url": "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "packaging",
+      "language": "python",
+      "licence": "Apache-2.0 OR BSD-2-Clause",
+      "metadata_digest": "0efd04bbd8eb11866c413ff1a58bb5738638d860244bcf3c81767524849a965f",
+      "package": "pkg:pypi/packaging@26.4",
+      "page": "https://pypi.org/project/packaging/",
+      "publisher": "Donald Stufft",
+      "released": "2026-11-23",
+      "repository": "https://github.com/pypa/packaging",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://pypi.org/pypi/packaging/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:19:11Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Core utilities for Python packages",
+      "version": "26.4"
+    },
+    {
+      "artefact": {
+        "sha256": "ac792a1e542488942e6f13c86a5357c32aa2563a7c5f40b05fd5ff6ef6049dc1",
+        "url": "https://files.pythonhosted.org/packages/bd/06/bef2db55012e56fc92c0fa9dd29feb5f2af4936a0e171c54d30949ff47ce/semver-3.2.2.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "semver",
+      "language": "python",
+      "licence": "BSD-3-Clause",
+      "metadata_digest": "b4eb500a8f7b295421ce419a437e5be651034d19d19786699e2613f2f5a0f894",
+      "package": "pkg:pypi/semver@3.2.2",
+      "page": "https://pypi.org/project/semver/",
+      "publisher": "Kostiantyn Rybnikov",
+      "released": "2026-12-16",
+      "repository": "https://github.com/python-semver/python-semver",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://pypi.org/pypi/semver/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:19:11Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Python helper for Semantic Versioning (https://semver.org)",
+      "version": "3.2.2"
+    },
+    {
+      "artefact": {
+        "sha256": "8c0ae2085ba78a86ea79f625e7e51ca2d1ace127cf88cdbc5243d1b9d1531016",
+        "url": "https://cpan.metacpan.org/authors/id/D/DW/DWHEELER/SemVer-v0.10.0.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "SemVer",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "8d9886688551c4f363b5a446aca406833b2f3820af5a5a73a1aa3ab541bdd180",
+      "package": "pkg:cpan/DWHEELER/SemVer@v0.10.0",
+      "page": "https://metacpan.org/dist/SemVer",
+      "publisher": "DWHEELER",
+      "released": "2020-05-09",
+      "repository": "https://github.com/theory/semver",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/SemVer",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Use semantic version numbers",
+      "version": "v0.10.0"
+    },
+    {
+      "artefact": {
+        "sha256": "e2163cd4e3e805662c2ed6788fda35870fd804ecd949554c56454f50f8d1d1a1",
+        "url": "https://cpan.metacpan.org/authors/id/D/DA/DAGOLDEN/Version-Next-1.000.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "Version-Next",
+      "language": "perl",
+      "licence": "Apache-2.0",
+      "metadata_digest": "c67011bb33132d58cec9450cafde4fb0f9f0440c75d06e414039f57abd5d1fb1",
+      "package": "pkg:cpan/DAGOLDEN/Version-Next@1.000",
+      "page": "https://metacpan.org/dist/Version-Next",
+      "publisher": "DAGOLDEN",
+      "released": "2016-02-25",
+      "repository": "https://github.com/dagolden/Version-Next",
+      "retrieved_at": "2026-12-30T18:19:11Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/Version-Next",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "increment module version numbers simply and correctly",
+      "version": "1.000"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

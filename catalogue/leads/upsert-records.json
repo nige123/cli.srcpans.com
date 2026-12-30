@@ -1,0 +1,63 @@
+{
+  "capability": "upsert-records",
+  "leads": [
+    {
+      "artefact": {
+        "sha256": "fea5643722303be9cd9a9bb18924fb451046522d3a83d9b1dea118411575b182",
+        "url": "https://files.pythonhosted.org/packages/a2/bb/5779a9a9a8557567a51728bcc402c14adbc5fff9d5fdfef4e47224a1d214/sqlalchemy-2.1.10.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "SQLAlchemy",
+      "language": "python",
+      "licence": "MIT",
+      "metadata_digest": "23c14fd9df945ab1e3832dedf5194c960790c0933a5039cc98aed1918a3c78e6",
+      "package": "pkg:pypi/sqlalchemy@2.1.10",
+      "page": "https://pypi.org/project/SQLAlchemy/",
+      "publisher": "Mike Bayer",
+      "released": "2026-12-04",
+      "repository": "https://github.com/sqlalchemy/sqlalchemy",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://pypi.org/pypi/SQLAlchemy/json",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "at": "2026-12-30T18:21:21Z",
+        "by": "the advisories PyPI lists",
+        "known": [
+        ],
+        "state": "none-known"
+      },
+      "source": "pypi",
+      "summary": "Database Abstraction Library",
+      "version": "2.1.10"
+    },
+    {
+      "artefact": {
+        "sha256": "e0784e3861a197ad5aa17396f18901f0aaa8bab04a4330cb50038337ec30ca7f",
+        "url": "https://cpan.metacpan.org/authors/id/R/RI/RIBASUSHI/DBIx-Class-0.082844.tar.gz"
+      },
+      "found_by": "suggestion",
+      "id": "DBIx-Class",
+      "language": "perl",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "metadata_digest": "90821438b9bf2544c0165554fd47cca95fe9b4b05e714d7eb1fc8c315359ad71",
+      "package": "pkg:cpan/RIBASUSHI/DBIx-Class@0.082844",
+      "page": "https://metacpan.org/dist/DBIx-Class",
+      "publisher": "RIBASUSHI",
+      "released": "2025-01-16",
+      "repository": "https://github.com/Perl5/DBIx-Class",
+      "retrieved_at": "2026-12-30T18:21:21Z",
+      "retrieved_from": "https://fastapi.metacpan.org/v1/release/DBIx-Class",
+      "rights": "permissive",
+      "rights_why": "as its archive states; a person confirms it before adoption",
+      "security": {
+        "state": "not-assessed",
+        "why": "no public list of flaws covers it"
+      },
+      "source": "cpan",
+      "summary": "Extensible and flexible object relational mapper.",
+      "version": "0.082844"
+    }
+  ],
+  "schema": "srcpans.leads/1"
+}

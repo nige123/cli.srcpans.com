@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "inputs": [
+        "Crème Brûlée!"
+      ],
+      "expected": "creme-brulee"
+    },
+    {
+      "id": "case-2",
+      "inputs": [
+        "  Hello,   World  "
+      ],
+      "expected": "hello-world"
+    },
+    {
+      "id": "case-3",
+      "inputs": [
+        "007: No Time"
+      ],
+      "expected": "007-no-time"
+    },
+    {
+      "id": "case-4",
+      "inputs": [
+        "!!!"
+      ],
+      "expected": ""
+    },
+    {
+      "id": "case-5",
+      "inputs": [
+        "a--b_c"
+      ],
+      "expected": "a-b-c"
+    }
+  ],
+  "invalid": []
+}

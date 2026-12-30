@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-encode-url-part@1+c33cef63424f98f8",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 4,
+  "provider": "raku-encode-url-part",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T18:14:38Z",
+  "recipe": "encode-url-part",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "4ab016294f4e2eb264ba0929c22e89464c69a320fe9b9d281566b83821a3db36",
+  "target": "raku"
+}

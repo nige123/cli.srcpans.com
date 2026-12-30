@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-check-ip-in-range@1+9842c0822b01db2e",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 7,
+  "provider": "perl-check-ip-in-range",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:15Z",
+  "recipe": "check-ip-in-range",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "04608265f29a9c14274bc48ae1449f126f322f546dcb7c08ec7dfff4863ab45c",
+  "target": "perl"
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "check-ip-in-range",
+  "title": "Say whether an address is in a range",
+  "does": "Checks an IPv4 address against a CIDR range.",
+  "status": "ready",
+  "catches": "Refuse what is not an address.",
+  "contract": {
+    "id": "check-ip-in-range",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "address",
+        "type": "text",
+        "error": "INVALID_ADDRESS"
+      },
+      {
+        "name": "range",
+        "type": "text",
+        "error": "INVALID_RANGE"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "boolean"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

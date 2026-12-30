@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-merge-maps@1+16af000878807a68",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 5,
+  "provider": "perl-merge-maps",
+  "provider_version": "5.42",
+  "ran_at": "2026-12-30T18:13:25Z",
+  "recipe": "merge-maps",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "fc163be89e2820aba570c46bfaf12e8d57f490c14efba333ecc380fae8958870",
+  "target": "perl"
+}

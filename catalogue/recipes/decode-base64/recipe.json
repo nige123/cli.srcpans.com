@@ -1,0 +1,40 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "decode-base64",
+  "release": "1.0.0",
+  "title": "Decode Base64",
+  "problem": "Turns Base64 back into the text it was.",
+  "terms": [
+    "base64",
+    "decode"
+  ],
+  "example": {
+    "words": "\"\" gives \"\"",
+    "input": "\"\"",
+    "output": "\"\""
+  },
+  "ingredient": "decode-base64",
+  "ingredients": [
+    "decode-base64"
+  ],
+  "targets": {
+    "raku": [
+      "raku-decode-base64"
+    ],
+    "perl": [
+      "perl-decode-base64"
+    ],
+    "python": [
+      "python-decode-base64"
+    ]
+  },
+  "code": {
+    "raku": "my constant PLACES = %( |( |('A' .. 'Z'), |('a' .. 'z'), |('0' .. '9'), '+', '/' ).antipairs );\n\nsub run($text) {\n    die 'INVALID_BASE64: that is not Base64' unless is-base64($text);\n    my @bytes = $text.comb(4).map({ |three-bytes($_) });\n    Blob.new(@bytes).decode('utf-8');\n}\n\nsub is-base64(Str $text --> Bool) {\n    return False unless $text.chars %% 4;\n    so $text ~~ / ^ <[A..Za..z0..9+/]>* '=' ** 0..2 $ /;\n}\n\nsub three-bytes(Str $four --> List) {\n    my $padding = $four.comb('=').elems;\n    my $bits    = [+] $four.comb.map({ PLACES{$_} // 0 }) Z* 262144, 4096, 64, 1;\n    (16, 8, 0).map({ $bits +> $_ +& 255 }).head(3 - $padding).List;\n}",
+    "perl": "use Encode qw(decode);\nuse MIME::Base64 qw(decode_base64);\n\nsub ($text) {\n    my $fits = $text =~ m{\\A[A-Za-z0-9+/]*={0,2}\\z} && length($text) % 4 == 0;\n    die \"INVALID_BASE64: that is not Base64\\n\" unless $fits;\n    return decode('UTF-8', decode_base64($text), 1);\n};",
+    "python": "import base64\nimport binascii\n\n\ndef run(text):\n    try:\n        return base64.b64decode(text, validate=True).decode()\n    except (binascii.Error, UnicodeDecodeError) as problem:\n        raise ValueError(f\"INVALID_BASE64: {problem}\")"
+  },
+  "gaps": [
+    "Only what its cases cover has been checked"
+  ],
+  "credits": []
+}
