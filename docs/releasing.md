@@ -1,7 +1,8 @@
 <!-- Copyright Nige Ltd. Author: Nigel Hamilton. -->
 # Before a release
 
-Each of these is for a person. Nothing here has been published.
+Each of these is for a person. The source is public on GitHub. No version has been
+released to zef.
 
 - [ ] Confirm the licence list in [rights.md](rights.md), Artistic above all.
 - [ ] Read `NOTICE` against each project's own page.
