@@ -39,7 +39,7 @@ sub welcome-screen(--> List) is export {
 
 sub words-below(--> List) {
     (
-        '', |folded(INTRODUCTION), '',
+        '', |folded(INTRODUCTION, width => SCENE-WIDTH), '',
         |table((
             ['srcpans find "keep the last short batch"', phrase('screens.has-somebody-cooked-this-already')],
             ['srcpans status',                           phrase('screens.what-this-project-uses')],

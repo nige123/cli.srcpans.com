@@ -7,7 +7,7 @@ unit module SRCPANS::Words;
 
 constant STRAPLINE      is export = 'Reuse software. Keep control.';
 constant CALL-TO-ACTION is export = 'Ask your AI to check srcpans first';
-constant INTRODUCTION   is export = 'Find tested code across languages. Bring home just the bit you need. Decide what goes into your project.';
+constant INTRODUCTION   is export = 'Find tested code across languages. Bring into your codebase just the bit you need. Decide what goes into your project and what the software is for.';
 constant ACTION-HINT    is export = 'Copy a prompt for Claude Code, Codex or your favourite coding assistant.';
 
 constant CHECK-FIRST    is export = 'Before writing new code or adding a dependency, check srcpans for an existing recipe. Show me what it does, where it comes from, what it guarantees and whether it fits this project. Ask me before adopting it.';
@@ -21,7 +21,7 @@ constant LOGO           is export = (
 );
 
 #| What srcpans is good for, in one breath.
-constant IN-HOUSE       is export = 'Build quickly from other people’s repositories. Bring home the bit you need, and keep control of it.';
+constant IN-HOUSE       is export = 'Build quickly from other people’s repositories. Bring the bit you need into your codebase, and keep control of it.';
 constant YOUR-BIT       is export = 'Use the bit that iz4 you';
 
 #| The same instruction, about one recipe and one language.

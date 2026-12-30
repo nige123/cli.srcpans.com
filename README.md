@@ -10,8 +10,8 @@
 
 **Reuse software. Keep control.**
 
-Find tested code across languages. Bring home just the bit you need. Decide
-what goes into your project.
+Find tested code across languages. Bring into your codebase just the bit you
+need. Decide what goes into your project and what the software is for.
 
 ```raku
 use srcpans;
