@@ -20,7 +20,10 @@ my $repo = $?FILE.IO.parent.parent;
 my constant HELPERS = 5;                  # processes at once; each starts a sandbox per check
 
 #| Checks what has no current result: a new way to cook, or one whose code,
-#| cases or version changed.  --all checks everything again.
+#| cases or version changed.  --all checks everything again.  Five recipes for
+#| pages and queues are proved by the tests of the website as it was in Raku:
+#| --web names a checkout of its commit 4dee963.  Without one they are
+#| unassessed.
 sub MAIN(Str :$web = '/home/s3/web.srcpans.com', Bool :$all, Str :$keys) {
     my %index = builder().build;
     my @jobs  = jobs-in(%index);

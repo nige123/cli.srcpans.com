@@ -21,6 +21,7 @@ use SRCPANS::Discovery::Source::PyPI;
 use SRCPANS::Discovery::Source::RosettaCode;
 use SRCPANS::Discovery::Trail;
 use SRCPANS::Failure;
+use SRCPANS::Provider::Adapter;
 
 my $place = $*TMPDIR.add("srcpans-discovery-{$*PID}");
 $place.mkdir;
@@ -131,6 +132,9 @@ nok $catalogue.find('hash a password').first({ .<recipe><slug> eq 'hash-password
 {
     temp %*ENV<PATH> = '/nowhere';
     ok $catalogue.find('parse csv').elems, 'searching needs no worker';
+    nok $catalogue.find('parse an email').first({ .<recipe><slug> eq 'parse-csv' }), 'a recipe that only shares the verb is no answer';
+    ok $catalogue.find('parse').elems, '  but the verb alone finds everything that does it';
+    is-deeply $catalogue.index<adapters>{'python-more-itertools-chunked'}, adapter-identity('python-more-itertools-chunked'), 'the index says what each adapter is exactly';
 }
 
 # ---- withdrawn

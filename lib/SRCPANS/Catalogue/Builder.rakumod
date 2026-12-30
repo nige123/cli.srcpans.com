@@ -28,9 +28,15 @@ method build(--> Hash) {
     check-links(%recipes, %ingredients, %providers);
 
     my %index = schema => 'srcpans.index/1', :%ingredients, :%providers, :%recipes, evidence => self!evidence(%recipes, %providers),
-        categories => self!categories, capabilities => self!capabilities(%recipes);
+        categories => self!categories, capabilities => self!capabilities(%recipes), adapters => identities-of(%providers);
     %index<revision> = revision-of(%index);
     %index;
+}
+
+#| What each adapter is exactly, for a reader that cannot work it out from
+#| this code: a check made with another one says nothing about it.
+sub identities-of(%providers --> Hash) {
+    %providers.values.map(*<adapter>).unique.map({ $_ => adapter-identity($_) }).hash;
 }
 
 method !schema(Str $name) { read-json-file($!schemas.add("$name.schema.json")) }

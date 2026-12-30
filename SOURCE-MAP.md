@@ -129,7 +129,8 @@ and every source file in the repo is named here.
 
 - `use srcpans` and `mixin` are what other people's code calls: `lib/srcpans.rakumod`.
 - `srcpans.lock` in a project is read at run time by every version after the one that wrote it: `contracts/v1/lock.schema.json`.
-- The website reads `resources/index.json`, `lib/SRCPANS/Catalogue.rakumod` and `lib/SRCPANS/Words.rakumod`.
+- The website is Perl. It carries a copy of `resources/index.json`, and works out for itself what `lib/SRCPANS/Catalogue/Search.rakumod`, the standing of a mix and the records say here. Its own test, 22-same-as-the-command, compares the two, so change both together.
+- In that index, `adapters` has the exact identity of each adapter. A reader that cannot run this code compares it with the one in a check result: when they differ, the result is about something else.
 - `--brief` field order is the contract in `docs/cli.md`: add at the end, never reorder.
 - The tests in `t/intent` protect promises by name. A change to what they assert is the owner's decision.
 - Changing a worker in `resources/workers` changes its adapter's identity, so evidence and approvals for it lapse.

@@ -9,6 +9,10 @@ unit module SRCPANS::Catalogue::Search;
 
 my constant SMALL-WORDS = set <a an the to of for in on with without and or my me i we it is like something want do how make get use up out from>;
 
+#| What is done, and not to what. "Parse an email" is about email: a recipe
+#| that only parses is no answer to it.
+my constant ACTION-WORDS = <parse read write load save open create generate build convert turn change check validate verify find add remove delete send run show calculate compute handle process extract>;
+
 #| Where a word can match, what it is worth there, and how that is said.
 my constant FIELDS = (
     { field => 'slug',     worth => 10, words => 'catalogue.its-name' },
@@ -37,7 +41,7 @@ sub search-capabilities($catalogue, Str $query --> List) is export {
         my $exact = $query.trim.chars > 3 && "{%c<title>}\n{%c<terms>.join("\n")}".lc.contains($query.trim.lc);
         %( capability => %c, score => 5 * $name + 2 * $does + ($exact ?? 25 !! 0) );
     });
-    @found.grep(*<score> > 4).sort({ -.<score>, .<capability><slug> }).List;
+    @found.grep({ .<score> > 4 and is-about(@words, words-in("{.<capability><title>} {.<capability><terms>.join(' ')} {.<capability><does>}")) }).sort({ -.<score>, .<capability><slug> }).List;
 }
 
 sub words-in(Str $text --> List) {
@@ -52,6 +56,8 @@ sub stem(Str $word --> Str) {
 
 sub judged($catalogue, %recipe, Str $query, @words, $target --> Hash) {
     my %text = searchable-text($catalogue, %recipe);
+    return %( :%recipe, score => 0, why => [] ) unless is-about(@words, words-in(%text.values.join("\n")));
+
     my @hits = FIELDS.map(-> %f {
         my $matched = +(@words ∩ words-in(%text{%f<field>}));
         $matched ?? { words => phrase(%f<words>), score => %f<worth> * $matched } !! Empty;
@@ -62,6 +68,14 @@ sub judged($catalogue, %recipe, Str $query, @words, $target --> Hash) {
     my $works = $target.defined && $catalogue.mix(%recipe, $target)<standing> eq 'native' | 'bridged';
     @hits.push({ words => phrase('catalogue.it-works-in', language => %LANGUAGE-NAMES{$target}), score => 1 }) if @hits and $works;
     %( :%recipe, score => @hits.map(*<score>).sum, why => @hits.sort(-*<score>).map(*<words>).head(3).Array );
+}
+
+#| Whether a text has something the question is about. A question of nothing
+#| but actions is about those.
+sub is-about(@words, @text --> Bool) {
+    state $actions = ACTION-WORDS.map(&stem).Set;
+    my @things = @words.grep({ $_ ∉ $actions });
+    not @things or so @things ∩ @text;
 }
 
 sub searchable-text($catalogue, %recipe --> Hash) {
