@@ -43,6 +43,14 @@ for (80, 11), (133, 30), (250, 60) -> ($width, $height) {
     ok @rows.elems == $height && @rows.map(*.chars).all == $width, "a window of $width by $height is filled and no more";
     is @rows.join.comb(/'<' '═'+ '╡' .*? '╞' '═'+ '>'/).elems, PANS.elems, '  with every pan whole';
     ok @rows.map(*.trim-trailing.chars).max >= $width - 10, '  from side to side';
+
+    my $titled = SRCPANS::CLI::Welcome::Scene.new(:$width, :$height, title => 'a title');
+    my @shown  = $titled.frame(LAST-FRAME).map({ .map(*[0]).join });
+    my $at     = @shown.first(*.contains('a title'), :k);
+    my $above  = @shown.first(*.contains('◆'), :k);
+    ok abs($at - ($above - 1 - $at)) <= 1, '  its title midway between the top and the first lid';
+    ok abs(@shown[$at].index('a title') * 2 + 7 - $width) <= 1, '  and midway across';
+    ok $titled.frame(12)[$at].map(*[0]).join.contains('  a title  '), '  with nothing falling through it';
 }
 
 ok help-screen($_<name>).elems <= 16, "help $_<name> fits 16 lines" for @COMMANDS;

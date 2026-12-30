@@ -46,6 +46,7 @@ my constant GIFTS = (
 
 has Int $.width  = SCENE-WIDTH;
 has Int $.height = SCENE-HEIGHT;                 # the pans stand on the last row
+has Str $.title  = '';                           # everything falls behind it
 has $!taller;                                    # than the smallest scene, as a ratio
 has Int $!wall;                                  # how far in from its handle a pan's side is
 has Int $!trail;
@@ -73,8 +74,14 @@ method frame(Int $number --> List) {
     self!draw-pan(@rows, $_, min(1, $number / FALLING)) for ^PANS;
     self!draw-gifts(@rows, $number - FALLING) if $number >= FALLING;
     self!draw-lids(@rows, $number - FALLING - SHARING);
+    self!write-at(@rows, self.title-row, self.title-column - 2, "  $!title  ", 0) if $!title;
     @rows.List;
 }
+
+#| The title is in the middle: across the window, and down the open space
+#| that the tallest pan leaves when its lid is on.
+method title-row(--> Int)    { (@!rim.min - 1) div 2 }
+method title-column(--> Int) { ($!width - $!title.chars) div 2 }
 
 #| A frame as lines, with colour only where it is wanted.
 method lines(Int $number --> List) { self.frame($number).map({ in-colour($_) }).List }

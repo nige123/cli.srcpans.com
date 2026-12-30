@@ -11,16 +11,17 @@ use SRCPANS::Words::Dictionary;
 unit module SRCPANS::CLI::Welcome;
 
 my constant FRAME-SECONDS = 0.055;
-my constant ROOM-AROUND   = 13;           # rows for the title, the words and the prompt: an ordinary window has 24
+my constant ROOM-AROUND   = 12;           # rows for the words and the prompt: an ordinary window has 24
+my constant TITLE         = "{BRAND} srcpans: {STRAPLINE}";
 
 sub welcome() is export {
     my ($width, $height) = terminal-size();
     my $has-room = is-on-a-terminal() && speaks-utf8() && $width >= SCENE-WIDTH && $height >= SCENE-HEIGHT + ROOM-AROUND;
     return show-screen(welcome-screen()) unless $has-room;
 
-    my $scene = SRCPANS::CLI::Welcome::Scene.new(:$width, height => $height - ROOM-AROUND);
+    my $scene = SRCPANS::CLI::Welcome::Scene.new(:$width, height => $height - ROOM-AROUND, title => TITLE);
     clear-the-screen($height);
-    print bold(paint(BRAND, 211) ~ " srcpans: {STRAPLINE}"), go-to($scene.height + 2), words-below().join("\n");
+    print go-to($scene.height + 1), words-below().join("\n");
     may-move() ?? play($scene) !! draw($scene, LAST-FRAME);
     print go-to($height);
 }
@@ -28,12 +29,12 @@ sub welcome() is export {
 #| An empty screen to play on.  What was there scrolls up and is not lost.
 sub clear-the-screen(Int $height) { print "\n" x $height, "\e[H\e[J" }
 
-#| The start of a row, counted from 1.
-sub go-to(Int $row --> Str) { "\e[$row;1H" }
+#| A place on the screen, counted from 1.
+sub go-to(Int $row, Int $column = 1 --> Str) { "\e[$row;{$column}H" }
 
 #| The whole screen in plain words, for a pipe or a small window.
 sub welcome-screen(--> List) is export {
-    ("{BRAND} srcpans: {STRAPLINE}", |('', |logo-lines(), '', '  Raku  Perl  Python  JavaScript  Ruby'), |words-below()).List;
+    (TITLE, |('', |logo-lines(), '', '  Raku  Perl  Python  JavaScript  Ruby'), |words-below()).List;
 }
 
 sub words-below(--> List) {
@@ -77,7 +78,8 @@ sub draw-until-it-ends($scene) {
 }
 
 sub draw($scene, Int $number) {
-    print go-to(2), $scene.lines($number).map({ "$_\e[K" }).join("\r\n");
+    print go-to(1), $scene.lines($number).map({ "$_\e[K" }).join("\r\n"),
+        go-to($scene.title-row + 1, $scene.title-column + 1), bold(TITLE.subst(BRAND, paint(BRAND, 211)));
 }
 
 sub a-key-was-pressed(--> Bool) {
