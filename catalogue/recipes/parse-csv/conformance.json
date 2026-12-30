@@ -1,0 +1,98 @@
+{
+  "cases": [
+    {
+      "id": "quoted",
+      "inputs": [
+        "007,\"Bath, UK\"\r\n"
+      ],
+      "expected": [
+        [
+          "007",
+          "Bath, UK"
+        ]
+      ]
+    },
+    {
+      "id": "doubled-quote",
+      "inputs": [
+        "\"A \"\"quoted\"\" field\",7\n"
+      ],
+      "expected": [
+        [
+          "A \"quoted\" field",
+          "7"
+        ]
+      ]
+    },
+    {
+      "id": "embedded-lf",
+      "inputs": [
+        "\"one\ntwo\",07\n"
+      ],
+      "expected": [
+        [
+          "one\ntwo",
+          "07"
+        ]
+      ]
+    },
+    {
+      "id": "trailing-empty",
+      "inputs": [
+        "x,,\n"
+      ],
+      "expected": [
+        [
+          "x",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "repeated",
+      "inputs": [
+        "07,007\n07,007\n"
+      ],
+      "expected": [
+        [
+          "07",
+          "007"
+        ],
+        [
+          "07",
+          "007"
+        ]
+      ]
+    },
+    {
+      "id": "unicode",
+      "inputs": [
+        "Zoë,東京,🧶\n"
+      ],
+      "expected": [
+        [
+          "Zoë",
+          "東京",
+          "🧶"
+        ]
+      ]
+    },
+    {
+      "id": "empty",
+      "inputs": [
+        ""
+      ],
+      "expected": []
+    }
+  ],
+  "invalid": [
+    {
+      "id": "unterminated",
+      "inputs": [
+        "one,\"two"
+      ],
+      "error": "INVALID_CSV"
+    }
+  ]
+}

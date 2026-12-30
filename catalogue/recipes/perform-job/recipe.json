@@ -1,0 +1,38 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "perform-job",
+  "release": "1.0.0",
+  "title": "Perform a job in Raku from Minion",
+  "problem": "Run Raku work from a Minion queue and never call a failure a success.",
+  "terms": [
+    "minion worker",
+    "job worker",
+    "run raku from perl",
+    "perform a job"
+  ],
+  "example": {
+    "words": "A handler that hangs is stopped, and the run says it failed.",
+    "input": "a job that never answers",
+    "output": "failed, with no verdict"
+  },
+  "ingredient": "perform-job",
+  "ingredients": [
+    "perform-job",
+    "queue-job"
+  ],
+  "targets": {
+    "raku": [
+      "minion-queue"
+    ]
+  },
+  "code": {
+    "raku": "# Minion calls one fixed handler with JSON on stdin.\nmy %payload = from-json($*IN.slurp);\nprint to-json(result-of(%payload));"
+  },
+  "gaps": [
+    "One handler per task name"
+  ],
+  "credits": [
+    "Minion, by Sebastian Riedel"
+  ],
+  "checked_by": "web.srcpans.com t/40-jobs.rakutest"
+}

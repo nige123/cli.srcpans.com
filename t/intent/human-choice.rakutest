@@ -1,0 +1,54 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# INVARIANT human-choice.srcpans.com
+# Only the exact change a listed person accepted may become active.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.parent.add('lib');
+use DevSetup;
+use Disposable;
+
+my $promise = 'every-order.dispatch.example';
+my $project = Disposable.make(:$repo);
+LEAVE $project.remove;
+$project.test-promise('order-batches', $promise);
+is $project.adopt('batch-orders@1', 'order-batches', $promise)<code>, 'ACCEPTED', 'a first change goes in once it is approved';
+$project.commit('adopted');
+
+$project.srcpans(<inhouse order-batches --to raku --module Dispatch::Batches>);
+is $project.srcpans('test', 'order-batches')<code>, 'TESTED', 'a second change passes its checks';
+my $change = $project.srcpans('review', 'order-batches')<document><change>;
+my $before = $project.lock-text;
+
+sub refused(Str $code, Str $why) {
+    is $project.srcpans('accept', $change)<code>, $code, $why;
+    is $project.lock-text, $before, '  and what runs is unchanged';
+}
+
+refused 'REVIEW_REQUIRED', 'asking is not approving';
+
+$project.shell('ssh-keygen', '-q', '-t', 'ed25519', '-N', '', '-f', $project.root.add('stranger').Str);
+$project.approve($change, key => 'stranger');
+refused 'REVIEW_REQUIRED', 'a signature from somebody who is not listed counts for nothing';
+
+$project.approve($change, saying => 'f' x 64);
+refused 'REVIEW_REQUIRED', 'a signature on some other change counts for nothing';
+
+$project.approve($change);
+my $kept = $project.home.add('changes').add("$change.json");
+my $true = $kept.slurp;
+$kept.spurt($true.subst('@items.batch($size)', '@items.batch($size )', :g));
+refused 'STALE_REVIEW', 'one changed byte of the provider undoes the approval';
+
+$kept.spurt($true.subst('"send-to-model": "unknown"', '"send-to-model": "allowed"', :g));
+refused 'STALE_REVIEW', 'one changed permission undoes the approval';
+$kept.spurt($true);
+
+$project.write('elsewhere.txt', 'work goes on');
+$project.commit('The base moves');
+refused 'STALE_REVIEW', 'an approval is for the project as it was reviewed';
+
+$project.shell('git', 'reset', '-q', '--hard', 'HEAD~1');
+is $project.srcpans('accept', $change)<code>, 'ACCEPTED', 'the exact change, on the exact base, goes in';
+isnt $project.lock-text, $before, '  and only now does what runs change';
+
+done-testing;

@@ -1,0 +1,45 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "batch-orders",
+  "release": "1.0.0",
+  "title": "Batch orders and keep the last short batch",
+  "problem": "Split a long list into batches of a fixed size without losing the leftovers.",
+  "terms": [
+    "chunk a list",
+    "split into groups",
+    "keep the last short batch",
+    "batching",
+    "paging",
+    "pagination",
+    "partition"
+  ],
+  "example": {
+    "words": "Seven orders in batches of three make 3, 3 and 1.",
+    "input": "07 A 07 B 4 C 6, in threes",
+    "output": "[07 A 07] [B 4 C] [6]"
+  },
+  "ingredient": "batch-orders",
+  "ingredients": [
+    "batch-orders"
+  ],
+  "targets": {
+    "raku": [
+      "raku-batch",
+      "more-itertools-chunked"
+    ],
+    "python": [
+      "more-itertools-chunked"
+    ]
+  },
+  "code": {
+    "raku": "use srcpans;\n\nmy &batches = mixin 'order-batches',\n    :iz4<every-order.your.example>;\n\nmy @groups = batches(@orders, 3);",
+    "python": "from more_itertools import chunked\n\ngroups = list(chunked(orders, 3))"
+  },
+  "gaps": [
+    "Endless or lazy lists are refused"
+  ],
+  "credits": [
+    "more-itertools, for the reference behaviour"
+  ],
+  "reference": "more-itertools-chunked"
+}

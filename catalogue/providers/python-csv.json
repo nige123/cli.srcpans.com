@@ -1,0 +1,43 @@
+{
+  "schema": "srcpans.provider/1",
+  "id": "python-csv",
+  "title": "Python's own csv",
+  "package": "pkg:generic/python@3.12",
+  "archive": "python",
+  "language": "python",
+  "version": "3.12",
+  "authors": [
+    "The Python Software Foundation"
+  ],
+  "source_url": "https://docs.python.org/3/library/csv.html",
+  "imports": "csv",
+  "callable": "reader",
+  "adapter": "python-csv-reader",
+  "rights": {
+    "licence": "PSF-2.0",
+    "licence_url": "https://docs.python.org/3/license.html",
+    "notice": "Python Software Foundation License Version 2. Keep the PSF copyright notice.",
+    "actions": {
+      "fetch": "allowed",
+      "install": "allowed",
+      "run": "allowed",
+      "inspect": "allowed",
+      "send-to-model": "unknown",
+      "adapt": "allowed",
+      "bundle": "allowed",
+      "redistribute": "allowed"
+    },
+    "basis": "Read from the licence published with this release. A person should confirm it before a public release. Sending source to a model is left undecided because the licence does not mention it."
+  },
+  "requires": [
+    "python"
+  ],
+  "limits": [
+    "strict=True",
+    "No header or type guessing"
+  ],
+  "platforms": [
+    "linux-x86_64"
+  ],
+  "dependencies": []
+}

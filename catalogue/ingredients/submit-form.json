@@ -1,0 +1,8 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "submit-form",
+  "title": "Submit a form",
+  "does": "Checks a form, guards it against forgery and redirects to the result.",
+  "status": "draft",
+  "catches": "The browser sends the form again to the results page."
+}

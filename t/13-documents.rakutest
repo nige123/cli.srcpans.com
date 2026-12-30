@@ -1,0 +1,31 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Documents that try to mislead are refused, and a change of one byte shows.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use SRCPANS::Catalogue;
+use SRCPANS::Document;
+use SRCPANS::Failure;
+use SRCPANS::Schema;
+
+sub refused(Str $text, Str $why) { throws-like { read-json($text) }, X::SRCPANS, code => 'INVALID_DOCUMENT', $why }
+
+refused '{"run": "allowed", "run": "refused"}', 'a key said twice';
+refused '{"a": {"b": 1, "b": 2}}', '  even deep inside';
+refused '[' x 60 ~ ']' x 60, 'nesting without end';
+refused '{"a": ', 'half a document';
+is-deeply read-json('{"a": "b\": 1", "c": [{"d": 1}, {"d": 2}]}'), { a => 'b": 1', c => [{ d => 1 }, { d => 2 }] }, 'an honest one is read as it is';
+is canonical({ b => 1, a => 2 }), '{"a":2,"b":1}', 'and has one spelling';
+
+for $repo.add('catalogue/providers').dir(test => *.ends-with('.json')) -> $file {
+    is-deeply faults-in(from-json($file.slurp), from-json($repo.add('contracts/v1/provider.schema.json').slurp)).List, (), "{$file.basename} fits its schema";
+}
+
+my %index = from-json($repo.add('resources/index.json').slurp);
+lives-ok { SRCPANS::Catalogue.from-index(%index) }, 'the released index is whole';
+%index<providers><raku-batch><title> = 'Something else';
+throws-like { SRCPANS::Catalogue.from-index(%index) }, X::SRCPANS, code => 'INVALID_DOCUMENT', 'an index altered on the way is refused';
+
+done-testing;

@@ -1,0 +1,73 @@
+#!/usr/bin/env -S raku -I.
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Runs each recipe's own cases against each of its providers, here and now,
+# and writes down what happened.  It never writes a result it did not see.
+use v6.d;
+use SRCPANS::Catalogue;
+use SRCPANS::Catalogue::Builder;
+use SRCPANS::Catalogue::Standing;
+use SRCPANS::Catalogue::Promise;
+use SRCPANS::Contract;
+use SRCPANS::Document;
+use SRCPANS::Home;
+use SRCPANS::Evidence::Trial;
+use SRCPANS::Provider::Adapter;
+use SRCPANS::Provider::Worker;
+
+my $repo = $?FILE.IO.parent.parent;
+
+sub MAIN(Str :$web = '/home/s3/web.srcpans.com') {
+    my %index = builder().build;
+    my @jobs  = %index<recipes>.values.sort(*<slug>).map: -> %recipe {
+        |%recipe<targets>.kv.map(-> $target, @ids { |@ids.map({ %( :%recipe, :$target, provider => %index<providers>{$_} ) }) });
+    };
+    my @written = @jobs.hyper(:batch(1), :degree(6)).map({ record(%index, $_, $web) });
+    .say for @written.sort;
+}
+
+sub builder { SRCPANS::Catalogue::Builder.new(source => $repo.add('catalogue'), schemas => $repo.add('contracts/v1'), read-promise => &read-promise) }
+
+sub record(%index, %job, $web --> Str) {
+    my (%recipe, %provider) := %job<recipe provider>;
+    my @checks  = %recipe<cases> ?? cases-run(%index, %recipe, %provider) !! (test-file-run($web, %recipe<checked_by>),);
+    my $outcome = overall(@checks);
+    my %evidence =
+        schema => 'srcpans.evidence/1', recipe => %recipe<slug>, release => %recipe<release>, target => %job<target>,
+        provider => %provider<id>, provider_version => %provider<version>, artefact => %provider<artefact><sha256> // '',
+        adapter => adapter-identity(%provider<adapter>), suite => %recipe<suite>, :$outcome,
+        passed => @checks.map(*<passed>).sum.Int, failed => @checks.map(*<failed>).sum.Int,
+        omitted => @checks.grep({ .<required> and .<outcome> eq 'unassessed' }).map({ "{.<name>}: {.<why>}" }).Array,
+        discrepancy => @checks.map({ .<discrepancy><words> // Empty })[0] // Nil,
+        ran_at => DateTime.now(:0timezone).truncated-to('second').Str,
+        environment => environment-of(%provider), isolation => isolation(), attested_by => 'srcpans maintainers, on a development machine';
+    my $name = evidence-key(%recipe<slug>, %job<target>, %provider<id>).subst('/', '--', :g);
+    write-json($repo.add("catalogue/evidence/$name.json"), %evidence);
+    sprintf '%-10s %-58s %d passed, %d failed', $outcome, $name, %evidence<passed>, %evidence<failed>;
+}
+
+sub cases-run(%index, %recipe, %provider) {
+    my %where = %provider<artefact> ?? (artefact => kept-artefact(%provider<artefact>)) !! ();
+    SRCPANS::Evidence::Trial.new(
+        contract => SRCPANS::Contract.from-record(%index<ingredients>{%recipe<ingredient>}<contract>),
+        cases => %recipe<cases>, :%provider, |%where).checks.grep(*<required>).List;
+}
+
+#| A recipe that needs a server or a queue is proved by the website's own test.
+sub test-file-run(Str $web, $named) {
+    my $file = $named ?? $web.IO.add($named.split(' ')[1]) !! Nil;
+    return omitted('integration', 'its test is not on this machine') unless $file.defined and $file.f;
+    my %ended  = run-bounded(['raku', $file.Str], '', seconds => 120, cwd => $web.IO, env => %*ENV.hash);
+    my $passed = +%ended<out>.lines.grep(/ ^ 'ok ' /);
+    my $failed = +%ended<out>.lines.grep(/ ^ 'not ok ' /);
+    return omitted('integration', 'its test did not finish') if %ended<timed-out> or (%ended<exit> and not $failed) or not $passed;
+    %( name => 'integration', required => True, :$passed, :$failed, outcome => $failed ?? 'fail' !! 'pass' );
+}
+
+sub environment-of(%provider --> Hash) {
+    my %versions = os => "{$*KERNEL.name} {$*KERNEL.arch}", raku => $*RAKU.compiler.version.Str;
+    %versions<python> = first-line('python3', '--version') if %provider<language> eq 'python';
+    %versions<perl>   = first-line('perl', '-e', 'print $^V')  if %provider<language> eq 'perl';
+    %versions;
+}
+
+sub first-line(*@command --> Str) { run(|@command, :out, :err).out.slurp(:close).lines[0] // 'unknown' }

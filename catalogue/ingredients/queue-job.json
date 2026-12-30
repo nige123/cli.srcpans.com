@@ -1,0 +1,37 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "queue-job",
+  "title": "Queue a job once",
+  "does": "Puts work on a queue under a key, so asking twice queues it once.",
+  "status": "ready",
+  "catches": "A retry creates a second report, or a second charge.",
+  "contract": {
+    "id": "queue-job",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "task",
+        "type": "text",
+        "error": "INVALID_TASK"
+      },
+      {
+        "name": "payload",
+        "type": "map",
+        "error": "INVALID_PAYLOAD"
+      },
+      {
+        "name": "key",
+        "type": "text",
+        "error": "INVALID_KEY"
+      }
+    ],
+    "output": {
+      "name": "receipt",
+      "type": "map"
+    },
+    "guarantees": [],
+    "effects": [
+      "queue"
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srcpans.com/contracts/v1/evidence.schema.json",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "srcpans.evidence/1"
+    },
+    "recipe": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "release": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "target": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "provider": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "provider_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artefact": {
+      "type": "string"
+    },
+    "adapter": {
+      "type": "string",
+      "minLength": 1
+    },
+    "suite": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "outcome": {
+      "enum": [
+        "pass",
+        "fail",
+        "unassessed"
+      ]
+    },
+    "passed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "omitted": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "discrepancy": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ran_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "type": "object"
+    },
+    "isolation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attested_by": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema",
+    "recipe",
+    "release",
+    "target",
+    "provider",
+    "provider_version",
+    "artefact",
+    "adapter",
+    "suite",
+    "outcome",
+    "passed",
+    "failed",
+    "omitted",
+    "discrepancy",
+    "ran_at",
+    "environment",
+    "isolation",
+    "attested_by"
+  ],
+  "additionalProperties": false
+}

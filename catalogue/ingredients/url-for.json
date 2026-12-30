@@ -1,0 +1,8 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "url-for",
+  "title": "Name a link",
+  "does": "Builds a link to a named page and encodes its values.",
+  "status": "draft",
+  "catches": "A saved link loses Unicode, a repeated key or a leading zero."
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "render-page",
+  "title": "Render a page",
+  "does": "Fills a named template with values and escapes them for HTML.",
+  "status": "ready",
+  "catches": "Raw user input reaches the page, or a title is escaped twice.",
+  "contract": {
+    "id": "render-page",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "template",
+        "type": "text",
+        "error": "INVALID_TEMPLATE"
+      },
+      {
+        "name": "view",
+        "type": "map",
+        "error": "INVALID_VIEW"
+      }
+    ],
+    "output": {
+      "name": "page",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  }
+}

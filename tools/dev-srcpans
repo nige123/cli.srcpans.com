@@ -1,0 +1,8 @@
+#!/bin/sh
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Runs srcpans from this checkout with the development libraries, from any folder.
+here=$(cd "$(dirname "$0")/.." && pwd)
+kept="$HOME/.local/share/srcpans-dev"
+export RAKULIB="file#$here,inst#$kept/raku"
+export PERL5LIB="$kept/perl/lib/perl5"
+exec raku "$here/bin/srcpans" "$@"

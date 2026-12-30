@@ -1,0 +1,39 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "queue-job",
+  "release": "1.0.0",
+  "title": "Queue a job without duplicates",
+  "problem": "Queue a report, an email or a payment once, even when the request is sent twice.",
+  "terms": [
+    "background job",
+    "queue a report without duplicates",
+    "job queue",
+    "something like minion",
+    "run it later",
+    "retry safely"
+  ],
+  "example": {
+    "words": "Asking twice with the same key gives back the same run.",
+    "input": "report-7, sent twice",
+    "output": "one run"
+  },
+  "ingredient": "queue-job",
+  "ingredients": [
+    "queue-job"
+  ],
+  "targets": {
+    "raku": [
+      "minion-queue"
+    ]
+  },
+  "code": {
+    "raku": "use srcpans;\n\nmy &queue = mixin 'queue-run',\n    :iz4<asked-once.your.example>,\n    effects => %( queue => $queue );\n\nmy %receipt = queue('compare', %payload, $key);"
+  },
+  "gaps": [
+    "The key's memory is the application's, not the queue's"
+  ],
+  "credits": [
+    "Minion, by Sebastian Riedel"
+  ],
+  "checked_by": "web.srcpans.com t/40-jobs.rakutest"
+}

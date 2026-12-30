@@ -1,0 +1,53 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# The whole life of one operation: a Python package, then readable Raku of
+# the team's own, then Python let go, and the way back.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use Disposable;
+
+my $promise = 'every-order.dispatch.example';
+my $project = Disposable.make(:$repo);
+LEAVE $project.remove;
+$project.test-promise('order-batches', $promise);
+
+is $project.adopt('batch-orders@1', 'order-batches', $promise, '--from', 'more-itertools')<code>, 'ACCEPTED', 'first it runs more-itertools';
+$project.commit('first release');
+is $project.adopt('batch-orders@1', 'late-orders', $promise, '--from', 'more-itertools')<code>, 'ACCEPTED', 'and a second operation does too';
+$project.commit('second operation');
+
+$project.srcpans(<inhouse order-batches --to raku --module Dispatch::Batches>);
+my %accepted = $project.settle('order-batches');
+is %accepted<code>, 'ACCEPTED', 'one is brought home';
+$project.commit('third release');
+ok $project.folder.add('lib/Dispatch/Batches.rakumod').f, '  as code in the project';
+
+my %kept = $project.srcpans(<retire python>);
+is %kept<code>, 'RUNTIME_STILL_NEEDED', 'Python cannot go yet';
+is-deeply %kept<document><needed_by>, ['late-orders'], '  and it says who needs it';
+
+my $no-python = $project.root.add('bin');
+$no-python.mkdir;
+for <raku git iz4 321 perl bwrap sh env dirname readlink> -> $program {
+    my $found = %*ENV<PATH>.split(':').map(*.IO.add($program)).first(*.f);
+    $found.symlink($no-python.add($program)) if $found;
+}
+$project.write('app.raku', "use srcpans;\nmy &b = mixin 'order-batches', :iz4<$promise>;\nprint b(['07','A','07','B','4','C','6'], 3).map(*.elems).join(' ');\n");
+my $ran = run $*EXECUTABLE.Str, 'app.raku', :cwd($project.folder), :out, :err, :env($project.environment(PATH => $no-python.Str));
+is $ran.out.slurp(:close), '3 3 1', 'the one at home runs with no Python there at all' or diag $ran.err.slurp(:close);
+
+$project.srcpans(<inhouse late-orders --to raku --module Dispatch::Late>);
+is $project.settle('late-orders')<code>, 'ACCEPTED', 'the other comes home';
+$project.commit('fourth release');
+is $project.srcpans(<retire python>)<code>, 'RETIRABLE', 'and now Python can go';
+
+my $into = $project.root.add('exported');
+is $project.srcpans('export', 'order-batches', '--into', $into.Str)<code>, 'EXPORTED', 'it can leave as an ordinary module';
+ok $into.add($_).f, "  with its $_" for <NOTICE IZ4 ORIGIN.json lib/Dispatch/Batches.rakumod t/every-order.rakutest>;
+
+is $project.srcpans('rollback', %accepted<document><change>)<code>, 'ROLLBACK_READY', 'and there is a way back';
+is $project.settle('order-batches')<code>, 'ACCEPTED', '  tested, reviewed and approved like any change';
+ok $project.lock-text.contains('python-more-itertools-chunked'), '  to exactly what ran before';
+
+done-testing;

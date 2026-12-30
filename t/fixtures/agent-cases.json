@@ -1,0 +1,155 @@
+{
+  "description": "Behavioural examples, not queueable commands. Each is an independent scenario in an isolated test checkout. active_binding_changed means a local release binding in the disposable project, never deployment. Verify side effects independently of reported status.",
+  "cases": [
+    {
+      "id": "public-search",
+      "command": "find",
+      "given": "No IZ4 in checkout. Public catalogue is available locally.",
+      "expect": {
+        "code": "FOUND",
+        "exit": 0,
+        "active_binding_changed": false
+      }
+    },
+    {
+      "id": "absent-intent",
+      "command": "plan",
+      "given": "Recognised mix. No governing project IZ4.",
+      "expect": {
+        "code": "IZ4_REQUIRED",
+        "exit": 2,
+        "active_binding_changed": false
+      }
+    },
+    {
+      "id": "broken-intent",
+      "command": "plan",
+      "given": "Governing IZ4 cannot be parsed.",
+      "expect": {
+        "code": "IZ4_INVALID",
+        "exit": 3,
+        "active_binding_changed": false
+      }
+    },
+    {
+      "id": "missing-mix",
+      "command": "plan",
+      "given": "Valid project. Recipe exists in a different language only.",
+      "expect": {
+        "code": "NO_TARGET_MIX",
+        "exit": 4,
+        "active_binding_changed": false
+      }
+    },
+    {
+      "id": "no-mapping",
+      "command": "plan",
+      "given": "No relevant project promise mapped.",
+      "expect": {
+        "code": "PROMISE_REQUIRED",
+        "exit": 2,
+        "active_binding_changed": false
+      }
+    },
+    {
+      "id": "unlinked",
+      "command": "plan",
+      "given": "No linked test for the affected promise.",
+      "expect": {
+        "code": "TEST_REQUIRED",
+        "exit": 2,
+        "active_binding_changed": false
+      }
+    },
+    {
+      "id": "read-only",
+      "command": "plan",
+      "given": "All preparation prerequisites met.",
+      "expect": {
+        "code": "PLANNED",
+        "exit": 0,
+        "active_binding_changed": false
+      }
+    },
+    {
+      "id": "no-copy",
+      "command": "inhouse",
+      "given": "Requested source adaptation has no recorded permission and no permitted substitute was selected.",
+      "expect": {
+        "code": "RIGHTS_UNCLEARED",
+        "exit": 3,
+        "active_binding_changed": false
+      }
+    },
+    {
+      "id": "comparison",
+      "command": "test",
+      "given": "The seventh item is missing.",
+      "expect": {
+        "code": "PROMISE_FAILED",
+        "exit": 3,
+        "active_binding_changed": false
+      }
+    },
+    {
+      "id": "incomplete",
+      "command": "test",
+      "given": "A required check timed out.",
+      "expect": {
+        "code": "UNASSESSED",
+        "exit": 4,
+        "active_binding_changed": false
+      }
+    },
+    {
+      "id": "pass",
+      "command": "test",
+      "given": "All required candidate checks pass in isolation.",
+      "expect": {
+        "code": "TESTED",
+        "exit": 0,
+        "active_binding_changed": false
+      }
+    },
+    {
+      "id": "no-approval",
+      "command": "accept",
+      "given": "All required checks pass but the exact candidate is not approved.",
+      "expect": {
+        "code": "REVIEW_REQUIRED",
+        "exit": 2,
+        "active_binding_changed": false
+      }
+    },
+    {
+      "id": "drift",
+      "command": "accept",
+      "given": "The approved provider or permission set changed after review.",
+      "expect": {
+        "code": "STALE_REVIEW",
+        "exit": 3,
+        "active_binding_changed": false
+      }
+    },
+    {
+      "id": "baseline",
+      "command": "accept",
+      "given": "A disposable fixture has a valid approval for the exact tested change, with active authority supplied by a trusted test harness.",
+      "expect": {
+        "code": "ACCEPTED",
+        "exit": 0,
+        "active_binding_changed": true
+      }
+    },
+    {
+      "id": "offline-call",
+      "command": "status",
+      "given": "Installed local release and cached index. Remote traffic is forbidden.",
+      "expect": {
+        "code": "STATUS_OK",
+        "exit": 0,
+        "active_binding_changed": false
+      }
+    }
+  ]
+}

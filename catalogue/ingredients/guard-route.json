@@ -1,0 +1,8 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "guard-route",
+  "title": "Guard a route",
+  "does": "Lets only the person who owns a result read it.",
+  "status": "draft",
+  "catches": "Somebody reads another person's run by guessing its address."
+}

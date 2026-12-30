@@ -1,0 +1,72 @@
+{
+  "api": "1",
+  "auth": "zef:nige123",
+  "authors": [
+    "Nigel Hamilton"
+  ],
+  "depends": [
+    "JSON::Fast",
+    "Digest::SHA256::Native"
+  ],
+  "description": "Find, combine and take long-term care of useful software across languages, and keep control of what runs",
+  "license": "Apache-2.0",
+  "name": "srcpans",
+  "provides": {
+    "SRCPANS::Binding": "lib/SRCPANS/Binding.rakumod",
+    "SRCPANS::CLI": "lib/SRCPANS/CLI.rakumod",
+    "SRCPANS::CLI::Actions": "lib/SRCPANS/CLI/Actions.rakumod",
+    "SRCPANS::CLI::Arguments": "lib/SRCPANS/CLI/Arguments.rakumod",
+    "SRCPANS::CLI::Commands": "lib/SRCPANS/CLI/Commands.rakumod",
+    "SRCPANS::CLI::Completion": "lib/SRCPANS/CLI/Completion.rakumod",
+    "SRCPANS::CLI::Dress": "lib/SRCPANS/CLI/Dress.rakumod",
+    "SRCPANS::CLI::Screens": "lib/SRCPANS/CLI/Screens.rakumod",
+    "SRCPANS::CLI::Welcome": "lib/SRCPANS/CLI/Welcome.rakumod",
+    "SRCPANS::CLI::Welcome::Scene": "lib/SRCPANS/CLI/Welcome/Scene.rakumod",
+    "SRCPANS::Catalogue": "lib/SRCPANS/Catalogue.rakumod",
+    "SRCPANS::Catalogue::Adoption": "lib/SRCPANS/Catalogue/Adoption.rakumod",
+    "SRCPANS::Catalogue::Builder": "lib/SRCPANS/Catalogue/Builder.rakumod",
+    "SRCPANS::Catalogue::Promise": "lib/SRCPANS/Catalogue/Promise.rakumod",
+    "SRCPANS::Catalogue::Search": "lib/SRCPANS/Catalogue/Search.rakumod",
+    "SRCPANS::Catalogue::Standing": "lib/SRCPANS/Catalogue/Standing.rakumod",
+    "SRCPANS::Change::Accept": "lib/SRCPANS/Change/Accept.rakumod",
+    "SRCPANS::Change::Authority": "lib/SRCPANS/Change/Authority.rakumod",
+    "SRCPANS::Change::Examine": "lib/SRCPANS/Change/Examine.rakumod",
+    "SRCPANS::Change::Inhouse": "lib/SRCPANS/Change/Inhouse.rakumod",
+    "SRCPANS::Change::Plan": "lib/SRCPANS/Change/Plan.rakumod",
+    "SRCPANS::Change::Prepare": "lib/SRCPANS/Change/Prepare.rakumod",
+    "SRCPANS::Change::Retire": "lib/SRCPANS/Change/Retire.rakumod",
+    "SRCPANS::Change::Review": "lib/SRCPANS/Change/Review.rakumod",
+    "SRCPANS::Change::Workspace": "lib/SRCPANS/Change/Workspace.rakumod",
+    "SRCPANS::Contract": "lib/SRCPANS/Contract.rakumod",
+    "SRCPANS::Document": "lib/SRCPANS/Document.rakumod",
+    "SRCPANS::Evidence::Cases": "lib/SRCPANS/Evidence/Cases.rakumod",
+    "SRCPANS::Evidence::Trial": "lib/SRCPANS/Evidence/Trial.rakumod",
+    "SRCPANS::Failure": "lib/SRCPANS/Failure.rakumod",
+    "SRCPANS::Home": "lib/SRCPANS/Home.rakumod",
+    "SRCPANS::Mix": "lib/SRCPANS/Mix.rakumod",
+    "SRCPANS::Project": "lib/SRCPANS/Project.rakumod",
+    "SRCPANS::Project::Intent": "lib/SRCPANS/Project/Intent.rakumod",
+    "SRCPANS::Provider::Adapter": "lib/SRCPANS/Provider/Adapter.rakumod",
+    "SRCPANS::Provider::Artefact": "lib/SRCPANS/Provider/Artefact.rakumod",
+    "SRCPANS::Provider::Local": "lib/SRCPANS/Provider/Local.rakumod",
+    "SRCPANS::Provider::Native": "lib/SRCPANS/Provider/Native.rakumod",
+    "SRCPANS::Provider::Worker": "lib/SRCPANS/Provider/Worker.rakumod",
+    "SRCPANS::Rights": "lib/SRCPANS/Rights.rakumod",
+    "SRCPANS::Schema": "lib/SRCPANS/Schema.rakumod",
+    "SRCPANS::Settings": "lib/SRCPANS/Settings.rakumod",
+    "SRCPANS::Words": "lib/SRCPANS/Words.rakumod",
+    "srcpans": "lib/srcpans.rakumod"
+  },
+  "raku": "6.d",
+  "resources": [
+    "index.json",
+    "workers/perl-worker.pl",
+    "workers/python-worker.py",
+    "workers/raku-worker.raku"
+  ],
+  "source-url": "https://github.com/nige123/cli.srcpans.com.git",
+  "test-depends": [
+    "Test"
+  ],
+  "version": "0.1.0"
+}

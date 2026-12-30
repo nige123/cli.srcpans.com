@@ -1,0 +1,47 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "parse-csv",
+  "release": "1.0.0",
+  "title": "Parse a CSV file",
+  "problem": "Read CSV text into records and keep every value exactly as it was written.",
+  "terms": [
+    "read csv",
+    "parse a csv file",
+    "comma separated values",
+    "import a spreadsheet",
+    "keep leading zeros"
+  ],
+  "example": {
+    "words": "007 stays 007, and a comma inside quotes stays inside its field.",
+    "input": "007,\"Bath, UK\"",
+    "output": "[007] [Bath, UK]"
+  },
+  "ingredient": "parse-csv",
+  "ingredients": [
+    "parse-csv"
+  ],
+  "targets": {
+    "raku": [
+      "raku-text-csv",
+      "perl-text-csv-xs"
+    ],
+    "perl": [
+      "perl-text-csv-xs"
+    ],
+    "python": [
+      "python-csv"
+    ]
+  },
+  "code": {
+    "raku": "use srcpans;\n\nmy &records = mixin 'import-records',\n    :iz4<identifiers-intact.your.example>;\n\nmy @rows = records($text);",
+    "perl": "use Text::CSV_XS;\n\nmy $csv = Text::CSV_XS->new({ binary => 1 });\nwhile (my $row = $csv->getline($file)) {\n    say $row->[0];    # 007\n}",
+    "python": "import csv\n\nwith open(\"orders.csv\", newline=\"\") as file:\n    rows = list(csv.reader(file, strict=True))"
+  },
+  "gaps": [
+    "No other separators, headers or type guessing"
+  ],
+  "credits": [
+    "Text::CSV and Text::CSV_XS, by H.Merijn Brand"
+  ],
+  "reference": "perl-text-csv-xs"
+}

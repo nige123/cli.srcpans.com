@@ -1,0 +1,37 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "render-page",
+  "release": "1.0.0",
+  "title": "Render a page",
+  "problem": "Turn values into an HTML page without letting a value become markup.",
+  "terms": [
+    "html template",
+    "render a web page",
+    "template",
+    "escape html",
+    "mojolicious templates"
+  ],
+  "example": {
+    "words": "A title of <b>Tea</b> is shown as those characters, never as bold.",
+    "input": "title: <b>Tea</b>",
+    "output": "&lt;b&gt;Tea&lt;/b&gt;"
+  },
+  "ingredient": "render-page",
+  "ingredients": [
+    "render-page"
+  ],
+  "targets": {
+    "raku": [
+      "cro-template"
+    ]
+  },
+  "code": {
+    "raku": "use srcpans;\n\nmy &page = mixin 'show-recipe',\n    :iz4<every-result.your.example>;\n\nmy $html = page('recipe', %view);"
+  },
+  "gaps": [
+    "Values inside scripts and styles are not supported"
+  ],
+  "credits": [
+    "Cro, by Jonathan Worthington and contributors"
+  ]
+}

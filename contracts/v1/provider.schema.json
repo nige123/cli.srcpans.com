@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srcpans.com/contracts/v1/provider.schema.json",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "srcpans.provider/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "package": {
+      "type": "string",
+      "minLength": 1
+    },
+    "archive": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "enum": [
+        "raku",
+        "perl",
+        "python",
+        "javascript",
+        "ruby"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "source_url": {
+      "type": "string",
+      "minLength": 1
+    },
+    "imports": {
+      "type": "string",
+      "minLength": 1
+    },
+    "callable": {
+      "type": "string",
+      "minLength": 1
+    },
+    "adapter": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "artefact": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "tree_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "file",
+        "url",
+        "sha256",
+        "tree_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "rights": {
+      "type": "object",
+      "properties": {
+        "licence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "licence_url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notice": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actions": {
+          "type": "object",
+          "properties": {
+            "fetch": {
+              "enum": [
+                "allowed",
+                "refused",
+                "unknown"
+              ]
+            },
+            "install": {
+              "enum": [
+                "allowed",
+                "refused",
+                "unknown"
+              ]
+            },
+            "run": {
+              "enum": [
+                "allowed",
+                "refused",
+                "unknown"
+              ]
+            },
+            "inspect": {
+              "enum": [
+                "allowed",
+                "refused",
+                "unknown"
+              ]
+            },
+            "send-to-model": {
+              "enum": [
+                "allowed",
+                "refused",
+                "unknown"
+              ]
+            },
+            "adapt": {
+              "enum": [
+                "allowed",
+                "refused",
+                "unknown"
+              ]
+            },
+            "bundle": {
+              "enum": [
+                "allowed",
+                "refused",
+                "unknown"
+              ]
+            },
+            "redistribute": {
+              "enum": [
+                "allowed",
+                "refused",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "fetch",
+            "install",
+            "run",
+            "inspect",
+            "send-to-model",
+            "adapt",
+            "bundle",
+            "redistribute"
+          ],
+          "additionalProperties": false
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "licence",
+        "licence_url",
+        "notice",
+        "actions",
+        "basis"
+      ],
+      "additionalProperties": false
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limits": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "template": {
+      "type": "string"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "licence"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "licence": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "title",
+    "package",
+    "archive",
+    "language",
+    "version",
+    "authors",
+    "source_url",
+    "imports",
+    "callable",
+    "adapter",
+    "requires",
+    "rights",
+    "platforms",
+    "limits",
+    "dependencies"
+  ],
+  "additionalProperties": false
+}

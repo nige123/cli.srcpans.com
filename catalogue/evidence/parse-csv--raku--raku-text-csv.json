@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-text-csv@1",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 8,
+  "provider": "raku-text-csv",
+  "provider_version": "0.022",
+  "ran_at": "2026-12-30T09:37:56Z",
+  "recipe": "parse-csv",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "d7c799deaa1879cacc44450415447fa469d0aa99fae7735c1aa3cce5fc61842f",
+  "target": "raku"
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "render-fragment",
+  "release": "1.0.0",
+  "title": "Render a fragment",
+  "problem": "Update part of a page with exactly what the full page would have shown.",
+  "terms": [
+    "partial template",
+    "html fragment",
+    "partial update",
+    "live update",
+    "htmx"
+  ],
+  "example": {
+    "words": "The progress on the page and its update come from one template.",
+    "input": "status: running",
+    "output": "the same fragment, twice"
+  },
+  "ingredient": "render-fragment",
+  "ingredients": [
+    "render-fragment"
+  ],
+  "targets": {
+    "raku": [
+      "cro-template"
+    ]
+  },
+  "code": {
+    "raku": "use srcpans;\n\nmy &fragment = mixin 'show-progress',\n    :iz4<every-result.your.example>;\n\nmy $html = fragment('run-progress', %view);"
+  },
+  "gaps": [
+    "The reader's permission is checked before the fragment is made"
+  ],
+  "credits": [
+    "Cro, by Jonathan Worthington and contributors"
+  ]
+}

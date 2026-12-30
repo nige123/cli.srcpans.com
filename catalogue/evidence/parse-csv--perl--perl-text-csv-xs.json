@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-text-csv-xs@1+f22c3ab70e8af7fd",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 8,
+  "provider": "perl-text-csv-xs",
+  "provider_version": "1.65",
+  "ran_at": "2026-12-30T09:37:56Z",
+  "recipe": "parse-csv",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "d7c799deaa1879cacc44450415447fa469d0aa99fae7735c1aa3cce5fc61842f",
+  "target": "perl"
+}

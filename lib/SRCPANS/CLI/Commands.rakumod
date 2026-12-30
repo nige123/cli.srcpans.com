@@ -1,0 +1,69 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# The one list of commands.  Dispatch, help, suggestions and completion are
+# all read from it, so none can drift from the others.
+use v6.d;
+
+unit module SRCPANS::CLI::Commands;
+
+#| group, what it does in a line, how it is typed, one example, its flags,
+#| and a few words more where they are needed.
+constant @COMMANDS is export = (
+    { name => 'find',     group => 'Look',   does => 'has somebody cooked this already?', usage => 'srcpans find "WHAT YOU WANT TO DO" [--for LANGUAGE] [--from PACKAGE] [--all]',
+      example => 'srcpans find "parse a csv file" --for raku', flags => <for from all>, more => 'Searches the index kept on this machine. Nothing you type leaves it.' },
+    { name => 'show',     group => 'Look',   does => 'one recipe: its promise, its pans, its credits', usage => 'srcpans show RECIPE [--for LANGUAGE]',
+      example => 'srcpans show batch-orders --for raku', flags => <for> },
+    { name => 'prompt',   group => 'Look',   does => 'Ask your AI to check srcpans first', usage => 'srcpans prompt [RECIPE] [--for LANGUAGE]',
+      example => 'srcpans prompt parse-csv --for raku', flags => <for>, more => 'Prints an instruction to paste into your coding assistant, or to keep in CLAUDE.md or AGENTS.md.' },
+
+    { name => 'status',   group => 'Adopt',  does => 'what this project uses, and why', usage => 'srcpans status', example => 'srcpans status', flags => () },
+    { name => 'plan',     group => 'Adopt',  does => 'what adopting a recipe would mean; changes nothing', usage => 'srcpans plan RECIPE --for LANGUAGE --as NAME --promise PROMISE [--from PACKAGE]',
+      example => 'srcpans plan batch-orders@1 --for raku --as page-results --promise every-result.example.com', flags => <for as promise from> },
+    { name => 'prepare',  group => 'Adopt',  does => 'lay a plan out beside the project, ready to test', usage => 'srcpans prepare NAME --plan PLAN_ID',
+      example => 'srcpans prepare page-results --plan 3f0c…', flags => <plan>, more => 'PLAN_ID is what plan gave you, or a file that holds the plan.' },
+    { name => 'test',     group => 'Adopt',  does => 'try what is prepared against your promise', usage => 'srcpans test NAME [--against locked|reference]',
+      example => 'srcpans test page-results', flags => <against> },
+    { name => 'review',   group => 'Adopt',  does => 'exactly what would change, for a person to judge', usage => 'srcpans review NAME', example => 'srcpans review page-results', flags => () },
+
+    { name => 'accept',   group => 'Decide', does => 'put a change into use once a person has approved it', usage => 'srcpans accept CHANGE_ID',
+      example => 'srcpans accept 9b1d…', flags => (), more => 'Running this is not an approval. A listed reviewer signs one first; review shows how.' },
+    { name => 'rollback', group => 'Decide', does => 'prepare the way back to what was in use before', usage => 'srcpans rollback CHANGE_ID', example => 'srcpans rollback 9b1d…', flags => () },
+    { name => 'inhouse',  group => 'Decide', does => 'bring one operation home as readable Raku', usage => 'srcpans inhouse NAME --to raku [--module MODULE] [--candidate FILE] [--adapts]',
+      example => 'srcpans inhouse order-batches --to raku', flags => <to module candidate adapts>, more => '--candidate offers code you wrote. --adapts says it was worked from the package, which needs permission.' },
+    { name => 'retire',   group => 'Decide', does => 'can this project do without a language?', usage => 'srcpans retire LANGUAGE', example => 'srcpans retire python', flags => () },
+
+    { name => 'init',     group => 'Set up', does => 'say what this project is for, with iz4', usage => 'srcpans init [--purpose TEXT --people TEXT --namespace DOMAIN]', example => 'srcpans init', flags => <purpose people namespace>,
+      more => 'Hands over to iz4 init, which may add a commit hook and guidance for agents. An IZ4 already here is left alone.' },
+    { name => 'refresh',  group => 'Set up', does => 'bring the public index up to date', usage => 'srcpans refresh [--site ADDRESS]', example => 'srcpans refresh', flags => <site>, more => 'Fetches the whole index, so the site never learns what you search for.' },
+    { name => 'export',   group => 'Set up', does => 'an operation you own, as an ordinary Raku module', usage => 'srcpans export NAME --into FOLDER', example => 'srcpans export order-batches --into ../batches', flags => <into> },
+    { name => 'update',   group => 'Set up', does => 'bring srcpans itself up to date', usage => 'srcpans update', example => 'srcpans update', flags => () },
+
+    { name => 'help',       group => 'More', does => 'this list, or more on one command', usage => 'srcpans help [COMMAND]', example => 'srcpans help plan', flags => () },
+    { name => 'version',    group => 'More', does => 'which srcpans this is', usage => 'srcpans version', example => 'srcpans version', flags => () },
+    { name => 'completion', group => 'More', does => 'tab completion for your shell', usage => 'srcpans completion bash|zsh', example => 'source <(srcpans completion bash)', flags => () },
+);
+
+#| Flags every command takes: how to answer, and where to look.
+constant COMMON-FLAGS is export = <json brief plain help offline project catalogue>;
+
+#| Flags that stand alone; every other flag is followed by its value.
+constant BARE-FLAGS   is export = set <all adapts json brief plain help offline>;
+
+sub command-named(Str $name) is export { @COMMANDS.first(*<name> eq $name) }
+
+#| The command somebody probably meant.
+sub nearest-command(Str $typed) is export {
+    my $near = @COMMANDS.map(*<name>).map({ $_ => distance($_, $typed) }).min(*.value);
+    $near.value <= 2 ?? $near.key !! Nil;
+}
+
+sub distance(Str $a, Str $b --> Int) {
+    my @row = 0 .. $b.chars;
+    for $a.comb.kv -> $i, $letter {
+        my @next = $i + 1;
+        for $b.comb.kv -> $j, $other {
+            @next.push(min(@row[$j + 1] + 1, @next[$j] + 1, @row[$j] + ($letter eq $other ?? 0 !! 1)));
+        }
+        @row = @next;
+    }
+    @row.tail;
+}

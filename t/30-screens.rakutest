@@ -1,0 +1,51 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# What a person sees, and what a program gets instead.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use SRCPANS::CLI::Commands;
+use SRCPANS::CLI::Screens;
+use SRCPANS::CLI::Welcome;
+use SRCPANS::CLI::Welcome::Scene;
+use SRCPANS::Settings;
+use SRCPANS::Words;
+
+my @welcome = welcome-screen();
+is @welcome[0], '◉━ srcpans: Cook software with care', 'the welcome opens with who this is';
+ok @welcome.elems <= 20, '  fits a small window';
+ok @welcome.tail.starts-with('next:'), '  and ends with one thing to do';
+ok @welcome.join("\n").contains('Ask your AI to check srcpans first'), '  and has the call to action, word for word';
+
+for 0, 10, FALLING, FALLING + 12, LAST-FRAME -> $number {
+    my @rows = frame($number);
+    ok @rows.elems == SCENE-HEIGHT && @rows.map(*.elems).all == SCENE-WIDTH, "frame $number keeps its size, so nothing jumps";
+    ok @rows.map({ .map(*[0]).join }).join("\n").contains(%LANGUAGE-NAMES{PANS.all}), '  and always shows every pan';
+}
+my &air = -> $number { frame($number).head(8).map({ .map(*[0]).join.trim }).join };
+ok air(12).chars > 20, 'ingredients fall at first';
+ok air(FALLING + 12).contains('batch'), 'then are passed from pan to pan';
+is air(LAST-FRAME), '', 'and the air is clear at the end';
+
+ok help-screen($_<name>).elems <= 16, "help $_<name> fits 16 lines" for @COMMANDS;
+ok @COMMANDS.classify(*<group>).values.map(*.elems).max <= 5, 'no group has more than five commands';
+is nearest-command('fnd'), 'find', 'a slip of the finger is understood';
+
+sub typed(*@words, :%env = {}) {
+    my $ran = run 'raku', $repo.add('bin/srcpans').Str, |@words, :out, :err, :env(%( |%*ENV, RAKULIB => "file#$repo,{%*ENV<RAKULIB>}", |%env ));
+    %( out => $ran.out.slurp(:close), err => $ran.err.slurp(:close), exit => $ran.exitcode );
+}
+my ($plain, $brief, $json, $prompt, $wrong, $both) = await (
+    start { typed('find', 'csv') }, start { typed('find', 'csv', '--brief') }, start { typed('show', 'nothing-here', '--json') },
+    start { typed('prompt') }, start { typed('fnd') }, start { typed('find', 'csv', '--json', '--brief') },
+);
+nok $plain<out>.contains("\e["), 'a pipe gets words and no colour';
+ok $brief<out>.lines.all.contains("\t") && !$brief<out>.contains('next:'), '--brief gives records and nothing else';
+is from-json($json<out>)<code>, 'UNKNOWN_RECIPE', '--json is a whole document when things go wrong too';
+is $prompt<out>.trim, CHECK-FIRST, 'prompt into a file is the prompt alone';
+is $wrong<out>, '', 'trouble is not on stdout';
+is $wrong<err>.lines.elems, 1, '  and is one line on stderr';
+is $both<exit>, 1, 'two forms at once is a mistake';
+
+done-testing;

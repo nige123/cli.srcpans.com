@@ -1,0 +1,13 @@
+#!/usr/bin/env -S raku -I.
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Builds the public index from catalogue/ and puts it in resources/, where
+# a release carries it for use without the internet.
+use v6.d;
+use SRCPANS::Catalogue::Builder;
+use SRCPANS::Catalogue::Promise;
+use SRCPANS::Document;
+
+my $repo  = $?FILE.IO.parent.parent;
+my %index = SRCPANS::Catalogue::Builder.new(source => $repo.add('catalogue'), schemas => $repo.add('contracts/v1'), read-promise => &read-promise).build;
+write-whole($repo.add('resources/index.json'), canonical(%index) ~ "\n");
+say "resources/index.json is revision %index<revision>: {%index<recipes>.elems} recipes, {%index<providers>.elems} providers, {%index<evidence>.elems} results";

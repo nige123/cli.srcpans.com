@@ -1,0 +1,29 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# INVARIANT every-result.srcpans.com
+# Paging gives back every result once, in order, down to the last short page.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use SRCPANS::Binding;
+use SRCPANS::Catalogue::Adoption;
+use SRCPANS::Provider::Adapter;
+
+my %board    = from-json($repo.add('t/fixtures/leaderboard.json').slurp);
+my @recipes  = adoption-ranking(%board<events>, now => DateTime.new(%board<as_of>)).map(*<recipe>);
+my %contract = from-json($repo.add('catalogue/ingredients/batch-orders.json').slurp)<contract>;
+
+sub pages-by(Str $adapter) {
+    operation-from({ :%contract, provider => { id => $adapter, :$adapter, adapter_identity => adapter-identity($adapter) } }, project => $repo)(@recipes, 3);
+}
+
+is @recipes.elems, 7, 'seven recipes qualify';
+my @pages = pages-by('raku-batch');
+is-deeply @pages.map(*.elems).List, (3, 3, 1), 'they make pages of 3, 3 and 1';
+is-deeply @pages.map(*.Array).Array, %board<expected_pages>.map(*.Array).Array, 'every recipe is there once, in the agreed order';
+
+my @lossy = pages-by('raku-rotor');
+is (@recipes (-) @lossy.map(*.list.Slip)).keys.join, 'render-fragment', 'the careless candidate loses the seventh, and this test would see it';
+
+done-testing;

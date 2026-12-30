@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srcpans.com/contracts/v1/manifest.schema.json",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "srcpans.manifest/1"
+    },
+    "operations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "recipe": {
+            "type": "string",
+            "minLength": 1
+          },
+          "promise": {
+            "type": "string",
+            "minLength": 1
+          },
+          "for": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        },
+        "required": [
+          "recipe",
+          "promise",
+          "for"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "policy": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "operations"
+  ],
+  "additionalProperties": false
+}

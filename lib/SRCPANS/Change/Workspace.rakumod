@@ -1,0 +1,68 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# The place a candidate is tried: a copy of the project, outside it, with
+# the proposed lock staged on top.  The project itself is never touched.
+use v6.d;
+use SRCPANS::Failure;
+use SRCPANS::Document;
+use SRCPANS::Home;
+use SRCPANS::Project;
+
+unit class SRCPANS::Change::Workspace;
+
+has IO::Path $.folder is required;
+has SRCPANS::Project $.project is required;
+
+method for-operation($project, Str $name) {
+    stop-with('INVALID_ARGUMENT', "$name is not a name srcpans can use. Try letters, digits and hyphens.") unless $name ~~ / ^ <[a..z]> <[a..z 0..9 -]>* $ /;
+    my $folder = private-folder('work').add($project.key).add($name);
+    self.new(:$folder, :$project);
+}
+
+method tree(--> IO::Path) { $!folder.add('tree') }
+
+#| Start again from the project as it is, with these files on top.
+method lay-out(%files) {
+    remove-folder($.tree) if $.tree.d;
+    $.tree.mkdir;
+    for $!project.files -> $name {
+        my $copy = $.tree.add($name);
+        $copy.parent.mkdir;
+        $!project.folder.add($name).copy($copy);
+    }
+    git-or-stop($.tree, <init -q>);
+    commit($.tree, 'The project as it is');
+    for %files.kv -> $name, $text { write-whole($.tree.add($name), $text) }
+    git-or-stop($.tree, <add -A -f --> , %files.keys.sort.List);
+}
+
+#| Exactly what would change, as a person would review it.
+method patch(--> Str) { git($.tree, <diff --staged --no-color --no-ext-diff>)<out> }
+
+#| What is staged and what is in the folder must be the same thing.
+method is-as-staged(--> Bool) { git($.tree, <diff --quiet --no-ext-diff>)<exit> == 0 }
+
+method keep(Str $name, %document) { write-json($!folder.add("$name.json"), %document); %document }
+
+method kept(Str $name) {
+    my $file = $!folder.add("$name.json");
+    $file.f ?? read-json-file($file) !! Nil;
+}
+
+method forget(*@names) { for @names { my $file = $!folder.add("$_.json"); $file.unlink if $file.f } }
+
+sub commit(IO::Path $tree, Str $words) {
+    git-or-stop($tree, <add -A -f>);
+    git-or-stop($tree, <-c user.name=srcpans -c user.email=trial@srcpans.invalid -c commit.gpgsign=false commit -q --allow-empty --no-verify -m>, $words);
+}
+
+sub git-or-stop(IO::Path $tree, *@words) {
+    my %ended = git($tree, @words);
+    stop-with('INTERNAL_ERROR', "The candidate could not be laid out: {%ended<err>.lines.head // 'git stopped'}.") if %ended<exit>;
+}
+
+#| Only ever a folder srcpans made, under its own home.
+sub remove-folder(IO::Path $folder) {
+    stop-with('INTERNAL_ERROR', "$folder is not ours to remove.") unless $folder.Str.starts-with(srcpans-home.add('work').Str);
+    for $folder.dir { .d && !.l ?? remove-folder($_) !! .unlink }
+    $folder.rmdir;
+}

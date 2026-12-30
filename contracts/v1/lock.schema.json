@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srcpans.com/contracts/v1/lock.schema.json",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "srcpans.lock/1"
+    },
+    "bindings": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "recipe": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "release": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "contract": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "inputs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$"
+                    },
+                    "type": {
+                      "enum": [
+                        "strings",
+                        "positive-integer",
+                        "groups",
+                        "records",
+                        "text",
+                        "map"
+                      ]
+                    },
+                    "error": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "type"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  },
+                  "type": {
+                    "enum": [
+                      "strings",
+                      "positive-integer",
+                      "groups",
+                      "records",
+                      "text",
+                      "map"
+                    ]
+                  },
+                  "error": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              "guarantees": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "effects": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "inputs",
+              "output",
+              "guarantees",
+              "effects"
+            ],
+            "additionalProperties": false
+          },
+          "promise": {
+            "type": "object",
+            "properties": {
+              "consumer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "consumer_digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "publisher": {
+                "type": "string",
+                "minLength": 1
+              },
+              "publisher_digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "consumer",
+              "consumer_digest",
+              "publisher",
+              "publisher_digest"
+            ],
+            "additionalProperties": false
+          },
+          "provider": {
+            "type": "object",
+            "required": [
+              "id",
+              "adapter",
+              "adapter_identity",
+              "kind",
+              "version"
+            ]
+          },
+          "rights": {
+            "type": "object",
+            "properties": {
+              "licence": {
+                "type": "string",
+                "minLength": 1
+              },
+              "licence_url": {
+                "type": "string",
+                "minLength": 1
+              },
+              "notice": {
+                "type": "string",
+                "minLength": 1
+              },
+              "actions": {
+                "type": "object",
+                "properties": {
+                  "fetch": {
+                    "enum": [
+                      "allowed",
+                      "refused",
+                      "unknown"
+                    ]
+                  },
+                  "install": {
+                    "enum": [
+                      "allowed",
+                      "refused",
+                      "unknown"
+                    ]
+                  },
+                  "run": {
+                    "enum": [
+                      "allowed",
+                      "refused",
+                      "unknown"
+                    ]
+                  },
+                  "inspect": {
+                    "enum": [
+                      "allowed",
+                      "refused",
+                      "unknown"
+                    ]
+                  },
+                  "send-to-model": {
+                    "enum": [
+                      "allowed",
+                      "refused",
+                      "unknown"
+                    ]
+                  },
+                  "adapt": {
+                    "enum": [
+                      "allowed",
+                      "refused",
+                      "unknown"
+                    ]
+                  },
+                  "bundle": {
+                    "enum": [
+                      "allowed",
+                      "refused",
+                      "unknown"
+                    ]
+                  },
+                  "redistribute": {
+                    "enum": [
+                      "allowed",
+                      "refused",
+                      "unknown"
+                    ]
+                  }
+                },
+                "required": [
+                  "fetch",
+                  "install",
+                  "run",
+                  "inspect",
+                  "send-to-model",
+                  "adapt",
+                  "bundle",
+                  "redistribute"
+                ],
+                "additionalProperties": false
+              },
+              "basis": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "licence",
+              "licence_url",
+              "notice",
+              "actions",
+              "basis"
+            ],
+            "additionalProperties": false
+          },
+          "catalogue_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "change": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "recipe",
+          "release",
+          "contract",
+          "promise",
+          "provider",
+          "rights",
+          "catalogue_revision"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "bindings"
+  ],
+  "additionalProperties": false
+}

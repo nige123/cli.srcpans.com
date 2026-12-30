@@ -1,0 +1,30 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "render-fragment",
+  "title": "Render a fragment",
+  "does": "Uses the same template fragment for a full page and for an update to it.",
+  "status": "ready",
+  "catches": "The update shows different content, or more than its reader may see.",
+  "contract": {
+    "id": "render-fragment",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "template",
+        "type": "text",
+        "error": "INVALID_TEMPLATE"
+      },
+      {
+        "name": "view",
+        "type": "map",
+        "error": "INVALID_VIEW"
+      }
+    ],
+    "output": {
+      "name": "fragment",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "adapter": "raku-cro-template@1",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+    "integration: its test is not on this machine"
+  ],
+  "outcome": "unassessed",
+  "passed": 0,
+  "provider": "cro-template",
+  "provider_version": "0.10.1",
+  "ran_at": "2026-12-30T09:37:56Z",
+  "recipe": "render-page",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "target": "raku"
+}

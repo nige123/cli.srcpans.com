@@ -1,0 +1,36 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# INVARIANT no-live-replay.srcpans.com
+# Trying something never sends, queues or charges for real.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use SRCPANS::Contract;
+use SRCPANS::Failure;
+use SRCPANS::Evidence::Trial;
+use SRCPANS::Provider::Adapter;
+use SRCPANS::Provider::Worker;
+
+class Recording { has @.calls; method add($task, %payload, $key) { @!calls.push($key); %( job => 1, created => True ) } }
+
+my $contract = SRCPANS::Contract.from-record(from-json($repo.add('catalogue/ingredients/queue-job.json').slurp)<contract>);
+my %provider = id => 'minion-queue', adapter => 'effect-queue';
+my $live     = Recording.new;
+
+for 'first', 'second' -> $candidate {
+    my $trial = SRCPANS::Evidence::Trial.new(:$contract, :%provider, cases => { cases => [{ inputs => ['send', {}, $candidate], expected => {} },] });
+    throws-like { $trial.checks }, X::SRCPANS, code => 'LIVE_EFFECT', "the $candidate candidate is not tried on the world";
+}
+throws-like { routine-for(%provider) }, X::SRCPANS, code => 'LIVE_EFFECT', 'without a queue handed to it, nothing can be queued';
+
+my $stand-in = Recording.new;
+routine-for(%provider, effects => { queue => $stand-in })($_, {}, 'k') for <send send>;
+is $stand-in.calls.elems, 2, 'a stand-in takes the calls';
+is $live.calls.elems, 0, '  and the live queue has none';
+
+skip-rest('no sandbox on this machine') and exit unless sandbox-program();
+my %tried = run-bounded([|(sandbox-program().Str, <--ro-bind / / --dev /dev --unshare-net>.Slip), 'python3', '-I', '-c', q{import socket; socket.create_connection(("1.1.1.1", 443), 2)}], '', seconds => 10);
+isnt %tried<exit>, 0, 'code being tried cannot reach the network';
+
+done-testing;

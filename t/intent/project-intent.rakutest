@@ -1,0 +1,43 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# INVARIANT project-intent.srcpans.com
+# The project's own promise decides, not the recipe's good record.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.parent.add('lib');
+use DevSetup;
+use Disposable;
+
+my $promise = 'every-order.dispatch.example';
+my $project = Disposable.make(:$repo);
+LEAVE $project.remove;
+
+my @plan = 'plan', 'batch-orders@1', '--for', 'raku', '--as', 'order-batches', '--promise', $promise;
+is $project.srcpans(|@plan)<code>, 'TEST_REQUIRED', 'a promise nothing tests cannot be adopted against';
+
+$project.write('t/every-order.rakutest', qq:to/TEST/);
+# INVARIANT $promise
+use Test;
+use srcpans;
+my &batches = mixin 'order-batches', :iz4<$promise>;
+is batches(['07', 'A', 'B'], 2).elems, 1, 'this shop sends everything in one batch';
+done-testing;
+TEST
+$project.commit('A promise this recipe does not keep');
+my %plan = $project.srcpans(|@plan);
+$project.srcpans('prepare', 'order-batches', '--plan', %plan<document><id>);
+my %tested = $project.srcpans('test', 'order-batches');
+is %tested<code>, 'PROMISE_FAILED', 'a recipe that passes its own checks is held by the project\'s';
+is %tested<document><checks>.first(*<name> eq 'conformance')<outcome>, 'pass', '  though its own checks did pass';
+is $project.srcpans('review', 'order-batches')<exit>, 3, '  and it cannot be reviewed into use';
+
+$project.test-promise('order-batches', $promise);
+%plan = $project.srcpans(|@plan);
+$project.srcpans('prepare', 'order-batches', '--plan', %plan<document><id>);
+is $project.srcpans('test', 'order-batches')<code>, 'TESTED', 'with a promise it keeps, it passes';
+my $change = $project.srcpans('review', 'order-batches')<document><change>;
+$project.approve($change);
+$project.folder.add('t/every-order.rakutest').unlink;
+is $project.srcpans('accept', $change)<code>, 'STALE_REVIEW', 'removing the test afterwards stops it';
+is $project.lock-text, '', 'and nothing was ever put into use';
+
+done-testing;

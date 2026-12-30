@@ -1,0 +1,25 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "test-page",
+  "title": "Test a page",
+  "does": "Asks a route for a page over HTTP and checks what comes back.",
+  "status": "ready",
+  "catches": "Internal tests pass while a browser gets something else.",
+  "contract": {
+    "id": "test-page",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "address",
+        "type": "text",
+        "error": "INVALID_ADDRESS"
+      }
+    ],
+    "output": {
+      "name": "page",
+      "type": "map"
+    },
+    "guarantees": [],
+    "effects": []
+  }
+}

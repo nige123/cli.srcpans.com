@@ -1,0 +1,27 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "perform-job",
+  "title": "Perform a job",
+  "does": "A Minion task hands bounded JSON to one fixed Raku handler and checks its answer.",
+  "status": "ready",
+  "catches": "A timeout, bad output or non-zero exit is marked as success.",
+  "contract": {
+    "id": "perform-job",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "payload",
+        "type": "map",
+        "error": "INVALID_PAYLOAD"
+      }
+    ],
+    "output": {
+      "name": "result",
+      "type": "map"
+    },
+    "guarantees": [],
+    "effects": [
+      "queue"
+    ]
+  }
+}

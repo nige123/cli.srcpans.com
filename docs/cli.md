@@ -1,0 +1,48 @@
+<!-- Copyright Nige Ltd. Author: Nigel Hamilton. -->
+# The command, for programs
+
+`--json` gives one document on stdout. `--brief`, or `SRCPANS_BRIEF=1`, gives
+one record a line. Asking for both is a mistake. Trouble is one line on
+stderr, except with `--json`, where it is the document. Nothing ever asks a
+question: a missing answer is an outcome that names it.
+
+Every document has `schema`, `ok`, `code`, `message` and `project_changed`,
+and usually `next`: a named action with typed fields. It is a description,
+never text to run.
+
+## Exit codes
+
+| Exit | Meaning | Codes |
+|---:|---|---|
+| 0 | done | `FOUND` `SHOWN` `PLANNED` `PREPARED` `TESTED` `REVIEW_READY` `ACCEPTED` `STATUS_OK` `INITIALISED` `ROLLBACK_READY` `RETIRABLE` `EXPORTED` `REFRESHED` |
+| 1 | a tool or an input is wrong | `INVALID_ARGUMENT` `INVALID_DOCUMENT` `TOOL_UNAVAILABLE` `UNSUPPORTED_CONTRACT` `UNKNOWN_RECIPE` `UNKNOWN_BINDING` `UNKNOWN_CHANGE` `INTERNAL_ERROR` |
+| 2 | a person decides something first | `IZ4_REQUIRED` `PROMISE_REQUIRED` `TEST_REQUIRED` `PROMISE_EXPLORING` `REVIEW_REQUIRED` |
+| 3 | a check or a rule says no | `IZ4_INVALID` `RIGHTS_UNCLEARED` `PROMISE_FAILED` `STALE_REVIEW` `PROMISE_MISMATCH` `PROVIDER_CHANGED` `LIVE_EFFECT` `RUNTIME_STILL_NEEDED` `INVALID_COMPOSITION` `AUTHORITY_INVALID` |
+| 4 | not known | `UNASSESSED` `RUNTIME_MISSING` `NO_TARGET_MIX` `ARTEFACT_MISSING` `ADAPTER_FAILED` |
+
+`mixin` throws `X::SRCPANS`, whose `.code` is one of these.
+
+## The record `--brief` gives
+
+- `find`: recipe, `language=standing` joined by commas, title.
+- `prompt`: the prompt alone.
+- everything else: code, operation or recipe, change or plan ID, message.
+
+A field is added at the end, never moved.
+
+## Settings
+
+| Name | Does |
+|---|---|
+| `SRCPANS_HOME` | where plans, trials and kept releases live; `~/.local/share/srcpans` |
+| `SRCPANS_PROJECT` | the project `mixin` reads, when it is not above the current folder |
+| `SRCPANS_CATALOGUE` | another index to read |
+| `SRCPANS_REVIEWERS` | the list of people who may approve |
+| `SRCPANS_GATE_SECONDS` | a shorter wait for linked tests |
+| `SRCPANS_COLOR`, `NO_COLOR`, `SRCPANS_MOTION=0` | how it looks, and whether it moves |
+
+## What is ours and what is iz4's
+
+An exploring promise may be planned, prepared and tested against. Changing
+what is in use needs an established one, a passing linked test and an
+approval. That is srcpans' rule; iz4's own meaning of exploring is unchanged.

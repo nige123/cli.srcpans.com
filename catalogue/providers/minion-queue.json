@@ -1,0 +1,118 @@
+{
+  "schema": "srcpans.provider/1",
+  "id": "minion-queue",
+  "title": "Minion",
+  "package": "pkg:cpan/SRI/Minion@13.02",
+  "archive": "cpan",
+  "language": "perl",
+  "version": "13.02",
+  "authors": [
+    "Sebastian Riedel (SRI)"
+  ],
+  "source_url": "https://github.com/mojolicious/minion",
+  "imports": "Minion",
+  "callable": "enqueue",
+  "adapter": "effect-queue",
+  "rights": {
+    "licence": "Artistic-2.0",
+    "licence_url": "https://www.perlfoundation.org/artistic-license-20.html",
+    "notice": "Artistic License 2.0. Copyright (C) 2014-2026, Sebastian Riedel and others.",
+    "actions": {
+      "fetch": "allowed",
+      "install": "allowed",
+      "run": "allowed",
+      "inspect": "allowed",
+      "send-to-model": "unknown",
+      "adapt": "allowed",
+      "bundle": "allowed",
+      "redistribute": "allowed"
+    },
+    "basis": "Read from the licence published with this release. A person should confirm it before a public release. Sending source to a model is left undecided because the licence does not mention it."
+  },
+  "requires": [
+    "raku",
+    "perl",
+    "Minion"
+  ],
+  "limits": [
+    "Allowlisted tasks only",
+    "The queue may deliver a job more than once; the result is published once"
+  ],
+  "platforms": [
+    "linux-x86_64"
+  ],
+  "dependencies": [
+    {
+      "name": "Mojolicious",
+      "licence": "Artistic-2.0"
+    },
+    {
+      "name": "YAML::XS (YAML-LibYAML)",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later"
+    },
+    {
+      "name": "Minion::Backend::SQLite",
+      "licence": "Artistic-2.0"
+    },
+    {
+      "name": "Mojo::SQLite",
+      "licence": "Artistic-2.0"
+    },
+    {
+      "name": "DBD::SQLite",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later"
+    },
+    {
+      "name": "DBI",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later"
+    },
+    {
+      "name": "SQL::Abstract",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later"
+    },
+    {
+      "name": "SQL::Abstract::Pg",
+      "licence": "Artistic-2.0"
+    },
+    {
+      "name": "URI",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later"
+    },
+    {
+      "name": "URI::db",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later"
+    },
+    {
+      "name": "URI::Nested",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later"
+    },
+    {
+      "name": "Moo",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later"
+    },
+    {
+      "name": "Role::Tiny",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later"
+    },
+    {
+      "name": "Sub::Quote",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later"
+    },
+    {
+      "name": "Class::Method::Modifiers",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later"
+    },
+    {
+      "name": "Hash::Merge",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later"
+    },
+    {
+      "name": "Clone::Choose",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later"
+    },
+    {
+      "name": "MRO::Compat",
+      "licence": "Artistic-1.0-Perl OR GPL-1.0-or-later"
+    }
+  ]
+}

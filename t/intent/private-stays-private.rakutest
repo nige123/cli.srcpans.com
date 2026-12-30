@@ -1,0 +1,37 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# INVARIANT private-stays-private.srcpans.com
+# Nothing about a private project reaches a public count or a public place.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use Disposable;
+use SRCPANS::Catalogue::Adoption;
+use SRCPANS::Provider::Worker;
+
+my %board  = from-json($repo.add('t/fixtures/leaderboard.json').slurp);
+my @events = %board<events>.list;
+my $now    = DateTime.new(%board<as_of>);
+my &plain  = -> @ranking { @ranking.map({ "{.<recipe>} {.<projects>}" }).List };
+my @ranked = adoption-ranking(@events, :$now);
+
+is-deeply plain(@ranked), plain(%board<expected>.list), 'the board is exactly the public one';
+is-deeply plain(adoption-ranking(@events.grep(*<public>), :$now)), plain(@ranked), 'taking the private canaries out changes nothing';
+nok to-json(@ranked).contains('PRIVATE'), 'and nothing on it names one';
+
+my @withdrawn = @events.map({ .<project> eq 'example-1' ?? %( |$_, public => False ) !! $_ });
+is-deeply plain(adoption-ranking(@withdrawn, :$now)), plain(%board<expected_after_example_1_becomes_private>.list), 'a project that turns private leaves every count';
+
+my @again = |@events, |@events.map({ %( |$_, version => 2 ) }), |@events.map({ %( |$_, target => 'perl' ) });
+is-deeply plain(adoption-ranking(@again, :$now)), plain(@ranked), 'another build, version or language is not another project';
+
+my $project = Disposable.make(:$repo);
+LEAVE $project.remove;
+my $trace   = $project.root.add('trace');
+my @watched = |(on-path('strace') ?? ('strace', '-f', '-qq', '-e', 'trace=connect', '-o', $trace.Str) !! ());
+my %ran = run-bounded([|@watched, 'raku', $repo.add('bin/srcpans').Str, 'find', 'PRIVATE CANARY 99', '--json', '--project', $project.folder.Str], '', seconds => 60, env => $project.environment);
+is from-json(%ran<out>)<code>, 'FOUND', 'a search in a private project works';
+is ($trace.f ?? +$trace.lines.grep(/ 'AF_INET' /) !! 0), 0, '  and asks nobody else anything';
+
+done-testing;

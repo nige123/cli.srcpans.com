@@ -1,0 +1,8 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "flash-message",
+  "title": "Say it once",
+  "does": "Shows a confirmation once, on the page it was meant for.",
+  "status": "draft",
+  "catches": "A background update uses up the message before anyone reads it."
+}

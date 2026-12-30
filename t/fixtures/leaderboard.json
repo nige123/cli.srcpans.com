@@ -1,0 +1,536 @@
+{
+  "description": "Offline test data only. These rows stand in for already assessed evidence. Never accept their flags from a client. Private rows simulate a withdrawal or a boundary test and must not enter any public store.",
+  "as_of": "2026-12-30T00:00:00Z",
+  "since_inclusive": "2026-10-01T00:00:00Z",
+  "rule": "Both endpoints inclusive. Eligible public, opted-in, independent, current, passing records. Count distinct projects per recipe across versions and languages. Exclude zero. Descending count, then ascending ASCII slug.",
+  "events": [
+    {
+      "recipe": "unverified-public-recipe",
+      "version": 1,
+      "target": "raku",
+      "project": "optional",
+      "checked_at": "2026-12-25T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "unassessed"
+    },
+    {
+      "recipe": "PRIVATE-RECIPE-98",
+      "version": 1,
+      "target": "raku",
+      "project": "PRIVATE-CANARY-99",
+      "checked_at": "2026-12-25T00:00:00Z",
+      "public": false,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "render-fragment",
+      "version": 1,
+      "target": "raku",
+      "project": "PRIVATE-CANARY-77",
+      "checked_at": "2026-12-25T00:00:00Z",
+      "public": false,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "render-fragment",
+      "version": 1,
+      "target": "raku",
+      "project": "broken",
+      "checked_at": "2026-12-25T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "fail"
+    },
+    {
+      "recipe": "render-fragment",
+      "version": 1,
+      "target": "raku",
+      "project": "missing",
+      "checked_at": "2026-12-25T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "unassessed"
+    },
+    {
+      "recipe": "batch-orders",
+      "version": 1,
+      "target": "raku",
+      "project": "superseded",
+      "checked_at": "2026-12-25T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": false,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "test-page",
+      "version": 1,
+      "target": "raku",
+      "project": "own-fork",
+      "checked_at": "2026-12-25T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": false,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "queue-job",
+      "version": 1,
+      "target": "raku",
+      "project": "retracted-consent",
+      "checked_at": "2026-12-25T00:00:00Z",
+      "public": true,
+      "opted_in": false,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "parse-csv",
+      "version": 1,
+      "target": "raku",
+      "project": "future",
+      "checked_at": "2026-12-31T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "parse-csv",
+      "version": 1,
+      "target": "raku",
+      "project": "old",
+      "checked_at": "2026-09-30T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "render-page",
+      "version": 2,
+      "target": "raku",
+      "project": "example-2",
+      "checked_at": "2026-12-28T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "parse-csv",
+      "version": 1,
+      "target": "python",
+      "project": "example-1",
+      "checked_at": "2026-12-29T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "parse-csv",
+      "version": 1,
+      "target": "raku",
+      "project": "example-1",
+      "checked_at": "2026-12-23T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "render-fragment",
+      "version": 1,
+      "target": "raku",
+      "project": "example-1",
+      "checked_at": "2026-12-29T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "perform-job",
+      "version": 1,
+      "target": "raku",
+      "project": "example-2",
+      "checked_at": "2026-12-28T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "perform-job",
+      "version": 1,
+      "target": "raku",
+      "project": "example-1",
+      "checked_at": "2026-12-29T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "test-page",
+      "version": 1,
+      "target": "raku",
+      "project": "example-3",
+      "checked_at": "2026-12-27T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "test-page",
+      "version": 1,
+      "target": "raku",
+      "project": "example-2",
+      "checked_at": "2026-12-28T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "test-page",
+      "version": 1,
+      "target": "raku",
+      "project": "example-1",
+      "checked_at": "2026-12-29T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "render-page",
+      "version": 1,
+      "target": "raku",
+      "project": "example-4",
+      "checked_at": "2026-12-26T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "render-page",
+      "version": 1,
+      "target": "raku",
+      "project": "example-3",
+      "checked_at": "2026-12-27T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "render-page",
+      "version": 1,
+      "target": "raku",
+      "project": "example-2",
+      "checked_at": "2026-12-28T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "render-page",
+      "version": 1,
+      "target": "raku",
+      "project": "example-1",
+      "checked_at": "2026-12-29T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "batch-orders",
+      "version": 1,
+      "target": "raku",
+      "project": "example-4",
+      "checked_at": "2026-12-26T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "batch-orders",
+      "version": 1,
+      "target": "raku",
+      "project": "example-3",
+      "checked_at": "2026-12-27T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "batch-orders",
+      "version": 1,
+      "target": "raku",
+      "project": "example-2",
+      "checked_at": "2026-12-28T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "batch-orders",
+      "version": 1,
+      "target": "raku",
+      "project": "example-1",
+      "checked_at": "2026-12-29T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "queue-job",
+      "version": 1,
+      "target": "raku",
+      "project": "example-5",
+      "checked_at": "2026-12-25T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "queue-job",
+      "version": 1,
+      "target": "raku",
+      "project": "example-4",
+      "checked_at": "2026-12-26T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "queue-job",
+      "version": 1,
+      "target": "raku",
+      "project": "example-3",
+      "checked_at": "2026-12-27T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "queue-job",
+      "version": 1,
+      "target": "raku",
+      "project": "example-2",
+      "checked_at": "2026-12-28T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "queue-job",
+      "version": 1,
+      "target": "raku",
+      "project": "example-1",
+      "checked_at": "2026-12-29T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "parse-csv",
+      "version": 1,
+      "target": "raku",
+      "project": "example-6",
+      "checked_at": "2026-10-01T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "parse-csv",
+      "version": 1,
+      "target": "raku",
+      "project": "example-5",
+      "checked_at": "2026-12-25T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "parse-csv",
+      "version": 1,
+      "target": "raku",
+      "project": "example-4",
+      "checked_at": "2026-12-26T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "parse-csv",
+      "version": 1,
+      "target": "raku",
+      "project": "example-3",
+      "checked_at": "2026-12-27T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "parse-csv",
+      "version": 1,
+      "target": "raku",
+      "project": "example-2",
+      "checked_at": "2026-12-28T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    },
+    {
+      "recipe": "parse-csv",
+      "version": 1,
+      "target": "raku",
+      "project": "example-1",
+      "checked_at": "2026-12-29T00:00:00Z",
+      "public": true,
+      "opted_in": true,
+      "independent": true,
+      "current": true,
+      "outcome": "pass"
+    }
+  ],
+  "page_size": 3,
+  "expected": [
+    {
+      "recipe": "parse-csv",
+      "projects": 6
+    },
+    {
+      "recipe": "queue-job",
+      "projects": 5
+    },
+    {
+      "recipe": "batch-orders",
+      "projects": 4
+    },
+    {
+      "recipe": "render-page",
+      "projects": 4
+    },
+    {
+      "recipe": "test-page",
+      "projects": 3
+    },
+    {
+      "recipe": "perform-job",
+      "projects": 2
+    },
+    {
+      "recipe": "render-fragment",
+      "projects": 1
+    }
+  ],
+  "expected_pages": [
+    [
+      "parse-csv",
+      "queue-job",
+      "batch-orders"
+    ],
+    [
+      "render-page",
+      "test-page",
+      "perform-job"
+    ],
+    [
+      "render-fragment"
+    ]
+  ],
+  "expected_after_example_1_becomes_private": [
+    {
+      "recipe": "parse-csv",
+      "projects": 5
+    },
+    {
+      "recipe": "queue-job",
+      "projects": 4
+    },
+    {
+      "recipe": "batch-orders",
+      "projects": 3
+    },
+    {
+      "recipe": "render-page",
+      "projects": 3
+    },
+    {
+      "recipe": "test-page",
+      "projects": 2
+    },
+    {
+      "recipe": "perform-job",
+      "projects": 1
+    }
+  ]
+}

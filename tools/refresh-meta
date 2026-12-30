@@ -1,0 +1,18 @@
+#!/usr/bin/env raku
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Lists every module and resource in META6.json, so none is left out of a release.
+use v6.d;
+use JSON::Fast;
+
+my $repo = $?FILE.IO.parent.parent;
+my $file = $repo.add('META6.json');
+my %meta = from-json($file.slurp);
+
+sub files-under($folder) { $folder.dir.grep({ not .basename.starts-with('.') }).map({ .d ?? |files-under($_) !! .relative($repo) }) }
+
+%meta<provides> = files-under($repo.add('lib')).grep(*.ends-with('.rakumod')).map({
+    .subst(/^ 'lib/'/, '').subst('.rakumod', '').subst('/', '::', :g) => $_
+}).hash;
+%meta<resources> = files-under($repo.add('resources')).map(*.subst(/^ 'resources/'/, '')).sort.Array;
+$file.spurt(to-json(%meta, :sorted-keys) ~ "\n");
+say "META6.json lists {%meta<provides>.elems} modules and {%meta<resources>.elems} resources";

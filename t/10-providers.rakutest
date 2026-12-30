@@ -1,0 +1,52 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Every provider of an operation gives the same answers to the same cases.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use SRCPANS::Contract;
+use SRCPANS::Failure;
+use SRCPANS::Provider::Adapter;
+
+my $fixtures = $?FILE.IO.parent.add('fixtures');
+my %batches  = from-json($fixtures.add('batch-orders.json').slurp);
+my %csv      = from-json($fixtures.add('parse-csv.json').slurp);
+my $kept     = $*HOME.add('.local/share/srcpans-dev/py-site');
+
+my $batch = SRCPANS::Contract.from-record(%(
+    id => 'batch-orders', version => 1,
+    inputs => [{ name => 'items', type => 'strings', error => 'INVALID_ITEM' }, { name => 'size', type => 'positive-integer', error => 'INVALID_SIZE' }],
+    output => { name => 'groups', type => 'groups' },
+    guarantees => <every-item-once-in-order full-groups-but-the-last>,
+));
+
+sub agreeing(Str $adapter, @cases, *%where) {
+    my &provider = routine-for({ :$adapter }, |%where);
+    +@cases.grep({ to-json(provider(|($_<items> // Empty, $_<size> // Empty).map({ $_ ~~ Positional ?? $_.list.item !! $_ }))) eq to-json($_<expected>) });
+}
+
+is agreeing('raku-batch', %batches<cases>), 36, '.batch agrees with all 36 cases';
+is agreeing('raku-rotor', %batches<cases>), 20, '.rotor agrees with only 20 of them';
+is agreeing('raku-batch', %batches<extra>), 1, '.batch keeps empty, repeated and Unicode identifiers';
+
+if $kept.d {
+    is agreeing('python-more-itertools-chunked', %batches<cases>.head(36), artefact => $kept), 36, 'the live Python bridge agrees with all 36 cases';
+}
+else { skip 'more-itertools is not kept on this machine' }
+
+for %batches<invalid>.list -> %case {
+    my $got = 'ACCEPTED';
+    try { $batch.take-inputs((%case<items>, %case<size>)); CATCH { when X::SRCPANS { $got = .code } } }
+    is $got, %case<error>, "{%case<id>} is refused before any provider is called";
+}
+
+for <raku-text-csv perl-text-csv-xs python-csv-reader> -> $adapter {
+    my &parse = routine-for({ :$adapter });
+    for %csv<cases>.list -> %case {
+        is-deeply to-json(parse(%case<text>)), to-json(%case<expected>), "$adapter: {%case<id>}";
+    }
+    throws-like { parse(%csv<invalid>[0]<text>) }, X::SRCPANS, code => 'INVALID_CSV', "$adapter: an unfinished quote is refused";
+}
+
+done-testing;

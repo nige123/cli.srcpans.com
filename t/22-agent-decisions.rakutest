@@ -1,0 +1,46 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# What an agent meets once there is something to decide.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use AgentCases;
+use SRCPANS::Catalogue;
+
+LEAVE remove-projects;
+
+my $project = project();
+my %plan = meets 'read-only', $project, |@plan, '--from', 'more-itertools';
+$project.srcpans('prepare', 'order-batches', '--plan', %plan<id>);
+meets 'pass', $project, 'test', 'order-batches';
+my $change = $project.srcpans('review', 'order-batches')<document><change>;
+meets 'no-approval', $project, 'accept', $change;
+$project.approve($change);
+
+my %index = from-json($repo.add('resources/index.json').slurp);
+%index<providers><more-itertools-chunked><rights><actions><adapt> = 'unknown';
+%index<revision> = revision-of(%index);
+my $stricter = $project.root.add('stricter.json');
+$stricter.spurt(to-json(%index));
+meets 'drift', $project, 'accept', $change, '--catalogue', $stricter.Str;
+meets 'baseline', $project, 'accept', $change;
+$project.commit('adopted');
+meets 'offline-call', $project, 'status', '--offline';
+
+$project.write('careless.raku', q:to/RAKU/);
+unit module Dispatch::Batches;
+sub order-batches(@items, Int $size) is export { @items.rotor($size) }
+RAKU
+$project.commit('A careless candidate');
+$project.srcpans('inhouse', 'order-batches', '--to', 'raku', '--module', 'Dispatch::Batches', '--candidate', $project.folder.add('careless.raku').Str);
+meets 'comparison', $project, 'test', 'order-batches';
+
+my $second = project();
+$second.srcpans('prepare', 'order-batches', '--plan', $second.srcpans(|@plan, '--from', 'more-itertools', '--catalogue', $stricter.Str)<document><id>);
+$second.approve($second.srcpans('test', 'order-batches', '--catalogue', $stricter.Str) && $second.srcpans('review', 'order-batches')<document><change>);
+$second.srcpans('accept', $second.srcpans('review', 'order-batches')<document><change>, '--catalogue', $stricter.Str);
+meets 'no-copy', $second, 'inhouse', 'order-batches', '--to', 'raku', '--adapts';
+
+met-exactly <read-only pass no-approval drift baseline offline-call comparison no-copy>;
+done-testing;

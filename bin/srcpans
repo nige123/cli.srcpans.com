@@ -1,0 +1,7 @@
+#!/usr/bin/env raku
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Cook software with care: the srcpans command.
+use v6.d;
+use SRCPANS::CLI;
+
+exit run-srcpans(@*ARGS.List);

@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "parse-csv",
+  "title": "Parse CSV",
+  "does": "Turns CSV text into records of text, without guessing at types.",
+  "status": "ready",
+  "catches": "007 becomes 7, or a comma inside quotes splits a field.",
+  "contract": {
+    "id": "parse-csv",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "text",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      }
+    ],
+    "output": {
+      "name": "records",
+      "type": "records"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

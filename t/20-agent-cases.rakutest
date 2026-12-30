@@ -1,0 +1,35 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# What an agent meets before anything is ready to decide.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use AgentCases;
+use SRCPANS::Catalogue;
+
+LEAVE remove-projects;
+
+my $bare = project(:!with-intent);
+meets 'public-search', $bare, 'find', 'keep the last short batch', '--for', 'raku', '--offline';
+my %asked = meets 'absent-intent', $bare, 'plan', 'queue-job@1', '--for', 'raku';
+is-deeply %asked<next>, { action => 'init', human_input => ['purpose', 'people'] }, 'it says what only a person can answer';
+is %asked<schema>, 'srcpans.plan/1', 'in a plan\'s own schema';
+
+$bare.write('IZ4', "IZ4 broken\n\nthis is not one\n");
+meets 'broken-intent', $bare, |@plan;
+
+my $untested = project(:!tested);
+meets 'missing-mix', $untested, 'plan', 'batch-orders@1', '--for', 'javascript', '--promise', $promise;
+meets 'no-mapping', $untested, 'plan', 'batch-orders@1', '--for', 'raku';
+meets 'unlinked', $untested, |@plan;
+
+my $slow = project();
+$slow.write('t/slow.rakutest', "# INVARIANT $promise\nsleep 30;\n");
+$slow.commit('A test that takes too long');
+$slow.srcpans('prepare', 'order-batches', '--plan', $slow.srcpans(|@plan)<document><id>);
+meets 'incomplete', $slow, 'test', 'order-batches', env => { SRCPANS_GATE_SECONDS => '4' };
+
+met-exactly <public-search absent-intent broken-intent missing-mix no-mapping unlinked incomplete>;
+is-deeply (|<public-search absent-intent broken-intent missing-mix no-mapping unlinked incomplete>, |<read-only pass no-approval drift baseline offline-call comparison no-copy>).sort.List, every-case(), 'with t/22-agent-decisions.rakutest, that is every one of them';
+done-testing;

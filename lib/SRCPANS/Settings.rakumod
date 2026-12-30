@@ -1,0 +1,45 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Every number srcpans paces or limits itself by, and why it has that value.
+use v6.d;
+unit module SRCPANS::Settings;
+
+constant MAX-DOCUMENT-BYTES  is export = 4_000_000;   # a public index is far smaller
+constant MAX-NESTING         is export = 40;          # no honest document is deeper
+constant MAX-ITEMS           is export = 100_000;     # one bounded call, never a stream
+constant WORKER-SECONDS      is export = 20;          # a foreign call that hangs is a failure
+constant MAX-WORKER-BYTES    is export = 8_000_000;   # and one that floods is too
+constant GATE-SECONDS        is export = 180;         # iz4 runs the project's linked tests
+constant IZ4-SECONDS         is export = 60;
+constant EVIDENCE-DAYS       is export = 90;          # older checks need running again
+constant ADOPTION-DAYS       is export = 90;
+constant MAX-PAGE-SIZE       is export = 50;
+constant RANDOM-CASES        is export = 60;          # seeded, so a failure can be repeated
+constant RANDOM-SEED         is export = 20261230;
+constant MAX-QUERY-LENGTH    is export = 200;
+
+#| The languages with a pan, in the order they hang on the rail.
+constant PANS is export = <raku perl python javascript ruby>;
+
+#| Each language's name as people write it.
+constant %LANGUAGE-NAMES is export = %(
+    raku       => 'Raku',
+    perl       => 'Perl',
+    python     => 'Python',
+    javascript => 'JavaScript',
+    ruby       => 'Ruby',
+);
+
+#| What each outcome code exits with.  See docs/cli.md.
+constant %EXIT-FOR is export = %(
+    (<FOUND PLANNED PREPARED TESTED REVIEW_READY ACCEPTED STATUS_OK INITIALISED
+      ROLLBACK_READY EXPORTED REFRESHED SHOWN RETIRABLE> X=> 0).Slip,
+    (<INVALID_ARGUMENT INVALID_DOCUMENT TOOL_UNAVAILABLE UNSUPPORTED_CONTRACT
+      UNKNOWN_BINDING UNKNOWN_RECIPE UNKNOWN_CHANGE INTERNAL_ERROR> X=> 1).Slip,
+    (<IZ4_REQUIRED PROMISE_REQUIRED TEST_REQUIRED REVIEW_REQUIRED
+      PROMISE_EXPLORING CHOICE_REQUIRED> X=> 2).Slip,
+    (<IZ4_INVALID RIGHTS_UNCLEARED PROMISE_FAILED STALE_REVIEW PROMISE_MISMATCH
+      PROVIDER_CHANGED LIVE_EFFECT RUNTIME_STILL_NEEDED INVALID_COMPOSITION
+      AUTHORITY_INVALID> X=> 3).Slip,
+    (<UNASSESSED RUNTIME_MISSING NO_TARGET_MIX ARTEFACT_MISSING ADAPTER_FAILED>
+      X=> 4).Slip,
+);

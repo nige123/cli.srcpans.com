@@ -1,0 +1,8 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "job-status",
+  "title": "Follow a job",
+  "does": "Keeps a job's progress and outcome in the application's own record.",
+  "status": "draft",
+  "catches": "The queue forgets a job and the evidence goes with it."
+}

@@ -1,0 +1,42 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# INVARIANT respect-authors.srcpans.com
+# Each use of somebody's work needs its own permission, and only
+# permissively licensed work can be an ingredient.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use SRCPANS::Failure;
+use SRCPANS::Rights;
+
+my %provider = from-json($repo.add('catalogue/providers/more-itertools-chunked.json').slurp);
+
+%provider<rights><actions><adapt> = 'refused';
+lives-ok  { check-permission('run', %provider) }, 'a package may be run';
+throws-like { check-permission('adapt', %provider) }, X::SRCPANS, code => 'RIGHTS_UNCLEARED', '  and still not be rewritten';
+throws-like { check-permission('send-to-model', %provider) }, X::SRCPANS, code => 'RIGHTS_UNCLEARED', '  nor sent to a model while that is undecided';
+throws-like { check-permission('run', %provider, { refuse => ['run'] }) }, X::SRCPANS, code => 'RIGHTS_UNCLEARED', 'a project may refuse more';
+nok may('adapt', %provider<rights>, { permit => ['adapt'] }), '  and can never allow more';
+
+is permissive-choice($_), $_, "$_ is permissive" for <MIT Apache-2.0 BSD-3-Clause ISC Artistic-2.0>;
+nok permissive-choice($_).defined, "$_ is not" for <GPL-3.0-only AGPL-3.0-only LGPL-2.1-or-later MPL-2.0 BUSL-1.1 proprietary UNKNOWN>;
+nok permissive-choice('').defined, 'nor is saying nothing';
+is permissive-choice('Artistic-1.0-Perl OR GPL-1.0-or-later'), 'Artistic-1.0-Perl', 'of a choice, the permissive arm is the one used';
+nok permissive-choice('MIT AND GPL-3.0-only').defined, 'of a combination, every part must be permissive';
+nok permissive-choice('MIT AND (GPL-3.0-only OR ISC)').defined, 'what is not understood is not permissive';
+
+lives-ok { check-permissive(%provider) }, 'the package as published is permissive';
+%provider<dependencies> = [{ name => 'something it needs', licence => 'GPL-3.0-only' },];
+throws-like { check-permissive(%provider) }, X::SRCPANS, code => 'RIGHTS_UNCLEARED', message => /'something it needs'/, 'a dependency that is not is named';
+%provider<dependencies> = [];
+%provider<rights><licence> = 'BUSL-1.1';
+throws-like { check-permissive(%provider) }, X::SRCPANS, code => 'RIGHTS_UNCLEARED', 'a licence that changes in an upgrade stops it';
+
+for $repo.add('catalogue/providers').dir(test => *.ends-with('.json')) -> $file {
+    my %listed = from-json($file.slurp);
+    is licence-faults(%listed).elems, 0, "{%listed<title>} and all it needs are permissive";
+    ok %listed<authors>.elems && %listed<rights><notice>.chars, '  with its authors and its notice kept';
+}
+
+done-testing;

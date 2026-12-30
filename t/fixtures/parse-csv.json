@@ -1,0 +1,84 @@
+{
+  "recipe": "parse-csv@1",
+  "description": "Decoded text. Comma delimiter, double quotes with doubled quotes as escapes, no header or type inference, LF or CRLF. Reject malformed records before publishing any output. Valid expectations checked with the Python standard library.",
+  "cases": [
+    {
+      "id": "quoted",
+      "text": "007,\"Bath, UK\"\r\n",
+      "expected": [
+        [
+          "007",
+          "Bath, UK"
+        ]
+      ]
+    },
+    {
+      "id": "doubled-quote",
+      "text": "\"A \"\"quoted\"\" field\",7\n",
+      "expected": [
+        [
+          "A \"quoted\" field",
+          "7"
+        ]
+      ]
+    },
+    {
+      "id": "embedded-lf",
+      "text": "\"one\ntwo\",07\n",
+      "expected": [
+        [
+          "one\ntwo",
+          "07"
+        ]
+      ]
+    },
+    {
+      "id": "trailing-empty",
+      "text": "x,,\n",
+      "expected": [
+        [
+          "x",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "repeated",
+      "text": "07,007\n07,007\n",
+      "expected": [
+        [
+          "07",
+          "007"
+        ],
+        [
+          "07",
+          "007"
+        ]
+      ]
+    },
+    {
+      "id": "unicode",
+      "text": "Zoë,東京,🧶\n",
+      "expected": [
+        [
+          "Zoë",
+          "東京",
+          "🧶"
+        ]
+      ]
+    },
+    {
+      "id": "empty",
+      "text": "",
+      "expected": []
+    }
+  ],
+  "invalid": [
+    {
+      "id": "unterminated",
+      "text": "one,\"two",
+      "error": "INVALID_CSV"
+    }
+  ]
+}

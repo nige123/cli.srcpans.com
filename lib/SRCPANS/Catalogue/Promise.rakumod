@@ -1,0 +1,31 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# A recipe's own promise, read from its IZ4 by the official tool.
+use v6.d;
+use SRCPANS::Document;
+use SRCPANS::Failure;
+use SRCPANS::Project::Intent;
+use SRCPANS::Home;
+
+unit module SRCPANS::Catalogue::Promise;
+
+#| The file is read in a folder of its own, so no other IZ4 can answer for it.
+sub read-promise(IO::Path $file --> Hash) is export {
+    stop-with('INVALID_DOCUMENT', "{$file.parent.basename} has no IZ4 of its own.") unless $file.f;
+    my $alone = private-folder('reading').add("{$*PID}-{(^1_000_000_000).pick}");
+    $alone.mkdir;
+    LEAVE { .unlink for $alone.dir; $alone.rmdir }
+    $file.copy($alone.add('IZ4'));
+
+    my %intent   = governing-intent($alone);
+    my @promises = own-promises(%intent);
+    stop-with('INVALID_DOCUMENT', "{$file.parent.basename} should make one promise.") unless @promises == 1;
+    my %card = card-in($file.slurp, @promises[0]<id>);
+    %( id => @promises[0]<id>, always => @promises[0]<summary>, when => @promises[0]<when>, protects => %card<protects>,
+       digest => @promises[0]<digest>, sha256 => %intent<sha256> );
+}
+
+#| PROTECTS is for showing people; iz4's JSON leaves it out of discover.
+sub card-in(Str $text, Str $id --> Hash) {
+    my $card = $text.split("PROMISE $id")[1].split('CHANGES REQUIRE')[0];
+    %( protects => $card.split('PROTECTS')[1].words.join(' ') );
+}

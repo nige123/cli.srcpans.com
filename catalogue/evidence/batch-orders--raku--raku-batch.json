@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-batch@1",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 105,
+  "provider": "raku-batch",
+  "provider_version": "6.d",
+  "ran_at": "2026-12-30T09:37:56Z",
+  "recipe": "batch-orders",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "dec5be3cbca014b364d09c5cff1f69e4e6930823fd0d76cc272cc3a60c3d21ab",
+  "target": "raku"
+}

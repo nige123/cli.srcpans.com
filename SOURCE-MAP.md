@@ -1,0 +1,91 @@
+<!-- Copyright Nige Ltd. Author: Nigel Hamilton. -->
+# Source map
+
+Where to go to change a thing. Read this before you search the code.
+`t/02-repo.rakutest` keeps it true: every path named here is in the repo,
+and every source file in the repo is named here.
+
+## To change...
+
+| To change | Go to | Its tests | Changes with it |
+|---|---|---|---|
+| what srcpans says about itself, and the prompt for an AI | `lib/SRCPANS/Words.rakumod` | `t/30-screens.rakutest` | the website and `README.md` use the same words |
+| the opening scene, its bits and its pace | `lib/SRCPANS/CLI/Welcome/Scene.rakumod` | `t/30-screens.rakutest` | |
+| a command's name, help, flags or completion | `lib/SRCPANS/CLI/Commands.rakumod` | `t/30-screens.rakutest` | `docs/cli.md` |
+| what a command does | `lib/SRCPANS/CLI/Actions.rakumod` | `t/20-agent-cases.rakutest` | `contracts/v1/result.schema.json` |
+| how a result looks to a person | `lib/SRCPANS/CLI/Screens.rakumod` | `t/30-screens.rakutest` | |
+| an outcome's exit code | `lib/SRCPANS/Settings.rakumod` | `t/20-agent-cases.rakutest`, `t/22-agent-decisions.rakutest` | `docs/cli.md` |
+| which licences are allowed | `lib/SRCPANS/Rights.rakumod` | `t/intent/respect-authors.rakutest` | `docs/rights.md`; a person decides |
+| a recipe, a provider or an ingredient | `catalogue/recipes`, `catalogue/providers`, `catalogue/ingredients` | `t/13-documents.rakutest` | run `tools/gather-evidence`, then `tools/build-index` |
+| how a provider is joined on | `lib/SRCPANS/Provider/Adapter.rakumod` | `t/10-providers.rakutest` | its evidence must be gathered again |
+| when a mix may be called working | `lib/SRCPANS/Catalogue/Standing.rakumod` | `t/intent/honest-evidence.rakutest` | |
+| what counts as adoption | `lib/SRCPANS/Catalogue/Adoption.rakumod` | `t/intent/private-stays-private.rakutest` | the website's leaderboard |
+| who may approve a change, and how | `lib/SRCPANS/Change/Authority.rakumod` | `t/intent/human-choice.rakutest` | `docs/approving.md`; a person decides |
+
+## Every module
+
+| Module | Holds |
+|---|---|
+| `bin/srcpans` | Cook software with care: the srcpans command. |
+| `lib/SRCPANS/Binding.rakumod` | From a local name to the approved provider, using only what is on this machine: the lock, the project's files and the kept upstream releases. |
+| `lib/SRCPANS/CLI.rakumod` | From what was typed to one answer and one exit code. |
+| `lib/SRCPANS/CLI/Actions.rakumod` | What each command does. |
+| `lib/SRCPANS/CLI/Arguments.rakumod` | What was typed, sorted into a command, its words and its flags. |
+| `lib/SRCPANS/CLI/Commands.rakumod` | The one list of commands. |
+| `lib/SRCPANS/CLI/Completion.rakumod` | Tab completion, written out from the list of commands. |
+| `lib/SRCPANS/CLI/Dress.rakumod` | How words are dressed for a person: colour, marks and a row of air on a terminal; the words alone anywhere else. |
+| `lib/SRCPANS/CLI/Screens.rakumod` | Each result as a person reads it: the title, where things stand, and the one thing to do next. |
+| `lib/SRCPANS/CLI/Welcome.rakumod` | What a person meets when they type srcpans and nothing else. |
+| `lib/SRCPANS/CLI/Welcome/Scene.rakumod` | The opening scene: bits of ingredients fall like a curtain into the language pans, then the pans share them. |
+| `lib/SRCPANS/Catalogue.rakumod` | The public catalogue as one index: what recipes there are, who provides them for each language, and what has been checked. |
+| `lib/SRCPANS/Catalogue/Adoption.rakumod` | Which recipes independent public projects really use. |
+| `lib/SRCPANS/Catalogue/Builder.rakumod` | Builds the one public index from the reviewed files in catalogue/. |
+| `lib/SRCPANS/Catalogue/Promise.rakumod` | A recipe's own promise, read from its IZ4 by the official tool. |
+| `lib/SRCPANS/Catalogue/Search.rakumod` | Finding a recipe from ordinary words, and saying why each one was found. |
+| `lib/SRCPANS/Catalogue/Standing.rakumod` | INVARIANT honest-evidence.srcpans.com lives here in code: what may be said about a mix, given what was checked, on what, and when. |
+| `lib/SRCPANS/Change/Accept.rakumod` | Puts an approved change into use, whole, and only while everything it was reviewed against is still so. |
+| `lib/SRCPANS/Change/Authority.rakumod` | Who may say yes. |
+| `lib/SRCPANS/Change/Examine.rakumod` | Tests a candidate: the recipe's cases, the contract's guarantees, what is in use today, and the project's own linked tests with the candidate in. |
+| `lib/SRCPANS/Change/Inhouse.rakumod` | Bringing one operation home: readable Raku in the project's own repository, in place of a package. |
+| `lib/SRCPANS/Change/Plan.rakumod` | Works out what adopting a recipe would mean here, and changes nothing. |
+| `lib/SRCPANS/Change/Prepare.rakumod` | Turns a decision to try something into a candidate: the exact files that would change, laid out where they can be tested. |
+| `lib/SRCPANS/Change/Retire.rakumod` | Can this project do without a language?  Only when nothing in use needs it. |
+| `lib/SRCPANS/Change/Review.rakumod` | The exact change a person is asked to accept, with an ID that means it and nothing else. |
+| `lib/SRCPANS/Change/Workspace.rakumod` | The place a candidate is tried: a copy of the project, outside it, with the proposed lock staged on top. |
+| `lib/SRCPANS/Contract.rakumod` | What one operation takes, gives back and guarantees, whoever provides it. |
+| `lib/SRCPANS/Document.rakumod` | Reading and writing documents nobody can quietly bend: strict JSON, one canonical spelling, a digest of it, and writes that happen whole or not at all. |
+| `lib/SRCPANS/Evidence/Cases.rakumod` | The inputs a provider is tried on: the recipe's own cases, and valid inputs made from a seed so that any failure can be made again. |
+| `lib/SRCPANS/Evidence/Trial.rakumod` | Tries a provider and says exactly what was found. |
+| `lib/SRCPANS/Failure.rakumod` | One kind of failure, with a stable code a program can act on. |
+| `lib/SRCPANS/Home.rakumod` | Where srcpans keeps what belongs to this machine and never to a project or the public: plans, trials, changes and upstream releases. |
+| `lib/SRCPANS/Mix.rakumod` | Two ingredients in one pan. |
+| `lib/SRCPANS/Project.rakumod` | The project that is adopting something: its manifest, its lock, its linked tests, and an exact picture of all of them to compare against later. |
+| `lib/SRCPANS/Project/Intent.rakumod` | What the project says it is for, asked of the official iz4 tool. |
+| `lib/SRCPANS/Provider/Adapter.rakumod` | The fixed list of adapters. |
+| `lib/SRCPANS/Provider/Artefact.rakumod` | Brings an upstream release onto this machine once, checks it is the one that was reviewed, and keeps it. |
+| `lib/SRCPANS/Provider/Local.rakumod` | A provider the team owns: readable Raku in the project's own repository. |
+| `lib/SRCPANS/Provider/Native.rakumod` | The operations Raku itself, or a Raku distribution, already does well. |
+| `lib/SRCPANS/Provider/Worker.rakumod` | Runs one call of another language's code in a process of its own. |
+| `lib/SRCPANS/Rights.rakumod` | Respect for the people whose work is reused. |
+| `lib/SRCPANS/Schema.rakumod` | Checks a document against its schema in contracts/v1. |
+| `lib/SRCPANS/Settings.rakumod` | Every number srcpans paces or limits itself by, and why it has that value. |
+| `lib/SRCPANS/Words.rakumod` | The sentences srcpans is known by. |
+| `lib/srcpans.rakumod` | srcpans: use a good operation from any language under a name of your own, and keep hold of what runs and why. |
+| `resources/workers/perl-worker.pl` | One question in, one answer out. |
+| `resources/workers/python-worker.py` | One question in, one answer out.  Only the operations named here can run. |
+| `resources/workers/raku-worker.raku` | Tries one local Raku routine that nobody has approved yet, in the sandbox. |
+| `tools/build-index` | Builds the public index from catalogue/ and puts it in resources/, where a release carries it for use without the internet. |
+| `tools/dev-srcpans` | Runs srcpans from this checkout with the development libraries, from any folder. |
+| `tools/gather-evidence` | Runs each recipe's own cases against each of its providers, here and now, and writes down what happened. |
+| `tools/prove-red` | A test that cannot fail proves nothing. |
+| `tools/refresh-meta` | Lists every module and resource in META6.json, so none is left out of a release. |
+| `tools/run-tests` | Runs every test, several at once. |
+
+## Seams and traps
+
+- `use srcpans` and `mixin` are what other people's code calls: `lib/srcpans.rakumod`.
+- `srcpans.lock` in a project is read at run time by every version after the one that wrote it: `contracts/v1/lock.schema.json`.
+- The website reads `resources/index.json`, `lib/SRCPANS/Catalogue.rakumod` and `lib/SRCPANS/Words.rakumod`.
+- `--brief` field order is the contract in `docs/cli.md`: add at the end, never reorder.
+- The tests in `t/intent` protect promises by name. A change to what they assert is the owner's decision.
+- Changing a worker in `resources/workers` changes its adapter's identity, so evidence and approvals for it lapse.

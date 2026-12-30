@@ -1,0 +1,837 @@
+{
+  "recipe": "batch-orders@1",
+  "reference": "more-itertools 11.2.1 / more_itertools.chunked / strict=False / finite input",
+  "description": "The first 36 reproduce the companion experiment. Additional cases extend the contract. Invalid cases are local input rules, outside the upstream comparison.",
+  "cases": [
+    {
+      "id": "n0-size1",
+      "items": [],
+      "size": 1,
+      "expected": []
+    },
+    {
+      "id": "n0-size2",
+      "items": [],
+      "size": 2,
+      "expected": []
+    },
+    {
+      "id": "n0-size3",
+      "items": [],
+      "size": 3,
+      "expected": []
+    },
+    {
+      "id": "n0-size4",
+      "items": [],
+      "size": 4,
+      "expected": []
+    },
+    {
+      "id": "n1-size1",
+      "items": [
+        "07"
+      ],
+      "size": 1,
+      "expected": [
+        [
+          "07"
+        ]
+      ]
+    },
+    {
+      "id": "n1-size2",
+      "items": [
+        "07"
+      ],
+      "size": 2,
+      "expected": [
+        [
+          "07"
+        ]
+      ]
+    },
+    {
+      "id": "n1-size3",
+      "items": [
+        "07"
+      ],
+      "size": 3,
+      "expected": [
+        [
+          "07"
+        ]
+      ]
+    },
+    {
+      "id": "n1-size4",
+      "items": [
+        "07"
+      ],
+      "size": 4,
+      "expected": [
+        [
+          "07"
+        ]
+      ]
+    },
+    {
+      "id": "n2-size1",
+      "items": [
+        "07",
+        "A"
+      ],
+      "size": 1,
+      "expected": [
+        [
+          "07"
+        ],
+        [
+          "A"
+        ]
+      ]
+    },
+    {
+      "id": "n2-size2",
+      "items": [
+        "07",
+        "A"
+      ],
+      "size": 2,
+      "expected": [
+        [
+          "07",
+          "A"
+        ]
+      ]
+    },
+    {
+      "id": "n2-size3",
+      "items": [
+        "07",
+        "A"
+      ],
+      "size": 3,
+      "expected": [
+        [
+          "07",
+          "A"
+        ]
+      ]
+    },
+    {
+      "id": "n2-size4",
+      "items": [
+        "07",
+        "A"
+      ],
+      "size": 4,
+      "expected": [
+        [
+          "07",
+          "A"
+        ]
+      ]
+    },
+    {
+      "id": "n3-size1",
+      "items": [
+        "07",
+        "A",
+        "07"
+      ],
+      "size": 1,
+      "expected": [
+        [
+          "07"
+        ],
+        [
+          "A"
+        ],
+        [
+          "07"
+        ]
+      ]
+    },
+    {
+      "id": "n3-size2",
+      "items": [
+        "07",
+        "A",
+        "07"
+      ],
+      "size": 2,
+      "expected": [
+        [
+          "07",
+          "A"
+        ],
+        [
+          "07"
+        ]
+      ]
+    },
+    {
+      "id": "n3-size3",
+      "items": [
+        "07",
+        "A",
+        "07"
+      ],
+      "size": 3,
+      "expected": [
+        [
+          "07",
+          "A",
+          "07"
+        ]
+      ]
+    },
+    {
+      "id": "n3-size4",
+      "items": [
+        "07",
+        "A",
+        "07"
+      ],
+      "size": 4,
+      "expected": [
+        [
+          "07",
+          "A",
+          "07"
+        ]
+      ]
+    },
+    {
+      "id": "n4-size1",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B"
+      ],
+      "size": 1,
+      "expected": [
+        [
+          "07"
+        ],
+        [
+          "A"
+        ],
+        [
+          "07"
+        ],
+        [
+          "B"
+        ]
+      ]
+    },
+    {
+      "id": "n4-size2",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B"
+      ],
+      "size": 2,
+      "expected": [
+        [
+          "07",
+          "A"
+        ],
+        [
+          "07",
+          "B"
+        ]
+      ]
+    },
+    {
+      "id": "n4-size3",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B"
+      ],
+      "size": 3,
+      "expected": [
+        [
+          "07",
+          "A",
+          "07"
+        ],
+        [
+          "B"
+        ]
+      ]
+    },
+    {
+      "id": "n4-size4",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B"
+      ],
+      "size": 4,
+      "expected": [
+        [
+          "07",
+          "A",
+          "07",
+          "B"
+        ]
+      ]
+    },
+    {
+      "id": "n5-size1",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B",
+        "4"
+      ],
+      "size": 1,
+      "expected": [
+        [
+          "07"
+        ],
+        [
+          "A"
+        ],
+        [
+          "07"
+        ],
+        [
+          "B"
+        ],
+        [
+          "4"
+        ]
+      ]
+    },
+    {
+      "id": "n5-size2",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B",
+        "4"
+      ],
+      "size": 2,
+      "expected": [
+        [
+          "07",
+          "A"
+        ],
+        [
+          "07",
+          "B"
+        ],
+        [
+          "4"
+        ]
+      ]
+    },
+    {
+      "id": "n5-size3",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B",
+        "4"
+      ],
+      "size": 3,
+      "expected": [
+        [
+          "07",
+          "A",
+          "07"
+        ],
+        [
+          "B",
+          "4"
+        ]
+      ]
+    },
+    {
+      "id": "n5-size4",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B",
+        "4"
+      ],
+      "size": 4,
+      "expected": [
+        [
+          "07",
+          "A",
+          "07",
+          "B"
+        ],
+        [
+          "4"
+        ]
+      ]
+    },
+    {
+      "id": "n6-size1",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B",
+        "4",
+        "C"
+      ],
+      "size": 1,
+      "expected": [
+        [
+          "07"
+        ],
+        [
+          "A"
+        ],
+        [
+          "07"
+        ],
+        [
+          "B"
+        ],
+        [
+          "4"
+        ],
+        [
+          "C"
+        ]
+      ]
+    },
+    {
+      "id": "n6-size2",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B",
+        "4",
+        "C"
+      ],
+      "size": 2,
+      "expected": [
+        [
+          "07",
+          "A"
+        ],
+        [
+          "07",
+          "B"
+        ],
+        [
+          "4",
+          "C"
+        ]
+      ]
+    },
+    {
+      "id": "n6-size3",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B",
+        "4",
+        "C"
+      ],
+      "size": 3,
+      "expected": [
+        [
+          "07",
+          "A",
+          "07"
+        ],
+        [
+          "B",
+          "4",
+          "C"
+        ]
+      ]
+    },
+    {
+      "id": "n6-size4",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B",
+        "4",
+        "C"
+      ],
+      "size": 4,
+      "expected": [
+        [
+          "07",
+          "A",
+          "07",
+          "B"
+        ],
+        [
+          "4",
+          "C"
+        ]
+      ]
+    },
+    {
+      "id": "n7-size1",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B",
+        "4",
+        "C",
+        "6"
+      ],
+      "size": 1,
+      "expected": [
+        [
+          "07"
+        ],
+        [
+          "A"
+        ],
+        [
+          "07"
+        ],
+        [
+          "B"
+        ],
+        [
+          "4"
+        ],
+        [
+          "C"
+        ],
+        [
+          "6"
+        ]
+      ]
+    },
+    {
+      "id": "n7-size2",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B",
+        "4",
+        "C",
+        "6"
+      ],
+      "size": 2,
+      "expected": [
+        [
+          "07",
+          "A"
+        ],
+        [
+          "07",
+          "B"
+        ],
+        [
+          "4",
+          "C"
+        ],
+        [
+          "6"
+        ]
+      ]
+    },
+    {
+      "id": "n7-size3",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B",
+        "4",
+        "C",
+        "6"
+      ],
+      "size": 3,
+      "expected": [
+        [
+          "07",
+          "A",
+          "07"
+        ],
+        [
+          "B",
+          "4",
+          "C"
+        ],
+        [
+          "6"
+        ]
+      ]
+    },
+    {
+      "id": "n7-size4",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B",
+        "4",
+        "C",
+        "6"
+      ],
+      "size": 4,
+      "expected": [
+        [
+          "07",
+          "A",
+          "07",
+          "B"
+        ],
+        [
+          "4",
+          "C",
+          "6"
+        ]
+      ]
+    },
+    {
+      "id": "n8-size1",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B",
+        "4",
+        "C",
+        "6",
+        "Z"
+      ],
+      "size": 1,
+      "expected": [
+        [
+          "07"
+        ],
+        [
+          "A"
+        ],
+        [
+          "07"
+        ],
+        [
+          "B"
+        ],
+        [
+          "4"
+        ],
+        [
+          "C"
+        ],
+        [
+          "6"
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "id": "n8-size2",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B",
+        "4",
+        "C",
+        "6",
+        "Z"
+      ],
+      "size": 2,
+      "expected": [
+        [
+          "07",
+          "A"
+        ],
+        [
+          "07",
+          "B"
+        ],
+        [
+          "4",
+          "C"
+        ],
+        [
+          "6",
+          "Z"
+        ]
+      ]
+    },
+    {
+      "id": "n8-size3",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B",
+        "4",
+        "C",
+        "6",
+        "Z"
+      ],
+      "size": 3,
+      "expected": [
+        [
+          "07",
+          "A",
+          "07"
+        ],
+        [
+          "B",
+          "4",
+          "C"
+        ],
+        [
+          "6",
+          "Z"
+        ]
+      ]
+    },
+    {
+      "id": "n8-size4",
+      "items": [
+        "07",
+        "A",
+        "07",
+        "B",
+        "4",
+        "C",
+        "6",
+        "Z"
+      ],
+      "size": 4,
+      "expected": [
+        [
+          "07",
+          "A",
+          "07",
+          "B"
+        ],
+        [
+          "4",
+          "C",
+          "6",
+          "Z"
+        ]
+      ]
+    }
+  ],
+  "extra": [
+    {
+      "id": "empty-id-and-unicode",
+      "items": [
+        "07",
+        "",
+        "a,b",
+        "π",
+        "07",
+        "a|b",
+        "🧶"
+      ],
+      "size": 3,
+      "expected": [
+        [
+          "07",
+          "",
+          "a,b"
+        ],
+        [
+          "π",
+          "07",
+          "a|b"
+        ],
+        [
+          "🧶"
+        ]
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "id": "invalid-size-0",
+      "items": [
+        "A"
+      ],
+      "size": 0,
+      "error": "INVALID_SIZE"
+    },
+    {
+      "id": "invalid-size-1",
+      "items": [
+        "A"
+      ],
+      "size": -1,
+      "error": "INVALID_SIZE"
+    },
+    {
+      "id": "invalid-size-2",
+      "items": [
+        "A"
+      ],
+      "size": 1.25,
+      "error": "INVALID_SIZE"
+    },
+    {
+      "id": "invalid-size-3",
+      "items": [
+        "A"
+      ],
+      "size": "3",
+      "error": "INVALID_SIZE"
+    },
+    {
+      "id": "invalid-size-4",
+      "items": [
+        "A"
+      ],
+      "size": null,
+      "error": "INVALID_SIZE"
+    },
+    {
+      "id": "invalid-size-5",
+      "items": [
+        "A"
+      ],
+      "size": false,
+      "error": "INVALID_SIZE"
+    },
+    {
+      "id": "null-item",
+      "items": [
+        null
+      ],
+      "size": 1,
+      "error": "INVALID_ITEM"
+    },
+    {
+      "id": "number",
+      "items": [
+        7
+      ],
+      "size": 1,
+      "error": "INVALID_ITEM"
+    }
+  ]
+}

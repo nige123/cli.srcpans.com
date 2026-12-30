@@ -1,0 +1,38 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "test-page",
+  "release": "1.0.0",
+  "title": "Test a page",
+  "problem": "Check what a visitor would really receive from a page.",
+  "terms": [
+    "http test",
+    "test a web page",
+    "test a route",
+    "web test",
+    "test::mojo"
+  ],
+  "example": {
+    "words": "Ask for /search?q=csv and check the status and the words.",
+    "input": "GET /search?q=csv",
+    "output": "200, and it says parse-csv"
+  },
+  "ingredient": "test-page",
+  "ingredients": [
+    "test-page"
+  ],
+  "targets": {
+    "raku": [
+      "cro-http-test"
+    ]
+  },
+  "code": {
+    "raku": "use Cro::HTTP::Test;\n\ntest-service routes(), {\n    test get('/search?q=csv'),\n        status    => 200,\n        body-text => /'parse-csv'/;\n}"
+  },
+  "gaps": [
+    "Scripts in the page are not run"
+  ],
+  "credits": [
+    "Cro, by Jonathan Worthington and contributors"
+  ],
+  "checked_by": "web.srcpans.com t/20-pages.rakutest"
+}

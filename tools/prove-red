@@ -1,0 +1,66 @@
+#!/usr/bin/env raku
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# A test that cannot fail proves nothing.  This breaks srcpans once for each
+# promise, in a scratch copy, and checks that the promise's own test sees it.
+use v6.d;
+
+my $repo = $?FILE.IO.parent.parent;
+
+my @breaks = (
+    { test => 'human-choice',          file => 'lib/SRCPANS/Change/Review.rakumod',      from => 'return False if digest-of(%candidate) ne %kept<evidence><candidate>;', to => '', also => q[not %change<files>.pairs.first({ digest-of-text(%candidate<contents>{.key} // '') ne .value }).defined;], instead => 'True;', words => 'an altered candidate is still accepted' },
+    { test => 'project-intent',        file => 'lib/SRCPANS/Change/Examine.rakumod',     from => q[name => 'promise', required => True], to => q[name => 'promise', required => False], words => "the project's own test no longer counts" },
+    { test => 'private-stays-private', file => 'lib/SRCPANS/Catalogue/Adoption.rakumod', from => '%record<public> === True and', to => '', words => 'private projects are counted' },
+    { test => 'respect-authors',       file => 'lib/SRCPANS/Rights.rakumod',             from => q[// 'unknown') eq 'allowed';], to => q[// 'unknown') ne 'refused';], words => 'an undecided permission is taken as a yes' },
+    { test => 'honest-evidence',       file => 'lib/SRCPANS/Catalogue/Standing.rakumod', from => 'return False unless %evidence<provider_version> eq %provider<version>;', to => '', words => 'evidence is carried over to a new version' },
+    { test => 'no-live-replay',        file => 'lib/SRCPANS/Evidence/Trial.rakumod',     from => 'if $!contract.effects {', to => 'if False {', second => { file => 'lib/SRCPANS/Provider/Adapter.rakumod', from => q[stop-with('LIVE_EFFECT', 'This operation queues work, so it must be given the queue to use.') without $queue;], to => q[return -> | { %( job => 1 ) } without $queue;] }, words => 'an operation that acts on the world is tried' },
+    { test => 'local-use',             file => 'lib/SRCPANS/Binding.rakumod',            from => 'my $contract = SRCPANS::Contract', to => q[run('curl', '-sSf', 'https://srcpans.com/', :out, :err).so or die 'no registry'; my $contract = SRCPANS::Contract], words => 'a call asks the registry first' },
+    { test => 'every-result',          file => 'lib/SRCPANS/Provider/Native.rakumod',    from => '@items.batch($size)', to => '@items.rotor($size)', words => 'the last short page is dropped' },
+);
+
+sub MAIN(*@only) {
+    my @seen = await @breaks.grep({ not @only or .<test> eq any(@only) }).map(-> %break { start { try-one(%break) } });
+    .<line>.say for @seen;
+    if %*ENV<SHOW> { .<out>.say for @seen }
+    exit +@seen.grep({ not .<caught> });
+}
+
+#| The same test on a whole copy and a broken one, side by side.  Only a
+#| pass beside a failure shows that the break is what was seen.
+sub try-one(%break --> Hash) {
+    my ($whole, $broken) = await start { run-test(%break, :!broken) }, start { run-test(%break, :broken) };
+    my $caught = $whole<passed> && not($broken<passed>) && not $broken<out>.contains('===SORRY!===');
+    my $first  = $broken<out>.lines.first(/ ^ 'not ok' /) // '(nothing failed)';
+    my $why    = $whole<passed> ?? $first !! "it fails even when nothing is broken: {$whole<out>.lines.first(/ ^ 'not ok' /) // ''}";
+    %( :$caught, out => $broken<out>, line => "{$caught ?? '✓ caught' !! '✗ MISSED'}  {%break<test>.fmt('%-22s')} %break<words>\n            $why" );
+}
+
+#| Copies are kept out of /tmp, which the sandbox hides from what it runs.
+sub run-test(%break, Bool :$broken! --> Hash) {
+    my $copy = $*HOME.add(".local/share/srcpans-dev/red/$*PID-%break<test>-$broken");
+    LEAVE { run 'rm', '-rf', '--', $copy.Str if $copy.Str.contains('/srcpans-dev/red/') }
+    copy-checkout($copy);
+    if $broken {
+        break-file($copy, %break);
+        break-file($copy, $_) with %break<second>;
+    }
+    my $ran = run 'raku', "t/intent/%break<test>.rakutest", :cwd($copy), :out, :err;
+    my $out = $ran.out.slurp(:close) ~ $ran.err.slurp(:close);
+    %( passed => $ran.exitcode == 0, :$out );
+}
+
+sub break-file(IO::Path $copy, %break) {
+    my $file = $copy.add(%break<file>);
+    my $text = $file.slurp;
+    die "there is nothing to break in %break<file>" unless $text.contains(%break<from>);
+    $text .= subst(%break<from>, %break<to>);
+    $text .= subst(%break<also>, %break<instead>) if %break<also>;
+    $file.spurt($text);
+}
+
+sub copy-checkout(IO::Path $to) {
+    for run(<git ls-files -co --exclude-standard>, :cwd($repo), :out).out.slurp(:close).lines -> $name {
+        next unless $repo.add($name).f;
+        $to.add($name).parent.mkdir;
+        $repo.add($name).copy($to.add($name));
+    }
+}

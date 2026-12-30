@@ -1,0 +1,34 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "batch-orders",
+  "title": "Batch a list",
+  "does": "Splits a finite list into groups of a given size and keeps the last short group.",
+  "status": "ready",
+  "catches": "The last few items vanish because they do not fill a group.",
+  "contract": {
+    "id": "batch-orders",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "items",
+        "type": "strings",
+        "error": "INVALID_ITEM"
+      },
+      {
+        "name": "size",
+        "type": "positive-integer",
+        "error": "INVALID_SIZE"
+      }
+    ],
+    "output": {
+      "name": "groups",
+      "type": "groups"
+    },
+    "guarantees": [
+      "every-item-once-in-order",
+      "full-groups-but-the-last"
+    ],
+    "effects": []
+  },
+  "credit": "The contract and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

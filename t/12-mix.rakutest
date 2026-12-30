@@ -1,0 +1,29 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Two good ingredients can make a bad mix: 007 and 7 must stay different.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use SRCPANS::Failure;
+use SRCPANS::Mix;
+use SRCPANS::Provider::Adapter;
+
+my &parse = routine-for({ adapter => 'raku-text-csv' });
+my $parser  = { id => 'parse-csv', takes => 'text', gives => 'records', run => -> $text, % { parse($text) } };
+my $numbers = { id => 'numbers', takes => 'records', gives => 'records',
+                run => -> @records, %fields { @records.map({ .kv.map(-> $i, $v { (%fields{$i} // '') eq 'text' || $v !~~ /^ \d+ $/ ?? $v !! $v.Int }).Array }).Array } };
+my @examples = ({ input => qq{007,"Bath, UK"\n7,York\n}, expected => [['007', 'Bath, UK'], ['7', 'York']] },);
+
+is-deeply $numbers<run>([['12'],], {}), [[12],], 'the converter keeps its own promise';
+is-deeply parse(qq{007,"Bath, UK"\n}).Array, [['007', 'Bath, UK'],], 'and so does the parser';
+
+my $mix   = SRCPANS::Mix.new(steps => ($parser, $numbers));
+my %found = $mix.check(@examples);
+nok %found<ok>, 'together they break the importer\'s';
+is %found<words>, 'row 1, field 1: “007” became 7', '  and it says which field, and how';
+
+my %fixed = $mix.with-field-as-text('numbers', %found<repair><field>).check(@examples);
+ok %fixed<ok>, 'the repair it offers, keeping that field as text, puts it right';
+throws-like { SRCPANS::Mix.new(steps => ($numbers, $parser)) }, X::SRCPANS, code => 'INVALID_COMPOSITION', 'things that do not join are not joined';
+
+done-testing;

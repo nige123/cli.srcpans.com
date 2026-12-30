@@ -1,0 +1,33 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# INVARIANT local-use.srcpans.com
+# What was approved keeps working with no network, registry, AI or iz4.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.parent.add('lib');
+use DevSetup;
+use Disposable;
+use SRCPANS::Provider::Worker;
+
+my $promise = 'every-order.dispatch.example';
+my $project = Disposable.make(:$repo);
+LEAVE $project.remove;
+$project.test-promise('order-batches', $promise);
+is $project.adopt('batch-orders@1', 'order-batches', $promise)<code>, 'ACCEPTED', 'an operation is approved';
+
+$project.write('app.raku', q:to/APP/);
+use srcpans;
+my &pages = mixin 'order-batches', :iz4<every-order.dispatch.example>;
+my @pages = pages(<07 A 07 B 4 C 6>.map(*.Str).Array, 3);
+print @pages.map(*.elems).join(' ');
+APP
+
+my @alone = sandbox-program() ?? (sandbox-program().Str, |<--bind / / --dev /dev --proc /proc --unshare-net>) !! ();
+my %env   = PATH => $*EXECUTABLE.parent.Str ~ ':/usr/bin:/bin', HOME => %*ENV<HOME>, RAKULIB => $project.environment<RAKULIB>, SRCPANS_HOME => '/nonexistent';
+my %ran   = run-bounded([|@alone, 'raku', 'app.raku'], '', seconds => 60, cwd => $project.folder, :%env);
+is %ran<out>, '3 3 1', 'it serves its result with no network, no registry, no credentials and no iz4'
+    or diag %ran<err>;
+
+my $code = $repo.add('lib/srcpans.rakumod').slurp ~ $repo.add('lib/SRCPANS/Binding.rakumod').slurp;
+nok $code.contains('Intent' | 'curl' | 'http://' | 'EVAL'), 'and the path a call takes has none of them in it';
+
+done-testing;

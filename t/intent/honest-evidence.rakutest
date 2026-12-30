@@ -1,0 +1,38 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# INVARIANT honest-evidence.srcpans.com
+# A mix is said to work only on a recent, complete pass of that very mix.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use SRCPANS::Catalogue;
+use SRCPANS::Evidence::Trial;
+
+my $text = $repo.add('resources/index.json').slurp;
+my $key  = 'batch-orders/raku/raku-batch';
+my $now  = DateTime.new(from-json($text)<evidence>{$key}<ran_at>).later(:1hour);
+
+#| How the native Raku mix stands after something about it changes.
+sub standing(&change, DateTime :$at = $now --> Str) {
+    my %index = from-json($text);
+    change(%index);
+    my $catalogue = SRCPANS::Catalogue.new(:%index, now => $at);
+    my %mix = $catalogue.mix($catalogue.recipe('batch-orders'), 'raku');
+    ([%mix, |%mix<alternatives>.list]).first(*<provider> eq 'raku-batch')<standing>;
+}
+
+is standing({ ; }), 'native', 'checked as it stands, it works';
+is standing({ .<providers><raku-batch><version> = '6.e' }), 'needs-recheck', 'another version has not been checked';
+is standing({ .<evidence>{$key}<adapter> = 'raku-batch@0' }), 'needs-recheck', 'nor has another adapter';
+is standing({ .<recipes><batch-orders><suite> = 'a' x 64 }), 'needs-recheck', 'nor have changed cases';
+is standing({ .<evidence>{$key}<omitted> = ['guarantees'] }), 'needs-recheck', 'a skipped check is not a pass';
+is standing({ .<evidence>{$key}<outcome> = 'unassessed' }), 'needs-recheck', 'an unknown result is not a pass';
+is standing({ .<evidence>{$key}<outcome failed> = 'fail', 1 }), 'needs-recheck', 'a failure is not a pass';
+is standing({ .<evidence>{$key}:delete }), 'none', 'no evidence is said to be none';
+is standing({ ; }, at => $now.later(:91days)), 'needs-recheck', 'a pass goes out of date';
+
+is overall([{ :required, outcome => 'pass' }, { :required, outcome => 'unassessed' }]), 'unassessed', 'one missing check leaves the whole unassessed';
+is overall([]), 'unassessed', 'no checks at all prove nothing';
+
+done-testing;
