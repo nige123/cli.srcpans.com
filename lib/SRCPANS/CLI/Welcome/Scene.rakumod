@@ -3,7 +3,8 @@
 # different sizes, one for each language, and fills them with dots.  Then the
 # pans share what they made, and their lids go on.  Each frame is worked out
 # from its number alone, so a test can look at any moment of it.  The scene
-# fills the window it is given: the pans are as wide and deep as fits.
+# fills the window it is given: the pans spread across it, and the curtain
+# falls the whole way down.
 use v6.d;
 use SRCPANS::Settings;
 use SRCPANS::CLI::Dress;
@@ -18,7 +19,8 @@ constant CLOSING      is export = 12;            # frames of lids going on
 constant LAST-FRAME   is export = FALLING + SHARING + CLOSING;
 
 #| Each language's pan in the smallest scene: how wide it is inside, and how
-#| tall it stands.  A larger scene stretches them all alike.
+#| tall it stands.  A larger scene stretches them all alike, up to a point:
+#| a pan with more than five rows of dots in it looks like a bucket.
 my constant SIZES = %(
     raku       => %( inside => 10, tall => 6 ),
     perl       => %( inside => 6,  tall => 4 ),
@@ -27,6 +29,9 @@ my constant SIZES = %(
     ruby       => %( inside => 6,  tall => 4 ),
 );
 my constant ALL-INSIDE = SIZES.values.map(*<inside>).sum;
+my constant MOST-DOTS  = 5;                      # rows of them
+my constant NOT-DOTS   = 3;                      # a pan's other rows: its rim, its name and its base
+my constant TALLEST    = (MOST-DOTS + NOT-DOTS) / SIZES.values.map(*<tall>).max;
 
 my constant KNOB    = 35;                        # IZ4's green, as on the lid of the logo
 my constant DROP    = 7;                         # frames one lid takes to come down
@@ -62,7 +67,8 @@ submethod TWEAK() {
     my $around = 2 * $!wall + 3;                 # two handles, two sides and a gap
     my $wider  = ($!width - 1 - $around * PANS) / ALL-INSIDE;
     @!inside = PANS.map({ max(SIZES{$_}<inside>, (SIZES{$_}<inside> * $wider).Int) });
-    @!rim    = PANS.map({ $!height - (SIZES{$_}<tall> * $!taller).round.Int });
+    my $deeper = min($!taller, TALLEST);
+    @!rim    = PANS.map({ $!height - (SIZES{$_}<tall> * $deeper).round.Int });
     @!enamel = PANS.map({ %ENAMEL{$_} });
     @!left   = (^PANS).map(-> $pan { (@!inside.head($pan).sum + $around * $pan).Int });
 }
