@@ -13,7 +13,7 @@ use SRCPANS::Settings;
 use SRCPANS::Words;
 
 my @welcome = welcome-screen();
-is @welcome[0], '◉━ srcpans: Software cooked with care', 'the welcome opens with who this is';
+is @welcome[0], '◉━ srcpans: Reuse software. Keep control.', 'the welcome opens with who this is';
 ok @welcome.join("\n").contains(LOGO.join("\n")), '  shows the stacked pans';
 ok LOGO.join.comb.grep({ .ord > 126 }).elems == 0, '  in characters every terminal has';
 ok @welcome.elems <= 20, '  fits a small window';

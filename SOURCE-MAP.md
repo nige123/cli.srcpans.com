@@ -27,7 +27,7 @@ and every source file in the repo is named here.
 
 | Module | Holds |
 |---|---|
-| `bin/srcpans` | Software cooked with care: the srcpans command. |
+| `bin/srcpans` | The srcpans command: reuse software, keep control. |
 | `lib/SRCPANS/Binding.rakumod` | From a local name to the approved provider, using only what is on this machine: the lock, the project's files and the kept upstream releases. |
 | `lib/SRCPANS/CLI.rakumod` | From what was typed to one answer and one exit code. |
 | `lib/SRCPANS/CLI/Actions.rakumod` | What each command does. |
