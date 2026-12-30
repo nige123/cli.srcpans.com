@@ -1,0 +1,56 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# What was approved keeps running when a later change goes wrong: a write
+# that fails half way, and two people accepting at the same moment.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use Disposable;
+
+my $promise = 'every-order.dispatch.example';
+my $project = Disposable.make(:$repo);
+LEAVE { $project.folder.chmod(0o755); $project.remove }
+$project.test-promise('order-batches', $promise);
+$project.write('app.raku', "use srcpans;\nmy &b = mixin 'order-batches', :iz4<$promise>;\nprint b(['07','A','07','B','4','C','6'], 3).map(*.elems).join(' ');\n");
+$project.commit('An app');
+sub app-says() { my $ran = run 'raku', 'app.raku', :cwd($project.folder), :out, :err, :env($project.environment); $ran.err.slurp(:close); $ran.out.slurp(:close) }
+
+is $project.adopt('batch-orders@1', 'order-batches', $promise)<code>, 'ACCEPTED', 'an operation is in use';
+$project.commit('first');
+$project.srcpans(<inhouse order-batches --to raku --module Dispatch::Batches>);
+is $project.settle('order-batches')<code>, 'ACCEPTED', 'and brought home';
+$project.commit('second');
+
+my $code = $project.folder.add('lib/Dispatch/Batches.rakumod');
+$project.write('newer.raku', $code.slurp ~ "\n# A newer version, working the same way.\n");
+$project.commit('A newer candidate');
+$project.srcpans('inhouse', 'order-batches', '--to', 'raku', '--module', 'Dispatch::Batches', '--candidate', $project.folder.add('newer.raku').Str);
+$project.srcpans('test', 'order-batches');
+my $change = $project.srcpans('review', 'order-batches')<document><change>;
+$project.approve($change);
+my ($code-before, $lock-before) = $code.slurp, $project.lock-text;
+
+skip-rest('root can write anywhere') and exit if $*USER == 0;
+$project.folder.chmod(0o555);                       # its lib can be written to, the lock cannot
+my %failed = $project.srcpans('accept', $change);
+$project.folder.chmod(0o755);
+isnt %failed<exit>, 0, 'a change that cannot be written whole does not go in';
+is $project.lock-text, $lock-before, '  the lock is as it was';
+is $code.slurp, $code-before, '  and so is the code it names';
+is app-says(), '3 3 1', '  and the app still runs';
+is $project.srcpans('accept', $change)<code>, 'ACCEPTED', 'once it can be written, the same approval still fits';
+is app-says(), '3 3 1', '  and the app runs the newer code';
+$project.commit('third');
+
+my @changes = <early-orders late-orders>.map: -> $name {
+    my %plan = $project.srcpans('plan', 'batch-orders@1', '--for', 'raku', '--as', $name, '--promise', $promise);
+    $project.srcpans('prepare', $name, '--plan', %plan<document><id>);
+    $project.srcpans('test', $name);
+    $project.srcpans('review', $name)<document><change>;
+};
+$project.approve($_) for @changes;
+my @codes = await @changes.map(-> $id { start { $project.srcpans('accept', $id)<code> } });
+is @codes.sort.join(' '), 'ACCEPTED STALE_REVIEW', 'of two accepted at once, one goes in and the other must look again';
+is $project.srcpans('status')<document><bindings>.elems, 2, '  and the lock holds exactly that';
+
+done-testing;

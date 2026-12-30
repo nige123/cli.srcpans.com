@@ -1,0 +1,45 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Starting a project off, and noticing later when something has moved.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use Disposable;
+
+my $new = Disposable.make(:$repo, :!with-intent);
+LEAVE $new.remove;
+is $new.srcpans('init')<code>, 'IZ4_REQUIRED', 'only a person can say what a project is for';
+nok $new.folder.add('IZ4').e, '  and nothing is made up for them';
+is $new.srcpans('init', '--purpose', 'Send every order out.', '--people', 'People waiting for orders.', '--namespace', 'new.example')<code>, 'INITIALISED', 'once they have, it is written down';
+my $words = $new.folder.add('IZ4').slurp;
+ok $words.contains('Send every order out.'), '  in their words';
+is $new.srcpans('init', '--purpose', 'Something else', '--people', 'x', '--namespace', 'y.example')<code>, 'INITIALISED', 'asked again';
+is $new.folder.add('IZ4').slurp, $words, '  it leaves them alone';
+
+my $promise = 'every-order.dispatch.example';
+my $project = Disposable.make(:$repo);
+LEAVE $project.remove;
+$project.test-promise('order-batches', $promise);
+$project.adopt('batch-orders@1', 'order-batches', $promise);
+$project.commit('first');
+$project.srcpans(<inhouse order-batches --to raku --module Dispatch::Batches>);
+$project.settle('order-batches');
+$project.commit('second');
+sub drift() { $project.srcpans('status')<document><bindings>[0]<drift>.join('; ') }
+is drift(), '', 'nothing has moved';
+
+my $code = $project.folder.add('lib/Dispatch/Batches.rakumod');
+my $kept = $code.slurp;
+$code.spurt($kept.subst('.batch(', '.rotor('));
+ok drift().contains('not the code that was approved'), 'code changed behind its approval is noticed';
+my $ran = run 'raku', '-e', "use srcpans; mixin('order-batches', iz4 => '$promise')([1], 2); CATCH \{ default \{ print .code } }", :cwd($project.folder), :out, :err, :env($project.environment);
+is $ran.out.slurp(:close), 'PROVIDER_CHANGED', '  and does not run';
+$code.spurt($kept);
+
+my $intent = $project.folder.add('IZ4');
+$intent.spurt($intent.slurp.subst('exactly once and in', 'at least once and in'));
+ok drift().contains('reworded'), 'a promise reworded since is noticed';
+$project.folder.add('t/every-order.rakutest').unlink;
+ok drift().contains('no test names'), '  and so is a test that has gone';
+
+done-testing;

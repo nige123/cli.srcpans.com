@@ -67,18 +67,47 @@ sub check-promise-is-established(@checks, Str $promise) {
     stop-with('PROMISE_EXPLORING', "$promise is still being explored. A person agrees its words with: iz4 establish $promise", promise => $promise, next => { action => 'establish-promise', :$promise });
 }
 
-#| Code first and the lock last: until the lock is in place, the previous
-#| choice is the one that runs.
 sub put-into-use($project, %kept, Str $reviewer --> Hash) {
     my %change   = %kept<change>;
     my %contents = %kept<candidate><contents>;
-    write-whole($project.folder.add($_), %contents{$_}) for %contents.keys.grep(* ne 'srcpans.lock').sort;
-    write-whole($project.lock-file, %contents<srcpans.lock>);
+    write-all-or-none($project, %contents);
 
     my %decision = schema => 'srcpans.decision/1', change => %change<id>, binding => %change<binding>, :$reviewer,
                    decided_at => DateTime.now(:0timezone).truncated-to('second').Str, files => %contents.keys.sort.Array;
     write-json(private-folder('decisions').add("%change<id>.json"), %decision);
     %decision;
+}
+
+#| Code first and the lock last.  If any of it cannot be written, what was
+#| there is put back, so the previous choice is still the one that runs.
+sub write-all-or-none($project, %contents) {
+    my @files  = |%contents.keys.grep(* ne 'srcpans.lock').sort, 'srcpans.lock';
+    my %before = @files.map(-> $name { $name => bytes-of($project.folder.add($name)) });
+    my @written;
+    for @files -> $name {
+        @written.push($name);
+        write-whole($project.folder.add($name), %contents{$name});
+    }
+    CATCH {
+        default {
+            my @stuck = @written.grep(-> $name { not put-back($project.folder.add($name), %before{$name}) });
+            stop-with('TOOL_UNAVAILABLE', "The change could not be written, and {@stuck.join(', ')} could not be put back. Restore from Git: git checkout -- {@stuck.join(' ')}") if @stuck;
+            stop-with('TOOL_UNAVAILABLE', 'The change could not be written, so everything is as it was. Check that the project folder can be written to, then accept it again.');
+        }
+    }
+}
+
+sub bytes-of(IO::Path $file) { $file.f ?? $file.slurp(:bin) !! Nil }
+
+#| True when the file is as it was before, whether or not it had changed.
+sub put-back(IO::Path $file, $before --> Bool) {
+    without $before {
+        try $file.unlink;
+        return not $file.e;
+    }
+    return True if $file.f and $file.slurp(:bin) eqv $before;
+    try $file.spurt($before);
+    so $file.f and $file.slurp(:bin) eqv $before;
 }
 
 #| Prepare the way back to what was in use before a change.  It is tested,
