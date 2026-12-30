@@ -1,30 +1,34 @@
 # Copyright Nige Ltd. Author: Nigel Hamilton.
 # The opening scene: a curtain of noughts and ones falls into saucepans of
-# different sizes, one for each language, and fills them.  Then the pans
-# share what they made.  Each frame is worked out from its number alone, so a
-# test can look at any moment of it.
+# different sizes, one for each language, and fills them with dots.  Then the
+# pans share what they made, and their lids go on.  Each frame is worked out
+# from its number alone, so a test can look at any moment of it.
 use v6.d;
 use SRCPANS::Settings;
 use SRCPANS::CLI::Dress;
 
 unit module SRCPANS::CLI::Welcome::Scene;
 
-constant SCENE-WIDTH  is export = 70;
+constant SCENE-WIDTH  is export = 76;
 constant SCENE-HEIGHT is export = 11;            # the pans stand on the last row
 constant FALLING      is export = 34;            # frames of curtain
 constant SHARING      is export = 40;            # frames of passing round
-constant LAST-FRAME   is export = FALLING + SHARING;
+constant CLOSING      is export = 12;            # frames of lids going on
+constant LAST-FRAME   is export = FALLING + SHARING + CLOSING;
 
 #| Each language's pan: how wide it is inside, and how tall it stands.
 my constant SIZES = %(
-    raku       => %( inside => 12, tall => 5 ),
-    perl       => %( inside => 8,  tall => 3 ),
-    python     => %( inside => 9,  tall => 4 ),
-    javascript => %( inside => 11, tall => 4 ),
-    ruby       => %( inside => 6,  tall => 3 ),
+    raku       => %( inside => 10, tall => 6 ),
+    perl       => %( inside => 6,  tall => 4 ),
+    python     => %( inside => 8,  tall => 5 ),
+    javascript => %( inside => 10, tall => 5 ),
+    ruby       => %( inside => 6,  tall => 4 ),
 );
 
-my constant AROUND = 5;                          # two sides, two handles and a gap
+my constant AROUND = 7;                          # two sides, two handles and a gap
+my constant WALL   = 2;                          # how far in from its handle a pan's side is
+my constant KNOB   = 35;                         # IZ4's green, as on the lid of the logo
+my constant DROP   = 7;                          # frames one lid takes to come down
 my constant TRAIL  = 5;
 my constant FLIGHT = 10;                         # frames an ingredient is in the air
 
@@ -44,6 +48,7 @@ sub frame(Int $number --> List) is export {
     draw-curtain(@rows, $number) if $number < FALLING + TRAIL;
     draw-pans(@rows, $number);
     draw-gifts(@rows, $number - FALLING) if $number >= FALLING;
+    draw-lids(@rows, $number - FALLING - SHARING);
     @rows.List;
 }
 
@@ -62,7 +67,7 @@ sub draw-shower(@rows, Int $pan, Int $number) {
 
 #| The head is bright and its trail fades, until the pan takes it.
 sub draw-strand(@rows, Int $pan, Int $across, Int $head) {
-    my $column = pan-left($pan) + 2 + $across;
+    my $column = pan-left($pan) + WALL + 1 + $across;
     for ^TRAIL -> $behind {
         my $row = $head - $behind;
         next unless 0 <= $row < rim-of($pan);
@@ -77,27 +82,44 @@ sub draw-pans(@rows, Int $number) {
     draw-pan(@rows, $_, min(1, $number / FALLING)) for ^PANS;
 }
 
-#| A pan with < and > for handles, and as much in it as has fallen so far.
+#| An open pan with < and > for handles, and as much in it as has fallen so far.
 sub draw-pan(@rows, Int $pan, $full) {
     my ($left, $rim, $inside, $enamel) = pan-left($pan), rim-of($pan), inside-of($pan), enamel-of($pan);
     my $name = %LANGUAGE-NAMES{PANS[$pan]};
     my $room = ($inside - $name.chars) div 2;
 
     draw-contents(@rows, $pan, $full);
-    write-at(@rows, $rim,     $left + 1, '╭' ~ '─' x $inside ~ '╮', $enamel);
-    write-at(@rows, $rim + 1, $left,     '<│' ~ ' ' x $room ~ $name ~ ' ' x ($inside - $room - $name.chars) ~ '│>', $enamel);
-    write-at(@rows, SCENE-HEIGHT - 1, $left + 1, '╰' ~ '─' x $inside ~ '╯', $enamel);
+    write-at(@rows, $rim,     $left + WALL, '┐' ~ ' ' x $inside ~ '┌', $enamel);
+    write-at(@rows, $rim + 1, $left,        '<═╡' ~ ' ' x $room ~ $name ~ ' ' x ($inside - $room - $name.chars) ~ '╞═>', $enamel);
+    write-at(@rows, SCENE-HEIGHT - 1, $left + WALL, '╰' ~ '─' x $inside ~ '╯', $enamel);
 }
 
-#| The rows below the name fill from the bottom up.
+#| The rows below the name fill with dots, from the bottom up.
 sub draw-contents(@rows, Int $pan, $full) {
     my @inside = (rim-of($pan) + 2 ..^ SCENE-HEIGHT - 1).reverse;
     my $level  = (@inside * inside-of($pan) * $full).Int;
     for @inside.kv -> $up, $row {
         my $here = max(0, min(inside-of($pan), $level - $up * inside-of($pan)));
-        my $digits = (^$here).map({ digit-at($row, pan-left($pan) + 2 + $_) }).join.fmt("%-{inside-of($pan)}s");
-        write-at(@rows, $row, pan-left($pan) + 1, "│$digits│", enamel-of($pan));
+        my $dots = '•' x $here ~ ' ' x (inside-of($pan) - $here);
+        write-at(@rows, $row, pan-left($pan) + WALL, "│$dots│", enamel-of($pan));
     }
+}
+
+#| The lids come down one after another, each until it meets its pan.
+sub draw-lids(@rows, Int $since) {
+    for ^PANS -> $pan {
+        my $time = $since - $pan;
+        next unless $time > 0;
+        draw-lid(@rows, $pan, (rim-of($pan) * min(1, $time / DROP)).Int);
+    }
+}
+
+sub draw-lid(@rows, Int $pan, Int $row) {
+    my $left  = pan-left($pan) + WALL;
+    my $half  = (inside-of($pan) - 1) div 2;
+    my $right = inside-of($pan) - $half - 1;
+    write-at(@rows, $row,     $left, '╭' ~ '─' x $half ~ '┴' ~ '─' x $right ~ '╮', enamel-of($pan));
+    write-at(@rows, $row - 1, $left + $half + 1, '◆', KNOB);
 }
 
 #| Each gift rises from one pan and lands in another, along an arc.

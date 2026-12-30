@@ -11,17 +11,21 @@ use SRCPANS::Words::Dictionary;
 unit module SRCPANS::CLI::Welcome;
 
 my constant FRAME-SECONDS = 0.055;
-my constant ROOM-AROUND   = 5;            # rows for the title above the scene. The words may scroll it up: a plain window has 24
+my constant ROOM-AROUND   = 13;           # rows for the title, the words and the prompt: an ordinary window has 24
 
 sub welcome() is export {
     my $has-room = is-on-a-terminal() && speaks-utf8() && terminal-size()[0] >= SCENE-WIDTH && terminal-size()[1] >= SCENE-HEIGHT + ROOM-AROUND;
     show-screen(welcome-screen(pans => not $has-room)) unless $has-room;
     return unless $has-room;
 
-    print "\n", bold(paint(BRAND, 211) ~ " srcpans: {STRAPLINE}"), "\n\n";
+    clear-the-screen();
+    print bold(paint(BRAND, 211) ~ " srcpans: {STRAPLINE}"), "\n";
     may-move() ?? play-scene() !! draw(LAST-FRAME);
     print words-below().join("\n"), "\n\n";
 }
+
+#| An empty screen to play on.  What was there scrolls up and is not lost.
+sub clear-the-screen() { print "\n" x terminal-size()[1], "\e[H\e[J" }
 
 #| The whole screen in plain words, for a pipe or a small window.
 sub welcome-screen(Bool :$pans = True --> List) is export {
