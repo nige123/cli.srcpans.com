@@ -137,7 +137,7 @@ sub home-of(IO::Path $program --> Str) {
 }
 
 #| Where each language's installed libraries are, to be read and no more.
-sub library-folders(Str $language --> List) {
+sub library-folders(Str $language --> List) is export {
     my @raku = (%*ENV<RAKULIB> // '').split(',').map(*.subst(/^ [inst | file] '#' /, ''));
     my @perl = (%*ENV<PERL5LIB> // '').split(':');
     my @all  = |@raku, |@perl, |($*HOME.add('.raku').Str if $language eq 'raku');

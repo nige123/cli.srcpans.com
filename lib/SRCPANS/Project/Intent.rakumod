@@ -54,7 +54,13 @@ sub around-the-gate(IO::Path $tree --> List) {
     my $bwrap = sandbox-program();
     return () without $bwrap;
     my @hidden = <.ssh .gnupg .aws .netrc .config/srcpans>.map({ $*HOME.add($_) }).grep(*.d).map({ |('--tmpfs', .Str) });
-    ($bwrap.Str, |<--ro-bind / / --dev /dev --proc /proc --tmpfs /tmp>, |cache-folder(), |@hidden, '--ro-bind', srcpans-home.Str, srcpans-home.Str, '--bind', $tree.Str, $tree.Str, |<--unshare-net --unshare-pid --die-with-parent>);
+    ($bwrap.Str, |<--ro-bind / / --dev /dev --proc /proc --tmpfs /tmp>, |cache-folder(), |@hidden, |libraries-in-tmp(), '--ro-bind', srcpans-home.Str, srcpans-home.Str, '--bind', $tree.Str, $tree.Str, |<--unshare-net --unshare-pid --die-with-parent>);
+}
+
+#| The sandbox has a /tmp of its own.  Libraries kept in the real one, as
+#| when iz4 checks a commit out there, are put back for reading.
+sub libraries-in-tmp(--> List) {
+    library-folders('raku').grep({ .starts-with('/tmp/') and .IO.d }).map({ |('--ro-bind', $_, $_) }).List;
 }
 
 sub gate-environment(IO::Path $tree --> Hash) {
