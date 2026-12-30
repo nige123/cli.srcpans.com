@@ -10,8 +10,8 @@
 
 **Reuse software. Keep control.**
 
-Find tested recipes across languages. See what fits your project and decide
-what goes into your code.
+Find tested code across languages. Bring home just the bit you need. Decide
+what goes into your project.
 
 ```raku
 use srcpans;
@@ -29,7 +29,9 @@ exactly that change.
 
 Paste this into your coding assistant:
 
-> Before writing new code, check srcpans for existing recipes and ingredients that could solve the problem. Look across programming languages. Respect software licences, preserve our IZ4 promises and explain what can be reused, what needs to be written and what requires my approval. Ask before introducing new dependencies.
+> Before writing new code or adding a dependency, check srcpans for an existing recipe.
+> Show me what it does, where it comes from, what it guarantees and whether it fits this project.
+> Ask me before adopting it.
 
 To make it a habit, keep it where your assistant reads its standing
 instructions: `srcpans prompt >> AGENTS.md`, or `CLAUDE.md`.

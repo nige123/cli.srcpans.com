@@ -7,10 +7,10 @@ unit module SRCPANS::Words;
 
 constant STRAPLINE      is export = 'Reuse software. Keep control.';
 constant CALL-TO-ACTION is export = 'Ask your AI to check srcpans first';
-constant INTRODUCTION   is export = 'Find tested recipes across languages. See what fits your project and decide what goes into your code.';
-constant ACTION-HINT    is export = 'Get a prompt to paste into your coding assistant.';
+constant INTRODUCTION   is export = 'Find tested code across languages. Bring home just the bit you need. Decide what goes into your project.';
+constant ACTION-HINT    is export = 'Copy a prompt for Claude Code, Codex or your favourite coding assistant.';
 
-constant CHECK-FIRST    is export = 'Before writing new code, check srcpans for existing recipes and ingredients that could solve the problem. Look across programming languages. Respect software licences, preserve our IZ4 promises and explain what can be reused, what needs to be written and what requires my approval. Ask before introducing new dependencies.';
+constant CHECK-FIRST    is export = 'Before writing new code or adding a dependency, check srcpans for an existing recipe. Show me what it does, where it comes from, what it guarantees and whether it fits this project. Ask me before adopting it.';
 
 #| The stacked pans in plain characters.  The website draws the same stack.
 constant LOGO           is export = (
