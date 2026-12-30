@@ -38,10 +38,12 @@ ok air(12).chars > 15, 'ingredients fall at first';
 ok air(FALLING + 12).contains('batch'), 'then are passed from pan to pan';
 is air(LAST-FRAME), '', 'and the air is clear at the end';
 
-for (80, 11), (133, 30), (250, 60) -> ($width, $height) {
+for (80, 11, 5), (90, 12, 5), (91, 12, 6), (104, 12, 7), (133, 30, 7), (250, 60, 7) -> ($width, $height, $pans) {
     my @rows = SRCPANS::CLI::Welcome::Scene.new(:$width, :$height).frame(LAST-FRAME).map({ .map(*[0]).join });
     ok @rows.elems == $height && @rows.map(*.chars).all == $width, "a window of $width by $height is filled and no more";
-    is @rows.join.comb(/'<' '═'+ '╡' .*? '╞' '═'+ '>'/).elems, PANS.elems, '  with every pan whole';
+    is @rows.join.comb(/'<' '═'+ '╡' .*? '╞' '═'+ '>'/).elems, $pans, "  with $pans pans, every one whole";
+    is @rows.join.comb("◆").elems, $pans, "  and every lid down to its pan";
+    ok @rows.join.comb("┐").elems == 0, "  with none left open";
     ok @rows.map(*.trim-trailing.chars).max >= $width - 10, '  from side to side';
     ok @rows.grep(*.contains('•')).elems <= 5, '  and none too deep to be a saucepan';
 

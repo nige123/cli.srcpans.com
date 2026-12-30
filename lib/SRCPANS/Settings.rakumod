@@ -30,6 +30,8 @@ constant %LANGUAGE-NAMES is export = %(
     python     => 'Python',
     javascript => 'JavaScript',
     ruby       => 'Ruby',
+    rust       => 'Rust',
+    go         => 'Go',
 );
 
 #| What each outcome code exits with.  See docs/cli.md.

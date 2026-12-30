@@ -55,7 +55,7 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/CLI/Dress.rakumod` | How words are dressed for a person: colour, marks and a row of air on a terminal; the words alone anywhere else. |
 | `lib/SRCPANS/CLI/Screens.rakumod` | Each result as a person reads it: the title, where things stand, and the one thing to do next. |
 | `lib/SRCPANS/CLI/Welcome.rakumod` | What a person meets when they type srcpans and nothing else. |
-| `lib/SRCPANS/CLI/Welcome/Scene.rakumod` | The opening scene: dots fall like a curtain into the language pans, the pans share what they made, and their lids go on. |
+| `lib/SRCPANS/CLI/Welcome/Scene.rakumod` | The opening scene: dots fall like a curtain into the language pans, the pans share what they made, and their lids go on. Rust and Go join when the window has room. |
 | `lib/SRCPANS/Catalogue.rakumod` | The public catalogue as one index: what recipes there are, who provides them for each language, and what has been checked. |
 | `lib/SRCPANS/Catalogue/Adoption.rakumod` | Which recipes independent public projects really use. |
 | `lib/SRCPANS/Catalogue/Builder.rakumod` | Builds the one public index from the reviewed files in catalogue/. |

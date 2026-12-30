@@ -18,7 +18,7 @@ constant %MARKS is export = %(
 my constant %PLAIN-MARKS = %( '◉━' => '(o)-', '●' => '*', '◐' => '~', '○' => '-', '✓' => 'ok', '✗' => 'x', '◇' => '!' );
 
 #| The enamel of each language's pan.
-constant %ENAMEL is export = %( raku => 211, perl => 222, python => 117, javascript => 151, ruby => 183 );
+constant %ENAMEL is export = %( raku => 211, perl => 222, python => 117, javascript => 151, ruby => 183, rust => 173, go => 80 );
 
 my constant %MARK-COLOURS = %( '●' => 114, '✓' => 114, '✗' => 203, '◐' => 117, '?' => 221, '◇' => 221, '○' => 245, '◉━' => 211 );
 

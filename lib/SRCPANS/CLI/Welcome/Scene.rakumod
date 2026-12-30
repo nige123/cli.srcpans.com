@@ -15,7 +15,7 @@ constant SCENE-WIDTH  is export = 76;            # the smallest it can be
 constant SCENE-HEIGHT is export = 11;
 constant FALLING      is export = 34;            # frames of curtain
 constant SHARING      is export = 40;            # frames of passing round
-constant CLOSING      is export = 12;            # frames of lids going on
+constant CLOSING      is export = 14;            # frames of lids going on
 constant LAST-FRAME   is export = FALLING + SHARING + CLOSING;
 
 #| Each language's pan in the smallest scene: how wide it is inside, and how
@@ -27,8 +27,11 @@ my constant SIZES = %(
     python     => %( inside => 8,  tall => 5 ),
     javascript => %( inside => 10, tall => 5 ),
     ruby       => %( inside => 6,  tall => 4 ),
+    rust       => %( inside => 8,  tall => 5 ),
+    go         => %( inside => 6,  tall => 4 ),
 );
-my constant ALL-INSIDE = SIZES.values.map(*<inside>).sum;
+my constant GUESTS     = <rust go>;              # they join, in turn, when a window has room
+my constant AROUND     = 7;                      # columns beside a pan at its smallest: handles, sides, a gap
 my constant MOST-DOTS  = 5;                      # rows of them
 my constant NOT-DOTS   = 3;                      # a pan's other rows: its rim, its name and its base
 my constant TALLEST    = (MOST-DOTS + NOT-DOTS) / SIZES.values.map(*<tall>).max;
@@ -48,6 +51,8 @@ my constant GIFTS = (
     { from => 0, to => 4, bit => 'page'   },
     { from => 1, to => 2, bit => 'queue'  },
     { from => 4, to => 1, bit => 'test'   },
+    { from => 5, to => 0, bit => 'crate'  },
+    { from => 2, to => 6, bit => 'json'   },
 );
 
 has Int $.width  = SCENE-WIDTH;
@@ -56,29 +61,45 @@ has Str $.title  = '';                           # everything falls behind it
 has $!taller;                                    # than the smallest scene, as a ratio
 has Int $!wall;                                  # how far in from its handle a pan's side is
 has Int $!trail;
+has @!pans;                                      # the languages there is room for
+has @!gifts;                                     # what those pass round
 has @!inside;                                    # one of each for every pan
 has @!rim;
 has @!left;
 has @!enamel;
 
 submethod TWEAK() {
+    @!pans   = pans-that-fit($!width);
+    @!gifts  = GIFTS.grep({ max(.<from to>) < @!pans });
     $!taller = $!height / SCENE-HEIGHT;
     $!trail  = (TRAIL * $!taller).round.Int;
     $!wall   = 1 + min(LONGEST, max(1, ($!width / SCENE-WIDTH).round.Int));
     my $around = 2 * $!wall + 3;                 # two handles, two sides and a gap
-    my $wider  = ($!width - 1 - $around * PANS) / ALL-INSIDE;
-    @!inside = PANS.map({ max(SIZES{$_}<inside>, (SIZES{$_}<inside> * $wider).Int) });
+    my $wider  = ($!width - 1 - $around * @!pans) / @!pans.map({ SIZES{$_}<inside> }).sum;
+    @!inside = @!pans.map({ max(SIZES{$_}<inside>, (SIZES{$_}<inside> * $wider).Int) });
     my $deeper = min($!taller, TALLEST);
-    @!rim    = PANS.map({ $!height - (SIZES{$_}<tall> * $deeper).round.Int });
-    @!enamel = PANS.map({ %ENAMEL{$_} });
-    @!left   = (^PANS).map(-> $pan { (@!inside.head($pan).sum + $around * $pan).Int });
+    @!rim    = @!pans.map({ $!height - (SIZES{$_}<tall> * $deeper).round.Int });
+    @!enamel = @!pans.map({ %ENAMEL{$_} });
+    @!left   = (^@!pans).map(-> $pan { (@!inside.head($pan).sum + $around * $pan).Int });
 }
+
+#| The five that every window shows, and each guest there is width for.
+sub pans-that-fit(Int $width --> List) {
+    my @pans = PANS.list;
+    for GUESTS.list -> $guest {
+        last if smallest-width(|@pans, $guest) > $width;
+        @pans.push($guest);
+    }
+    @pans.List;
+}
+
+sub smallest-width(*@pans --> Int) { (1 + @pans.map({ SIZES{$_}<inside> + AROUND }).sum).Int }
 
 #| One frame: rows of cells, each a character and a colour (0 is none).
 method frame(Int $number --> List) {
     my @rows = (^$!height).map({ [[' ', 0] xx $!width] });
     self!draw-curtain(@rows, $number) if $number < FALLING + TRAIL;
-    self!draw-pan(@rows, $_, min(1, $number / FALLING)) for ^PANS;
+    self!draw-pan(@rows, $_, min(1, $number / FALLING)) for ^@!pans;
     self!draw-gifts(@rows, $number - FALLING) if $number >= FALLING;
     self!draw-lids(@rows, $number - FALLING - SHARING);
     self!write-at(@rows, self.title-row, self.title-column - 2, "  $!title  ", 0) if $!title;
@@ -109,7 +130,7 @@ sub in-colour(@row --> Str) {
 
 #| Columns above each pan, each falling at its own time and in its colour.
 method !draw-curtain(@rows, Int $number) {
-    for ^PANS -> $pan { self!draw-shower(@rows, $pan, $number) }
+    for ^@!pans -> $pan { self!draw-shower(@rows, $pan, $number) }
 }
 
 method !draw-shower(@rows, Int $pan, Int $number) {
@@ -133,7 +154,7 @@ method !draw-strand(@rows, Int $pan, Int $across, Int $head) {
 #| An open pan with < and > for handles, and as much in it as has fallen so far.
 method !draw-pan(@rows, Int $pan, $full) {
     my ($left, $rim, $inside, $enamel) = @!left[$pan], @!rim[$pan], @!inside[$pan], @!enamel[$pan];
-    my $name = %LANGUAGE-NAMES{PANS[$pan]};
+    my $name = %LANGUAGE-NAMES{@!pans[$pan]};
     my $room = ($inside - $name.chars) div 2;
     my $grip = '═' x ($!wall - 1);
 
@@ -156,7 +177,7 @@ method !draw-contents(@rows, Int $pan, $full) {
 
 #| The lids come down one after another, each until it meets its pan.
 method !draw-lids(@rows, Int $since) {
-    for ^PANS -> $pan {
+    for ^@!pans -> $pan {
         my $time = $since - $pan;
         next unless $time > 0;
         self!draw-lid(@rows, $pan, (@!rim[$pan] * min(1, $time / DROP)).Int);
@@ -173,8 +194,9 @@ method !draw-lid(@rows, Int $pan, Int $row) {
 
 #| Each gift rises from one pan and lands in another, along an arc.
 method !draw-gifts(@rows, Int $since) {
-    for GIFTS.kv -> $turn, %gift {
-        my $time = $since - $turn * 5;
+    my $between = (SHARING - FLIGHT) div (@!gifts - 1);
+    for @!gifts.kv -> $turn, %gift {
+        my $time = $since - $turn * $between;
         next unless 0 <= $time <= FLIGHT;
         self!draw-gift(@rows, %gift, $time / FLIGHT);
     }
