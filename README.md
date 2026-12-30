@@ -14,7 +14,7 @@ need. Decide what goes into your project and what the software is for.
 install the command with [Raku](https://raku.org) and zef:
 
 ```sh
-zef install https://github.com/nige123/cli.srcpans.com.git
+zef install --/test https://github.com/nige123/cli.srcpans.com.git
 srcpans
 srcpans find "parse a csv file"
 ```
