@@ -3,12 +3,13 @@
 
 ## Install
 
-From a checkout, with Raku and zef:
+The one-file srcpans is in the [README](../README.md). It needs Linux x86_64 with
+glibc 2.38 or newer (Ubuntu 24.04, Debian 13, Fedora 41), or macOS 11 or newer.
+Each file has its sha256 beside it on the
+[releases page](https://github.com/nige123/cli.srcpans.com/releases).
 
-```sh
-zef install .
-srcpans
-```
+With Raku, `zef install srcpans`, or `zef install .` in a checkout. A project that
+says `use srcpans` in its own Raku code needs this one.
 
 You also need [iz4](https://iz4.you) and Git. `bwrap` is recommended: with it,
 code you are trying out has no network and cannot write outside its folder.

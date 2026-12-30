@@ -56,10 +56,10 @@ sub may-move(--> Bool) { (%*ENV<SRCPANS_MOTION> // '1') ne '0' and $*OUT.t and $
 sub play($scene) {
     my $was = qx{stty -g </dev/tty 2>/dev/null}.trim;
     return draw($scene, LAST-FRAME) unless $was;
-    LEAVE { print "\e[?25h"; run <stty -F /dev/tty>, $was if $was }
-    my $interrupted = signal(SIGINT).tap({ print go-to($scene.height + ROOM-AROUND), "\e[?25h"; run <stty -F /dev/tty>, $was; exit 130 });
+    LEAVE { print "\e[?25h"; set-terminal($was) }
+    my $interrupted = signal(SIGINT).tap({ print go-to($scene.height + ROOM-AROUND), "\e[?25h"; set-terminal($was); exit 130 });
     LEAVE { .close with $interrupted }
-    run <stty -F /dev/tty -icanon -echo min 0 time 0>;
+    set-terminal('-icanon -echo min 0 time 0');
     print "\e[?25l";
     draw-until-it-ends($scene);
 }
@@ -81,6 +81,9 @@ sub draw($scene, Int $number) {
     print go-to(1), $scene.lines($number).map({ "$_\e[K" }).join("\r\n"),
         go-to($scene.title-row + 1, $scene.title-column + 1), bold(TITLE.subst(BRAND, paint(BRAND, 211)));
 }
+
+#| Told through its input, which Linux and macOS both understand.
+sub set-terminal(Str $how) { shell "stty $how </dev/tty 2>/dev/null" }
 
 sub a-key-was-pressed(--> Bool) {
     my $keys = open('/dev/tty', :r, :bin);

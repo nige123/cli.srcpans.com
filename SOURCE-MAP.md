@@ -10,6 +10,7 @@ and every source file in the repo is named here.
 | To change | Go to | Its tests | Changes with it |
 |---|---|---|---|
 | what srcpans says about itself, and the prompt for an AI | `lib/SRCPANS/Words.rakumod` | `t/30-screens.rakutest` | the website and `README.md` use the same words |
+| `lib/SRCPANS/Words/EN/Update.rakumod` | In English: srcpans bringing itself up to date. |
 | `lib/SRCPANS/Words/Dictionary.rakumod` | A sentence, asked for by its key. |
 | `lib/SRCPANS/Words/Catalogues.rakumod` | Where each part's sentences are kept. |
 | `lib/SRCPANS/Words/EN/Actions.rakumod` | In English: what each command did or could not do. |
@@ -25,6 +26,7 @@ and every source file in the repo is named here.
 | what a command does | `lib/SRCPANS/CLI/Actions.rakumod` | `t/20-agent-cases.rakutest` | `contracts/v1/result.schema.json` |
 | how a result looks to a person | `lib/SRCPANS/CLI/Screens.rakumod` | `t/30-screens.rakutest` | |
 | what counts as an alert for a project | `lib/SRCPANS/Project/Alerts.rakumod` | `t/26-alerts.rakutest` | `contracts/v1/alerts.schema.json`; the website makes the list |
+| how srcpans updates itself | `lib/SRCPANS/Update.rakumod` | `t/31-update.rakutest` | the names in `.github/workflows/binaries.yml` |
 | an outcome's exit code | `lib/SRCPANS/Settings.rakumod` | `t/20-agent-cases.rakutest`, `t/22-agent-decisions.rakutest` | `docs/cli.md` |
 | which licences are allowed | `lib/SRCPANS/Rights.rakumod` | `t/intent/respect-authors.rakutest` | `docs/rights.md`; a person decides |
 | what srcpans lists but nobody has checked | `catalogue/capabilities`, `catalogue/leads` | `t/15-discovery.rakutest` | `tools/catalogue`, then `tools/build-index` |
@@ -112,6 +114,8 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Settings.rakumod` | Every number srcpans paces or limits itself by, and why it has that value. |
 | `lib/SRCPANS/Words.rakumod` | The sentences srcpans is known by. |
 | `lib/srcpans.rakumod` | srcpans: use a good operation from any language under a name of your own, and keep hold of what runs and why. |
+| `lib/SRCPANS/Update.rakumod` | srcpans replaces its own file with the latest release's, once that is proven. |
+| `lib/SRCPANS/Update/Release.rakumod` | The latest release: its file for this system, its sha256 and the fetching. |
 | `resources/workers/perl-worker.pl` | One question in, one answer out. |
 | `resources/workers/python-worker.py` | One question in, one answer out.  Only the operations named here can run. |
 | `resources/workers/raku-worker.raku` | Tries one local Raku routine that nobody has approved yet, in the sandbox. |
@@ -122,11 +126,14 @@ and every source file in the repo is named here.
 | `tools/dev-install` | Packs this checkout as it would be released and installs that package for development. |
 | `tools/gather-evidence` | Runs each recipe's own cases against each of its providers, here and now, and writes down what happened. |
 | `tools/prove-red` | A test that cannot fail proves nothing. |
+| `tools/pack-release` | Gets the package for raku.land ready and installs it as a stranger would; sends it nowhere. |
 | `tools/refresh-meta` | Lists every module and resource in META6.json, so none is left out of a release. |
 | `tools/run-tests` | Runs every test, several at once. |
 
 ## Seams and traps
 
+- The released files are called `srcpans-linux-x86_64` and `srcpans-macos-universal`, each with a `.sha256`. Every srcpans already installed asks for those names: never rename them.
+- Where the development setup is missing, only `t/01-installs.rakutest` runs. zef runs it on every machine srcpans is installed on, so it may need nothing but Raku.
 - `use srcpans` and `mixin` are what other people's code calls: `lib/srcpans.rakumod`.
 - `srcpans.lock` in a project is read at run time by every version after the one that wrote it: `contracts/v1/lock.schema.json`.
 - The website is Perl. It carries a copy of `resources/index.json`, and works out for itself what `lib/SRCPANS/Catalogue/Search.rakumod`, the standing of a mix and the records say here. Its own test, 22-same-as-the-command, compares the two, so change both together.

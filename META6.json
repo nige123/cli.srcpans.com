@@ -74,6 +74,8 @@
     "SRCPANS::Rights": "lib/SRCPANS/Rights.rakumod",
     "SRCPANS::Schema": "lib/SRCPANS/Schema.rakumod",
     "SRCPANS::Settings": "lib/SRCPANS/Settings.rakumod",
+    "SRCPANS::Update": "lib/SRCPANS/Update.rakumod",
+    "SRCPANS::Update::Release": "lib/SRCPANS/Update/Release.rakumod",
     "SRCPANS::Words": "lib/SRCPANS/Words.rakumod",
     "SRCPANS::Words::Catalogues": "lib/SRCPANS/Words/Catalogues.rakumod",
     "SRCPANS::Words::Dictionary": "lib/SRCPANS/Words/Dictionary.rakumod",
@@ -86,6 +88,7 @@
     "SRCPANS::Words::EN::Project": "lib/SRCPANS/Words/EN/Project.rakumod",
     "SRCPANS::Words::EN::Provider": "lib/SRCPANS/Words/EN/Provider.rakumod",
     "SRCPANS::Words::EN::Screens": "lib/SRCPANS/Words/EN/Screens.rakumod",
+    "SRCPANS::Words::EN::Update": "lib/SRCPANS/Words/EN/Update.rakumod",
     "srcpans": "lib/srcpans.rakumod"
   },
   "raku": "6.d",

@@ -26,6 +26,7 @@ use SRCPANS::Change::Review;
 use SRCPANS::Discovery::Fetch;
 use SRCPANS::Discovery::Proposal;
 use SRCPANS::Rights;
+use SRCPANS::Update;
 use SRCPANS::Words::Dictionary;
 
 unit class SRCPANS::CLI::Actions;
@@ -391,7 +392,21 @@ sub exported-files($project, Str $name, $binding --> Hash) {
     );
 }
 
-method update()  { result('SHOWN', 'srcpans was installed with zef, so zef brings it up to date: zef upgrade srcpans', command => 'zef upgrade srcpans') }
+method update() {
+    stop-with('INVALID_ARGUMENT', phrase('actions.offline-says-not-to-use', command => 'update')) if $!asked.flag('offline');
+    my %ended = SRCPANS::Update.new(file => own-file(), version => VERSION).run;
+    my $code  = %ended<happened> eq 'updated' ?? 'UPDATED' !! 'SHOWN';
+    result($code, words-for-an-update(%ended), |%ended);
+}
+
+sub words-for-an-update(%ended --> Str) {
+    given %ended<happened> {
+        when 'updated' { phrase('update.updated', latest => %ended<latest>) }
+        when 'kept'    { phrase('update.kept', latest => %ended<latest>) }
+        default        { phrase('update.already-latest', latest => %ended<latest>) }
+    }
+}
+
 method version() { result('SHOWN', "srcpans {VERSION}", version => VERSION, revision => $.catalogue.revision) }
 
 sub how-things-stand(Int $drifted, Int $all --> Str) {

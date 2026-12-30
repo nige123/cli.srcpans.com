@@ -1,0 +1,24 @@
+#!/bin/sh
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Gets the package for raku.land ready, and sends it nowhere.  It is packed
+# from what is committed, in a folder of its own, because fez packs whatever
+# lies about in a checkout.  Then it is installed from that folder, tests and
+# all, into a place of its own, as zef would for a stranger.
+set -e
+cd "$(dirname "$0")/.."
+[ -z "$(git status --porcelain)" ] || { echo "tools/pack-release: commit first, so that what is packed is what is in Git" >&2; exit 1; }
+version=$(raku -MJSON::Fast -e 'print from-json("META6.json".IO.slurp)<version>')
+place="${1:-dist/raku.land}"
+[ ! -e "$place" ] || { echo "tools/pack-release: $place is there already. Look inside, then remove it" >&2; exit 1; }
+mkdir -p "$place/srcpans-$version"
+git archive HEAD | tar x -C "$place/srcpans-$version"
+place=$(cd "$place" && pwd)
+cd "$place/srcpans-$version"
+fez checkbuild
+elsewhere=$(mktemp -d)
+trap 'rm -rf "$elsewhere"' EXIT
+HOME="$elsewhere" zef install --/depends --/test-depends --install-to="inst#$elsewhere/raku" . >"$elsewhere/said" 2>&1 || { cat "$elsewhere/said" >&2; exit 1; }
+grep -i 'testing \[ok\]\|\[ok\] for' "$elsewhere/said" || true
+echo "srcpans $version is ready in $place/srcpans-$version"
+echo
+echo "next:  cd $place/srcpans-$version && fez upload"

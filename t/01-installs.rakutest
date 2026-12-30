@@ -1,0 +1,29 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# What must be so wherever srcpans is installed, with nothing beside it but
+# Raku.  It asks nothing of the network, and nothing of this machine.
+use v6.d;
+use Test;
+use JSON::Fast;
+use srcpans;
+
+my $repo = $?FILE.IO.parent.parent;
+my %meta = from-json($repo.add('META6.json').slurp);
+
+ok &mixin.defined, 'use srcpans gives mixin';
+is ::('srcpans').^ver, %meta<version>, 'the module has the version of the package';
+
+sub ask(*@words) {
+    my %env = |%*ENV, SRCPANS_HOME => $*TMPDIR.add("srcpans-installs-$*PID").Str, SRCPANS_COLOR => '0';
+    my $ran = run $*EXECUTABLE, '-I', ~$repo, ~$repo.add('bin/srcpans'), |@words, :out, :err, :%env;
+    %( out => $ran.out.slurp(:close), err => $ran.err.slurp(:close), exit => $ran.exitcode );
+}
+
+is ask('version', '--brief')<out>.words.tail, %meta<version>, 'so does the command';
+my %found = ask('find', 'parse a csv file', '--offline', '--brief');
+is %found<exit>, 0, 'it finds a recipe with the index it carries';
+ok %found<out>.contains('parse-csv'), '  the right one';
+my %update = ask('update');
+is %update<exit>, 1, 'one that runs from its source has no file to replace';
+ok %update<err>.contains('zef upgrade srcpans'), '  and says how it is updated';
+
+done-testing;

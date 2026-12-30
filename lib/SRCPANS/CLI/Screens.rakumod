@@ -24,6 +24,7 @@ sub screen-for(Str $command, %r --> List) is export {
         when 'review'            { review(%r)    }
         when 'prepare' | 'inhouse' | 'rollback' { prepared(%r) }
         when 'accept'            { accepted(%r)  }
+        when 'update'            { updated(%r)   }
         when 'version'           { (|logo-lines(), '', |simply(%r)) }
         default                  { simply(%r)    }
     };
@@ -251,6 +252,19 @@ sub review(%r --> List) {
 sub accepted(%r --> List) {
     (phrase('screens.you-kept-hold-of-what', mark => %MARKS<done>), '', |table((['changed', %r<files>.join(', ')], [phrase('screens.the-way-back'), "srcpans rollback {%r<change>.substr(0, 16)}"])), '',
      "next:  git add {%r<files>.join(' ')} && git commit").List;
+}
+
+sub updated(%r --> List) {
+    return ('next:  srcpans find "what you want to do"',) unless %r<happened> eq 'updated';
+    (
+        |table((
+            ['was', %r<was>],
+            ['now', %r<latest>],
+            ['file', %r<file>],
+            ['checked', phrase('update.checked')],
+        )),
+        '', 'next:  srcpans',
+    ).List;
 }
 
 sub simply(%r --> List) {

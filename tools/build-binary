@@ -6,16 +6,17 @@
 set -e
 cd "$(dirname "$0")/.."
 command -v rakupp >/dev/null || { echo "tools/build-binary needs Raku++: https://github.com/ash/rakupp" >&2; exit 1; }
-made=$(realpath -m "${1:-dist/srcpans}")
+made="${1:-dist/srcpans}"
+mkdir -p "$(dirname "$made")"
+made="$(cd "$(dirname "$made")" && pwd)/$(basename "$made")"
 staged=$(mktemp -d)
 trap 'rm -rf "$staged"' EXIT
 cp -r bin lib rakupp resources META6.json "$staged"
 for file in $(sed -n '/^my constant NATIVE-FILES/,/^>;/{/^ /p}' lib/SRCPANS/Provider/Runtime.rakumod); do
     mkdir -p "$staged/resources/workers/native/$(dirname "$file")"
     cp "lib/$file" "$staged/resources/workers/native/$file"
-    sed -i "s#^  \"resources\": \[#&\n    \"workers/native/$file\",#" "$staged/META6.json"
+    FILE="$file" perl -pi -e 's#^  "resources": \[#$&\n    "workers/native/$ENV{FILE}",#' "$staged/META6.json"
 done
-mkdir -p "$(dirname "$made")"
 cd "$staged"
 said=$(CXX="${CXX:-c++ -static-libstdc++ -static-libgcc}" rakupp -I rakupp -I lib --aot bin/srcpans -o "$staged/srcpans.new" 2>&1) || { echo "$said" >&2; exit 1; }
 # Local.rakumod loads the project's own code from the project, which is meant.

@@ -34,10 +34,22 @@ constant %LANGUAGE-NAMES is export = %(
     go         => 'Go',
 );
 
+#| Where the latest release's files are, and which is for each system by what
+#| `uname -s -m` says.  Every srcpans already installed asks for these names,
+#| so they never change.
+constant RELEASES-URL          is export = 'https://github.com/nige123/cli.srcpans.com/releases/latest/download';
+constant %RELEASED-FILES       is export = %(
+    'Linux x86_64'  => 'srcpans-linux-x86_64',
+    'Darwin arm64'  => 'srcpans-macos-universal',
+    'Darwin x86_64' => 'srcpans-macos-universal',
+);
+constant FETCH-CONNECT-SECONDS is export = 15;
+constant FETCH-SECONDS         is export = 600;         # a slow line, and thirty megabytes
+
 #| What each outcome code exits with.  See docs/cli.md.
 constant %EXIT-FOR is export = %(
     (<FOUND PLANNED PREPARED TESTED REVIEW_READY ACCEPTED STATUS_OK INITIALISED
-      ROLLBACK_READY EXPORTED REFRESHED SHOWN RETIRABLE NO_ALERTS ALERTS_FOUND> X=> 0).Slip,
+      ROLLBACK_READY EXPORTED REFRESHED SHOWN UPDATED RETIRABLE NO_ALERTS ALERTS_FOUND> X=> 0).Slip,
     (<INVALID_ARGUMENT INVALID_DOCUMENT TOOL_UNAVAILABLE UNSUPPORTED_CONTRACT
       UNKNOWN_BINDING UNKNOWN_RECIPE UNKNOWN_CHANGE INTERNAL_ERROR> X=> 1).Slip,
     (<IZ4_REQUIRED PROMISE_REQUIRED TEST_REQUIRED REVIEW_REQUIRED

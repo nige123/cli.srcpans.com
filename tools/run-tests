@@ -8,4 +8,5 @@ cd "$(dirname "$0")/.." || exit 1
 kept="$HOME/.local/share/srcpans-dev"
 compile() { RAKULIB="file#$PWD,inst#$kept/raku" raku -e 'use srcpans; use SRCPANS::CLI; use SRCPANS::Mix; use SRCPANS::Catalogue::Builder; use SRCPANS::Catalogue::Promise; use SRCPANS::Catalogue::Adoption; use Test'; }
 compile 2>/dev/null || compile || exit 1
+export RAKULIB="${RAKULIB:-file#$PWD,inst#$kept/raku}"
 exec prove -j "${JOBS:-8}" --timer -e raku --ext rakutest -r "${@:-t}"

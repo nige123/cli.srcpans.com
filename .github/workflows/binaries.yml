@@ -1,0 +1,162 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+#
+# srcpans as one file for each system, built with Raku++
+# (https://github.com/ash/rakupp), which needs no Raku installed.
+#
+# Raku++ does not cross-compile, so each system builds its own.  A file is
+# kept only once it runs alone, away from Raku++ and the source.  The whole
+# suite needs iz4, a sandbox and the upstream packages, so it is run before a
+# release, on the maker's machine, and not here.  A tag that starts with v
+# puts the files on that tag's release; a branch that starts with release-
+# only builds and proves them.
+name: binaries
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+    branches: ['release-*']
+env:
+  RAKUPP_VERSION: v5.12.0      # pinned; look at every system again when it moves
+  # The files are named srcpans-<target>, with a .sha256 beside each.
+  # `srcpans update` in every copy already installed asks for those names:
+  # they must not change.
+  APP: srcpans
+jobs:
+  build:
+    name: build ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # cxx: the compiler Raku++ drives, with its link flags.
+          # Linux: libstdc++ linked in, so libc and libm are all the file needs.
+          # macOS: both kinds of Mac in one file, back to macOS 11.
+          - { os: ubuntu-24.04, target: linux-x86_64,    archive: rakupp-linux-x86_64.tar.gz,    cxx: 'c++ -static-libstdc++ -static-libgcc' }
+          - { os: macos-latest, target: macos-universal, archive: rakupp-macos-universal.tar.gz, cxx: 'c++ -arch arm64 -arch x86_64 -mmacosx-version-min=11.0' }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: fetch Raku++ and verify its checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$RAKUPP_VERSION" -R ash/rakupp -D dl \
+              -p "${{ matrix.archive }}" -p "${{ matrix.archive }}.sha256"
+          exp=$(tr -d '\r\n ' < "dl/${{ matrix.archive }}.sha256" | grep -o -i '^[0-9a-f]\{64\}' | tr 'A-F' 'a-f')
+          got=$( (sha256sum "dl/${{ matrix.archive }}" 2>/dev/null || shasum -a 256 "dl/${{ matrix.archive }}") | awk '{print $1}')
+          [ -n "$exp" ] && [ "$exp" = "$got" ] || { echo "checksum mismatch: expected $exp, got $got"; exit 1; }
+          mkdir -p tool
+          tar xzf "dl/${{ matrix.archive }}" -C tool
+          RAKUPP=$(find "$PWD/tool" -type f -name rakupp -path '*/bin/*' | head -1)
+          [ -n "$RAKUPP" ] || { echo "rakupp not found in the archive"; find tool -maxdepth 3; exit 1; }
+          dirname "$RAKUPP" >> "$GITHUB_PATH"
+          "$RAKUPP" --version | head -1
+
+      - name: compile srcpans into one file
+        run: |
+          export CXX="${{ matrix.cxx }}"
+          tools/build-binary "dist/$APP"
+          ls -l dist
+
+      - name: what the file depends on
+        run: |
+          f="dist/$APP"
+          if [ "$RUNNER_OS" = macOS ]; then
+            lipo "$f" -verify_arch arm64 x86_64
+            otool -L "$f"
+          else
+            ldd "$f"
+          fi
+
+      - name: the file runs alone, away from Raku++, the source and any toolchain
+        run: |
+          probe=$(mktemp -d)
+          cp "dist/$APP" "$probe/"
+          cd "$probe"
+          alone() { env -i HOME="$probe" PATH=/usr/bin:/bin LANG=C.UTF-8 SRCPANS_COLOR=0 "./$APP" "$@"; }
+          alone
+          alone version --brief | grep -q "$(sed -n 's/^  "version": "\(.*\)"$/\1/p' "$GITHUB_WORKSPACE/META6.json")"
+          alone find "parse a csv file" --offline | grep parse-csv@1
+          alone show batch-orders --offline | grep 'Raku'
+          alone find csv --offline --json | python3 -c 'import json,sys; assert json.load(sys.stdin)["ok"]'
+
+      - name: the file replaces itself with a newer one
+        run: |
+          probe=$(mktemp -d); mkdir "$probe/bin" "$probe/release"
+          cp "dist/$APP" "$probe/bin/"
+          name="$APP-${{ matrix.target }}"
+          printf '#!/bin/sh\necho "SHOWN srcpans 99.0.0"\n' > "$probe/release/$name"
+          (cd "$probe/release" && (sha256sum "$name" 2>/dev/null || shasum -a 256 "$name") > "$name.sha256")
+          SRCPANS_UPDATE_FROM="file://$probe/release" PATH="$probe/bin:$PATH" srcpans update
+          "$probe/bin/srcpans" version | grep 99.0.0
+
+      - name: name the file for its system, with a checksum
+        run: |
+          cd dist
+          mv "$APP" "$APP-${{ matrix.target }}"
+          (sha256sum "$APP-${{ matrix.target }}" 2>/dev/null || shasum -a 256 "$APP-${{ matrix.target }}") > "$APP-${{ matrix.target }}.sha256"
+          cat "$APP-${{ matrix.target }}.sha256"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.APP }}-${{ matrix.target }}
+          path: dist/
+
+  linux-portability:
+    name: which Linux systems run the Linux file
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ env.APP }}-linux-x86_64
+      - name: run it in bare containers, with nothing installed
+        run: |
+          file="$APP-linux-x86_64"
+          chmod +x "$file"
+          try() {
+            docker pull -q "$1" >/dev/null || { echo "could not pull $1"; return 2; }
+            local out rc
+            out=$(docker run --rm -v "$PWD:/w:ro" "$1" "/w/$file" find "parse a csv file" --offline --brief 2>&1) && rc=0 || rc=$?
+            printf '%s\n' "$out" | head -1 | cut -c1-140 | tr '|' '/'
+            return $rc
+          }
+          { echo '| image | result |'; echo '|---|---|'; } >> "$GITHUB_STEP_SUMMARY"
+          bad=0
+          # these must run: glibc 2.38 or newer
+          for img in ubuntu:24.04 debian:trixie-slim fedora:41; do
+            if out=$(try "$img"); then r="runs: $out"; else r="FAILS: $out"; bad=1; fi
+            echo "| $img | $r |" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          # these are older than the floor, and are only reported on
+          for img in ubuntu:22.04 debian:bookworm-slim; do
+            if out=$(try "$img"); then r="runs, so the floor is lower than recorded: $out"; else r="does not run, as expected: $out"; fi
+            echo "| $img | $r |" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          exit $bad
+
+  release:
+    name: put the files on the release
+    needs: [build, linux-portability]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: files
+          merge-multiple: true
+      - name: attach every file and its checksum to the tag's release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l files
+          notes="srcpans as one file for each system, with a checksum beside it. Download it, \`chmod +x\` it and run it. After that, \`srcpans update\` keeps it up to date."
+          gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+              || gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --title "srcpans $GITHUB_REF_NAME" --notes "$notes"
+          gh release upload "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --clobber files/*

@@ -1,0 +1,75 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# srcpans replaces its own file only with one it has proven.  The release here
+# is a folder and each srcpans a small script that says a version, so nothing
+# comes from the network and no real srcpans is touched.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use SRCPANS::Document;
+use SRCPANS::Update;
+use SRCPANS::Update::Release;
+
+my $scratch = $*TMPDIR.add("srcpans-update-$*PID-{(^1_000_000).pick}");
+$scratch.mkdir;
+END { run 'rm', '-rf', ~$scratch if $scratch and $scratch.d }
+my $name = SRCPANS::Update::Release.new.file-for-this-system;
+ok $name, 'a file is released for the system the tests run on';
+
+sub stand-in(IO::Path $at, Str $version, Str :$says = 'echo') {
+    $at.parent.mkdir;
+    $at.spurt("#!/bin/sh\n$says \"SHOWN srcpans $version\"\n");
+    $at.chmod(0o755);
+    $at;
+}
+sub release-of(Str $version, Str :$called, Str :$says = 'echo') {
+    my $file = stand-in($scratch.add($called).add($name), $version, :$says);
+    $file.parent.add("$name.sha256").spurt("{digest-of-file($file)}  $name\n");
+    SRCPANS::Update::Release.new(from => "file://{$file.parent}");
+}
+sub update(IO::Path $file, $release, Str :$version = '1.0.0') { SRCPANS::Update.new(:$release, :$file, :$version).run }
+sub nothing-is-beside(IO::Path $file --> Bool) { $file.parent.dir.elems == 1 }
+
+my $latest = release-of('1.10.0', called => 'latest');
+my $old    = stand-in($scratch.add('old/srcpans'), '1.9.0');
+my %ended  = update($old, $latest, version => '1.9.0');
+is %ended<happened>, 'updated', 'an older srcpans is updated, and 1.10 is newer than 1.9';
+is %ended<latest>, '1.10.0', '  it says the version it is now';
+ok $old.slurp.contains('1.10.0') && $old.x, '  its file is the one released, and runs';
+ok nothing-is-beside($old), '  and nothing is left beside it';
+is update($old, $latest, version => '1.10.0')<happened>, 'already-latest', 'then there is nothing to do';
+
+my $since = stand-in($scratch.add('since/srcpans'), '2.0.0');
+is update($since, $latest, version => '2.0.0')<happened>, 'kept', 'a build newer than the release is kept';
+ok $since.slurp.contains('2.0.0') && nothing-is-beside($since), '  as it was';
+
+sub stays-when(Str $what, $release, Str $says) {
+    my $file   = stand-in($scratch.add("$what/srcpans"), '1.0.0');
+    my $before = $file.slurp;
+    my $why    = '';
+    { update($file, $release); CATCH { default { $why = .message } } }
+    ok $why.contains($says), "$what: it says so";
+    ok $file.slurp eq $before && nothing-is-beside($file), '  and srcpans is as it was';
+}
+stays-when('unreachable', SRCPANS::Update::Release.new(from => "file://$scratch/nowhere"), 'could not be read');
+my $swapped = release-of('1.10.0', called => 'swapped');
+stand-in($scratch.add('swapped').add($name), '6.6.6');
+stays-when('swapped', $swapped, 'sha256 differs');
+stays-when('broken', release-of('1.10.0', called => 'broken', says => 'exit 1 #'), 'does not run');
+
+#| The compiled file updates itself: a copy of it, called by its bare name.
+sub the-file-updates-itself(IO::Path $built) {
+    my $copy = $scratch.add('bin/srcpans');
+    $copy.parent.mkdir;
+    $built.copy($copy);
+    $copy.chmod(0o755);
+    my %env = |%*ENV, SRCPANS_UPDATE_FROM => $latest.from, PATH => "{$copy.parent}:%*ENV<PATH>";
+    my $ran = run 'srcpans', 'update', :out, :err, :%env;
+    my $out = $ran.out.slurp(:close);
+    is $ran.exitcode, 0, 'the compiled srcpans updates itself';
+    ok $out.contains('srcpans is now version 1.10.0'), '  and says so';
+    ok $copy.slurp(:bin).decode('latin-1').contains('1.10.0'), '  its own file is the one released';
+}
+the-file-updates-itself(%*ENV<SRCPANS_TEST_BIN>.IO) if %*ENV<SRCPANS_TEST_BIN>;
+
+done-testing;
