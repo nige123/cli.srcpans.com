@@ -101,6 +101,11 @@ Cro::WebApp 0.10.1, on Linux x86_64.
 ## Who it belongs to
 
 srcpans is owned by Nige Ltd and made by [Nigel Hamilton](https://nigelhamilton.com).
+Nige Ltd keeps the copyright. The code is licensed to you under the
+[Apache License 2.0](LICENSE): you may use, change and pass it on, commercially
+too, if you keep its notices, include the licence and say what you changed. The
+licence does not cover the srcpans name, logo or wordmark. See [NOTICE](NOTICE).
+
 Every ingredient still belongs to the people who wrote it.
 
 ## More
