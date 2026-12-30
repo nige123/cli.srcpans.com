@@ -53,6 +53,7 @@
     "SRCPANS::Provider::Artefact": "lib/SRCPANS/Provider/Artefact.rakumod",
     "SRCPANS::Provider::Local": "lib/SRCPANS/Provider/Local.rakumod",
     "SRCPANS::Provider::Native": "lib/SRCPANS/Provider/Native.rakumod",
+    "SRCPANS::Provider::Runtime": "lib/SRCPANS/Provider/Runtime.rakumod",
     "SRCPANS::Provider::Worker": "lib/SRCPANS/Provider/Worker.rakumod",
     "SRCPANS::Rights": "lib/SRCPANS/Rights.rakumod",
     "SRCPANS::Schema": "lib/SRCPANS/Schema.rakumod",

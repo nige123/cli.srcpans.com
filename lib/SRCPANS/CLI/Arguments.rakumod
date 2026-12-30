@@ -29,8 +29,8 @@ method read(@typed) {
 }
 
 sub value-for(Str $name, @left --> Str) {
-    stop-with('INVALID_ARGUMENT', "--$name needs a value after it.") unless @left and not @left[0].starts-with('--');
-    @left.shift;
+    return @left.shift if @left and not @left[0].starts-with('--');
+    stop-with('INVALID_ARGUMENT', "--$name needs a value after it.");
 }
 
 #| How this answer is wanted, worked out before anything can go wrong.

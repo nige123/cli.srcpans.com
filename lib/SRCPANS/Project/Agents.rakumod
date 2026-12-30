@@ -40,7 +40,7 @@ sub with-our-part(IO::Path $file, Str $words --> Str) {
 }
 
 sub outside-our-part(Str $text --> Str) {
-    return $text unless $text.contains(OUR-START) and $text.contains(OUR-END);
+    return $text unless $text.contains(OUR-START & OUR-END);
     $text.split(OUR-START, 2)[0] ~ $text.split(OUR-END, 2)[1];
 }
 

@@ -20,7 +20,8 @@ sub adoption-ranking(@records, DateTime :$now!, Str :$target --> List) is export
 #| them established, since anything missing counts as no.
 sub may-be-counted(%record, DateTime $now --> Bool) is export {
     return False unless is-public(%record);
-    return False unless %record<independent> === True and %record<current> === True;
+    return False unless %record<independent> === True;
+    return False unless %record<current> === True;
     return False unless (%record<outcome> // '') eq 'pass';
     is-within-window(%record<checked_at>, $now);
 }

@@ -39,12 +39,19 @@ sub own-promises(%intent --> List) is export {
 sub gate-on(IO::Path $tree --> Hash) is export {
     my @command = |around-the-gate($tree), 'iz4', <gate --staged --json --enforce>.Slip;
     my %ended   = run-bounded(@command, '', seconds => patience(), cwd => $tree, env => gate-environment($tree));
-    return %( outcome => 'unassessed', reason => "the linked tests took longer than {patience()} seconds" ) if %ended<timed-out>;
+    return unassessed("the linked tests took longer than {patience()} seconds") if %ended<timed-out>;
 
     my $gate = try read-json(%ended<out>, what => "iz4's answer");
-    return %( outcome => 'unassessed', reason => 'iz4 gave no answer that could be read' ) unless $gate ~~ Associative and ($gate<schema> // '') eq 'iz4-gate/3';
-    return %( outcome => 'unassessed', reason => "iz4's answer and its exit code disagree" ) if $gate<exit_code> != %ended<exit>;
+    return unassessed('iz4 gave no answer that could be read') unless is-a-gate-answer($gate);
+    return unassessed("iz4's answer and its exit code disagree") if $gate<exit_code> != %ended<exit>;
     $gate;
+}
+
+sub unassessed(Str $reason --> Hash) { %( outcome => 'unassessed', :$reason ) }
+
+sub is-a-gate-answer($gate --> Bool) {
+    return False unless $gate ~~ Associative;
+    ($gate<schema> // '') eq 'iz4-gate/3';
 }
 
 #| SRCPANS_GATE_SECONDS can make the wait shorter, never longer.
@@ -54,7 +61,13 @@ sub around-the-gate(IO::Path $tree --> List) {
     my $bwrap = sandbox-program();
     return () without $bwrap;
     my @hidden = <.ssh .gnupg .aws .netrc .config/srcpans>.map({ $*HOME.add($_) }).grep(*.d).map({ |('--tmpfs', .Str) });
-    ($bwrap.Str, |<--ro-bind / / --dev /dev --proc /proc --tmpfs /tmp>, |cache-folder(), |@hidden, |libraries-in-tmp(), '--ro-bind', srcpans-home.Str, srcpans-home.Str, '--bind', $tree.Str, $tree.Str, |<--unshare-net --unshare-pid --die-with-parent>);
+    (
+        $bwrap.Str, |<--ro-bind / / --dev /dev --proc /proc --tmpfs /tmp>,
+        |cache-folder(), |@hidden, |libraries-in-tmp(),
+        '--ro-bind', srcpans-home.Str, srcpans-home.Str,
+        '--bind', $tree.Str, $tree.Str,
+        |<--unshare-net --unshare-pid --die-with-parent>,
+    );
 }
 
 #| The sandbox has a /tmp of its own.  Libraries kept in the real one, as

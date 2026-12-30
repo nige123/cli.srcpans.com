@@ -39,7 +39,8 @@ sub original-of(%binding --> Hash) is export {
 sub standing-of(@alerts, $watched, DateTime $now --> Str) {
     my $gravest = <flaw withdrawn new-version>.first({ $_ eq any(@alerts.map(*<kind>)) }) // '';
     return $gravest if $gravest eq 'flaw' | 'withdrawn';
-    return 'not-watched' unless $watched and $watched<watches>.elems;
+    return 'not-watched' unless $watched;
+    return 'not-watched' unless $watched<watches>.elems;
     return 'not-checked' unless is-recent($watched<checked_at>, $now);
     return $gravest if $gravest;
     'flaws' eq any($watched<watches>.list) ?? 'clear' !! 'versions-only';

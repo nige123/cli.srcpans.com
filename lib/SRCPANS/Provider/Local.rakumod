@@ -10,10 +10,13 @@ unit module SRCPANS::Provider::Local;
 #| that were reviewed.
 sub local-routine(%provider, IO::Path $project --> Callable) is export {
     my $file = file-in-project($project, %provider<file>);
-    unless $file.f and digest-of-file($file) eq %provider<digest> {
-        stop-with('PROVIDER_CHANGED', "{%provider<file>} is not the code that was approved. Review the change, or put the approved code back.");
-    }
-    exported-routine($project.add('lib'), %provider<module>, %provider<routine>);
+    return exported-routine($project.add('lib'), %provider<module>, %provider<routine>) if is-as-approved($file, %provider);
+    stop-with('PROVIDER_CHANGED', "{%provider<file>} is not the code that was approved. Review the change, or put the approved code back.");
+}
+
+sub is-as-approved(IO::Path $file, %provider --> Bool) {
+    return False unless $file.f;
+    digest-of-file($file) eq %provider<digest>;
 }
 
 sub exported-routine(IO::Path $folder, Str $module, Str $routine --> Callable) {

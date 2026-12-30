@@ -17,6 +17,7 @@ constant LAST-FRAME   is export = FALLING + SHARING;
 my constant PAN-WIDTH = 14;
 my constant RIM       = 8;                       # the row the pans begin on
 my constant TRAIL     = 5;
+my constant STRANDS   = 5;                       # above each pan
 my constant FLIGHT    = 10;                      # frames an ingredient is in the air
 
 #| The bits that fall: pieces of real recipes, a character at a time.
@@ -43,15 +44,15 @@ sub frame(Int $number --> List) is export {
 
 #| Columns above each pan, each falling at its own time and in its colour.
 sub draw-curtain(@rows, Int $number) {
-    for ^PANS.elems -> $pan {
-        for ^5 -> $strand {
-            my $column = pan-left($pan) + 3 + $strand * 2 - $strand % 2;
-            my $head   = $number - ($strand * 7 + $pan * 5) % 17;
-            draw-strand(@rows, $column, $head, %ENAMEL{PANS[$pan]}, BITS[($pan * 5 + $strand) % BITS.elems]);
-            draw-strand(@rows, $column, $head - RIM - TRAIL, %ENAMEL{PANS[$pan]}, BITS[($pan * 3 + $strand + 7) % BITS.elems]);
-        }
+    for ^PANS.elems X ^STRANDS -> ($pan, $strand) {
+        my $column = pan-left($pan) + 3 + $strand * 2 - $strand % 2;
+        my $head   = $number - ($strand * 7 + $pan * 5) % 17;
+        draw-strand(@rows, $column, $head, enamel-of($pan), bit-at($pan * 5 + $strand));
+        draw-strand(@rows, $column, $head - RIM - TRAIL, enamel-of($pan), bit-at($pan * 3 + $strand + 7));
     }
 }
+
+sub bit-at(Int $turn --> Str) { BITS[$turn % BITS.elems] }
 
 #| The head is bright and its trail fades, until the pan takes it.
 sub draw-strand(@rows, Int $column, Int $head, Int $enamel, Str $bit) {
@@ -93,9 +94,13 @@ sub enamel-of(Int $pan --> Int) { %ENAMEL{PANS[$pan]} }
 
 sub write-at(@rows, Int $row, Int $column, Str $text, Int $colour) {
     for $text.comb.kv -> $i, $letter {
-        next unless 0 <= $row < SCENE-HEIGHT and 0 <= $column + $i < SCENE-WIDTH;
+        next unless is-in-the-scene($row, $column + $i);
         @rows[$row][$column + $i] = [$letter, $colour];
     }
+}
+
+sub is-in-the-scene(Int $row, Int $column --> Bool) {
+    0 <= $row < SCENE-HEIGHT and 0 <= $column < SCENE-WIDTH;
 }
 
 #| A frame as lines, with colour only where it is wanted.

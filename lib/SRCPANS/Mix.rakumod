@@ -37,15 +37,21 @@ method check(@examples --> Hash) {
 
 sub first-difference(@expected, @got --> Hash) {
     for @expected.kv -> $row, @fields {
-        for @fields.kv -> $field, $wanted {
-            my $found = @got[$row][$field];
-            next if canonical($wanted) eq canonical($found);
-            return %( row => $row + 1, field => $field + 1, :$wanted, :$found,
-                words => "row {$row + 1}, field {$field + 1}: “$wanted” became {$found // 'nothing'}",
-                repair => { step => 'fields', field => $field, treat => 'text' } );
-        }
+        my $field = (^@fields).first({ canonical(@fields[$_]) ne canonical(@got[$row][$_]) });
+        return difference-at($row, $field, @fields[$field], @got[$row][$field]) with $field;
     }
     %( words => 'the mix gave a different number of records' );
+}
+
+sub difference-at(Int $row, Int $field, $wanted, $found --> Hash) {
+    %(
+        row    => $row + 1,
+        field  => $field + 1,
+        wanted => $wanted,
+        found  => $found,
+        words  => "row {$row + 1}, field {$field + 1}: “$wanted” became {$found // 'nothing'}",
+        repair => { step => 'fields', field => $field, treat => 'text' },
+    );
 }
 
 #| The same mix with one field left as text by the step that changed it.

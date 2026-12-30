@@ -5,6 +5,7 @@ use Test;
 use lib $?FILE.IO.parent.add('lib');
 use DevSetup;
 use JSON::Fast;
+use Command;
 use SRCPANS::CLI::Commands;
 use SRCPANS::CLI::Screens;
 use SRCPANS::CLI::Welcome;
@@ -35,7 +36,7 @@ ok @COMMANDS.classify(*<group>).values.map(*.elems).max <= 5, 'no group has more
 is nearest-command('fnd'), 'find', 'a slip of the finger is understood';
 
 sub typed(*@words, :%env = {}) {
-    my $ran = run 'raku', $repo.add('bin/srcpans').Str, |@words, :out, :err, :env(%( |%*ENV, RAKULIB => "file#$repo,{%*ENV<RAKULIB>}", |%env ));
+    my $ran = run |srcpans-command($repo), |@words, :out, :err, :env(%( |%*ENV, RAKULIB => "file#$repo,{%*ENV<RAKULIB>}", |%env ));
     %( out => $ran.out.slurp(:close), err => $ran.err.slurp(:close), exit => $ran.exitcode );
 }
 my ($plain, $brief, $json, $prompt, $wrong, $both) = await (

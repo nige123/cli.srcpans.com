@@ -58,14 +58,18 @@ sub nearest-command(Str $typed) is export {
     $near.value <= 2 ?? $near.key !! Nil;
 }
 
+#| How many letters must change to turn one word into the other.
 sub distance(Str $a, Str $b --> Int) {
     my @row = 0 .. $b.chars;
-    for $a.comb.kv -> $i, $letter {
-        my @next = $i + 1;
-        for $b.comb.kv -> $j, $other {
-            @next.push(min(@row[$j + 1] + 1, @next[$j] + 1, @row[$j] + ($letter eq $other ?? 0 !! 1)));
-        }
-        @row = @next;
-    }
+    @row = next-row(@row, $_, $b) for $a.comb;
     @row.tail;
+}
+
+sub next-row(@row, Str $letter, Str $b --> Array) {
+    my @next = @row[0] + 1;
+    for $b.comb.kv -> $j, $other {
+        my $kept = @row[$j] + ($letter eq $other ?? 0 !! 1);
+        @next.push(min(@row[$j + 1] + 1, @next[$j] + 1, $kept));
+    }
+    @next;
 }

@@ -19,7 +19,7 @@ sub faults-in($value, %schema, Str $at = '$' --> List) is export {
         when Associative { faults-in-object($value, %schema, $at) }
         when Positional  { faults-in-list($value, %schema, $at)   }
         when Str         { faults-in-text($value, %schema, $at)   }
-        when Numeric     { %schema<minimum>.defined && $value < %schema<minimum> ?? ("$at is below {%schema<minimum>}",) !! () }
+        when Numeric     { faults-in-number($value, %schema, $at) }
         default          { () }
     }
 }
@@ -54,6 +54,12 @@ sub faults-in-list(@value, %schema, $at) {
     my $rule = %schema<items>;
     return () without $rule;
     @value.pairs.map({ |faults-in(.value, $rule, "{$at}[{.key}]") }).List;
+}
+
+sub faults-in-number($value, %schema, $at) {
+    my $least = %schema<minimum>;
+    return () without $least;
+    $value < $least ?? ("$at is below $least",) !! ();
 }
 
 sub faults-in-text(Str $value, %schema, $at) {

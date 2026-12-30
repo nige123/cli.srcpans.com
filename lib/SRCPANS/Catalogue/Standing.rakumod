@@ -12,7 +12,8 @@ sub evidence-key(Str $recipe, Str $target, Str $provider --> Str) is export { "$
 #| native, bridged, needs-recheck or none.  A mix counts as working only on
 #| a recent, complete pass of this very recipe, provider and adapter.
 sub standing-of(%recipe, %provider, Str $target, %evidence, DateTime $now --> Str) is export {
-    return 'none' unless %provider and %evidence;
+    return 'none' unless %provider;
+    return 'none' unless %evidence;
     return 'needs-recheck' unless is-about-this-selection(%evidence, %recipe, %provider);
     return 'needs-recheck' unless is-a-complete-pass(%evidence);
     return 'needs-recheck' unless is-recent(%evidence, $now);

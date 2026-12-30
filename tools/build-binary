@@ -1,0 +1,25 @@
+#!/bin/sh
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Compiles srcpans with Raku++ into one file that needs no Raku installed:
+# dist/srcpans, or the file named.  It is built from a copy, so the files a
+# trial hands to Rakudo travel inside it without being kept twice here.
+set -e
+cd "$(dirname "$0")/.."
+command -v rakupp >/dev/null || { echo "tools/build-binary needs Raku++: https://github.com/ash/rakupp" >&2; exit 1; }
+made=$(realpath -m "${1:-dist/srcpans}")
+staged=$(mktemp -d)
+trap 'rm -rf "$staged"' EXIT
+cp -r bin lib rakupp resources META6.json "$staged"
+for file in SRCPANS/Settings.rakumod SRCPANS/Failure.rakumod SRCPANS/Provider/Native.rakumod; do
+    mkdir -p "$staged/resources/workers/native/$(dirname "$file")"
+    cp "lib/$file" "$staged/resources/workers/native/$file"
+    sed -i "s#^  \"resources\": \[#&\n    \"workers/native/$file\",#" "$staged/META6.json"
+done
+mkdir -p "$(dirname "$made")"
+cd "$staged"
+said=$(CXX="${CXX:-c++ -static-libstdc++ -static-libgcc}" rakupp -I rakupp -I lib --aot bin/srcpans -o "$staged/srcpans.new" 2>&1) || { echo "$said" >&2; exit 1; }
+# Local.rakumod loads the project's own code from the project, which is meant.
+left=$(printf '%s\n' "$said" | grep 'not embedded' | grep -v 'SRCPANS::Provider::Local ' || true)
+[ -z "$left" ] || { echo "$left" >&2; exit 1; }
+mv "$staged/srcpans.new" "$made"
+echo "$made: $(cd / && env -i HOME="$staged" PATH=/usr/bin:/bin LANG=C.UTF-8 "$made" version --brief)"

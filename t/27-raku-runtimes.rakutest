@@ -1,0 +1,59 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# srcpans says the same whichever Raku it runs on.  Compiled with Raku++ it
+# must still try a project's Raku code in Rakudo, or it would blame good
+# software for its own compiler.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use Command;
+use Disposable;
+use SRCPANS::Provider::Worker;
+use SRCPANS::Provider::Runtime;
+
+unless on-path('rakupp') {
+    plan :skip-all<Raku++ is not installed here>;
+    exit;
+}
+
+my $made = $*TMPDIR.add("srcpans-compiled-$*PID");
+END { try .unlink with $made }
+my $built = run $repo.add('tools/build-binary').Str, $made.Str, :out, :err;
+is $built.exitcode, 0, 'srcpans compiles to one file' or diag $built.err.slurp(:close);
+
+#| The same question to both, each with a home of its own.
+sub said-by(Str $which, *@words --> Str) {
+    my @command = $which eq 'compiled' ?? ($made.Str,) !! ('raku', $repo.add('bin/srcpans').Str);
+    my $home    = $*TMPDIR.add("srcpans-home-$*PID-$which").Str;
+    my %env     = |%*ENV, RAKULIB => "file#$repo,{%*ENV<RAKULIB> // ''}", SRCPANS_HOME => $home;
+    run(|@command, |@words, :out, :err, :%env).out.slurp(:close);
+}
+
+for $(), $('help',), $<find csv --for raku>, $<show parse-csv --for raku --json>, $('prompt',) -> @words {
+    is said-by('compiled', |@words), said-by('rakudo', |@words), "srcpans {@words.join(' ')} says the same";
+}
+
+my $project = Disposable.make(:$repo, promise => 'rows-intact');
+END { try .remove with $project }
+my constant PROMISE = 'rows-intact.dispatch.example';
+$project.test-promise('rows', PROMISE);              # a plan needs a linked test; what it says is not the point here
+
+#| Adopt as far as a test, with the given srcpans.
+sub tried-by(Str $which --> Hash) {
+    temp %*ENV<SRCPANS_TEST_BIN> = $which eq 'compiled' ?? $made.Str !! '';
+    my %plan = $project.srcpans('plan', 'parse-csv', '--for', 'raku', '--as', "rows-$which", '--promise', PROMISE, '--from', 'Text::CSV@');
+    $project.srcpans('prepare', "rows-$which", '--plan', %plan<document><id>);
+    $project.srcpans('test', "rows-$which")<document>;
+}
+
+my %compiled = tried-by('compiled');
+my %rakudo   = tried-by('rakudo');
+my &outcomes = -> %trial { %trial<checks>.map({ "{.<name>} {.<outcome>} {.<passed>}" }).join(', ') };
+ok outcomes(%compiled).starts-with('conformance pass 7, refusals pass 1'), 'the compiled srcpans finds that Text::CSV works' or diag outcomes(%compiled);
+is outcomes(%compiled), outcomes(%rakudo), '  and every check comes out the same';
+
+my @kept = $project.home.add('work').dir.map({ .dir.Slip }).map({ from-json(.add('evidence.json').slurp)<environment><raku> });
+diag "ran on {@kept.join(', ')}";
+is @kept.unique.join(', '), $*RAKU.compiler.version.Str, '  and the record names the Raku that ran it';
+done-testing;

@@ -63,19 +63,25 @@ method !evidence(%recipes, %providers --> Hash) {
     return {} unless $folder.d;
     $folder.dir(test => *.ends-with('.json')).sort.map(-> $file {
         my %e = check-against(%schema, read-json-file($file), what => $file.basename);
-        next unless %recipes{%e<recipe>} and %providers{%e<provider>};
+        next unless %recipes{%e<recipe>};
+        next unless %providers{%e<provider>};
         evidence-key(%e<recipe>, %e<target>, %e<provider>) => %e;
     }).hash;
 }
 
 sub check-links(%recipes, %ingredients, %providers) {
     for %recipes.values -> %recipe {
-        for %recipe<ingredients>.list -> $slug {
-            stop-with('INVALID_DOCUMENT', "{%recipe<slug>} uses $slug, which is not an ingredient here.") unless %ingredients{$slug};
-        }
-        for %recipe<targets>.values.map(*.Slip) -> $id {
-            my %provider = %providers{$id} // stop-with('INVALID_DOCUMENT', "{%recipe<slug>} names a provider, $id, that is not here.");
-            stop-with('INVALID_DOCUMENT', "$id uses an adapter for tests only.") if is-for-tests-only(%provider<adapter>);
-        }
+        check-ingredient($_, %recipe, %ingredients) for %recipe<ingredients>.list;
+        check-provider($_, %recipe, %providers)     for %recipe<targets>.values.map(*.Slip);
     }
+}
+
+sub check-ingredient(Str $slug, %recipe, %ingredients) {
+    return if %ingredients{$slug};
+    stop-with('INVALID_DOCUMENT', "{%recipe<slug>} uses $slug, which is not an ingredient here.");
+}
+
+sub check-provider(Str $id, %recipe, %providers) {
+    my %provider = %providers{$id} // stop-with('INVALID_DOCUMENT', "{%recipe<slug>} names a provider, $id, that is not here.");
+    stop-with('INVALID_DOCUMENT', "$id uses an adapter for tests only.") if is-for-tests-only(%provider<adapter>);
 }

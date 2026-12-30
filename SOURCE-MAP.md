@@ -28,6 +28,7 @@ and every source file in the repo is named here.
 | Module | Holds |
 |---|---|
 | `bin/srcpans` | The srcpans command: reuse software, keep control. |
+| `rakupp/Digest/SHA256/Native.rakumod` | SHA-256 under Raku++, from the compiler. |
 | `lib/SRCPANS/Binding.rakumod` | From a local name to the approved provider, using only what is on this machine: the lock, the project's files and the kept upstream releases. |
 | `lib/SRCPANS/CLI.rakumod` | From what was typed to one answer and one exit code. |
 | `lib/SRCPANS/CLI/Actions.rakumod` | What each command does. |
@@ -70,6 +71,7 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Provider/Local.rakumod` | A provider the team owns: readable Raku in the project's own repository. |
 | `lib/SRCPANS/Provider/Native.rakumod` | The operations Raku itself, or a Raku distribution, already does well. |
 | `lib/SRCPANS/Provider/Worker.rakumod` | Runs one call of another language's code in a process of its own. |
+| `lib/SRCPANS/Provider/Runtime.rakumod` | Which Raku this is, and which one a trial runs in. |
 | `lib/SRCPANS/Rights.rakumod` | Respect for the people whose work is reused. |
 | `lib/SRCPANS/Schema.rakumod` | Checks a document against its schema in contracts/v1. |
 | `lib/SRCPANS/Settings.rakumod` | Every number srcpans paces or limits itself by, and why it has that value. |
@@ -79,6 +81,7 @@ and every source file in the repo is named here.
 | `resources/workers/python-worker.py` | One question in, one answer out.  Only the operations named here can run. |
 | `resources/workers/raku-worker.raku` | Tries one local Raku routine that nobody has approved yet, in the sandbox. |
 | `tools/build-index` | Builds the public index from catalogue/ and puts it in resources/, where a release carries it for use without the internet. |
+| `tools/build-binary` | Compiles srcpans with Raku++ into one fast file. |
 | `tools/dev-srcpans` | Runs srcpans from this checkout with the development libraries, from any folder. |
 | `tools/demo` | The whole story in about half a minute, in a throwaway project. |
 | `tools/dev-install` | Packs this checkout as it would be released and installs that package for development. |

@@ -1,8 +1,16 @@
 #!/bin/sh
 # Copyright Nige Ltd. Author: Nigel Hamilton.
-# Runs srcpans from this checkout with the development libraries, from any folder.
+# Runs srcpans from this checkout, from any folder, the fastest way there is:
+# the compiled file while it is newer than the code, else Raku++, else
+# Rakudo.  SRCPANS_RAKU=rakudo chooses Rakudo.
 here=$(cd "$(dirname "$0")/.." && pwd)
 kept="$HOME/.local/share/srcpans-dev"
-export RAKULIB="file#$here,inst#$kept/raku"
 export PERL5LIB="$kept/perl/lib/perl5"
+made="$here/dist/srcpans"
+if [ "$SRCPANS_RAKU" != rakudo ]; then
+    export RAKULIB="inst#$kept/raku"
+    [ -x "$made" ] && [ -z "$(find "$here/lib" "$here/bin" "$here/rakupp" "$here/resources" -name .precomp -prune -o -newer "$made" -type f -print -quit)" ] && exec "$made" "$@"
+    command -v rakupp >/dev/null && exec rakupp -I"$here/rakupp" -I"$here/lib" "$here/bin/srcpans" "$@"
+fi
+export RAKULIB="file#$here,inst#$kept/raku"
 exec raku "$here/bin/srcpans" "$@"

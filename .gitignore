@@ -1,6 +1,7 @@
 # Copyright Nige Ltd. Author: Nigel Hamilton.
 .precomp/
 /var/
+/dist/
 # Each person's own agent and editor files stay on their own machine.
 /AGENTS.md
 /AGENT.md

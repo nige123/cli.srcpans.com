@@ -3,6 +3,7 @@
 # is made for the test and belongs to nobody.
 use v6.d;
 use JSON::Fast;
+use Command;
 
 unit class Disposable;
 
@@ -101,7 +102,7 @@ method environment(*%more --> Hash) {
 
 #| Run the real command as a program would, from another folder.
 method srcpans(*@words, :%env = {}, Bool :$json = True --> Hash) {
-    my $ran = run 'raku', $!repo.add('bin/srcpans').Str, |@words, |('--json' if $json), '--project', $.folder.Str,
+    my $ran = run |srcpans-command($!repo), |@words, |('--json' if $json), '--project', $.folder.Str,
                   :cwd($!root), :out, :err, :env(self.environment(|%env));
     my $out = $ran.out.slurp(:close);
     my $err = $ran.err.slurp(:close);

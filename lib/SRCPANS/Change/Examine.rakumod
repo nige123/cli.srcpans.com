@@ -10,6 +10,7 @@ use SRCPANS::Project;
 use SRCPANS::Project::Intent;
 use SRCPANS::Provider::Adapter;
 use SRCPANS::Provider::Worker;
+use SRCPANS::Provider::Runtime;
 use SRCPANS::Change::Prepare;
 use SRCPANS::Evidence::Trial;
 
@@ -24,7 +25,7 @@ sub examine($project, $catalogue, Str $name, Str :$against = 'locked' --> Hash) 
         schema => 'srcpans.trial/1', binding => $name, outcome => overall(@checks), :@checks, candidate => digest-of($candidate),
         provider => %binding<provider><id>, adapter => %binding<provider><adapter_identity>, promise => %binding<promise>,
         ran_at => DateTime.now(:0timezone).truncated-to('second').Str, isolation => isolation(),
-        environment => { os => "{$*KERNEL.name} {$*KERNEL.arch}", raku => $*RAKU.compiler.version.Str },
+        environment => { os => "{$*KERNEL.name} {$*KERNEL.arch}", raku => raku-in-use() },
         attested_by => 'this machine',
     });
 }

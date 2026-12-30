@@ -55,7 +55,7 @@ sub cases-run(%index, %recipe, %provider) {
 #| A recipe that needs a server or a queue is proved by the website's own test.
 sub test-file-run(Str $web, $named) {
     my $file = $named ?? $web.IO.add($named.split(' ')[1]) !! Nil;
-    return omitted('integration', 'its test is not on this machine') unless $file.defined and $file.f;
+    return omitted('integration', 'its test is not on this machine') unless $file.?f;
     my %ended  = run-bounded(['raku', $file.Str], '', seconds => 120, cwd => $web.IO, env => %*ENV.hash);
     my $passed = +%ended<out>.lines.grep(/ ^ 'ok ' /);
     my $failed = +%ended<out>.lines.grep(/ ^ 'not ok ' /);

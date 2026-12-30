@@ -1,5 +1,6 @@
 # Copyright Nige Ltd. Author: Nigel Hamilton.
-# Tries one local Raku routine that nobody has approved yet, in the sandbox.
+# Tries one Raku routine in the sandbox: local code nobody has approved yet,
+# or a native adapter when srcpans itself is not running on Rakudo.
 # It is given the file, the module and the routine; it answers
 # each question it is asked, in one run.
 use v6.d;
@@ -15,8 +16,14 @@ sub MAIN(Str $folder) {
 }
 
 sub answer-to(&try-it, @inputs) {
-    my $result = try try-it(|@inputs).map({ $_ ~~ Positional | Seq ?? .Array !! $_ }).Array;
-    $! ?? { error => 'ADAPTER_FAILED', message => $!.message } !! { :$result };
+    my $result = try as-data(try-it(|@inputs));
+    return { :$result } unless $!;
+    { error => $!.?code // 'ADAPTER_FAILED', message => $!.message };
+}
+
+sub as-data($answer) {
+    return $answer unless $answer ~~ Positional | Seq;
+    $answer.map({ $_ ~~ Positional | Seq ?? .Array !! $_ }).Array;
 }
 
 #| Raku compiles beside the code, and the project's folder is read-only here.

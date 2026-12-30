@@ -6,6 +6,7 @@ use SRCPANS::Failure;
 use SRCPANS::Provider::Native;
 use SRCPANS::Provider::Local;
 use SRCPANS::Provider::Worker;
+use SRCPANS::Provider::Runtime;
 
 unit module SRCPANS::Provider::Adapter;
 
@@ -64,6 +65,8 @@ sub answers-from(%provider, @many, IO::Path :$project, IO::Path :$artefact --> L
     if %provider<adapter> eq 'raku-local' {
         return ask-worker-many('raku', "%provider<module>#%provider<routine>", @many, code => $project.add('lib'));
     }
+    return answers-from-rakudo(%provider<adapter>, @many) if is-tried-in-rakudo(%provider<adapter>);
+
     my &routine = routine-for(%provider);
     @many.map({ one-answer(&routine, $_) }).eager.List;
 }
