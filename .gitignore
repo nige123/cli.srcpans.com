@@ -1,0 +1,7 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# The handoff bundle stays out of the published distribution.
+/srcpans-claude/
+/srcpans-claude.zip
+/srcpans-claude-brief.md
+.precomp/
+/var/
