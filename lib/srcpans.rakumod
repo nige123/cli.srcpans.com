@@ -11,7 +11,7 @@ use v6.d;
 use SRCPANS::Binding;
 use SRCPANS::Failure;
 
-unit module srcpans:ver<0.2.0>:auth<zef:nige123>:api<1>;
+unit module srcpans:ver<0.2.1>:auth<zef:nige123>:api<1>;
 
 #| The approved operation behind a local name.  The name stays while the
 #| provider changes.  It fails with an X::SRCPANS, whose .code is stable.

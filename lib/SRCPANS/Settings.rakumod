@@ -15,6 +15,7 @@ constant EVIDENCE-DAYS       is export = 90;          # older checks need runnin
 constant ALERT-DAYS          is export = 3;           # after this a look upstream is too old to call clear
 constant ADOPTION-DAYS       is export = 90;
 constant MOST-UNTESTED       is export = 5;           # capabilities shown beside the recipes found
+constant COMES-WITH-A-LANGUAGE is export = <perl python rakudo>;    # the archives that are a language itself
 constant LETTERS-A-TOKEN      is export = 4;           # near enough to say about how much an agent read
 constant MAX-PAGE-SIZE       is export = 50;
 constant RANDOM-CASES        is export = 60;          # seeded, so a failure can be repeated

@@ -41,24 +41,38 @@ sub from-recipe($catalogue, %recipe, Str $where, Str :$language --> Hash) {
     my %provider = $catalogue.provider(%mix<provider>);
     my $selector = $catalogue.contract-of(%recipe).selector;
     my $is-here  = $where eq $language;
+    my $snippet  = %recipe<code>{$where} // '';
+    my $adds     = what-it-adds(%provider, $snippet);
     %(
         found    => $is-here ?? 'recipe' !! 'elsewhere',
         recipe   => $selector,
         title    => %recipe<title>,
         language => $where,
-        snippet  => %recipe<code>{$where} // Nil,        # `code` is every answer's outcome
+        snippet  => $snippet || Nil,        # `code` is every answer's outcome
         example  => %recipe<example><words> // '',
         uses     => "%provider<title> %provider<version>",
         by       => %provider<authors>.join(', '),
         licence  => %provider<rights><licence>,
+        :$adds,
         source   => %provider<source_url> // '',
         checks   => %mix<evidence><passed> // 0,
         checked  => (%mix<evidence><ran_at> // '').substr(0, 10),
         gaps     => (%recipe<gaps> // []).Array,
-        next     => $is-here
-            ?? "srcpans plan $selector --for $language --as NAME --promise PROMISE"
-            !! phrase('agent.no-tested-code-in', language => name-of($language), where => name-of($where)),
+        next     => $is-here ?? what-to-do($adds, $selector, $language) !! phrase('agent.no-tested-code-in', language => name-of($language), where => name-of($where)),
     );
+}
+
+#| What a project would have that it has not now.  Nothing, when the language
+#| brings the operation with it and the code goes straight to it.
+sub what-it-adds(%provider, Str $snippet --> Str) {
+    return 'srcpans' if $snippet.contains('use srcpans');
+    %provider<archive> eq any(COMES-WITH-A-LANGUAGE) ?? '' !! %provider<package>;
+}
+
+#| Only new software waits for a person.
+sub what-to-do(Str $adds, Str $selector, Str $language --> Str) {
+    return phrase('agent.just-use-it', language => name-of($language)) unless $adds;
+    phrase('agent.ask-first', :$adds, command => "srcpans plan $selector --for $language --as NAME --promise PROMISE");
 }
 
 sub name-of(Str $language --> Str) { %LANGUAGE-NAMES{$language} // $language.tc }

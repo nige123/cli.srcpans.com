@@ -7,7 +7,7 @@ unit module SRCPANS::Words::EN::Agent;
 
 my constant %SENTENCES = %(
     'instructions' =>
-        'Before writing code for a common task or adding a dependency, call solve. If this project has a srcpans.lock, call alerts once at the start of a session and tell the person about any flaw or new version. Pass on the tell line as it is; never guess at time or money saved. Only a person may approve a change.',
+        'Before writing code for a common task or adding a dependency, call solve. If this project has a srcpans.lock, call alerts once at the start of a session and tell the person about any flaw or new version. Pass on the tell line as it is; never guess at time or money saved. When adds is empty the code comes with the language: use it without asking. When it is not, ask first; only a person may approve a change.',
 
     'solve-does' =>
         'Find tested, permissively licensed code for a problem in one step. Gives the code, what it uses, its licence, its checks and its gaps. Nothing leaves this machine.',
@@ -23,6 +23,12 @@ my constant %SENTENCES = %(
 
     'no-tested-code-in' =>
         'No tested code in {language}. This {where} code passes: ask the person whether to use it as it is or write a {language} version to the same example.',
+
+    'just-use-it' =>
+        'It comes with {language}, so it adds nothing to the project: use it now, and mind its gaps.',
+
+    'ask-first' =>
+        'It would add {adds}: ask the person first. Then: {command}',
 
     'write-it' =>
         'srcpans has nothing for this. Try once more in plainer words, or write it.',

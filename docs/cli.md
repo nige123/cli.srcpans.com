@@ -37,7 +37,9 @@ A field is added at the end, never moved.
 code in one answer. `found` says how good the news is: `recipe` has tested
 code in that language, `elsewhere` has it in another, `leads` names packages
 nobody here has tested, and `nothing` is that. `snippet` is the code; `uses`,
-`by`, `licence`, `checks`, `checked` and `gaps` say what it stands on. `tell`
+`by`, `licence`, `checks`, `checked` and `gaps` say what it stands on. `adds` is
+the software a project would gain, or empty when the code comes with the
+language: then an agent uses it without asking. `tell`
 is one line for the person: only what was counted, and no time saved, because
 nobody has measured it.
 

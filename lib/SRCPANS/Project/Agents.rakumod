@@ -95,6 +95,7 @@ sub instructions(--> Str) is export {
 
     - Look: use the srcpans tool `solve`, or `srcpans solve "what the code should do" --for LANGUAGE --json`. One small answer has the code, its licence, its checks and its gaps. It sends nothing from this machine.
     - Report: pass on the answer's `tell` line. It holds only what was counted. Never guess at time or money saved.
+    - Use: when the answer's `adds` is empty, the code comes with the language and adds nothing, so use it without asking. When it names software, ask first.
     - Propose: `srcpans plan` changes nothing. Each answer's `next` says what comes after it.
     - Say which software would be used, who wrote it, its licence, and which of our promises it affects.
     - Watch: if there is a `srcpans.lock`, use the tool `alerts`, or `srcpans alerts --json`, once at the start of a session. Tell the person about a known flaw or a new version; say nothing when all is clear.

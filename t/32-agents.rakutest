@@ -36,6 +36,12 @@ ok %csv<out>.chars < 1500, "  in {%csv<out>.chars} letters";
 my $said-tokens = %answer<tell>.match(/ 'about ' (\d+) ' tokens' /)[0].Int;
 ok abs($said-tokens - %csv<out>.chars / LETTERS-A-TOKEN) < 60, "  and $said-tokens tokens is near what was read";
 
+is %answer<adds>, 'srcpans', 'new software is named';
+ok %answer<next>.contains('ask the person first') && %answer<next>.contains('srcpans plan'), '  and waits for a person';
+my %own = $project.srcpans('solve', 'parse a csv file', '--for', 'python')<document>;
+is %own<adds>, '', 'what comes with the language adds nothing';
+ok %own<next>.contains('use it now') && not %own<next>.contains('plan'), '  so nobody is kept waiting';
+
 my %other = $project.srcpans('solve', 'parse a csv file', '--for', 'rust')<document>;
 is %other<found>, 'elsewhere', 'a language with no tested code is told so';
 ok %other<next>.contains('No tested code in Rust'), '  by name, and the person is asked';
