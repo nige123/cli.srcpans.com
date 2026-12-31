@@ -18,6 +18,7 @@ sub screen-for(Str $command, %r --> List) is export {
         when 'find'              { found(%r)     }
         when 'solve'             { solved(%r)    }
         when 'show'              { %r<maturity> ?? capability(%r) !! recipe(%r) }
+        when 'registry'          { registry(%r)  }
         when 'deps'              { dependencies(%r) }
         when 'propose'           { proposal(%r)  }
         when 'prompt'            { prompt(%r)    }
@@ -44,9 +45,29 @@ sub found(%r --> List) {
     (
         |table(@rows), |(phrase('screens.and-more-with-json', :$more) if $more > 0), '',
         "found by {@shown[0]<why>.join(', ')}", |legend(@shown.map(*<pans>.Slip)), '',
+        |(@shown.grep(*<approved>).map({ "approved by your organisation: {.<recipe>}" }), '' if @shown.first(*<approved>)),
+        |(%r<registry>, '' if %r<registry>),
         |(|leads-found(%r), '' if %r<untested>),
         "next:  srcpans show {is-only-faint(@shown[0]) && %r<untested> ?? %r<untested>[0]<slug> !! @shown[0]<slug>}{%r<target> ?? " --for {%r<target>}" !! ''}",
     ).List;
+}
+
+#| Each part of a private registry's answer that a person wants to see.
+sub registry(%r --> List) {
+    return used-here(%r<report><uses>, %r<sent>) if %r<report> and %r<report><uses>;
+    return ("read and sign it at  %r<page>", '', 'next:  ask a reviewer to look').List if %r<page>;
+    return table(%r<uses>.map({ ["✓ {.<name>}", .<recipe>, .<why>] })).List if %r<uses>;
+    return () unless %r<you>;
+    (
+        "you are       {%r<you><name>}, a {%r<you><role>}{" for {%r<you><project>}" if %r<you><project>}",
+        "policy        {%r<policy> ?? "revision {%r<policy><revision>}, {%r<policy><digest>.substr(0, 12)}" !! 'none yet, so nothing can be approved'}",
+        '', 'next:  srcpans registry check',
+    ).List;
+}
+
+sub used-here(@uses, Bool $sent --> List) {
+    my @rows = @uses.map({ [.<name>, "{.<recipe>}\@{.<version>}", .<own_promise>, .<passed> ?? 'its tests passed' !! 'not shown to hold', .<relation>] });
+    (|table(@rows), '', $sent ?? 'next:  srcpans registry check' !! 'next:  srcpans registry usage --send').List;
 }
 
 #| What is worth doing first, with its reasons; what stays, in a line.

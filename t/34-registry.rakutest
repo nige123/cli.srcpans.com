@@ -1,0 +1,135 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# INVARIANT private-stays-private.srcpans.com
+# The line to an organisation's own registry: what is asked of it, what is
+# never told to it, and what its silence means.  The registry here is a
+# stand-in that writes down every request.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use Command;
+use SRCPANS::Registry::Compliance;
+use SRCPANS::Registry::Papers;
+
+my $root = $*TMPDIR.add("srcpans-registry-$*PID-{(^1_000_000).pick}");
+END { run 'rm', '-rf', ~$root if $root and $root.d }
+.mkdir for $root.add('project'), $root.add('bin'), $root.add('state');
+
+my $key = 'srcpans_' ~ 'ab' x 32;
+
+# ---- The stand-in: it says $says to anybody, and remembers what it heard.
+
+my $says = '';
+my @heard;
+my $listening = IO::Socket::Async.listen('127.0.0.1', 0).tap(-> $line { start answer-one($line) });
+my $address   = "http://127.0.0.1:{await $listening.socket-port}";
+
+sub answer-one($line) {
+    my $heard = '';
+    react whenever $line.Supply(:bin) -> $part { $heard ~= $part.decode('latin-1'); done if is-whole($heard) }
+    @heard.push($heard);
+    await $line.print($says.starts-with('HTTP/') ?? $says !! "HTTP/1.1 200 OK\r\nContent-Length: {$says.encode.bytes}\r\nConnection: close\r\n\r\n$says");
+    $line.close;
+}
+
+sub is-whole(Str $heard --> Bool) {
+    my $request = $heard.subst("\r\n", "\n", :g);
+    return False unless $request.contains("\n\n");
+    my $length = $request ~~ m:i/ 'content-length:' \s* (\d+) / ?? +$0 !! 0;
+    $request.split("\n\n", 2)[1].encode('latin-1').bytes >= $length;
+}
+
+sub it-says(*%more) { $says = to-json({ schema => 'srcpans.registry/1', ok => True, code => 'FOUND', |%more }); @heard = () }
+
+# curl's own words are written down on their way past.
+my $curl = run('which', 'curl', :out).out.slurp(:close).trim;
+$root.add('bin/curl').spurt("#!/bin/sh\nprintf '%s\\n' \"\$*\" >> '$root/curl-was-told'\nexec '$curl' \"\$@\"\n");
+$root.add('bin/curl').chmod(0o755);
+
+sub srcpans(*@words, *%env --> Hash) {
+    my %all = |%*ENV, SRCPANS_REGISTRY_KEY_FILE => ~$root.add('registry-key'), SRCPANS_HOME => ~$root.add('state'), PATH => "{$root.add('bin')}:%*ENV<PATH>", SRCPANS_REGISTRY => $address, SRCPANS_REGISTRY_KEY => $key, |%env;
+    my $ran = run |srcpans-command($repo), |@words, '--json', '--project', ~$root.add('project'), :out, :err, :env(%all);
+    my $out = $ran.out.slurp(:close) ~ $ran.err.slurp(:close);
+    %( exit => $ran.exitcode, :$out, |((try from-json($out)) // %()) );
+}
+
+# ---- Before anything is asked
+
+it-says();
+is srcpans('registry', SRCPANS_REGISTRY => '')<code>, 'INVALID_ARGUMENT', 'with no registry set, there is none to ask';
+is srcpans('registry', SRCPANS_REGISTRY => 'http://registry.example.org')<code>, 'INVALID_ARGUMENT', 'a key is never sent in the clear';
+is srcpans('registry', SRCPANS_REGISTRY => 'http://127.0.0.1:1@registry.example.org')<code>, 'INVALID_ARGUMENT', '  however the address is dressed up';
+is srcpans('registry', SRCPANS_REGISTRY_KEY => '')<code>, 'AUTHORITY_INVALID', 'with no key it does not ask';
+my $file = $root.add('registry-key');
+$file.spurt($key);
+$file.chmod(0o644);
+is srcpans('registry', SRCPANS_REGISTRY_KEY => '')<code>, 'AUTHORITY_INVALID', 'a key others can read is not used';
+is srcpans('registry', 'check', '--offline')<code>, 'INVALID_ARGUMENT', '--offline is kept';
+is srcpans('registry', 'usage')<code>, 'IZ4_REQUIRED', 'a project with no promises has none to report';
+is +@heard, 0, 'and nobody was asked anything';
+
+# ---- Asking
+
+it-says(organisation => 'Example', you => { name => 'shop-build', role => 'ci' });
+$file.chmod(0o600);
+my %status = srcpans('registry', SRCPANS_REGISTRY_KEY => '');
+is %status<organisation>, 'Example', 'a key in a private file works';
+ok @heard[0].contains("Bearer $key"), '  and is what the registry hears';
+nok $root.add('curl-was-told').slurp.contains('srcpans_'), '  but no list of running programs shows it';
+nok %status<out>.contains($key), '  and it is not in the answer';
+is $root.add('state/asking').dir.elems, 0, '  nor left on the disk';
+
+$says  = "HTTP/1.1 302 Found\r\nLocation: $address/elsewhere\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
+@heard = ();
+is srcpans('registry')<code>, 'SOURCE_UNAVAILABLE', 'a redirect is not an answer';
+is +@heard, 1, '  and is not followed';
+$says = '<html>a sign-in page</html>';
+my %junk = srcpans('registry', 'check');
+is "%junk<code> %junk<exit>", 'SOURCE_UNAVAILABLE 4', 'nor is a page of something else: a build is told it is not known';
+it-says(ok => False, code => 'NOT_ALLOWED', message => 'That needs a credential for a proposer.');
+my %refused = srcpans('registry', 'propose', 'batch-orders', '--for', 'raku');
+is "%refused<code> %refused<exit>", 'NOT_ALLOWED 3', 'a refusal keeps its own code';
+
+my %paper = from-json(@heard[0].subst("\r\n", "\n", :g).split("\n\n", 2)[1]);
+is %paper<schema recipe target>.join(' '), 'srcpans.release/1 batch-orders raku', 'a proposal is a whole release';
+ok %paper<rights><notice> && %paper<evidence><passed>, '  with its licence and what was checked';
+
+# ---- Looking
+
+it-says(releases => [{ recipe => 'batch-orders', target => 'raku', digest => 'd' x 64, adoptable => True, provider => { id => 'raku-batch' } },]);
+my %found = srcpans('find', 'canary batch', '--for', 'raku');
+is %found<recipes>[0]<approved><release>, 'd' x 64, 'what was approved comes first, and says so';
+is @heard.map(*.lines[0]).join, 'GET /v1/releases HTTP/1.1', '  and the registry is never told what was asked';
+@heard = ();
+nok srcpans('find', 'canary batch', '--offline')<recipes>[0]<approved>:exists, '--offline asks nobody';
+is srcpans('find', 'canary batch', SRCPANS_REGISTRY => '')<code>, 'FOUND', 'and with no registry it is as it was';
+is +@heard, 0, '  with nothing sent';
+$says = 'nonsense';
+my %still = srcpans('solve', 'keep the last short batch', '--for', 'raku');
+ok %still<ok> && %still<registry>.contains('no answer'), 'a silent registry stops nobody looking, and its silence is said';
+
+# ---- Whether what is in use was approved
+
+my %binding = recipe => 'batch-orders', release => '1.0.0', target => 'raku', provider => { id => 'raku-batch', version => '6.d' },
+              promise => { publisher => 'p', publisher_digest => 'one', consumer => 'mine', consumer_digest => 'two' };
+sub held(*%but) { %( recipe => 'batch-orders', release => '1.0.0', target => 'raku', provider => { id => 'raku-batch', version => '6.d' }, promise => { digest => 'one' }, digest => 'x', standing => 'approved', verdict => { reasons => [{ why => 'Too old.' },] }, |%but ) }
+sub outcome(**@releases, :@drift) { compliance({ it => %binding }, @releases, -> $, % { @drift })[0]<outcome> }
+
+is outcome(held()), 'MET', 'approved, exactly as used';
+is outcome(held(standing => 'deprecated')), 'MET', 'deprecated still runs';
+is outcome(held(standing => 'revoked')), 'DENIED', 'revoked does not';
+is outcome(held(standing => 'held')), 'DENIED', 'nor what the policy holds';
+is outcome(held(standing => $_)), 'REVIEW', "$_ waits for a person" for <proposed stale never-heard-of>;
+is outcome(), 'REVIEW', 'and so does what nobody put forward';
+is outcome(held(target => 'perl')), 'REVIEW', 'another language is not this one';
+is outcome(held(provider => { id => 'raku-batch', version => '6.c' })), 'REVIEW', '  nor another version';
+is outcome(held(promise => { digest => 'other' })), 'REVIEW', '  nor a promise since reworded';
+is outcome(held(), drift => ['its promise is gone']), 'REVIEW', 'an approval does not excuse drift';
+is worst-of([]), 'POLICY_MET', 'nothing in use breaks nothing';
+
+my %usage = usage-paper({ bindings => {} }, { it => %binding }, -> $ { Nil }, -> $ { 'unconfirmed' });
+is %usage<uses>[0]<passed relation>.join(' '), 'False unconfirmed', 'nobody has said it holds or compared it, so neither is claimed';
+
+$listening.close;
+done-testing;

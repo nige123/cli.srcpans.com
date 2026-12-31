@@ -15,7 +15,7 @@ constant @COMMANDS is export = (
         usage   => 'srcpans find "WHAT YOU WANT TO DO" [--for LANGUAGE] [--from PACKAGE] [--all]',
         example => 'srcpans find "parse a csv file" --for raku',
         flags   => <for from all>,
-        more    => 'Searches the index kept on this machine. Nothing you type leaves it.',
+        more    => 'Searches the index kept on this machine. Nothing you type leaves it. If your organisation has a registry, what it approved comes first.',
     },
     {
         name    => 'solve',
@@ -175,6 +175,16 @@ constant @COMMANDS is export = (
     },
 
     {
+        name    => 'registry',
+        group   => 'Your organisation',
+        does    => 'your organisation’s own private registry',
+        usage   => 'srcpans registry [status | propose RECIPE --for LANGUAGE | check | usage [--send]]',
+        example => 'srcpans registry check',
+        flags   => <for compared send>,
+        more    => 'Set SRCPANS_REGISTRY to its address. check stops a build that uses what nobody approved. usage shows what it would say, and says it only with --send.',
+    },
+
+    {
         name    => 'help',
         group   => 'More',
         does    => 'this list, or more on one command',
@@ -222,7 +232,7 @@ constant @COMMANDS is export = (
 constant COMMON-FLAGS is export = <json brief plain help offline project catalogue>;
 
 #| Flags that stand alone; every other flag is followed by its value.
-constant BARE-FLAGS   is export = set <all adapts json brief plain help offline>;
+constant BARE-FLAGS   is export = set <all adapts json brief plain help offline send>;
 
 sub command-named(Str $name) is export { @COMMANDS.first(*<name> eq $name) }
 

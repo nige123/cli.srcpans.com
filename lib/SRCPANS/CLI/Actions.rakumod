@@ -26,6 +26,9 @@ use SRCPANS::Change::Retire;
 use SRCPANS::Change::Review;
 use SRCPANS::Discovery::Fetch;
 use SRCPANS::Discovery::Proposal;
+use SRCPANS::Registry;
+use SRCPANS::Registry::Compliance;
+use SRCPANS::Registry::Papers;
 use SRCPANS::Review;
 use SRCPANS::Review::Share;
 use SRCPANS::Rights;
@@ -60,10 +63,11 @@ method find() {
     my $all      = so $!asked.flag('all');
     my $language = $!asked.flag('for') ?? self.language($!asked.flag('for')) !! Str;
     my @found    = $.catalogue.find($query, target => $language, from => $!asked.flag('from') // Str, :$all);
-    my @recipes  = @found.map({ found-record($.catalogue, $_, |(language => $_ with $language)) });
+    my %approved = self!approved-here($language);
+    my @recipes  = @found.map({ %( |found-record($.catalogue, $_, |(language => $_ with $language)), |(approved => $_ with %approved<releases>{.<recipe><slug>}) ) }).sort({ not .<approved>:exists });
     my @untested = $query ?? $.catalogue.find-untested($query).head(MOST-UNTESTED).map({ capability-record($.catalogue, .<capability>) }) !! ();
     result('FOUND', found-in-words($query, +@recipes, +@untested),
-        :$query, target => $language, recipes => @recipes.Array, untested => @untested.Array, revision => $.catalogue.revision);
+        :$query, target => $language, recipes => @recipes.Array, untested => @untested.Array, revision => $.catalogue.revision, |(registry => $_ with %approved<said>));
 }
 
 sub found-in-words(Str $query, Int $recipes, Int $untested --> Str) {
@@ -77,6 +81,9 @@ method solve() {
     my $problem  = $!asked.words.join(' ') || $!asked.word('problem');
     my $language = ($!asked.flag('for') // 'raku').lc;
     my %answer   = answer-to($problem, $.catalogue, :$language);
+    my %approved = self!approved-here($language);
+    %answer<approved> = $_ with %approved<releases>{(%answer<recipe> // '').split('@')[0]};
+    %answer<registry> = $_ with %approved<said>;
     my $message  = %answer<recipe>
         ?? phrase('agent.answered-recipe', title => %answer<title>, language => %LANGUAGE-NAMES{%answer<language>})
         !! phrase(%answer<found> eq 'leads' ?? 'agent.answered-leads' !! 'agent.answered-nothing', :$problem);
@@ -128,6 +135,75 @@ method prompt() {
     my $language = self.language($!asked.flag('for') // 'raku');
     my $text     = $slug.defined ?? check-this-first($.catalogue.wanted-recipe($slug), %LANGUAGE-NAMES{$language}) !! CHECK-FIRST;
     result('SHOWN', CALL-TO-ACTION, prompt => $text, keep_in => <CLAUDE.md AGENTS.md>.Array);
+}
+
+# ---- An organisation's own registry
+
+#| What our own registry has approved, by recipe.  It is asked for its list
+#| and never told the question; when it does not answer, that is said.
+method !approved-here($language --> Hash) {
+    return %() if $!asked.flag('offline');
+    my $registry = SRCPANS::Registry.configured // return %();
+    my $releases = try $registry.releases;
+    return %( said => phrase('registry.not-asked') ) without $releases;
+    my @ready = $releases.grep({ .<adoptable> and (not $language or .<target> eq $language) });
+    %( releases => %( @ready.map({ .<recipe> => %( release => .<digest>, provider => .<provider><id>, target => .<target> ) }) ) );
+}
+
+method registry() {
+    stop-with('INVALID_ARGUMENT', phrase('registry.offline')) if $!asked.flag('offline');
+    given $!asked.words[0] // 'status' {
+        when 'status'  { self!registry-status  }
+        when 'propose' { self!registry-propose }
+        when 'check'   { self!registry-check   }
+        when 'usage'   { self!registry-usage   }
+        default        { stop-with('INVALID_ARGUMENT', phrase('registry.what-it-takes')) }
+    }
+}
+
+method !registry-status() {
+    my %said = SRCPANS::Registry.wanted.ask('/v1/status');
+    result('STATUS_OK', phrase('registry.connected', organisation => (%said<organisation> // phrase('registry.no-policy')), name => %said<you><name>),
+        organisation => %said<organisation>, policy => %said<policy>, you => %said<you>);
+}
+
+method !registry-propose() {
+    my $slug     = $!asked.words[1] // stop-with('INVALID_ARGUMENT', phrase('registry.what-it-takes'));
+    my $registry = SRCPANS::Registry.wanted;
+    my %paper    = release-paper($.catalogue, $.catalogue.wanted-recipe($slug), self.language($!asked.flag('for') // 'raku'));
+    my %said     = $registry.ask('/v1/releases', %paper);
+    result(%said<code>, phrase(%said<code> eq 'PROPOSED' ?? 'registry.proposed' !! 'registry.already-here', title => %paper<title>),
+        release => %said<digest>, page => "{$registry.address}/releases/%said<digest>");
+}
+
+#| For a build to stop on.
+method !registry-check() {
+    my @releases = SRCPANS::Registry.wanted.releases;
+    my %intent   = ask-iz4-kindly($.project.folder);
+    my @judged   = compliance($.project.uses, @releases, -> $name, %binding { self!standing-of-binding($name, %binding, %intent)<drift>.List });
+    my $code     = worst-of(@judged);
+    my @wrong    = @judged.grep(*<outcome> ne 'MET');
+    my $which    = @wrong.map({ "{.<name>} ({.<why>})" }).join(', ');
+    stop-with($code, phrase('registry.not-met', count => +@wrong, all => +@judged, :$which), uses => @judged.Array) if @wrong;
+    result($code, @judged ?? phrase('registry.met', count => +@judged) !! phrase('registry.nothing-in-use'), uses => @judged.Array);
+}
+
+#| Shown first, and sent only when that is asked for in so many words.
+method !registry-usage() {
+    my %passed   = promises-that-hold($.project.folder);
+    my %paper    = usage-paper($.project.lock, $.project.uses, -> $promise { %passed{$promise} }, comparisons($!asked.flag('compared') // ''));
+    return result('SHOWN', phrase('registry.would-send'), report => %paper, sent => False) unless $!asked.flag('send');
+    my %said = SRCPANS::Registry.wanted.ask('/v1/usage', %paper);
+    result('REPORTED', phrase('registry.sent', counts_as => %said<counts_as>), report => %paper, sent => True, counts_as => %said<counts_as>);
+}
+
+my constant COMPARED = <exact stronger subset unconfirmed incompatible>;
+
+#| How each of the project's promises compares, from "exact" or "NAME=exact,…".
+sub comparisons(Str $said --> Callable) {
+    my %for = $said.split(',', :skip-empty).map({ .contains('=') ?? (.split('=', 2)[0].trim => .split('=', 2)[1].trim) !! ('*' => .trim) });
+    stop-with('INVALID_ARGUMENT', phrase('registry.a-comparison-is')) unless all(%for.values.map({ $_ eq any(COMPARED) }));
+    -> $name { %for{$name} // %for<*> // 'unconfirmed' };
 }
 
 # ---- Adopt

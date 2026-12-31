@@ -14,11 +14,11 @@ never text to run.
 
 | Exit | Meaning | Codes |
 |---:|---|---|
-| 0 | done | `FOUND` `SHOWN` `PLANNED` `PREPARED` `TESTED` `REVIEW_READY` `ACCEPTED` `STATUS_OK` `INITIALISED` `ROLLBACK_READY` `RETIRABLE` `EXPORTED` `REFRESHED` `UPDATED` `REVIEWED` `NO_ALERTS` `ALERTS_FOUND` |
+| 0 | done | `FOUND` `SHOWN` `PLANNED` `PREPARED` `TESTED` `REVIEW_READY` `ACCEPTED` `STATUS_OK` `INITIALISED` `ROLLBACK_READY` `RETIRABLE` `EXPORTED` `REFRESHED` `UPDATED` `REVIEWED` `NO_ALERTS` `ALERTS_FOUND` `PROPOSED` `ALREADY_HERE` `POLICY_MET` `REPORTED` |
 | 1 | a tool or an input is wrong | `INVALID_ARGUMENT` `INVALID_DOCUMENT` `TOOL_UNAVAILABLE` `UNSUPPORTED_CONTRACT` `UNKNOWN_RECIPE` `UNKNOWN_BINDING` `UNKNOWN_CHANGE` `INTERNAL_ERROR` |
-| 2 | a person decides something first | `IZ4_REQUIRED` `PROMISE_REQUIRED` `TEST_REQUIRED` `PROMISE_EXPLORING` `REVIEW_REQUIRED` |
-| 3 | a check or a rule says no | `IZ4_INVALID` `RIGHTS_UNCLEARED` `PROMISE_FAILED` `STALE_REVIEW` `PROMISE_MISMATCH` `PROVIDER_CHANGED` `LIVE_EFFECT` `RUNTIME_STILL_NEEDED` `INVALID_COMPOSITION` `AUTHORITY_INVALID` `FLAW_FOUND` |
-| 4 | not known | `UNASSESSED` `RUNTIME_MISSING` `NO_TARGET_MIX` `ARTEFACT_MISSING` `ADAPTER_FAILED` |
+| 2 | a person decides something first | `IZ4_REQUIRED` `PROMISE_REQUIRED` `TEST_REQUIRED` `PROMISE_EXPLORING` `REVIEW_REQUIRED` `POLICY_REVIEW_REQUIRED` |
+| 3 | a check or a rule says no | `IZ4_INVALID` `RIGHTS_UNCLEARED` `PROMISE_FAILED` `STALE_REVIEW` `PROMISE_MISMATCH` `PROVIDER_CHANGED` `LIVE_EFFECT` `RUNTIME_STILL_NEEDED` `INVALID_COMPOSITION` `AUTHORITY_INVALID` `FLAW_FOUND` `POLICY_DENIED` `RELEASE_REVOKED` `NOT_SIGNED_IN` `NOT_ALLOWED` |
+| 4 | not known | `UNASSESSED` `RUNTIME_MISSING` `NO_TARGET_MIX` `ARTEFACT_MISSING` `ADAPTER_FAILED` `SOURCE_UNAVAILABLE` |
 
 `mixin` throws `X::SRCPANS`, whose `.code` is one of these.
 
@@ -84,6 +84,29 @@ replaced, has a known flaw; 4 when it could not find out. Each operation in
 `versions-only` (nobody lists flaws for that kind of package), `not-watched`
 or `not-checked`. Only `clear` means flaws were looked for and none is known.
 
+## An organisation's own registry
+
+An organisation can run a private registry of the releases its people have
+approved. Only `registry`, `find` and `solve` ever speak to it, only when
+`SRCPANS_REGISTRY` is set, and never with `--offline`. Everything else, and
+your software when it runs, works without it.
+
+- `registry status`: who you are there, and which policy is in force.
+- `registry propose RECIPE --for LANGUAGE`: puts a tested recipe to a person.
+- `registry check`: for a build. Exits 0 when everything in use is approved, 2
+  when a person has still to look, 3 when it is revoked or the policy forbids
+  it, and 4 when the registry gave no answer.
+- `registry usage`: shows all it would say: each operation, its recipe, its
+  promises' names and digests, and whether the project's own tests held just
+  now. No code, path or other dependency is in it, and it goes only with
+  `--send`. `--compared exact` says how your promise compares with the
+  recipe's; unsaid, it is `unconfirmed`.
+
+`find` and `solve` fetch the registry's whole list, so it never learns what was
+asked. What it approved comes first, as `approved`; if it did not answer,
+`registry` says so. The key is never an argument, goes only over https (or to
+this machine), and does not follow a redirect.
+
 ## Settings
 
 | Name | Does |
@@ -92,6 +115,9 @@ or `not-checked`. Only `clear` means flaws were looked for and none is known.
 | `SRCPANS_PROJECT` | the project `mixin` reads, when it is not above the current folder |
 | `SRCPANS_CATALOGUE` | another index to read |
 | `SRCPANS_REVIEWERS` | the list of people who may approve |
+| `SRCPANS_REGISTRY` | the address of your organisation's own registry |
+| `SRCPANS_REGISTRY_KEY` | your key to it |
+| `SRCPANS_REGISTRY_KEY_FILE` | or a file that holds it, readable by you alone; `~/.config/srcpans/registry-key` |
 | `SRCPANS_GATE_SECONDS` | a shorter wait for linked tests |
 | `SRCPANS_COLOR`, `NO_COLOR`, `SRCPANS_MOTION=0` | how it looks, and whether it moves |
 

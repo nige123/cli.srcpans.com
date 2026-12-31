@@ -32,6 +32,8 @@ and every source file in the repo is named here.
 | the tools an agent sees over MCP | `lib/SRCPANS/Agent/MCP.rakumod` | `t/32-agents.rakutest` | `docs/cli.md`; tools here only look |
 | what `srcpans init` puts in a repository | `lib/SRCPANS/Project/Agents.rakumod` | `t/25-looking-after.rakutest`, `t/32-agents.rakutest` | |
 | what counts as an alert for a project | `lib/SRCPANS/Project/Alerts.rakumod` | `t/26-alerts.rakutest` | `contracts/v1/alerts.schema.json`; the website makes the list |
+| what is asked of, or told to, an organisation's own registry | `lib/SRCPANS/Registry.rakumod`, `lib/SRCPANS/Registry/Papers.rakumod` | `t/34-registry.rakutest` | the registry itself is a private repository, which reads these documents |
+| when a build is stopped by what was approved | `lib/SRCPANS/Registry/Compliance.rakumod` | `t/34-registry.rakutest` | `docs/cli.md` |
 | how srcpans updates itself | `lib/SRCPANS/Update.rakumod` | `t/31-update.rakutest` | the names in `.github/workflows/binaries.yml` |
 | an outcome's exit code | `lib/SRCPANS/Settings.rakumod` | `t/20-agent-cases.rakutest`, `t/22-agent-decisions.rakutest` | `docs/cli.md` |
 | which licences are allowed | `lib/SRCPANS/Rights.rakumod` | `t/intent/respect-authors.rakutest` | `docs/rights.md`; a person decides |
@@ -132,6 +134,10 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Settings.rakumod` | Every number srcpans paces or limits itself by, and why it has that value. |
 | `lib/SRCPANS/Words.rakumod` | The sentences srcpans is known by. |
 | `lib/srcpans.rakumod` | srcpans: use a good operation from any language under a name of your own, and keep hold of what runs and why. |
+| `lib/SRCPANS/Registry.rakumod` | A line to the organisation's own private registry, when it has one. |
+| `lib/SRCPANS/Registry/Papers.rakumod` | A release to approve and what a lock uses, written for a registry. |
+| `lib/SRCPANS/Registry/Compliance.rakumod` | Whether what a project uses is what its organisation approved. |
+| `lib/SRCPANS/Words/EN/Registry.rakumod` | In English: an organisation's own private registry. |
 | `lib/SRCPANS/Update.rakumod` | srcpans replaces its own file with the latest release's, once that is proven. |
 | `lib/SRCPANS/Update/Release.rakumod` | The latest release: its file for this system, its sha256 and the fetching. |
 | `resources/workers/perl-worker.pl` | One question in, one answer out. |

@@ -39,6 +39,14 @@ sub own-promises(%intent --> List) is export {
     %intent<invariants>.grep({ not .<foundation> }).List;
 }
 
+#| The project's own promises that its linked tests kept just now.  iz4 runs
+#| them; one with no test, or that failed, is not here.
+sub promises-that-hold(IO::Path $project --> Hash) is export {
+    governing-intent($project);
+    my %said = ask-iz4($project, <status --recheck --json>, schema => 'iz4-status/1', seconds => patience());
+    %said<invariants>.grep({ .<mark> eq 'held' }).map({ .<id> => True }).hash;
+}
+
 #| Put the staged candidate to iz4's own gate, away from the network and
 #| able to write only to its own folder.
 sub gate-on(IO::Path $tree --> Hash) is export {
@@ -85,9 +93,9 @@ sub gate-environment(IO::Path $tree --> Hash) {
     %( |clean-environment(), RAKULIB => with-a-cache(%*ENV<RAKULIB> // ''), SRCPANS_HOME => srcpans-home.Str, SRCPANS_PROJECT => $tree.Str );
 }
 
-sub ask-iz4(IO::Path $project, @words, Str :$schema! --> Hash) {
+sub ask-iz4(IO::Path $project, @words, Str :$schema!, Int :$seconds = IZ4-SECONDS --> Hash) {
     stop-with('TOOL_UNAVAILABLE', phrase('project.the-iz4-tool')) without on-path('iz4');
-    my %ended = run-bounded(['iz4', |@words], '', seconds => IZ4-SECONDS, cwd => $project);
+    my %ended = run-bounded(['iz4', |@words], '', :$seconds, cwd => $project);
     stop-with('UNASSESSED', phrase('project.iz4-took-too-long', command => @words[0])) if %ended<timed-out>;
 
     my $answer = try read-json(%ended<out>, what => "iz4's answer");

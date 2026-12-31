@@ -28,6 +28,14 @@ method manifest(--> Hash) {
 }
 
 method binding(Str $name) { self.lock<bindings>{$name} }
+
+#| Everything in use, by name, with the language it was adopted for.  The
+#| lock says what runs; the manifest says what it was asked for.
+method uses(--> Hash) {
+    my %asked = self.manifest<operations> // {};
+    self.lock<bindings>.map({ .key => %( |.value, target => (%asked{.key}<for> // 'raku') ) }).hash;
+}
+
 method policy(--> Hash)   { (self.manifest<policy> // {}).hash }
 
 #| The tests that name a promise in iz4's own way: # INVARIANT its.name
