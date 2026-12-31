@@ -44,9 +44,10 @@ sub comes-with-a-language(%provider --> Bool) { so %provider<archive> eq any(COM
 
 sub what-it-installs(%provider --> List) {
     return () if comes-with-a-language(%provider);
-    ("%provider<package>\@%provider<version>", |(%provider<dependencies> // []).map(&in-words)).List;
+    (with-its-version(%provider), |(%provider<dependencies> // []).map(&in-words)).List;
 }
 
+sub with-its-version(%provider --> Str) { %provider<package>.contains('@') ?? %provider<package> !! "%provider<package>\@%provider<version>" }
 sub in-words($dependency --> Str) { $dependency ~~ Associative ?? ($dependency<package> // canonical($dependency)) !! ~$dependency }
 
 #| Each operation in use, and the two promises it joins.  How they compare is

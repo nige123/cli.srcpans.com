@@ -9,6 +9,7 @@ use lib $?FILE.IO.parent.add('lib');
 use DevSetup;
 use JSON::Fast;
 use Command;
+use SRCPANS::Catalogue;
 use SRCPANS::Registry::Compliance;
 use SRCPANS::Registry::Papers;
 
@@ -94,6 +95,9 @@ is "%refused<code> %refused<exit>", 'NOT_ALLOWED 3', 'a refusal keeps its own co
 my %paper = from-json(@heard[0].subst("\r\n", "\n", :g).split("\n\n", 2)[1]);
 is %paper<schema recipe target>.join(' '), 'srcpans.release/1 batch-orders raku', 'a proposal is a whole release';
 ok %paper<rights><notice> && %paper<evidence><passed>, '  with its licence and what was checked';
+
+my $index = SRCPANS::Catalogue.load(from => $repo.add('resources/index.json'));
+is release-paper($index, $index.wanted-recipe('parse-csv'), 'perl')<dependencies><runtime>.head.comb('@').elems, 1, '  and a package is named with its version once';
 
 # ---- Looking
 
