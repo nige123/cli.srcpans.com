@@ -8,6 +8,7 @@ use SRCPANS::CLI::Commands;
 use SRCPANS::Change::Authority;
 use SRCPANS::Catalogue::Maturity;
 use SRCPANS::Catalogue::Search;
+use SRCPANS::Review::Judge;
 use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::CLI::Screens;
@@ -17,6 +18,7 @@ sub screen-for(Str $command, %r --> List) is export {
         when 'find'              { found(%r)     }
         when 'solve'             { solved(%r)    }
         when 'show'              { %r<maturity> ?? capability(%r) !! recipe(%r) }
+        when 'deps'              { dependencies(%r) }
         when 'propose'           { proposal(%r)  }
         when 'prompt'            { prompt(%r)    }
         when 'status'            { status(%r)    }
@@ -44,6 +46,34 @@ sub found(%r --> List) {
         "found by {@shown[0]<why>.join(', ')}", |legend(@shown.map(*<pans>.Slip)), '',
         |(|leads-found(%r), '' if %r<untested>),
         "next:  srcpans show {is-only-faint(@shown[0]) && %r<untested> ?? %r<untested>[0]<slug> !! @shown[0]<slug>}{%r<target> ?? " --for {%r<target>}" !! ''}",
+    ).List;
+}
+
+#| What is worth doing first, with its reasons; what stays, in a line.
+sub dependencies(%r --> List) {
+    my @worth = %r<findings>.grep({ .<advice> eq any(<reuse adopt combine look>) });
+    my @kept  = %r<findings>.grep({ .<advice> eq 'keep' });
+    my $first = @worth.first({ .<next> });
+    (
+        |@worth.head(MOST-SHOWN).map({ |(|about-one($_), '') }),
+        |(phrase('screens.and-more-with-json', more => @worth - MOST-SHOWN), '' if @worth > MOST-SHOWN),
+        |(|folded(phrase('review.also-keep', count => +@kept, names => @kept.map(*<name>).join(', '))), '' if @kept),
+        |%r<unknown>.map({ |folded(phrase('review.cannot-tell', what => $_)) }), '',
+        |(|folded(phrase('review.shared', file => %r<shared><file>, told => %r<shared><told>, kept => %r<shared><kept>)), '' if %r<shared>),
+        'next:  ' ~ ($first ?? $first<next> !! %r<shared> ?? 'read it before you send it' !! 'srcpans deps review --export review.md'),
+    ).List;
+}
+
+sub about-one(%f --> List) {
+    my $places = +%f<uses>;
+    my @size   = |("$places place{'s' if $places != 1} to change" if $places), |("brings %f<brings> more with it" if %f<brings>);
+    (
+        "  {%f<name>}: {phrase(%ADVICE{%f<advice>})}",
+        |folded(%f<why>, indent => '    '),
+        |(|folded("mind: %f<mind>", indent => '    ') if %f<mind> and %f<mind> ne 'nothing known'),
+        |(|folded("here: %f<here>", indent => '    ') if %f<here>),
+        |("    {@size.join(', ')}" if @size),
+        |("    %f<page>" if %f<page>),
     ).List;
 }
 

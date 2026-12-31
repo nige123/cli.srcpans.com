@@ -1,0 +1,124 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# A look at what a project depends on: right about what it can see, plain
+# about what it cannot, and private.  The projects here are made up.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use Command;
+
+my $root = $*TMPDIR.add("srcpans-deps-$*PID-{(^1_000_000).pick}");
+END { run 'rm', '-rf', ~$root if $root and $root.d }
+
+sub project(Str $name, *%files --> IO::Path) {
+    my $folder = $root.add($name);
+    for %files.kv -> $file, $text { my $at = $folder.add($file); $at.parent.mkdir; $at.spurt($text) }
+    $folder;
+}
+sub review(IO::Path $folder, *@more, *%env --> Hash) {
+    my $ran = run |srcpans-command($repo), 'deps', 'review', '--json', '--project', ~$folder, |@more, :out, :err, :env(%(|%*ENV, |%env));
+    my $out = $ran.out.slurp(:close);
+    %( exit => $ran.exitcode, :$out, |((try from-json($out)) // %()) );
+}
+sub advice(%review, Str $name) { %review<findings>.first(*<name> eq $name)<advice> // 'missing' }
+sub finding(%review, Str $name) { %review<findings>.first(*<name> eq $name) }
+
+# ---- Raku
+
+my $raku = project('raku', |%(
+    'META6.json'     => to-json({ name => 'Canary::Orders', depends => ['Text::CSV:ver<0.022>', 'JSON::Fast', 'Digest::SHA256::Native', 'Never::Seen', 'ssl:from<native>'], test-depends => ['Test'] }),
+    'lib/A.rakumod'  => "use Text::CSV;\nuse JSON::Fast;\n",
+    'lib/B.rakumod'  => "unit module B;\n    use JSON::Fast;\nuse Digest::SHA256::Native;\n",
+    '.precomp/X.raku' => "use Never::Seen;\n",
+));
+my %raku = review($raku);
+is %raku<code>, 'REVIEWED', 'a Raku project can be reviewed';
+is advice(%raku, 'Text::CSV'), 'reuse', 'a recipe that adds nothing is offered in place of a package it was tested beside';
+my %csv = finding(%raku, 'Text::CSV');
+is (%csv<recipe>, %csv<uses>[0]<file>, %csv<uses>[0]<line>).join(' '), 'parse-csv@1 lib/A.rakumod 1', '  by name, with the place to change';
+ok %csv<mind>.contains('headers') && %csv<verify>, '  and what it does not do, and what to check';
+is advice(%raku, 'JSON::Fast'), 'keep', 'a package nothing here replaces is kept';
+is advice(%raku, 'Digest::SHA256::Native'), 'keep', '  and so is one that guards something';
+is advice(%raku, 'Never::Seen'), 'look', 'one no code names is a question, never an order';
+ok finding(%raku, 'Never::Seen')<why>.contains('not proof'), '  and says so';
+is %raku<findings>.map(*<name>).sort.join(' '), 'Digest::SHA256::Native JSON::Fast Never::Seen Text::CSV', 'Raku’s own modules and C libraries are not packages';
+nok %csv<brings>.defined, 'what a package brings is not guessed at without a lock';
+
+# ---- npm
+
+my %lock = lockfileVersion => 3, packages => {
+    '' => {},
+    'node_modules/uuid'       => { version => '9.0.0' },
+    'node_modules/lodash'     => { version => '4.17.21' },
+    'node_modules/big'        => { version => '1.0.0', dependencies => { a => '1', b => '1' } },
+    'node_modules/a'          => { version => '1.0.0', dependencies => { b => '2' } },
+    'node_modules/b'          => { version => '1.0.0', dependencies => { a => '1' } },
+    'node_modules/a/node_modules/b' => { version => '2.0.0' },
+    'node_modules/tool'       => { version => '1.0.0', bin => { 'tool-run' => 'x' } },
+};
+my @names = <uuid lodash big axios got bcrypt idle rimraf @canary/private node-fetch>;
+my $npm = project('npm', |%(
+    'package.json'      => to-json({ name => 'canary-shop', engines => { node => '>=18' }, scripts => { build => 'tool-run all' }, dependencies => %(@names.map({ $_ => '1' })), devDependencies => { tool => '1', eslint-plugin-react => '1', '@types/node' => '1' } }),
+    'package-lock.json' => to-json(%lock),
+    '.eslintrc.json'    => '{ "plugins": ["react"] }',
+    'src/a.ts'          => "import \{ v4 as makeId \} from 'uuid';\nimport _ from 'lodash';\nimport \{\n  one,\n  two\n\} from \"big\";\n_.uniq(x); _.padStart(y);\nimport f from 'node-fetch';\n",
+    'src/b.js'          => "const axios = require('axios');\nconst \{ got \} = require('got');\nrequire('bcrypt');\nconst rm = require('rimraf').sync;\nimport p from '@canary/private/deep';\n",
+    'node_modules/idle/x.js' => "require('idle')\n",
+));
+my %npm = review($npm);
+is advice(%npm, 'uuid'), 'adopt', 'what Node.js does now is offered';
+is finding(%npm, 'uuid')<symbols>.join, 'v4', '  because only the part it does is used';
+is advice(%npm, 'lodash'), 'adopt', 'a toolbox can go when every part in use has somewhere to go';
+is finding(%npm, 'lodash')<symbols>.join(' '), 'padStart uniq', '  and those parts are named';
+is finding(%npm, 'big')<symbols>.join(' '), 'one two', 'an import over several lines is read whole';
+is finding(%npm, 'big')<brings>, 3, 'what it brings is counted from the lock, each once, in a circle or not';
+is (advice(%npm, 'axios'), advice(%npm, 'got')).join(' '), 'combine combine', 'two that do one job are asked about together';
+is advice(%npm, 'bcrypt'), 'keep', 'passwords are left alone';
+is advice(%npm, 'tool'), 'keep', 'a package whose command a script runs is in use';
+is advice(%npm, 'eslint-plugin-react'), 'keep', '  and so is a plugin a setting calls by its short name';
+is advice(%npm, 'idle'), 'look', 'what only its own installed files name is a question';
+is advice(%npm, '@canary/private'), 'keep', 'a deeper path is the same package';
+ok finding(%npm, 'node-fetch')<here>.contains('Node.js 18'), 'a project that allows an older Node.js is told';
+nok finding(%npm, 'uuid')<here>.contains('Node.js 18'), '  only where it matters';
+
+project('npm', |%( 'src/c.js' => "require(name);\n" ));
+is advice(review($npm), 'idle'), 'unknown', 'where code works out what to load, not seen says nothing';
+
+my $v1 = project('part', |%( 'package.json' => to-json({ dependencies => { uuid => '9', lodash => '4' } }), 'a.js' => "import \{ v5 \} from 'uuid'; import \{ uniq, debounce \} from 'lodash';\n" ));
+my %part = review($v1);
+is (advice(%part, 'uuid'), advice(%part, 'lodash')).join(' '), 'keep keep', 'a part with no replacement keeps the whole package';
+ok %part<unknown>.first(*.contains('package-lock.json')), 'and a missing lock is owned up to';
+
+# ---- Reading only
+
+my $trap = project('trap', |%(
+    'package.json' => to-json({ name => 'trap', scripts => { preinstall => "touch $root/ran", test => "touch $root/ran" }, dependencies => { uuid => '1' } }),
+    'a.js'         => "import \{ v4 \} from 'uuid'; require('fs').writeFileSync('$root/ran', '');\n",
+));
+$raku.symlink($trap.add('out'));
+my @was = $trap.dir.map({ .basename ~ (.f ?? .slurp !! '') }).sort;
+is review($trap)<code>, 'REVIEWED', 'a project that would like to be run';
+nok $root.add('ran').e, '  is only read';
+is $trap.dir.map({ .basename ~ (.f ?? .slurp !! '') }).sort.join, @was.join, '  and not changed';
+is review($trap)<files>, 1, '  and a link out of it is not followed';
+is review(project('none', |%( 'a.txt' => '' )))<code>, 'INVALID_ARGUMENT', 'a folder with nothing it can read is told so';
+is review(project('broken', |%( 'package.json' => '{ no' )))<code>, 'INVALID_DOCUMENT', '  and so is one whose manifest is broken';
+
+# ---- A copy to share
+
+for <md html json> -> $ending {
+    my $copy = $root.add("copy.$ending");
+    my %said = review($npm, '--export', ~$copy);
+    my $text = $copy.slurp;
+    ok $text.contains('uuid') && $text.contains('crypto.randomUUID'), "$ending: a copy says what was found";
+    nok $text.contains('canary' | 'idle' | 'src/' | 'a.ts' | 'Node.js 18' | 'padStart' | ~$root | $*HOME.Str), '  and nothing of the project: no name, file or package of its own';
+    nok $text.contains('{' ~ 'safe' | 'phrase('), '  with nothing left half written';
+    ok $text.contains(%said<shared><kept>.Str), '  but how many it kept back';
+    ok $text.contains('check srcpans'), '  and what the reader can do';
+    is review($npm, '--export', ~$copy)<code>, 'INVALID_ARGUMENT', '  and it never writes over a file';
+}
+is review($npm, '--export', ~$root.add('copy.doc'))<code>, 'INVALID_ARGUMENT', 'an ending it cannot write is refused';
+nok $root.add('copy.doc').e, '  before anything is written';
+
+done-testing;

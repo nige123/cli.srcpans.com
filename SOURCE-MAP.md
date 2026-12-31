@@ -25,6 +25,9 @@ and every source file in the repo is named here.
 | a command's name, help, flags or completion | `lib/SRCPANS/CLI/Commands.rakumod` | `t/30-screens.rakutest` | `docs/cli.md` |
 | what a command does | `lib/SRCPANS/CLI/Actions.rakumod` | `t/20-agent-cases.rakutest` | `contracts/v1/result.schema.json` |
 | how a result looks to a person | `lib/SRCPANS/CLI/Screens.rakumod` | `t/30-screens.rakutest` | |
+| what is said about a dependency | `lib/SRCPANS/Review/Judge.rakumod`, `lib/SRCPANS/Review/Known.rakumod` | `t/33-dependencies.rakutest` | `docs/cli.md` |
+| another kind of project to review | a module beside `lib/SRCPANS/Review/NPM.rakumod`, and `lib/SRCPANS/Review.rakumod` | `t/33-dependencies.rakutest` | |
+| what a shared review may say | `lib/SRCPANS/Review/Share.rakumod` | `t/33-dependencies.rakutest` | only what is on a public list; never the reverse |
 | what a coding agent is given for a problem, or is told to say | `lib/SRCPANS/Agent/Answer.rakumod`, `lib/SRCPANS/Words/EN/Agent.rakumod` | `t/32-agents.rakutest` | `docs/cli.md` |
 | the tools an agent sees over MCP | `lib/SRCPANS/Agent/MCP.rakumod` | `t/32-agents.rakutest` | `docs/cli.md`; tools here only look |
 | what `srcpans init` puts in a repository | `lib/SRCPANS/Project/Agents.rakumod` | `t/25-looking-after.rakutest`, `t/32-agents.rakutest` | |
@@ -106,6 +109,15 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Agent/Answer.rakumod` | From a person's problem to code in their language, in one small answer. |
 | `lib/SRCPANS/Agent/MCP.rakumod` | srcpans for an agent that speaks MCP: two tools, and they only look. |
 | `lib/SRCPANS/Words/EN/Agent.rakumod` | What srcpans says to a coding agent, and has it tell a person. |
+| `lib/SRCPANS/Review.rakumod` | A look at what a project depends on, from reading it alone. |
+| `lib/SRCPANS/Review/Files.rakumod` | The files of a project, read and never run, up to a limit. |
+| `lib/SRCPANS/Review/Reading.rakumod` | A project's own manifest or lock. |
+| `lib/SRCPANS/Review/Raku.rakumod` | What a Raku project depends on, and where it is used. |
+| `lib/SRCPANS/Review/NPM.rakumod` | What a JavaScript or TypeScript project depends on, brings and uses. |
+| `lib/SRCPANS/Review/Known.rakumod` | What a language now does by itself, what does the same job, and what to leave alone. |
+| `lib/SRCPANS/Review/Judge.rakumod` | What to do about one dependency, and why. |
+| `lib/SRCPANS/Review/Share.rakumod` | A copy of a review with nothing private in it. |
+| `lib/SRCPANS/Words/EN/Review.rakumod` | In English: what a look at dependencies found. |
 | `lib/SRCPANS/Project/Agents.rakumod` | Tells the coding agents that work in a repository to check srcpans first. |
 | `lib/SRCPANS/Project/Alerts.rakumod` | What has happened to the original software since this project took it in, worked out on this machine. |
 | `lib/SRCPANS/Project/Intent.rakumod` | What the project says it is for, asked of the official iz4 tool. |

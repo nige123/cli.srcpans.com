@@ -14,7 +14,16 @@ constant IZ4-SECONDS         is export = 60;
 constant EVIDENCE-DAYS       is export = 90;          # older checks need running again
 constant ALERT-DAYS          is export = 3;           # after this a look upstream is too old to call clear
 constant ADOPTION-DAYS       is export = 90;
+constant MOST-SHOWN          is export = 6;           # findings on one screen
 constant MOST-UNTESTED       is export = 5;           # capabilities shown beside the recipes found
+# A look at a project's dependencies.
+constant REVIEW-LARGEST-FILE is export = 1_000_000;    # bytes; code people write is smaller
+constant REVIEW-LARGEST-LOCK is export = 30_000_000;
+constant REVIEW-MOST-FILES   is export = 5_000;
+constant REVIEW-SMALL-JOB    is export = 3;            # places to change
+constant REVIEW-MEDIUM-JOB   is export = 12;
+constant REVIEW-PASSES-OVER  is export = <node_modules .git .hg .svn .precomp dist build out coverage vendor local target .next .cache .venv __pycache__>;
+
 constant COMES-WITH-A-LANGUAGE is export = <perl python rakudo>;    # the archives that are a language itself
 constant LETTERS-A-TOKEN      is export = 4;           # near enough to say about how much an agent read
 constant MAX-PAGE-SIZE       is export = 50;
@@ -51,7 +60,7 @@ constant FETCH-SECONDS         is export = 600;         # a slow line, and thirt
 #| What each outcome code exits with.  See docs/cli.md.
 constant %EXIT-FOR is export = %(
     (<FOUND PLANNED PREPARED TESTED REVIEW_READY ACCEPTED STATUS_OK INITIALISED
-      ROLLBACK_READY EXPORTED REFRESHED SHOWN UPDATED RETIRABLE NO_ALERTS ALERTS_FOUND> X=> 0).Slip,
+      ROLLBACK_READY EXPORTED REFRESHED SHOWN UPDATED RETIRABLE NO_ALERTS ALERTS_FOUND REVIEWED> X=> 0).Slip,
     (<INVALID_ARGUMENT INVALID_DOCUMENT TOOL_UNAVAILABLE UNSUPPORTED_CONTRACT
       UNKNOWN_BINDING UNKNOWN_RECIPE UNKNOWN_CHANGE INTERNAL_ERROR> X=> 1).Slip,
     (<IZ4_REQUIRED PROMISE_REQUIRED TEST_REQUIRED REVIEW_REQUIRED

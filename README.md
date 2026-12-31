@@ -30,6 +30,15 @@ srcpans init     # coding agents here now look before they write, over MCP too
 
 Your agent finds, plans and tests. Only a person you named can say yes.
 
+## Review your dependencies
+
+```sh
+srcpans deps review
+```
+
+Which still earn their place, and which does your language now do itself? For Raku
+and npm projects. It reads files on your machine, runs nothing and sends nothing.
+
 ## Why
 
 - **Take only the bit that [iz4](https://iz4.you) you.** Less code, and fewer places for a vulnerability.

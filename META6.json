@@ -73,6 +73,14 @@
     "SRCPANS::Provider::Runtime": "lib/SRCPANS/Provider/Runtime.rakumod",
     "SRCPANS::Provider::Shipped": "lib/SRCPANS/Provider/Shipped.rakumod",
     "SRCPANS::Provider::Worker": "lib/SRCPANS/Provider/Worker.rakumod",
+    "SRCPANS::Review": "lib/SRCPANS/Review.rakumod",
+    "SRCPANS::Review::Files": "lib/SRCPANS/Review/Files.rakumod",
+    "SRCPANS::Review::Judge": "lib/SRCPANS/Review/Judge.rakumod",
+    "SRCPANS::Review::Known": "lib/SRCPANS/Review/Known.rakumod",
+    "SRCPANS::Review::NPM": "lib/SRCPANS/Review/NPM.rakumod",
+    "SRCPANS::Review::Raku": "lib/SRCPANS/Review/Raku.rakumod",
+    "SRCPANS::Review::Reading": "lib/SRCPANS/Review/Reading.rakumod",
+    "SRCPANS::Review::Share": "lib/SRCPANS/Review/Share.rakumod",
     "SRCPANS::Rights": "lib/SRCPANS/Rights.rakumod",
     "SRCPANS::Schema": "lib/SRCPANS/Schema.rakumod",
     "SRCPANS::Settings": "lib/SRCPANS/Settings.rakumod",
@@ -90,6 +98,7 @@
     "SRCPANS::Words::EN::Discovery": "lib/SRCPANS/Words/EN/Discovery.rakumod",
     "SRCPANS::Words::EN::Project": "lib/SRCPANS/Words/EN/Project.rakumod",
     "SRCPANS::Words::EN::Provider": "lib/SRCPANS/Words/EN/Provider.rakumod",
+    "SRCPANS::Words::EN::Review": "lib/SRCPANS/Words/EN/Review.rakumod",
     "SRCPANS::Words::EN::Screens": "lib/SRCPANS/Words/EN/Screens.rakumod",
     "SRCPANS::Words::EN::Update": "lib/SRCPANS/Words/EN/Update.rakumod",
     "srcpans": "lib/srcpans.rakumod"
@@ -346,5 +355,5 @@
   "test-depends": [
     "Test"
   ],
-  "version": "0.2.1"
+  "version": "0.3.0"
 }

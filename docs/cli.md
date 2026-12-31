@@ -14,7 +14,7 @@ never text to run.
 
 | Exit | Meaning | Codes |
 |---:|---|---|
-| 0 | done | `FOUND` `SHOWN` `PLANNED` `PREPARED` `TESTED` `REVIEW_READY` `ACCEPTED` `STATUS_OK` `INITIALISED` `ROLLBACK_READY` `RETIRABLE` `EXPORTED` `REFRESHED` `UPDATED` `NO_ALERTS` `ALERTS_FOUND` |
+| 0 | done | `FOUND` `SHOWN` `PLANNED` `PREPARED` `TESTED` `REVIEW_READY` `ACCEPTED` `STATUS_OK` `INITIALISED` `ROLLBACK_READY` `RETIRABLE` `EXPORTED` `REFRESHED` `UPDATED` `REVIEWED` `NO_ALERTS` `ALERTS_FOUND` |
 | 1 | a tool or an input is wrong | `INVALID_ARGUMENT` `INVALID_DOCUMENT` `TOOL_UNAVAILABLE` `UNSUPPORTED_CONTRACT` `UNKNOWN_RECIPE` `UNKNOWN_BINDING` `UNKNOWN_CHANGE` `INTERNAL_ERROR` |
 | 2 | a person decides something first | `IZ4_REQUIRED` `PROMISE_REQUIRED` `TEST_REQUIRED` `PROMISE_EXPLORING` `REVIEW_REQUIRED` |
 | 3 | a check or a rule says no | `IZ4_INVALID` `RIGHTS_UNCLEARED` `PROMISE_FAILED` `STALE_REVIEW` `PROMISE_MISMATCH` `PROVIDER_CHANGED` `LIVE_EFFECT` `RUNTIME_STILL_NEEDED` `INVALID_COMPOSITION` `AUTHORITY_INVALID` `FLAW_FOUND` |
@@ -30,6 +30,31 @@ never text to run.
 - everything else: code, operation or recipe, change or plan ID, message.
 
 A field is added at the end, never moved.
+
+## Reviewing dependencies
+
+`srcpans deps review` reads `META6.json` or `package.json` (with a
+`package-lock.json` of version 2 or 3) and the code beside it. It runs
+nothing, asks no server and changes nothing. Each of `findings` has an
+`advice`:
+
+| Advice | Means |
+|---|---|
+| `reuse` | a recipe tested here does this, and adds nothing |
+| `adopt` | the language now does this itself |
+| `combine` | another package here does the same job |
+| `look` | nothing seen uses it, which is a question and not proof |
+| `unknown` | it cannot tell |
+| `keep` | it has a reason to stay, and `why` says what |
+
+`mind` is what would be different, `here` what is true of this project alone, `verify` what to check first, `effort` how
+many places would change, and `brings` how many other packages come with it,
+or null when there is no lock to count from. `unknown` lists what the whole
+review could not see. Anything to do with security is always `keep`.
+
+`--export FILE` writes a copy to share, as `.md`, `.html` or `.json`. It names
+only packages on srcpans's own public lists, and gives no project, file,
+version or count. Read it before you send it: srcpans sends it to nobody.
 
 ## For a coding agent
 

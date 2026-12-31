@@ -26,6 +26,8 @@ use SRCPANS::Change::Retire;
 use SRCPANS::Change::Review;
 use SRCPANS::Discovery::Fetch;
 use SRCPANS::Discovery::Proposal;
+use SRCPANS::Review;
+use SRCPANS::Review::Share;
 use SRCPANS::Rights;
 use SRCPANS::Update;
 use SRCPANS::Words::Dictionary;
@@ -36,7 +38,7 @@ has $.asked is required;
 has $!catalogue;
 has $!project;
 
-constant VERSION is export = '0.2.1';
+constant VERSION is export = '0.3.0';
 
 method catalogue() { $!catalogue //= SRCPANS::Catalogue.load(|(from => $_ with $!asked.flag('catalogue') // %*ENV<SRCPANS_CATALOGUE>)) }
 method project()   { $!project //= SRCPANS::Project.at($!asked.flag('project') // $*CWD) }
@@ -97,6 +99,18 @@ method !untested-capability(Str $slug) {
     return Nil if $.catalogue.recipe($slug);
     my $capability = $.catalogue.capability($slug) // return Nil;
     $capability<recipe>.defined ?? Nil !! $capability;
+}
+
+#| What the project depends on, and whether each still earns its place.
+method deps() {
+    stop-with('INVALID_ARGUMENT', phrase('review.only-review')) unless ($!asked.words[0] // 'review') eq 'review';
+    my %review  = review-of($.project.folder, $.catalogue, $.project.lock);
+    my %shared  = shareable(%review, $.catalogue);
+    my $file    = $!asked.flag('export') ?? $!asked.flag('export').IO !! Nil;
+    write-copy(%shared, $file) if $file;
+    my $worth   = worth-a-look(%review<findings>).elems;
+    my $message = phrase($worth ?? 'review.summary' !! 'review.summary-none', count => %review<findings>.elems, :$worth);
+    result('REVIEWED', $message, |%review, |(shared => %( file => ~$file, told => %shared<findings>.elems, kept => %shared<kept-back> ) if $file));
 }
 
 #| For somebody who wrote a package: what it could offer here.  Only the
