@@ -5,6 +5,7 @@ use v6.d;
 use SRCPANS::Failure;
 use SRCPANS::Document;
 use SRCPANS::Project::Intent;
+use SRCPANS::Change::Origin;
 use SRCPANS::Change::Prepare;
 use SRCPANS::Contract;
 use SRCPANS::Provider::Adapter;
@@ -16,20 +17,18 @@ unit module SRCPANS::Change::Inhouse;
 
 #| Propose code of the project's own for an operation it already uses.
 #|   source  code somebody wrote for this; without it, a reviewed native way
-#|   adapts  the code is worked from the upstream source, which needs leave
-sub bring-home($project, $catalogue, Str $name, Str :$module, Str :$source, Bool :$adapts --> Hash) is export {
+#|   origin  the function in somebody's repository that it was made from
+sub bring-home($project, $catalogue, Str $name, Str :$module, Str :$source, :$origin --> Hash) is export {
     my $binding  = $project.binding($name) // stop-with('UNKNOWN_BINDING', phrase('change.is-not-in-use', :$name));
-    my %upstream = $binding<provider>;
-    check-permission('adapt', { title => %upstream<title>, id => %upstream<id>, rights => $binding<rights> }, $project.policy) if $adapts;
 
     my $home   = $module // default-module($name);
-    my %native = $adapts || $source ?? {} !! native-way($catalogue, $binding);
-    my $text   = $source // written-out(%native, $home, $name);
+    my %native = $source ?? {} !! native-way($catalogue, $binding);
+    my $text   = $origin ?? with-credit($source, $origin, $binding<rights>) !! $source // written-out(%native, $home, $name);
     my $file   = "lib/{$home.subst('::', '/', :g)}.rakumod";
     my %provider = id => 'local', title => phrase('change.this-project-own', :$home), package => $file, version => digest-of-text($text).substr(0, 12), language => 'raku',
                    adapter => 'raku-local', adapter_identity => adapter-identity('raku-local'), kind => 'local',
-                   :$file, module => $home, routine => routine-name($text, $name), digest => digest-of-text($text);
-    lay-out-candidate($project, plan-from($project, $name, $binding, %native, :$adapts), %provider, code => { $file => $text });
+                   :$file, module => $home, routine => routine-name($text, $name), digest => digest-of-text($text), |(origin => where-from($_) with $origin);
+    lay-out-candidate($project, plan-from($project, $name, $binding, %native, adapts => $origin.defined), %provider, code => { $file => $text });
 }
 
 #| Raku that already does this, reviewed and with a source to start from.

@@ -1,8 +1,8 @@
 <!-- Copyright Nige Ltd. Author: Nigel Hamilton. -->
 # Before a release
 
-Each of these is for a person. The source is public on GitHub. No version has been
-released to zef.
+Each of these is for a person. The source is public on GitHub, and versions are on
+raku.land.
 
 - [ ] Confirm the licence list in [rights.md](rights.md), Artistic above all.
 - [ ] Read `NOTICE` against each project's own page.

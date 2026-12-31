@@ -54,7 +54,7 @@ $second.srcpans(
 );
 $second.approve($second.srcpans('test', 'order-batches', '--catalogue', $stricter.Str) && $second.srcpans('review', 'order-batches')<document><change>);
 $second.srcpans('accept', $second.srcpans('review', 'order-batches')<document><change>, '--catalogue', $stricter.Str);
-meets 'no-copy', $second, 'inhouse', 'order-batches', '--to', 'raku', '--adapts';
+meets 'no-copy', $second, 'inhouse', 'order-batches', '--to', 'raku', '--from', "more-itertools/more-itertools\@{'a' x 40}:more.py#chunked";
 
 met-exactly <read-only pass no-approval drift baseline offline-call comparison no-copy>;
 done-testing;

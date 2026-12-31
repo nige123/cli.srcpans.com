@@ -33,6 +33,8 @@ and every source file in the repo is named here.
 | what `srcpans init` puts in a repository | `lib/SRCPANS/Project/Agents.rakumod` | `t/25-looking-after.rakutest`, `t/32-agents.rakutest` | |
 | what counts as an alert for a project | `lib/SRCPANS/Project/Alerts.rakumod` | `t/26-alerts.rakutest` | `contracts/v1/alerts.schema.json`; the website makes the list |
 | what is asked of, or told to, an organisation's own registry | `lib/SRCPANS/Registry.rakumod`, `lib/SRCPANS/Registry/Papers.rakumod` | `t/34-registry.rakutest` | the registry itself is a private repository, which reads these documents |
+| what `--from` may fetch, and which licence it needs | `lib/SRCPANS/Change/Origin.rakumod` | `t/35-own-work.rakutest` | `docs/cli.md` |
+| how a project's own code is shared inside its organisation | `lib/SRCPANS/Registry/OwnWork.rakumod` | `t/35-own-work.rakutest` | the private registry reads and keeps the release, and tests the whole journey |
 | when a build is stopped by what was approved | `lib/SRCPANS/Registry/Compliance.rakumod` | `t/34-registry.rakutest` | `docs/cli.md` |
 | how srcpans updates itself | `lib/SRCPANS/Update.rakumod` | `t/31-update.rakutest` | the names in `.github/workflows/binaries.yml` |
 | an outcome's exit code | `lib/SRCPANS/Settings.rakumod` | `t/20-agent-cases.rakutest`, `t/22-agent-decisions.rakutest` | `docs/cli.md` |
@@ -95,6 +97,7 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Change/Authority.rakumod` | Who may say yes. |
 | `lib/SRCPANS/Change/Examine.rakumod` | Tests a candidate: the recipe's cases, the contract's guarantees, what is in use today, and the project's own linked tests with the candidate in. |
 | `lib/SRCPANS/Change/Inhouse.rakumod` | Bringing one operation home: readable Raku in the project's own repository, in place of a package. |
+| `lib/SRCPANS/Change/Origin.rakumod` | One function in a public repository at one commit: where it is, its bytes, and whether its licence is the one recorded. |
 | `lib/SRCPANS/Change/Plan.rakumod` | Works out what adopting a recipe would mean here, and changes nothing. |
 | `lib/SRCPANS/Change/Prepare.rakumod` | Turns a decision to try something into a candidate: the exact files that would change, laid out where they can be tested. |
 | `lib/SRCPANS/Change/Retire.rakumod` | Can this project do without a language?  Only when nothing in use needs it. |
@@ -136,8 +139,10 @@ and every source file in the repo is named here.
 | `lib/srcpans.rakumod` | srcpans: use a good operation from any language under a name of your own, and keep hold of what runs and why. |
 | `lib/SRCPANS/Registry.rakumod` | A line to the organisation's own private registry, when it has one. |
 | `lib/SRCPANS/Registry/Papers.rakumod` | A release to approve and what a lock uses, written for a registry. |
+| `lib/SRCPANS/Registry/OwnWork.rakumod` | Code one project brought home, as a release to approve, and laid out in the next project from one. |
 | `lib/SRCPANS/Registry/Compliance.rakumod` | Whether what a project uses is what its organisation approved. |
 | `lib/SRCPANS/Words/EN/Registry.rakumod` | In English: an organisation's own private registry. |
+| `lib/SRCPANS/Words/EN/Origin.rakumod` | In English: where a function came from, and what may be done with it. |
 | `lib/SRCPANS/Update.rakumod` | srcpans replaces its own file with the latest release's, once that is proven. |
 | `lib/SRCPANS/Update/Release.rakumod` | The latest release: its file for this system, its sha256 and the fetching. |
 | `resources/workers/perl-worker.pl` | One question in, one answer out. |

@@ -84,6 +84,20 @@ replaced, has a known flaw; 4 when it could not find out. Each operation in
 `versions-only` (nobody lists flaws for that kind of package), `not-watched`
 or `not-checked`. Only `clear` means flaws were looked for and none is known.
 
+## Bringing one function home
+
+`srcpans inhouse NAME --to raku --from OWNER/REPO@COMMIT:PATH#FUNCTION` finds
+one function at one commit on GitHub. It stops unless the repository carries,
+at that commit, the licence srcpans recorded, and the licence allows adapting.
+Its text is printed in a terminal; into a pipe it is printed only when somebody
+has recorded that the source may go to an AI. That is a reminder to the caller,
+and cannot stop a program that reads GitHub for itself.
+
+Write your own version, then give the same command `--candidate FILE`. The lock
+keeps the repository, commit, path, function, lines and digest, and the
+author's notice goes at the top of your file. Test, review and accept follow as
+always, and the candidate is compared with what was in use.
+
 ## An organisation's own registry
 
 An organisation can run a private registry of the releases its people have
@@ -93,9 +107,16 @@ your software when it runs, works without it.
 
 - `registry status`: who you are there, and which policy is in force.
 - `registry propose RECIPE --for LANGUAGE`: puts a tested recipe to a person.
+- `registry propose NAME`: puts an operation whose code is your own to a person,
+  with the code whole. Your promise and its tests are not sent.
+- `registry take RELEASE --as NAME --promise PROMISE`: lays out an approved
+  release that holds code, to test, review and accept here.
 - `registry check`: for a build. Exits 0 when everything in use is approved, 2
   when a person has still to look, 3 when it is revoked or the policy forbids
   it, and 4 when the registry gave no answer.
+- `registry news`: what your registry has heard about the software behind what
+  this project uses. Exits 0 with no news and everything watched, 3 when
+  something is known to affect it, and 4 when nobody can say yet.
 - `registry usage`: shows all it would say: each operation, its recipe, its
   promises' names and digests, and whether the project's own tests held just
   now. No code, path or other dependency is in it, and it goes only with
@@ -118,6 +139,7 @@ this machine), and does not follow a redirect.
 | `SRCPANS_REGISTRY` | the address of your organisation's own registry |
 | `SRCPANS_REGISTRY_KEY` | your key to it |
 | `SRCPANS_REGISTRY_KEY_FILE` | or a file that holds it, readable by you alone; `~/.config/srcpans/registry-key` |
+| `SRCPANS_SOURCE_FROM` | a folder to read `--from` out of, as OWNER/REPO/COMMIT/PATH, in place of GitHub |
 | `SRCPANS_GATE_SECONDS` | a shorter wait for linked tests |
 | `SRCPANS_COLOR`, `NO_COLOR`, `SRCPANS_MOTION=0` | how it looks, and whether it moves |
 

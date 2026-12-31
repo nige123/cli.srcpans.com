@@ -20,6 +20,7 @@ sub sentences-of(Str $part --> Hash) is export {
         when 'discovery' { require SRCPANS::Words::EN::Discovery <&discovery-in-english>; discovery-in-english() }
         when 'project'   { require SRCPANS::Words::EN::Project <&project-in-english>; project-in-english() }
         when 'provider'  { require SRCPANS::Words::EN::Provider <&provider-in-english>; provider-in-english() }
+        when 'origin'    { require SRCPANS::Words::EN::Origin <&origin-in-english>; origin-in-english() }
         when 'registry'  { require SRCPANS::Words::EN::Registry <&registry-in-english>; registry-in-english() }
         when 'review'    { require SRCPANS::Words::EN::Review <&review-in-english>; review-in-english() }
         when 'screens'   { require SRCPANS::Words::EN::Screens <&screens-in-english>; screens-in-english() }

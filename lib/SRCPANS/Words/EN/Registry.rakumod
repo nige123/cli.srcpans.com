@@ -16,7 +16,7 @@ my constant %SENTENCES = %(
     'said-no' =>
         'The registry said no: {message}',
     'what-it-takes' =>
-        'registry takes status, propose, check or usage',
+        'registry takes status, propose, take, check, news or usage',
     'offline' =>
         'registry has to ask your registry, and --offline says not to',
     'connected' =>
@@ -25,6 +25,24 @@ my constant %SENTENCES = %(
         'an organisation with no policy yet',
     'not-tested-in' =>
         '{slug} has no tested way to work in {target}, so there is nothing to put to anybody',
+    'not-alone' =>
+        'it calls {module}, which is this project’s own too, so it cannot be shared by itself',
+    'no-evidence' =>
+        'the checks {name} passed are not kept on this machine. Run it where it was accepted.',
+    'not-what-was-approved' =>
+        'what the registry sent is not what was approved, so none of it was used',
+    'has-no-files' =>
+        'that release is a package, not code to bring in: srcpans plan {recipe}',
+    'another-promise' =>
+        'it keeps another version of the promise than the recipe here does. Run srcpans refresh, then look again.',
+    'not-in-lib' =>
+        '{file} is not a place srcpans puts code',
+    'already-a-file' =>
+        '{file} is here already and is not the same. Nothing was written over it.',
+    'which-release' =>
+        'Say which release, by its 64 characters. srcpans find names it.',
+    'shared-title' =>
+        '{title} (our own, approved)',
     'proposed' =>
         '{title} waits for a person to approve it',
     'already-here' =>
@@ -47,6 +65,14 @@ my constant %SENTENCES = %(
         'nothing from srcpans is in use here, so there is nothing to check',
     'not-met' =>
         '{count} of {all} in use not approved here: {which}',
+    'news-affects' =>
+        'news is known to affect {count} in use here: {which}',
+    'news-to-weigh' =>
+        '{count} pieces of news may matter here, and a person has to say: {which}',
+    'not-watched' =>
+        'there is no news, but nobody is watching {count} of the packages behind this: {which}',
+    'no-news' =>
+        'there is no news about anything in use here, and all of it is watched',
     'would-send' =>
         'this is all that would be sent, and nothing has been',
     'sent' =>

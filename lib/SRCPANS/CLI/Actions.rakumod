@@ -20,6 +20,7 @@ use SRCPANS::Change::Accept;
 use SRCPANS::Change::Authority;
 use SRCPANS::Change::Examine;
 use SRCPANS::Change::Inhouse;
+use SRCPANS::Change::Origin;
 use SRCPANS::Change::Plan;
 use SRCPANS::Change::Prepare;
 use SRCPANS::Change::Retire;
@@ -29,6 +30,7 @@ use SRCPANS::Discovery::Proposal;
 use SRCPANS::Registry;
 use SRCPANS::Registry::Compliance;
 use SRCPANS::Registry::Papers;
+use SRCPANS::Registry::OwnWork;
 use SRCPANS::Review;
 use SRCPANS::Review::Share;
 use SRCPANS::Rights;
@@ -155,7 +157,9 @@ method registry() {
     given $!asked.words[0] // 'status' {
         when 'status'  { self!registry-status  }
         when 'propose' { self!registry-propose }
+        when 'take'    { self!registry-take    }
         when 'check'   { self!registry-check   }
+        when 'news'    { self!registry-news    }
         when 'usage'   { self!registry-usage   }
         default        { stop-with('INVALID_ARGUMENT', phrase('registry.what-it-takes')) }
     }
@@ -168,12 +172,27 @@ method !registry-status() {
 }
 
 method !registry-propose() {
-    my $slug     = $!asked.words[1] // stop-with('INVALID_ARGUMENT', phrase('registry.what-it-takes'));
+    my $what     = $!asked.words[1] // stop-with('INVALID_ARGUMENT', phrase('registry.what-it-takes'));
     my $registry = SRCPANS::Registry.wanted;
-    my %paper    = release-paper($.catalogue, $.catalogue.wanted-recipe($slug), self.language($!asked.flag('for') // 'raku'));
+    my %paper    = self!release-to-propose($what);
     my %said     = $registry.ask('/v1/releases', %paper);
     result(%said<code>, phrase(%said<code> eq 'PROPOSED' ?? 'registry.proposed' !! 'registry.already-here', title => %paper<title>),
         release => %said<digest>, page => "{$registry.address}/releases/%said<digest>");
+}
+
+#| An operation whose code is the project's own, or a recipe as listed.
+method !release-to-propose(Str $what --> Hash) {
+    my $binding = $!asked.flag('for') ?? Nil !! $.project.binding($what);
+    return own-release-paper($.project, $.catalogue, $what, $binding) if $binding.defined and $binding<provider><kind> eq 'local';
+    release-paper($.catalogue, $.catalogue.wanted-recipe($what), self.language($!asked.flag('for') // 'raku'));
+}
+
+method !registry-take() {
+    my $digest = $!asked.words[1] // '';
+    stop-with('INVALID_ARGUMENT', phrase('registry.which-release')) unless $digest ~~ / ^ <[0..9 a..f]> ** 64 $ /;
+    my %release   = SRCPANS::Registry.wanted.ask("/v1/releases/$digest")<release>;
+    my %candidate = take-release($.project, $.catalogue, %release, $digest, as => ($!asked.flag('as') // Str), promise => ($!asked.flag('promise') // Str));
+    prepared(%candidate<binding>, %candidate);
 }
 
 #| For a build to stop on.
@@ -186,6 +205,23 @@ method !registry-check() {
     my $which    = @wrong.map({ "{.<name>} ({.<why>})" }).join(', ');
     stop-with($code, phrase('registry.not-met', count => +@wrong, all => +@judged, :$which), uses => @judged.Array) if @wrong;
     result($code, @judged ?? phrase('registry.met', count => +@judged) !! phrase('registry.nothing-in-use'), uses => @judged.Array);
+}
+
+#| News about what this project uses, as our own registry sees it.  A build
+#| can stop on it: known to affect it is 3, and not known is never all clear.
+method !registry-news() {
+    my $registry = SRCPANS::Registry.wanted;
+    my %said     = $registry.ask('/v1/upstream');
+    my @releases = $registry.releases;
+    my @touched  = news-of($.project.uses, %said<news>.List, @releases);
+    my $ours     = names-by-release($.project.uses, @releases).keys.Set;
+    my @blind    = %said<coverage>.grep({ .<watched> ne 'fresh' and .<releases> ∩ $ours }).map(*<origin>);
+    my $which    = @touched.map({ "{.<names>.join(' and ')} ({.<event>}: {.<why>})" }).join(', ');
+    my %all      = news => @touched.Array, unwatched => @blind.Array;
+    stop-with('FLAW_FOUND', phrase('registry.news-affects', count => +@touched.grep(*<assessment> eq 'AFFECTED'), :$which), |%all) if @touched.first(*<assessment> eq 'AFFECTED');
+    stop-with('UNASSESSED', phrase('registry.news-to-weigh', count => +@touched, :$which), |%all) if @touched;
+    stop-with('UNASSESSED', phrase('registry.not-watched', count => +@blind, which => @blind.join(', ')), |%all) if @blind;
+    result('NO_ALERTS', phrase('registry.no-news'), |%all);
 }
 
 #| Shown first, and sent only when that is asked for in so many words.
@@ -359,6 +395,8 @@ method inhouse() {
     stop-with('INVALID_ARGUMENT', phrase('actions.only-raku-can-be-brought')) if self.language($!asked.flag('to') // 'raku') ne 'raku';
     my $file = $!asked.flag('candidate');
     stop-with('INVALID_ARGUMENT', phrase('actions.there-is-no-file', :$file)) if $file.defined and not $file.IO.f;
+    my $origin = self!origin-for($name, $_) with $!asked.flag('from');
+    return function-read($name, $origin) if $origin.defined and not $file.defined;
     prepared(
         $name,
         bring-home(
@@ -367,9 +405,22 @@ method inhouse() {
             $name,
             module => $!asked.flag('module') // Str,
             source => ($file.defined ?? $file.IO.slurp !! Str),
-            adapts => so $!asked.flag('adapts'),
+            :$origin,
         ),
     );
+}
+
+method !origin-for(Str $name, Str $said --> Hash) {
+    my $binding = $.project.binding($name) // stop-with('UNKNOWN_BINDING', phrase('change.is-not-in-use', :$name));
+    read-origin($said, $binding, $.project.policy, offline => so $!asked.flag('offline'));
+}
+
+#| What a person sees of a function before writing their own.  Something that
+#| reads this for a model gets where it is, and the text only when it may.
+sub function-read(Str $name, %origin --> Hash) {
+    my $may-show = %origin<may_go_to_a_model> || $*OUT.t;
+    result('SOURCE_READ', phrase('origin.read', symbol => %origin<symbol>, first => %origin<lines>[0], last => %origin<lines>[1], licence => %origin<licence>),
+        binding => $name, origin => where-from(%origin), licence => %origin<licence>, |(text => %origin<text> if $may-show), |(withheld => phrase('origin.not-for-a-model') unless $may-show));
 }
 
 method retire() {

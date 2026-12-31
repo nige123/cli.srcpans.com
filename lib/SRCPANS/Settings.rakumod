@@ -54,6 +54,9 @@ constant %RELEASED-FILES       is export = %(
     'Darwin arm64'  => 'srcpans-macos-universal',
     'Darwin x86_64' => 'srcpans-macos-universal',
 );
+constant SOURCE-URL            is export = 'https://raw.githubusercontent.com/';
+constant MOST-SOURCE-LINES     is export = 400;         # one function; more is a library
+constant MOST-SOURCE-FILE-BYTES is export = 5_000_000;
 constant REGISTRY-SECONDS      is export = 20;          # one small question to our own registry
 constant FETCH-CONNECT-SECONDS is export = 15;
 constant FETCH-SECONDS         is export = 600;         # a slow line, and thirty megabytes
@@ -62,7 +65,7 @@ constant FETCH-SECONDS         is export = 600;         # a slow line, and thirt
 constant %EXIT-FOR is export = %(
     (<FOUND PLANNED PREPARED TESTED REVIEW_READY ACCEPTED STATUS_OK INITIALISED
       ROLLBACK_READY EXPORTED REFRESHED SHOWN UPDATED RETIRABLE NO_ALERTS ALERTS_FOUND REVIEWED
-      PROPOSED ALREADY_HERE POLICY_MET REPORTED> X=> 0).Slip,
+      PROPOSED ALREADY_HERE SOURCE_READ POLICY_MET REPORTED> X=> 0).Slip,
     (<INVALID_ARGUMENT INVALID_DOCUMENT TOOL_UNAVAILABLE UNSUPPORTED_CONTRACT
       UNKNOWN_BINDING UNKNOWN_RECIPE UNKNOWN_CHANGE INTERNAL_ERROR> X=> 1).Slip,
     (<IZ4_REQUIRED PROMISE_REQUIRED TEST_REQUIRED REVIEW_REQUIRED

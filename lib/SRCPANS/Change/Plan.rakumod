@@ -79,7 +79,7 @@ sub choose-mix($catalogue, %recipe, Str $target, $from --> Hash) {
 
 #| Which of the project's own promises this operation must keep, and
 #| whether a test protects it.
-sub map-promise($project, %intent, %recipe, Str $name, $asked --> Hash) {
+sub map-promise($project, %intent, %recipe, Str $name, $asked --> Hash) is export {
     my $id = $asked // $project.manifest<operations>{$name}<promise>;
     my @own = own-promises(%intent).map({ %( id => .<id>, summary => .<summary> ) });
     without $id {

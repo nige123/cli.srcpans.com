@@ -15,16 +15,8 @@ sub release-paper($catalogue, %recipe, Str $target --> Hash) is export {
     my %mix = $catalogue.mix(%recipe, $target);
     stop-with('NO_TARGET_MIX', phrase('registry.not-tested-in', slug => %recipe<slug>, :$target)) unless %mix<standing> eq any(<native bridged>);
     my %provider = $catalogue.provider(%mix<provider>);
-    my %contract = $catalogue.ingredient(%recipe<ingredient>)<contract>;
     %(
-        schema       => 'srcpans.release/1',
-        recipe       => %recipe<slug>,
-        release      => %recipe<release>,
-        title        => %recipe<title>,
-        terms        => %recipe<terms>.Array,
-        :$target,
-        contract     => %( id => %contract<id>, version => %contract<version> ),
-        promise      => %( <id digest always when protects>.map({ $_ => %recipe<promise>{$_} }) ),
+        |about-the-recipe($catalogue, %recipe, $target),
         provider     => %( <id version language title package>.map({ $_ => %provider{$_} }) ),
         requires     => %provider<requires>.Array,
         dependencies => %( runtime => what-it-installs(%provider).Array, build => [] ),
@@ -32,7 +24,22 @@ sub release-paper($catalogue, %recipe, Str $target --> Hash) is export {
         rights       => %( licence => %provider<rights><licence>, notice => %provider<rights><notice> // '', actions => %provider<rights><actions> ),
         evidence     => evidence-paper(%mix<evidence>),
         files        => %(),
-        gaps         => (%recipe<gaps> // []).Array,
+    );
+}
+
+#| What every release of a recipe says, whoever made it.
+sub about-the-recipe($catalogue, %recipe, Str $target --> Hash) is export {
+    my %contract = $catalogue.ingredient(%recipe<ingredient>)<contract>;
+    %(
+        schema   => 'srcpans.release/1',
+        recipe   => %recipe<slug>,
+        release  => %recipe<release>,
+        title    => %recipe<title>,
+        terms    => %recipe<terms>.Array,
+        :$target,
+        contract => %( id => %contract<id>, version => %contract<version> ),
+        promise  => %( <id digest always when protects>.map({ $_ => %recipe<promise>{$_} }) ),
+        gaps     => (%recipe<gaps> // []).Array,
     );
 }
 

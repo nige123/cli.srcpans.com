@@ -27,7 +27,7 @@ sub screen-for(Str $command, %r --> List) is export {
         when 'plan'              { plan(%r)      }
         when 'test'              { trial(%r)     }
         when 'review'            { review(%r)    }
-        when 'prepare' | 'inhouse' | 'rollback' { prepared(%r) }
+        when 'prepare' | 'inhouse' | 'rollback' { %r<origin> ?? function-read(%r) !! prepared(%r) }
         when 'accept'            { accepted(%r)  }
         when 'update'            { updated(%r)   }
         when 'version'           { (|logo-lines(), '', |simply(%r)) }
@@ -54,6 +54,7 @@ sub found(%r --> List) {
 
 #| Each part of a private registry's answer that a person wants to see.
 sub registry(%r --> List) {
+    return prepared(%r) if %r<candidate>;
     return used-here(%r<report><uses>, %r<sent>) if %r<report> and %r<report><uses>;
     return ("read and sign it at  %r<page>", '', 'next:  ask a reviewer to look').List if %r<page>;
     return table(%r<uses>.map({ ["✓ {.<name>}", .<recipe>, .<why>] })).List if %r<uses>;
@@ -229,6 +230,19 @@ sub plan(%r --> List) {
         "next:  srcpans prepare {%r<binding>} --plan {%r<id>}",
     ).List;
 }
+
+#| A function in somebody's repository, before anybody writes their own.
+sub function-read(%r --> List) {
+    my %o = %r<origin>;
+    (
+        "%o<repository>/blob/%o<commit>/%o<path>#L{%o<lines>[0]}-L{%o<lines>[1]}", '',
+        |(%r<text> ?? in-plain-lines(%r<text>) !! folded(%r<withheld>)), '',
+        "next:  write yours, then srcpans inhouse %r<binding> --to raku --from … --candidate FILE",
+    ).List;
+}
+
+#| Somebody else's text, with nothing in it a terminal would act on.
+sub in-plain-lines(Str $text --> List) { $text.lines.map({ '  ' ~ .subst(/ <:C> /, ' ', :g) }).List }
 
 sub prepared(%r --> List) {
     (

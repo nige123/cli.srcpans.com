@@ -116,10 +116,10 @@ constant @COMMANDS is export = (
         name    => 'inhouse',
         group   => 'Decide',
         does    => 'bring one operation home as readable Raku',
-        usage   => 'srcpans inhouse NAME --to raku [--module MODULE] [--candidate FILE] [--adapts]',
+        usage   => 'srcpans inhouse NAME --to raku [--module MODULE] [--candidate FILE] [--from SOURCE]',
         example => 'srcpans inhouse order-batches --to raku',
-        flags   => <to module candidate adapts>,
-        more    => '--candidate offers code you wrote. --adapts says it was worked from the package, which needs permission.',
+        flags   => <to module candidate from>,
+        more    => '--candidate offers code you wrote. --from OWNER/REPO@COMMIT:PATH#FUNCTION says what it was made from, and checks that its licence allows it. Give --from alone to look first.',
     },
     {
         name    => 'retire',
@@ -178,10 +178,10 @@ constant @COMMANDS is export = (
         name    => 'registry',
         group   => 'Your organisation',
         does    => 'your organisation’s own private registry',
-        usage   => 'srcpans registry [status | propose RECIPE --for LANGUAGE | check | usage [--send]]',
+        usage   => 'srcpans registry [status | propose WHAT | take RELEASE --as NAME | check | news | usage [--send]]',
         example => 'srcpans registry check',
-        flags   => <for compared send>,
-        more    => 'Set SRCPANS_REGISTRY to its address. check stops a build that uses what nobody approved. usage shows what it would say, and says it only with --send.',
+        flags   => <for compared send as promise>,
+        more    => 'Set SRCPANS_REGISTRY to its address. propose takes a recipe --for a language, or an operation whose code is your own. check stops a build that uses what nobody approved. usage shows what it would say, and says it only with --send.',
     },
 
     {
@@ -232,7 +232,7 @@ constant @COMMANDS is export = (
 constant COMMON-FLAGS is export = <json brief plain help offline project catalogue>;
 
 #| Flags that stand alone; every other flag is followed by its value.
-constant BARE-FLAGS   is export = set <all adapts json brief plain help offline send>;
+constant BARE-FLAGS   is export = set <all json brief plain help offline send>;
 
 sub command-named(Str $name) is export { @COMMANDS.first(*<name> eq $name) }
 

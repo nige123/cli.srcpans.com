@@ -7,6 +7,29 @@ use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Registry::Compliance;
 
+#| Each piece of news that is not known to pass this project by, with the
+#| operation it touches.
+sub news-of(%uses, @news, @releases --> List) is export {
+    my %names = names-by-release(%uses, @releases);
+    @news.map(-> %piece { |%piece<releases>.map(-> %release { about-ours(%piece<news>, %release, %names) }) }).grep(*.defined).List;
+}
+
+#| The operations here that run each release: two may share one.
+sub names-by-release(%uses, @releases --> Hash) is export {
+    my %names;
+    for %uses.sort(*.key) -> $use {
+        my $release = release-in-use($use.value, @releases) or next;
+        %names{$release<digest>}.push($use.key);
+    }
+    %names;
+}
+
+sub about-ours(%news, %release, %names) {
+    return Nil unless %names{%release<digest>}:exists;
+    return Nil if %release<assessment> eq 'NOT_AFFECTED';
+    %( names => %names{%release<digest>}, |(<event summary>.map({ $_ => %news{$_}.subst(/ <:C> /, ' ', :g) })), url => %news<url>, fixed_in => %news<fixed_in>, |(%release<assessment why>:p) );
+}
+
 #| One line for each operation: { name, recipe, outcome, why, release }.
 sub compliance(%uses, @releases, &drift-of --> List) is export {
     %uses.sort(*.key).map({ judged-one(.key, .value, release-in-use(.value, @releases), drift-of(.key, .value)) }).List;

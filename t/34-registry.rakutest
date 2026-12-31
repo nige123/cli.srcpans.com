@@ -132,6 +132,14 @@ is outcome(held(promise => { digest => 'other' })), 'REVIEW', '  nor a promise s
 is outcome(held(), drift => ['its promise is gone']), 'REVIEW', 'an approval does not excuse drift';
 is worst-of([]), 'POLICY_MET', 'nothing in use breaks nothing';
 
+# ---- News of what is in use
+
+sub news(Str $assessment, Str $about = 'x') { %( news => { event => 'N', summary => 's', url => 'https://example.org', fixed_in => [] }, releases => [%( digest => $about, :$assessment, why => 'w' ),] ) }
+my %both = it => %binding, other => %binding;
+is news-of(%both, [news('AFFECTED'),], [held(),])[0]<names>.join(' '), 'it other', 'news names every operation it touches';
+is +news-of(%both, [news('UNASSESSED'),], [held(),]), 1, '  what nobody knows is news too';
+is +news-of(%both, [news('NOT_AFFECTED'), news('AFFECTED', 'elsewhere')], [held(),]), 0, '  and what passes this project by is not';
+
 my %usage = usage-paper({ bindings => {} }, { it => %binding }, -> $ { Nil }, -> $ { 'unconfirmed' });
 is %usage<uses>[0]<passed relation>.join(' '), 'False unconfirmed', 'nobody has said it holds or compared it, so neither is claimed';
 
