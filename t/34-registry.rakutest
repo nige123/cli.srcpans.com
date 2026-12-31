@@ -48,7 +48,7 @@ $root.add('bin/curl').spurt("#!/bin/sh\nprintf '%s\\n' \"\$*\" >> '$root/curl-wa
 $root.add('bin/curl').chmod(0o755);
 
 sub srcpans(*@words, *%env --> Hash) {
-    my %all = |%*ENV, SRCPANS_REGISTRY_KEY_FILE => ~$root.add('registry-key'), SRCPANS_HOME => ~$root.add('state'), PATH => "{$root.add('bin')}:%*ENV<PATH>", SRCPANS_REGISTRY => $address, SRCPANS_REGISTRY_KEY => $key, |%env;
+    my %all = |%*ENV, RAKULIB => "file#$repo,{%*ENV<RAKULIB> // ''}", SRCPANS_REGISTRY_KEY_FILE => ~$root.add('registry-key'), SRCPANS_HOME => ~$root.add('state'), PATH => "{$root.add('bin')}:%*ENV<PATH>", SRCPANS_REGISTRY => $address, SRCPANS_REGISTRY_KEY => $key, |%env;
     my $ran = run |srcpans-command($repo), |@words, '--json', '--project', ~$root.add('project'), :out, :err, :env(%all);
     my $out = $ran.out.slurp(:close) ~ $ran.err.slurp(:close);
     %( exit => $ran.exitcode, :$out, |((try from-json($out)) // %()) );

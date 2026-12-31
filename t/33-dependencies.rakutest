@@ -17,7 +17,7 @@ sub project(Str $name, *%files --> IO::Path) {
     $folder;
 }
 sub review(IO::Path $folder, *@more, *%env --> Hash) {
-    my $ran = run |srcpans-command($repo), 'deps', 'review', '--json', '--project', ~$folder, |@more, :out, :err, :env(%(|%*ENV, |%env));
+    my $ran = run |srcpans-command($repo), 'deps', 'review', '--json', '--project', ~$folder, |@more, :out, :err, :env(%(|%*ENV, RAKULIB => "file#$repo,{%*ENV<RAKULIB> // ''}", |%env));
     my $out = $ran.out.slurp(:close);
     %( exit => $ran.exitcode, :$out, |((try from-json($out)) // %()) );
 }
