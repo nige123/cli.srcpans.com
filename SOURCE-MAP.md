@@ -25,6 +25,9 @@ and every source file in the repo is named here.
 | a command's name, help, flags or completion | `lib/SRCPANS/CLI/Commands.rakumod` | `t/30-screens.rakutest` | `docs/cli.md` |
 | what a command does | `lib/SRCPANS/CLI/Actions.rakumod` | `t/20-agent-cases.rakutest` | `contracts/v1/result.schema.json` |
 | how a result looks to a person | `lib/SRCPANS/CLI/Screens.rakumod` | `t/30-screens.rakutest` | |
+| what a coding agent is given for a problem, or is told to say | `lib/SRCPANS/Agent/Answer.rakumod`, `lib/SRCPANS/Words/EN/Agent.rakumod` | `t/32-agents.rakutest` | `docs/cli.md` |
+| the tools an agent sees over MCP | `lib/SRCPANS/Agent/MCP.rakumod` | `t/32-agents.rakutest` | `docs/cli.md`; tools here only look |
+| what `srcpans init` puts in a repository | `lib/SRCPANS/Project/Agents.rakumod` | `t/25-looking-after.rakutest`, `t/32-agents.rakutest` | |
 | what counts as an alert for a project | `lib/SRCPANS/Project/Alerts.rakumod` | `t/26-alerts.rakutest` | `contracts/v1/alerts.schema.json`; the website makes the list |
 | how srcpans updates itself | `lib/SRCPANS/Update.rakumod` | `t/31-update.rakutest` | the names in `.github/workflows/binaries.yml` |
 | an outcome's exit code | `lib/SRCPANS/Settings.rakumod` | `t/20-agent-cases.rakutest`, `t/22-agent-decisions.rakutest` | `docs/cli.md` |
@@ -100,6 +103,9 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Home.rakumod` | Where srcpans keeps what belongs to this machine and never to a project or the public: plans, trials, changes and upstream releases. |
 | `lib/SRCPANS/Mix.rakumod` | Two ingredients in one pan. |
 | `lib/SRCPANS/Project.rakumod` | The project that is adopting something: its manifest, its lock, its linked tests, and an exact picture of all of them to compare against later. |
+| `lib/SRCPANS/Agent/Answer.rakumod` | From a person's problem to code in their language, in one small answer. |
+| `lib/SRCPANS/Agent/MCP.rakumod` | srcpans for an agent that speaks MCP: two tools, and they only look. |
+| `lib/SRCPANS/Words/EN/Agent.rakumod` | What srcpans says to a coding agent, and has it tell a person. |
 | `lib/SRCPANS/Project/Agents.rakumod` | Tells the coding agents that work in a repository to check srcpans first. |
 | `lib/SRCPANS/Project/Alerts.rakumod` | What has happened to the original software since this project took it in, worked out on this machine. |
 | `lib/SRCPANS/Project/Intent.rakumod` | What the project says it is for, asked of the official iz4 tool. |

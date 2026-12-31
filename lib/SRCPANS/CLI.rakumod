@@ -5,6 +5,7 @@ use v6.d;
 use SRCPANS::Settings;
 use SRCPANS::Failure;
 use SRCPANS::Document;
+use SRCPANS::Agent::MCP;
 use SRCPANS::CLI::Actions;
 use SRCPANS::CLI::Arguments;
 use SRCPANS::CLI::Commands;
@@ -28,15 +29,16 @@ sub run-srcpans(@typed --> Int) is export {
     }
     my $asked = SRCPANS::CLI::Arguments.read(@typed);
     %*ENV<SRCPANS_COLOR> = '0' if $asked.flag('plain');
-    return answer($asked, $form) if $asked.command.defined and not $asked.flag('help') and $asked.command ne 'help' | 'completion';
+    return answer($asked, $form) if $asked.command.defined and not $asked.flag('help') and $asked.command ne 'help' | 'completion' | 'mcp';
 
     show-words($asked, $form);
     0;
 }
 
-#| Help, completion and the welcome are words, not results.
+#| Help, completion, the welcome and a talk with an agent are not results.
 sub show-words($asked, Str $form) {
     given $asked.command {
+        when 'mcp'                                         { serve-an-agent() }
         when 'completion'                                  { print completion-for($asked.word('shell')) }
         when not .defined and not $asked.flag('help')      { welcome() }
         default {
@@ -45,6 +47,16 @@ sub show-words($asked, Str $form) {
             show-screen(help-screen($about));
         }
     }
+}
+
+#| Each question gets its own actions, so a project that changes while the
+#| agent works is seen as it is.
+sub serve-an-agent() {
+    my &do = -> @words {
+        my $asked = SRCPANS::CLI::Arguments.read(@words);
+        SRCPANS::CLI::Actions.new(:$asked)."$asked.command()"();
+    };
+    SRCPANS::Agent::MCP.new(version => VERSION, :&do).listen;
 }
 
 sub answer($asked, Str $form --> Int) {

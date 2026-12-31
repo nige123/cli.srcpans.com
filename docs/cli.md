@@ -31,6 +31,24 @@ never text to run.
 
 A field is added at the end, never moved.
 
+## For a coding agent
+
+`srcpans solve "parse a csv file" --for python --json` goes from a problem to
+code in one answer. `found` says how good the news is: `recipe` has tested
+code in that language, `elsewhere` has it in another, `leads` names packages
+nobody here has tested, and `nothing` is that. `snippet` is the code; `uses`,
+`by`, `licence`, `checks`, `checked` and `gaps` say what it stands on. `tell`
+is one line for the person: only what was counted, and no time saved, because
+nobody has measured it.
+
+`srcpans mcp` gives the same over the Model Context Protocol, one JSON message
+a line on stdin and stdout. It has two tools, `solve` and `alerts`. Both only
+look: planning, adopting and approving stay with the command and a person.
+
+`srcpans init` adds both to a repository: the instructions in `AGENTS.md`, and
+an entry in `.mcp.json`. The agent's own program asks before it starts a tool
+a repository names. By hand, for Claude Code: `claude mcp add srcpans -- srcpans mcp`.
+
 ## Alerts in a build
 
 `srcpans alerts` exits 3 when software in use, or software your own code

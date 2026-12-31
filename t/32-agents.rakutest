@@ -1,0 +1,103 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# From a person's problem to code, as a coding agent asks for it: one small
+# answer, the same by command and by MCP, and nothing an agent could use to
+# put software into place.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use Disposable;
+use JSON::Fast;
+use Command;
+use SRCPANS::Settings;
+
+my $project = Disposable.make(:$repo, :!with-intent);
+LEAVE $project.remove;
+
+#| Say some lines to `srcpans mcp` and give back what it answered.
+sub say-to-mcp(**@lines --> List) {
+    my $ran = run |srcpans-command($repo), 'mcp', '--project', $project.folder.Str, :in, :out, :err, :env($project.environment);
+    $ran.in.say($_ ~~ Str ?? $_ !! to-json($_, :!pretty)) for @lines;
+    $ran.in.close;
+    $ran.out.lines.map({ from-json($_) }).List;
+}
+sub asked(Int $id, Str $method, %params = {}) { %( jsonrpc => '2.0', :$id, :$method, :%params ) }
+sub used(Int $id, Str $name, %arguments = {}) { asked($id, 'tools/call', %( :$name, :%arguments )) }
+sub told(%answer)                             { from-json(%answer<result><content>[0]<text>) }
+
+my %csv    = $project.srcpans('solve', 'parse a csv file', '--for', 'raku');
+my %answer = %csv<document>;
+is %csv<exit>, 0, 'a problem goes in';
+is (%answer<found>, %answer<recipe>, %answer<language>).join(' '), 'recipe parse-csv@1 raku', '  and a recipe that solves it comes out';
+ok %answer<snippet>.contains('mixin') && %answer<licence> eq 'Artistic-2.0' && %answer<by>, '  with its code, its licence and who wrote it';
+ok %answer<checks> > 0 && %answer<checked> ~~ / ^ \d ** 4 '-' \d\d '-' \d\d $ /, '  and how many checks passed, and when';
+ok %answer<tell>.contains("%answer<checks> checks") && %answer<tell>.contains('not measured'), '  the line for the person says what was counted, and what was not';
+ok %csv<out>.chars < 1500, "  in {%csv<out>.chars} letters";
+my $said-tokens = %answer<tell>.match(/ 'about ' (\d+) ' tokens' /)[0].Int;
+ok abs($said-tokens - %csv<out>.chars / LETTERS-A-TOKEN) < 60, "  and $said-tokens tokens is near what was read";
+
+my %other = $project.srcpans('solve', 'parse a csv file', '--for', 'rust')<document>;
+is %other<found>, 'elsewhere', 'a language with no tested code is told so';
+ok %other<next>.contains('No tested code in Rust'), '  by name, and the person is asked';
+my %leads = $project.srcpans('solve', 'send an email', '--for', 'python')<document>;
+is %leads<found>, 'leads', 'packages nobody has tested are only leads';
+nok %leads<snippet>:exists, '  with no code';
+nok %leads<checks>:exists, '  and no checks';
+is $project.srcpans('solve', 'bake a cake')<document><found>, 'nothing', 'and nothing is nothing';
+
+my @said = say-to-mcp(
+    asked(1, 'initialize', { protocolVersion => '2025-06-18' }),
+    { jsonrpc => '2.0', method => 'notifications/initialized' },
+    asked(2, 'tools/list'),
+    used(3, 'solve', { problem => 'parse a csv file', language => 'raku' }),
+    used(4, 'solve', { problem => '--project=/etc', language => 'raku' }),
+    used(5, 'solve', { problem => 'parse a csv file' }),
+    used(6, 'accept', { change => 'x' }),
+    asked(7, 'ping'),
+    asked(8, 'no/such'),
+    'not json',
+    '[]',
+);
+is +@said, 10, 'every question over MCP has one answer, and a notice has none';
+is @said[0]<result><protocolVersion>, '2025-06-18', 'it speaks the version it was asked for';
+is say-to-mcp(asked(1, 'initialize', { protocolVersion => '1999-01-01' }))[0]<result><protocolVersion>, '2025-11-25', '  or offers its newest';
+is @said[1]<result><tools>.map(*<name>).join(' '), 'solve alerts', 'there are two tools, and neither adopts, approves or signs';
+nok to-json(@said[1]).contains('agent.'), '  each described in words';
+is-deeply told(@said[2]), %( %answer.grep({ .key ne 'schema' | 'ok' | 'project_changed' }) ), 'solve says over MCP what it says as a command';
+nok @said[3]<error>:exists, 'a problem that looks like a flag is still only words';
+is @said[4]<error><code>, -32602, 'half a question is sent back';
+is @said[5]<error><code>, -32602, '  and so is a tool that is not there';
+is-deeply @said[6]<result>, {}, 'it answers a ping';
+is @said[7]<error><code>, -32601, 'it says when it does not know a method';
+is (@said[8]<error><code>, @said[9]<error><code>).join(' '), '-32700 -32600', '  and when it was not asked anything';
+
+my $list = $project.folder.add('.mcp.json');
+$project.srcpans('init');
+is-deeply from-json($list.slurp)<mcpServers><srcpans>, %( command => 'srcpans', args => ['mcp'] ), 'init tells agents where the tools are';
+nok $project.srcpans('init')<document><project_changed>, '  once';
+my $theirs = qq:to/THEIRS/;
+\{
+    "mcpServers": \{
+        "zebra": \{ "command": "z" \},
+        "ant":   \{ "command": "a" \}
+    \}
+\}
+THEIRS
+$list.spurt($theirs);
+$project.srcpans('init');
+my $now = $list.slurp;
+is-deeply from-json($now)<mcpServers>.keys.sort.List, <ant srcpans zebra>, 'the tools a project has already are kept';
+ok $now.contains($theirs.lines[2 .. 3].join("\n")), '  as they were written';
+$list.spurt('{ "mcpServers": { "srcpans": { "command": "/opt/srcpans" } } }');
+$project.srcpans('init');
+is from-json($list.slurp)<mcpServers><srcpans><command>, '/opt/srcpans', 'an entry the owner changed is theirs';
+$list.spurt('{ "other": 1 }');
+$project.srcpans('init');
+is-deeply from-json($list.slurp).keys.sort.List, <mcpServers other>, 'a file with no tools yet gets its first';
+for '{ broken', '[]', '{ "mcpServers": 7 }' -> $odd {
+    $list.spurt($odd);
+    is $project.srcpans('init')<code>, 'INVALID_DOCUMENT', "$odd is left for its owner";
+    is $list.slurp, $odd, '  untouched';
+}
+
+done-testing;

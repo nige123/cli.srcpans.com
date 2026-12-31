@@ -12,6 +12,8 @@
   "license": "Apache-2.0",
   "name": "srcpans",
   "provides": {
+    "SRCPANS::Agent::Answer": "lib/SRCPANS/Agent/Answer.rakumod",
+    "SRCPANS::Agent::MCP": "lib/SRCPANS/Agent/MCP.rakumod",
     "SRCPANS::Binding": "lib/SRCPANS/Binding.rakumod",
     "SRCPANS::CLI": "lib/SRCPANS/CLI.rakumod",
     "SRCPANS::CLI::Actions": "lib/SRCPANS/CLI/Actions.rakumod",
@@ -80,6 +82,7 @@
     "SRCPANS::Words::Catalogues": "lib/SRCPANS/Words/Catalogues.rakumod",
     "SRCPANS::Words::Dictionary": "lib/SRCPANS/Words/Dictionary.rakumod",
     "SRCPANS::Words::EN::Actions": "lib/SRCPANS/Words/EN/Actions.rakumod",
+    "SRCPANS::Words::EN::Agent": "lib/SRCPANS/Words/EN/Agent.rakumod",
     "SRCPANS::Words::EN::Arguments": "lib/SRCPANS/Words/EN/Arguments.rakumod",
     "SRCPANS::Words::EN::Catalogue": "lib/SRCPANS/Words/EN/Catalogue.rakumod",
     "SRCPANS::Words::EN::Change": "lib/SRCPANS/Words/EN/Change.rakumod",
@@ -343,5 +346,5 @@
   "test-depends": [
     "Test"
   ],
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

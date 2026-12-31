@@ -6,6 +6,9 @@ use v6.d;
 unit module SRCPANS::Words::EN::Project;
 
 my constant %SENTENCES = %(
+    'mcp-is-not-json' =>
+        '.mcp.json is not something srcpans can add to safely. Put this in it: "srcpans": { "command": "srcpans", "args": ["mcp"] }',
+
     'cannot-be-read' =>
         '{file} cannot be read: {why}',
 

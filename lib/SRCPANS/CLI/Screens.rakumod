@@ -7,6 +7,7 @@ use SRCPANS::CLI::Dress;
 use SRCPANS::CLI::Commands;
 use SRCPANS::Change::Authority;
 use SRCPANS::Catalogue::Maturity;
+use SRCPANS::Catalogue::Search;
 use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::CLI::Screens;
@@ -14,6 +15,7 @@ unit module SRCPANS::CLI::Screens;
 sub screen-for(Str $command, %r --> List) is export {
     my @body = do given $command {
         when 'find'              { found(%r)     }
+        when 'solve'             { solved(%r)    }
         when 'show'              { %r<maturity> ?? capability(%r) !! recipe(%r) }
         when 'propose'           { proposal(%r)  }
         when 'prompt'            { prompt(%r)    }
@@ -45,8 +47,16 @@ sub found(%r --> List) {
     ).List;
 }
 
-#| A word in the description and nowhere else: a lead may be nearer.
-sub is-only-faint(%found --> Bool) { %found<why>.join eq phrase('catalogue.the-problem-it-solves') }
+#| The same answer an agent gets, laid out for a person.
+sub solved(%r --> List) {
+    my @rows = <uses by licence source checked>.grep({ %r{$_} }).map({ [$_, $_ eq 'checked' ?? "{%r<checks>} checks passed on {%r<checked>}" !! %r{$_}] });
+    (
+        |(|table(@rows), '' if @rows),
+        |(|%r<snippet>.lines.map('    ' ~ *), '' if %r<snippet>),
+        |(%r<leads> // []).map({ "  ? {.<task>}: {.<packages>.map({ "{.<name>} ({.<licence>})" }).join(', ') || phrase('agent.none-named')}" }), |('' if %r<leads>),
+        'next:  ' ~ %r<next>,
+    ).List;
+}
 
 #| Shown apart from recipes, and never with a tick.
 sub leads-found(%r --> List) {

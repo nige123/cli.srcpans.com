@@ -95,3 +95,6 @@ sub searchable-text($catalogue, %recipe --> Hash) {
 sub comes-from($catalogue, %recipe, Str $origin --> Bool) {
     so %recipe<targets>.values.map(*.Slip).first({ $catalogue.provider($_)<package>.lc.contains($origin.lc) });
 }
+
+#| A word in the description and nowhere else: a lead may be nearer.
+sub is-only-faint(%found --> Bool) is export { %found<why>.join eq phrase('catalogue.the-problem-it-solves') }

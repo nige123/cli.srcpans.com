@@ -18,6 +18,15 @@ constant @COMMANDS is export = (
         more    => 'Searches the index kept on this machine. Nothing you type leaves it.',
     },
     {
+        name    => 'solve',
+        group   => 'Look',
+        does    => 'from a problem to tested code, in one step',
+        usage   => 'srcpans solve WORDS [--for LANGUAGE]',
+        example => 'srcpans solve "parse a csv file" --for python',
+        flags   => <for>,
+        more    => 'The small answer coding agents get. With --json it is what srcpans mcp gives them.',
+    },
+    {
         name    => 'show',
         group   => 'Look',
         does    => 'one recipe or lead: its promise, its pans, its credits',
@@ -128,7 +137,7 @@ constant @COMMANDS is export = (
         usage   => 'srcpans init [--purpose TEXT --people TEXT --namespace DOMAIN]',
         example => 'srcpans init',
         flags   => <purpose people namespace>,
-        more    => 'Keeps one marked part of AGENTS.md and CLAUDE.md; the rest is yours. With --purpose, --people and --namespace it also starts the IZ4.',
+        more    => 'Keeps one marked part of AGENTS.md and CLAUDE.md, and one entry in .mcp.json; the rest is yours. With --purpose, --people and --namespace it also starts the IZ4.',
     },
     {
         name    => 'refresh',
@@ -172,6 +181,15 @@ constant @COMMANDS is export = (
         example => 'srcpans propose cpan:Text-CSV_XS',
         flags   => (),
         more    => 'Asks cpan, pypi or zef about that one package and compares its description with what srcpans lists. It publishes nothing.',
+    },
+    {
+        name    => 'mcp',
+        group   => 'More',
+        does    => 'answer a coding agent that speaks MCP',
+        usage   => 'srcpans mcp',
+        example => 'claude mcp add srcpans -- srcpans mcp',
+        flags   => (),
+        more    => 'An agent starts this, not a person. It offers solve and alerts, which only look. srcpans init puts it in .mcp.json.',
     },
     {
         name    => 'version',

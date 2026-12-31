@@ -25,7 +25,7 @@ Have [Raku](https://raku.org)? `zef install srcpans`. Or just
 ## Ask your AI to check srcpans first
 
 ```sh
-srcpans init     # coding agents here now look before they write
+srcpans init     # coding agents here now look before they write, over MCP too
 ```
 
 Your agent finds, plans and tests. Only a person you named can say yes.

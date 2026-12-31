@@ -2,6 +2,7 @@
 # Tells the coding agents that work in a repository to check srcpans first.
 # It keeps one marked part of the files they read; the rest is never touched.
 use v6.d;
+use JSON::Fast;
 use SRCPANS::Document;
 use SRCPANS::Failure;
 use SRCPANS::Words;
@@ -19,8 +20,29 @@ sub install-for-agents(IO::Path $folder --> List) is export {
     my %texts = %wanted.keys.grep({ %wanted{$_} }).map({ $_ => with-our-part($folder.add($_), %wanted{$_}) });
 
     my @changed = %texts.keys.grep({ %texts{$_} ne text-of($folder.add($_)) }).sort;
+    my $servers = with-our-server(text-of($folder.add('.mcp.json')));
     write-whole(real-file($folder, $_), %texts{$_}) for @changed;
-    @changed.List;
+    return @changed.List if $servers eq text-of($folder.add('.mcp.json'));
+    write-whole(real-file($folder, '.mcp.json'), $servers);
+    (|@changed, '.mcp.json').List;
+}
+
+#| Where agents look for the tools of a project.  Ours is put in as text, so
+#| the owner's own entries keep their order and their spacing; an entry
+#| called srcpans that is there already is left as it is.
+sub with-our-server(Str $text --> Str) {
+    my $ours = '"srcpans": { "command": "srcpans", "args": ["mcp"] }';
+    return "\{\n  \"mcpServers\": \{\n    $ours\n  \}\n\}\n" unless $text.trim;
+
+    my $is = try from-json($text);
+    stop-with('INVALID_DOCUMENT', phrase('project.mcp-is-not-json')) unless $is ~~ Associative;
+    return $text if $is<mcpServers><srcpans>:exists;
+    my $with = $is<mcpServers>:exists
+        ?? $text.subst(/ '"mcpServers"' \s* ':' \s* '{' /, { "$_\n    $ours" ~ ($is<mcpServers>.elems ?? ',' !! '') })
+        !! $text.subst('{', "\{\n  \"mcpServers\": \{\n    $ours\n  \}" ~ ($is.elems ?? ',' !! ''));
+    my $now = try from-json($with);
+    stop-with('INVALID_DOCUMENT', phrase('project.mcp-is-not-json')) unless $now and $now<mcpServers><srcpans>:exists;
+    $with;
 }
 
 #| Claude Code reads CLAUDE.md, which can hand it AGENTS.md whole.
@@ -71,10 +93,11 @@ sub instructions(--> Str) is export {
 
     {CHECK-FIRST}
 
-    - Look: `srcpans find "what the code should do" --for LANGUAGE --json`, then `srcpans show RECIPE --for LANGUAGE --json`. Neither sends anything from this machine.
+    - Look: use the srcpans tool `solve`, or `srcpans solve "what the code should do" --for LANGUAGE --json`. One small answer has the code, its licence, its checks and its gaps. It sends nothing from this machine.
+    - Report: pass on the answer's `tell` line. It holds only what was counted. Never guess at time or money saved.
     - Propose: `srcpans plan` changes nothing. Each answer's `next` says what comes after it.
     - Say which software would be used, who wrote it, its licence, and which of our promises it affects.
-    - Watch: `srcpans alerts --json` says whether the original software has a known flaw or has moved on. Tell a person what it says.
+    - Watch: if there is a `srcpans.lock`, use the tool `alerts`, or `srcpans alerts --json`, once at the start of a session. Tell the person about a known flaw or a new version; say nothing when all is clear.
     - A person decides. Never approve a change, establish a promise or sign for anybody. `srcpans accept` works only after they have.
     - Without the command, read https://srcpans.com/api or say that srcpans could not be checked.
     WORDS

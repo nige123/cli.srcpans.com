@@ -7,6 +7,7 @@ use SRCPANS::Words;
 use SRCPANS::Failure;
 use SRCPANS::Document;
 use SRCPANS::Home;
+use SRCPANS::Agent::Answer;
 use SRCPANS::Catalogue;
 use SRCPANS::Catalogue::Records;
 use SRCPANS::Project;
@@ -35,7 +36,7 @@ has $.asked is required;
 has $!catalogue;
 has $!project;
 
-constant VERSION is export = '0.1.0';
+constant VERSION is export = '0.2.0';
 
 method catalogue() { $!catalogue //= SRCPANS::Catalogue.load(|(from => $_ with $!asked.flag('catalogue') // %*ENV<SRCPANS_CATALOGUE>)) }
 method project()   { $!project //= SRCPANS::Project.at($!asked.flag('project') // $*CWD) }
@@ -66,6 +67,18 @@ method find() {
 sub found-in-words(Str $query, Int $recipes, Int $untested --> Str) {
     return "$recipes recipe{'s' if $recipes != 1} for “$query”" if $recipes;
     phrase($untested ?? 'actions.nothing-tested-for-yet' !! 'actions.nothing-here-for-yet', :$query);
+}
+
+#| One step from a problem to code: find and show together, and no more than
+#| an agent needs.  Any language may be asked for; what it lacks is said.
+method solve() {
+    my $problem  = $!asked.words.join(' ') || $!asked.word('problem');
+    my $language = ($!asked.flag('for') // 'raku').lc;
+    my %answer   = answer-to($problem, $.catalogue, :$language);
+    my $message  = %answer<recipe>
+        ?? phrase('agent.answered-recipe', title => %answer<title>, language => %LANGUAGE-NAMES{%answer<language>})
+        !! phrase(%answer<found> eq 'leads' ?? 'agent.answered-leads' !! 'agent.answered-nothing', :$problem);
+    result('FOUND', $message, |%answer);
 }
 
 method show() {
