@@ -20,6 +20,7 @@ use SRCPANS::Change::Accept;
 use SRCPANS::Change::Authority;
 use SRCPANS::Change::Examine;
 use SRCPANS::Change::Inhouse;
+use SRCPANS::Change::Contribution;
 use SRCPANS::Change::Origin;
 use SRCPANS::Change::Plan;
 use SRCPANS::Change::Prepare;
@@ -523,6 +524,26 @@ method export() {
     my %files = exported-files($.project, $name, $binding);
     write-whole($into.add($_), %files{$_}) for %files.keys;
     result('EXPORTED', phrase('actions.exported', :$name, :$into), files => %files.keys.sort.Array);
+}
+
+#| Nothing here leaves: it is made to be read, and a person sends it.
+method contribute() {
+    return self!may-it-leave($!asked.words[1] // '') if ($!asked.words[0] // '') eq 'check';
+    my $name    = $!asked.word('operation');
+    my $binding = $.project.binding($name) // stop-with('UNKNOWN_BINDING', phrase('actions.is-not-in-use-here', :$name));
+    stop-with('INVALID_ARGUMENT', phrase('contribution.is-not-ours', :$name, title => $binding<provider><title>)) if $binding<provider><kind> ne 'local';
+    my $into    = $!asked.needed-flag('into').IO;
+    stop-with('INVALID_ARGUMENT', phrase('actions.is-already-there-choose', :$into)) if $into.e;
+
+    my %files = contribution($.project, $.catalogue, $name, $binding, module => ($!asked.flag('module') // Str));
+    write-whole($into.add($_), %files{$_}) for %files.keys;
+    result('CONTRIBUTION_MADE', phrase('contribution.made', folder => ~$into), id => digest-of-files(%files), folder => ~$into, files => %files.keys.sort.Array);
+}
+
+method !may-it-leave(Str $folder) {
+    stop-with('INVALID_ARGUMENT', phrase('contribution.not-one', folder => $folder || '?')) unless $folder and $folder.IO.d;
+    my %agreed = agreed-to-leave($.project, $folder.IO);
+    result('MAY_LEAVE', phrase('contribution.agreed', by => %agreed<by>), |%agreed, send => CONTRIBUTIONS-GO-TO);
 }
 
 #| Everything the next person needs: the code, its promise, its tests, and

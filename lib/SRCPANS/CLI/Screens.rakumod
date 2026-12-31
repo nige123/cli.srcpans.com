@@ -29,6 +29,7 @@ sub screen-for(Str $command, %r --> List) is export {
         when 'review'            { review(%r)    }
         when 'prepare' | 'inhouse' | 'rollback' { %r<origin> ?? function-read(%r) !! prepared(%r) }
         when 'accept'            { accepted(%r)  }
+        when 'contribute'        { given-away(%r) }
         when 'update'            { updated(%r)   }
         when 'version'           { (|logo-lines(), '', |simply(%r)) }
         default                  { simply(%r)    }
@@ -322,6 +323,12 @@ sub review(%r --> List) {
             phrase('screens.a-listed-reviewer-says-yes'), "  {how-to-approve(%r<change>)}", '', "next:  srcpans accept {%r<change>.substr(0, 16)}")
           !! (phrase('screens.it-is-held-stays', in-use => (%r<in_use> // 'Nothing')), '', phrase('screens.next-repair-it-then-prepare', binding => %r<binding>))),
     ).List;
+}
+
+sub given-away(%r --> List) {
+    my @files = %r<files>.map('  ' ~ *);
+    return (|@files, '', "next:  {phrase('contribution.send-it', where => %r<send>)}").List if %r<send>;
+    (|@files, '', phrase('contribution.read-it'), '', phrase('contribution.sign-it'), "  {how-to-approve(%r<id>, says => MAY-LEAVE)}", '', "next:  srcpans contribute check %r<folder>").List;
 }
 
 sub accepted(%r --> List) {

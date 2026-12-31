@@ -143,5 +143,16 @@ is +news-of(%both, [news('NOT_AFFECTED'), news('AFFECTED', 'elsewhere')], [held(
 my %usage = usage-paper({ bindings => {} }, { it => %binding }, -> $ { Nil }, -> $ { 'unconfirmed' });
 is %usage<uses>[0]<passed relation>.join(' '), 'False unconfirmed', 'nobody has said it holds or compared it, so neither is claimed';
 
+
+# ---- One it took from there is known by its digest
+
+my %took = |%binding, provider => %( |%binding<provider>, shared => 'took' );
+my @both = held(digest => 'took', standing => 'revoked'), held(digest => 'twin');
+is outcome-for(%took, @both), 'DENIED', 'another release of the same version does not hide that ours was revoked';
+is outcome-for(%took, [@both[1],]), 'REVIEW', '  and does not answer for one that is gone';
+is usage-paper({ bindings => {} }, { it => %took }, -> $ { True }, -> $ { 'exact' })<uses>[0]<release>, 'took', '  and a report names it';
+nok %usage<uses>[0]<release>:exists, '  where one that was never taken names none';
+sub outcome-for(%used, @held) { compliance({ it => %used }, @held, -> $, $ { [] })[0]<outcome> }
+
 $listening.close;
 done-testing;

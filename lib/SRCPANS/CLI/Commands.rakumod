@@ -122,6 +122,15 @@ constant @COMMANDS is export = (
         more    => '--candidate offers code you wrote. --from OWNER/REPO@COMMIT:PATH#FUNCTION says what it was made from, and checks that its licence allows it. Give --from alone to look first.',
     },
     {
+        name    => 'contribute',
+        group   => 'Decide',
+        does    => 'make a copy of code you own, fit to give away',
+        usage   => 'srcpans contribute NAME --into FOLDER [--module MODULE], or contribute check FOLDER',
+        example => 'srcpans contribute order-batches --into ../to-give --module Orders::Batches',
+        flags   => <into module>,
+        more    => 'Holds back anything that names you. A listed person signs the exact copy; check says whether they have. srcpans never sends it.',
+    },
+    {
         name    => 'retire',
         group   => 'Decide',
         does    => 'can this project do without a language?',

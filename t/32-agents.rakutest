@@ -67,7 +67,7 @@ my @said = say-to-mcp(
 is +@said, 10, 'every question over MCP has one answer, and a notice has none';
 is @said[0]<result><protocolVersion>, '2025-06-18', 'it speaks the version it was asked for';
 is say-to-mcp(asked(1, 'initialize', { protocolVersion => '1999-01-01' }))[0]<result><protocolVersion>, '2025-11-25', '  or offers its newest';
-is @said[1]<result><tools>.map(*<name>).join(' '), 'solve alerts', 'there are two tools, and neither adopts, approves or signs';
+is @said[1]<result><tools>.map(*<name>).join(' '), 'solve inspect alerts status policy news', 'the tools only look: none adopts, approves, signs or publishes';
 nok to-json(@said[1]).contains('agent.'), '  each described in words';
 is-deeply told(@said[2]), %( %answer.grep({ .key ne 'schema' | 'ok' | 'project_changed' }) ), 'solve says over MCP what it says as a command';
 nok @said[3]<error>:exists, 'a problem that looks like a flag is still only words';

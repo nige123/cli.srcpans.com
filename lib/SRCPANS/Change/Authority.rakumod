@@ -11,6 +11,7 @@ use SRCPANS::Words::Dictionary;
 unit module SRCPANS::Change::Authority;
 
 my constant SAYS = 'srcpans change: ';
+constant MAY-LEAVE is export = 'srcpans may leave: ';       # leave to publish is not leave to run
 
 #| The file of allowed signers: SRCPANS_REVIEWERS, which protected CI sets,
 #| or the one on this machine.
@@ -25,28 +26,28 @@ sub reviewers-file($project --> IO::Path) is export {
 sub tag-for(Str $id --> Str) is export { "srcpans/$id.substr(0, 16)" }
 
 #| What a person types to say yes to exactly this.
-sub how-to-approve(Str $id --> Str) is export { "git tag -s {tag-for($id)} -m '{SAYS}$id'" }
+sub how-to-approve(Str $id, Str :$says = SAYS --> Str) is export { "git tag -s {tag-for($id)} -m '{$says}$id'" }
 
 #| The reviewer who approved exactly this change, or a stop that says how.
-sub approving-reviewer($project, Str $id --> Str) is export {
+sub approving-reviewer($project, Str $id, Str :$says = SAYS --> Str) is export {
     my $file = reviewers-file($project);
-    my $ask  = { action => 'approve', human_input => ['signature'], tag => tag-for($id), message => SAYS ~ $id };
+    my $ask  = { action => 'approve', human_input => ['signature'], tag => tag-for($id), message => $says ~ $id };
     unless $file.f {
         stop-with('REVIEW_REQUIRED', phrase('change.nobody-is-named-as', :$file), next => $ask);
     }
     my %tag = git($project.folder, 'cat-file', 'tag', "refs/tags/{tag-for($id)}");
     stop-with('REVIEW_REQUIRED', phrase('change.this-exact-change-is-waiting'), next => $ask) if %tag<exit>;
-    stop-with('REVIEW_REQUIRED', phrase('change.the-approval-is-for-something'), next => $ask) unless is-about(%tag<out>, $id);
+    stop-with('REVIEW_REQUIRED', phrase('change.the-approval-is-for-something'), next => $ask) unless is-about(%tag<out>, $says ~ $id);
 
     my %checked = git($project.folder, '-c', 'gpg.ssh.program=ssh-keygen', '-c', "gpg.ssh.allowedSignersFile=$file", '-c', 'gpg.ssh.revocationFile=', 'verify-tag', "refs/tags/{tag-for($id)}");
     stop-with('REVIEW_REQUIRED', phrase('change.the-approval-is-not-signed'), next => $ask) if %checked<exit>;
     (%checked<err> ~ %checked<out>) ~~ / 'signature for ' (\S+) / ?? ~$0 !! 'a listed reviewer';
 }
 
-#| The tag must be signed with an SSH key and say the whole ID on a line of
-#| its own, before the signature.
-sub is-about(Str $tag, Str $id --> Bool) {
+#| The tag must be signed with an SSH key and say it all on a line of its
+#| own, before the signature.
+sub is-about(Str $tag, Str $words-needed --> Bool) {
     my ($words, $signature) = $tag.split('-----BEGIN SSH SIGNATURE-----', 2);
     return False without $signature;
-    so $words.lines.first(SAYS ~ $id);
+    so $words.lines.first($words-needed);
 }

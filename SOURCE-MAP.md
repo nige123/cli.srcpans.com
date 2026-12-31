@@ -18,6 +18,7 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Words/EN/Catalogue.rakumod` | In English: recipes and the index. |
 | `lib/SRCPANS/Words/EN/Change.rakumod` | In English: planning, testing and approving. |
 | `lib/SRCPANS/Words/EN/Checks.rakumod` | In English: documents, contracts, trials and permissions. |
+| `lib/SRCPANS/Words/EN/Contribution.rakumod` | In English: a copy of our own code, to give away. |
 | `lib/SRCPANS/Words/EN/Project.rakumod` | In English: a project, its IZ4, agents and alerts. |
 | `lib/SRCPANS/Words/EN/Provider.rakumod` | In English: running and fetching software. |
 | `lib/SRCPANS/Words/EN/Screens.rakumod` | In English: the lines of the screens. |
@@ -35,6 +36,7 @@ and every source file in the repo is named here.
 | what is asked of, or told to, an organisation's own registry | `lib/SRCPANS/Registry.rakumod`, `lib/SRCPANS/Registry/Papers.rakumod` | `t/34-registry.rakutest` | the registry itself is a private repository, which reads these documents |
 | what `--from` may fetch, and which licence it needs | `lib/SRCPANS/Change/Origin.rakumod` | `t/35-own-work.rakutest` | `docs/cli.md` |
 | how a project's own code is shared inside its organisation | `lib/SRCPANS/Registry/OwnWork.rakumod` | `t/35-own-work.rakutest` | the private registry reads and keeps the release, and tests the whole journey |
+| what may leave in a copy to give away, and what is looked for in it | `lib/SRCPANS/Change/Contribution.rakumod` | `t/36-contributing.rakutest` | `docs/cli.md`. Nothing sends it, and it stays so until a person decides otherwise |
 | when a build is stopped by what was approved | `lib/SRCPANS/Registry/Compliance.rakumod` | `t/34-registry.rakutest` | `docs/cli.md` |
 | how srcpans updates itself | `lib/SRCPANS/Update.rakumod` | `t/31-update.rakutest` | the names in `.github/workflows/binaries.yml` |
 | an outcome's exit code | `lib/SRCPANS/Settings.rakumod` | `t/20-agent-cases.rakutest`, `t/22-agent-decisions.rakutest` | `docs/cli.md` |
@@ -97,6 +99,7 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Change/Authority.rakumod` | Who may say yes. |
 | `lib/SRCPANS/Change/Examine.rakumod` | Tests a candidate: the recipe's cases, the contract's guarantees, what is in use today, and the project's own linked tests with the candidate in. |
 | `lib/SRCPANS/Change/Inhouse.rakumod` | Bringing one operation home: readable Raku in the project's own repository, in place of a package. |
+| `lib/SRCPANS/Change/Contribution.rakumod` | INVARIANT private-stays-private.srcpans.com lives here in code: a copy of our own code to give away, and who agreed that it may leave. |
 | `lib/SRCPANS/Change/Origin.rakumod` | One function in a public repository at one commit: where it is, its bytes, and whether its licence is the one recorded. |
 | `lib/SRCPANS/Change/Plan.rakumod` | Works out what adopting a recipe would mean here, and changes nothing. |
 | `lib/SRCPANS/Change/Prepare.rakumod` | Turns a decision to try something into a candidate: the exact files that would change, laid out where they can be tested. |

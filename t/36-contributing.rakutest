@@ -1,0 +1,96 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# INVARIANT private-stays-private.srcpans.com
+# A copy of our own code to give away: what is in it, what holds it back, and
+# whose yes lets it leave.  Every name and secret here is made up.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use Disposable;
+use JSON::Fast;
+use SRCPANS::Change::Contribution;
+
+my $commit  = '4aeb4338ae1407d8da9723e86da99efeb446f719';
+my $promise = 'every-order.dispatch.example';
+my $project = Disposable.make(:$repo);
+LEAVE { $project.remove if $project }
+$project.shell('git', 'remote', 'add', 'origin', 'git@git.example.test:canary-corp/canary-shop.git');
+
+my $mirror = $project.root.add('mirror');
+my $notice = from-json($repo.add('resources/index.json').slurp)<providers><more-itertools-chunked><rights><notice>;
+sub on-the-mirror(Str $place, Str $text) { given $mirror.add("more-itertools/more-itertools/$commit/$place") { .parent.mkdir; .spurt($text) } }
+on-the-mirror('LICENSE', $notice);
+on-the-mirror('more_itertools/more.py', "def chunked(iterable, n):\n    return 1\n");
+my %env = SRCPANS_SOURCE_FROM => ~$mirror;
+
+# ---- Nothing of ours yet
+
+$project.test-promise('order-batches', $promise);
+$project.adopt('batch-orders@1', 'order-batches', $promise, '--from', 'more-itertools');
+$project.commit('It runs the package');
+my $give = $project.root.add('to-give');
+sub giving(*@more) { $project.srcpans('contribute', 'order-batches', '--into', ~$give, |@more) }
+is giving()<code>, 'INVALID_ARGUMENT', 'a package is its author’s to give, not ours';
+
+sub adopt-ours(Str $body) {
+    my $ours = $project.root.add('ours.raku');
+    $ours.spurt("unit module Dispatch::Batches;\n$body\nsub order-batches(\@items, Int \$size where * > 0) is export \{ \@items.batch(\$size) }\n");
+    $project.srcpans('inhouse', 'order-batches', '--to', 'raku', '--module', 'Dispatch::Batches', '--from', "more-itertools/more-itertools\@{$commit}:more_itertools/more.py#chunked", '--candidate', ~$ours, :%env);
+    $project.srcpans('test', 'order-batches');
+    $project.settle('order-batches');
+}
+is adopt-ours('# Batches, in Raku.')<code>, 'ACCEPTED', 'now it is our own';
+$project.commit('Our own');
+
+# ---- What would show
+
+my %held = giving();
+is %held<code>, 'WOULD_DISCLOSE', 'a module named for the shop holds it back' or diag %held<out> ~ %held<err>;
+nok $give.e, '  and nothing is written';
+
+my @plain = '--module', 'Orders::Batches';
+my %made  = giving(|@plain);
+is %made<code>, 'CONTRIBUTION_MADE', 'under a plain name it can be made' or diag %made<out> ~ %made<err>;
+is %made<document><files>.join(' '), 'CONTRIBUTION.json NOTICE lib/Orders/Batches.rakumod', '  with three files and no more';
+my $all = %made<document><files>.map({ $give.add($_).slurp }).join("\n");
+ok $all.contains('Copyright (c) 2012 Erik Rose' & $commit), '  the author and the source are in it';
+nok $all.lc.contains(any(<dispatch canary every-order fixture@>)), '  and nothing says whose it was';
+nok $all.contains('11.2.1'), '  nor what it took the place of';
+
+my &shows = -> $line { what-shows($line, ['canary-corp']).join(', ') };
+is shows($_.key), .value, "it would see {.value}" for
+    'my $k = "AKIAABCDEFGHIJKLMNOP"' => 'a credential',
+    '-----BEGIN OPENSSH PRIVATE KEY-----' => 'a private key',
+    'my %c = password => "hunter2";' => 'a password',
+    '# ask rosa@example.test' => 'an email address',
+    '# see /home/rosa/work' => 'a folder on a machine',
+    'get "db1.corp"' => 'a machine inside',
+    'connect "10.1.2.3"' => 'an address inside',
+    '# for Canary-Corp' => 'a name of yours';
+is shows('my @groups = @items.batch($size);'), '', '  and nothing in ordinary code';
+
+# ---- Whose yes
+
+my $id = %made<document><id>;
+sub may-leave() { $project.srcpans('contribute', 'check', ~$give)<code> }
+is may-leave(), 'REVIEW_REQUIRED', 'made is not agreed';
+$project.approve($id);
+is may-leave(), 'REVIEW_REQUIRED', '  and leave to run it is not leave to publish it';
+sub agree(Str $to) { $project.shell('git', '-c', 'gpg.format=ssh', '-c', "user.signingkey={$project.root.add('reviewer-key')}", 'tag', '-f', '-s', "srcpans/{$to.substr(0, 16)}", '-m', "srcpans may leave: $to") }
+agree($id);
+is may-leave(), 'MAY_LEAVE', 'a listed person’s signature over that copy is';
+
+$give.add('extra.txt').spurt('one more thing');
+is may-leave(), 'PROVIDER_CHANGED', 'one more file, and it is not what they read';
+$give.add('extra.txt').unlink;
+my $says = $give.add('NOTICE').slurp;
+$give.add('NOTICE').spurt("$says ");
+is may-leave(), 'REVIEW_REQUIRED', '  nor is it with one more letter';
+$give.add('NOTICE').spurt($says);
+is may-leave(), 'MAY_LEAVE', '  and as it was, it may';
+
+$project.write('srcpans.json', to-json({ policy => { refuse => ['redistribute'] } }));
+$give = $project.root.add('another');
+is giving(|@plain)<code>, 'RIGHTS_UNCLEARED', 'a project can refuse to give anything';
+
+done-testing;

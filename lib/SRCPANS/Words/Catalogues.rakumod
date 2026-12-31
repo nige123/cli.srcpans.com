@@ -6,7 +6,7 @@ use v6.d;
 
 unit module SRCPANS::Words::Catalogues;
 
-constant PARTS is export = <actions agent arguments catalogue change checks discovery project provider registry review screens update>;
+constant PARTS is export = <actions agent arguments catalogue change checks contribution discovery project provider registry review screens update>;
 
 #| The sentences of a part, by key; none where there is no such part.
 sub sentences-of(Str $part --> Hash) is export {
@@ -17,6 +17,7 @@ sub sentences-of(Str $part --> Hash) is export {
         when 'catalogue' { require SRCPANS::Words::EN::Catalogue <&catalogue-in-english>; catalogue-in-english() }
         when 'change'    { require SRCPANS::Words::EN::Change <&change-in-english>; change-in-english() }
         when 'checks'    { require SRCPANS::Words::EN::Checks <&checks-in-english>; checks-in-english() }
+        when 'contribution' { require SRCPANS::Words::EN::Contribution <&contribution-in-english>; contribution-in-english() }
         when 'discovery' { require SRCPANS::Words::EN::Discovery <&discovery-in-english>; discovery-in-english() }
         when 'project'   { require SRCPANS::Words::EN::Project <&project-in-english>; project-in-english() }
         when 'provider'  { require SRCPANS::Words::EN::Provider <&provider-in-english>; provider-in-english() }

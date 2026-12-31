@@ -82,13 +82,17 @@ sub use-paper(Str $name, %binding, &has-passed, &compared --> Hash) {
         own_promise_digest => %promise<consumer_digest>,
         relation           => compared($name),
         passed             => so has-passed(%promise<consumer>),
+        |(release => $_ with %binding<provider><shared>),
     );
 }
 
-#| The registry's release of exactly what a project uses, or nothing.  Of
-#| several, one that may be used is preferred.
+#| The registry's release of exactly what a project uses, or nothing.
+#| One it took from there is known by its digest, so another of the same
+#| version never answers for it.  Of several others, one that may be used is
+#| preferred.
 sub release-in-use(%binding, @releases) is export {
     my @same = @releases.grep(-> %release { is-the-same(%binding, %release) });
+    return @same.first(*<digest> eq $_) with %binding<provider><shared>;
     @same.first(*<standing> eq 'approved') // @same.first(*<standing> eq 'deprecated') // @same.head;
 }
 

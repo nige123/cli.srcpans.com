@@ -1,6 +1,6 @@
 # Copyright Nige Ltd. Author: Nigel Hamilton.
 # srcpans for an agent that speaks the Model Context Protocol: one JSON
-# message a line, in and out.  It offers two tools and they only look.
+# message a line, in and out.  Its tools only look.
 # Adopting and approving stay with the command and with a person.
 use v6.d;
 use JSON::Fast;
@@ -14,6 +14,9 @@ my constant SPOKEN = <2025-11-25 2025-06-18 2025-03-26 2024-11-05>;     # newest
 
 has Str $.version is required;           # of srcpans
 has &.do is required;                    # runs a command, given its words, and gives its result
+
+#| A tool that needs to be told nothing.
+sub asks-nothing(Str $name, Str $description --> Hash) { %( :$name, :$description, inputSchema => { type => 'object', properties => {} } ) }
 
 #| The tools, and how each one's arguments become a command.
 my constant TOOLS = (
@@ -30,10 +33,21 @@ my constant TOOLS = (
         },
     },
     {
-        name        => 'alerts',
-        description => 'agent.alerts-does',
-        inputSchema => { type => 'object', properties => {} },
+        name        => 'inspect',
+        description => 'agent.inspect-does',
+        inputSchema => {
+            type       => 'object',
+            properties => {
+                recipe   => { type => 'string', description => 'agent.what-recipe' },
+                language => { type => 'string', description => 'agent.what-language' },
+            },
+            required   => ['recipe'],
+        },
     },
+    asks-nothing('alerts', 'agent.alerts-does'),
+    asks-nothing('status', 'agent.status-does'),
+    asks-nothing('policy', 'agent.policy-does'),
+    asks-nothing('news',   'agent.news-does'),
 );
 
 #| Answer until there is nobody left to ask.
@@ -87,7 +101,14 @@ method !use-a-tool(%asked) {
 #| after `--`, so it can never be taken for a flag.
 sub words-for(Str $name, %given --> List) {
     given $name {
-        when 'alerts' { ('alerts',) }
+        when 'alerts' | 'status' { ($_,) }
+        when 'policy'            { <registry check> }
+        when 'news'              { <registry news> }
+        when 'inspect'           {
+            my ($recipe, $language) = %given<recipe>, (%given<language> // '');
+            return () unless all($recipe, $language) ~~ Str and $recipe.trim;
+            ('show', |("--for={$language.lc}" if $language.trim), '--', $recipe)
+        }
         when 'solve'  {
             my ($problem, $language) = %given<problem language>;
             return () unless all($problem, $language) ~~ Str and $problem.trim and $language.trim;

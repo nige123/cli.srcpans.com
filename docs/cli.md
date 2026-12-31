@@ -17,7 +17,7 @@ never text to run.
 | 0 | done | `FOUND` `SHOWN` `PLANNED` `PREPARED` `TESTED` `REVIEW_READY` `ACCEPTED` `STATUS_OK` `INITIALISED` `ROLLBACK_READY` `RETIRABLE` `EXPORTED` `REFRESHED` `UPDATED` `REVIEWED` `NO_ALERTS` `ALERTS_FOUND` `PROPOSED` `ALREADY_HERE` `POLICY_MET` `REPORTED` |
 | 1 | a tool or an input is wrong | `INVALID_ARGUMENT` `INVALID_DOCUMENT` `TOOL_UNAVAILABLE` `UNSUPPORTED_CONTRACT` `UNKNOWN_RECIPE` `UNKNOWN_BINDING` `UNKNOWN_CHANGE` `INTERNAL_ERROR` |
 | 2 | a person decides something first | `IZ4_REQUIRED` `PROMISE_REQUIRED` `TEST_REQUIRED` `PROMISE_EXPLORING` `REVIEW_REQUIRED` `POLICY_REVIEW_REQUIRED` |
-| 3 | a check or a rule says no | `IZ4_INVALID` `RIGHTS_UNCLEARED` `PROMISE_FAILED` `STALE_REVIEW` `PROMISE_MISMATCH` `PROVIDER_CHANGED` `LIVE_EFFECT` `RUNTIME_STILL_NEEDED` `INVALID_COMPOSITION` `AUTHORITY_INVALID` `FLAW_FOUND` `POLICY_DENIED` `RELEASE_REVOKED` `NOT_SIGNED_IN` `NOT_ALLOWED` |
+| 3 | a check or a rule says no | `IZ4_INVALID` `RIGHTS_UNCLEARED` `PROMISE_FAILED` `STALE_REVIEW` `PROMISE_MISMATCH` `PROVIDER_CHANGED` `LIVE_EFFECT` `RUNTIME_STILL_NEEDED` `INVALID_COMPOSITION` `AUTHORITY_INVALID` `FLAW_FOUND` `POLICY_DENIED` `RELEASE_REVOKED` `NOT_SIGNED_IN` `NOT_ALLOWED` `WOULD_DISCLOSE` |
 | 4 | not known | `UNASSESSED` `RUNTIME_MISSING` `NO_TARGET_MIX` `ARTEFACT_MISSING` `ADAPTER_FAILED` `SOURCE_UNAVAILABLE` |
 
 `mixin` throws `X::SRCPANS`, whose `.code` is one of these.
@@ -97,6 +97,22 @@ Write your own version, then give the same command `--candidate FILE`. The lock
 keeps the repository, commit, path, function, lines and digest, and the
 author's notice goes at the top of your file. Test, review and accept follow as
 always, and the candidate is compared with what was in use.
+
+## Giving one back
+
+    srcpans contribute order-batches --into ../to-give --module Orders::Batches
+    srcpans contribute check ../to-give
+
+The first writes a folder with the code, its licence and notices, and
+`CONTRIBUTION.json`: the public recipe it is for, what it was made from and how
+many of the recipe's own checks passed. Your promise, your tests, your project's
+name and what you used before are left out. It stops with `WOULD_DISCLOSE`, and
+writes nothing, if a line holds a name of yours, a secret, an email address or
+a place inside your organisation. No such look finds everything, so read it.
+
+A listed reviewer then signs that exact copy. That is a different signature from
+the one that puts a change into use. `check` answers `MAY_LEAVE` only while
+nothing in the folder has changed. srcpans never sends it: a person does.
 
 ## An organisation's own registry
 
