@@ -29,6 +29,9 @@ sub adapter-named(Str $name --> Hash) is export {
     %ADAPTERS{$name} // shipped-adapter($name) // stop-with('UNSUPPORTED_CONTRACT', phrase('provider.this-srcpans-has-no-adapter', :$name));
 }
 
+#| A catalogue can be newer than this srcpans, and name what it lacks.
+sub has-adapter(Str $name --> Bool) is export { so %ADAPTERS{$name} // shipped-adapter($name) }
+
 #| An operation that travels with srcpans is its own adapter.
 sub shipped-adapter(Str $name) {
     my $shipped = shipped-operation($name);

@@ -26,6 +26,7 @@ sub is-about-this-selection(%evidence, %recipe, %provider --> Bool) {
     return False unless %evidence<suite> eq %recipe<suite>;
     return False unless %evidence<provider_version> eq %provider<version>;
     return False unless (%evidence<artefact> // '') eq (%provider<artefact><sha256> // '');
+    return False unless has-adapter(%provider<adapter>);          # the catalogue is newer than this srcpans
     %evidence<adapter> eq adapter-identity(%provider<adapter>);
 }
 

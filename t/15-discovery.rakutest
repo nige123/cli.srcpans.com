@@ -148,4 +148,17 @@ nok %index<evidence>.values.first(*<recipe> eq 'make-slug'), '  nor is its evide
 nok %index<capabilities><make-slug><recipe>.defined, '  and what it did is a lead again';
 nok %index<recipes><parse-csv><targets><python>.first('python-parse-csv').defined, 'a withdrawn provider is offered by no recipe';
 
+# ---- A catalogue can be newer than the srcpans that reads it
+
+{
+    my %later = from-json($repo.add('resources/index.json').slurp);
+    %later<providers><python-csv><adapter> = 'python-op-from-next-year';
+    my $newer = SRCPANS::Catalogue.new(index => %later);
+    my @found = $newer.find('parse a csv file', target => 'python');
+    is @found[0]<recipe><slug>, 'parse-csv', 'a recipe with an adapter this srcpans lacks does not stop a search';
+    is $newer.way(%later<recipes><parse-csv>, 'python', 'python-csv')<standing>, 'needs-recheck', '  and that way of cooking it is not called checked';
+    try { adapter-named('python-op-from-next-year') };
+    ok $!.message.contains('srcpans update'), '  and asking for it by name says what to do';
+}
+
 done-testing;

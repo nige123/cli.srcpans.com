@@ -85,7 +85,7 @@ my constant %SENTENCES = %(
         'This operation runs on {language}, which is not installed here.',
 
     'this-srcpans-has-no-adapter' =>
-        'This srcpans has no adapter called {name}.',
+        'This srcpans has no adapter called {name}. The catalogue is newer than it is: run srcpans update.',
 
     'what-was-fetched' =>
         'What was fetched for {file} is not the release that was reviewed. Nothing was kept.',
