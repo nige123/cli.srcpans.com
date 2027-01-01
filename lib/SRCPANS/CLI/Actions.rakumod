@@ -51,7 +51,7 @@ has $.asked is required;
 has $!catalogue;
 has $!project;
 
-constant VERSION is export = '0.5.0';
+constant VERSION is export = '0.5.1';
 
 method catalogue() { $!catalogue //= SRCPANS::Catalogue.load(|(from => $_ with $!asked.flag('catalogue') // %*ENV<SRCPANS_CATALOGUE>)) }
 method project()   { $!project //= SRCPANS::Project.at($!asked.flag('project') // $*CWD) }
