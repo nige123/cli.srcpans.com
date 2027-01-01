@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-choose-content-type@1+e13c44a9ac52f069",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 25,
+  "provider": "perl-choose-content-type",
+  "provider_version": "5.42",
+  "ran_at": "2027-01-01T15:04:38Z",
+  "recipe": "choose-content-type",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "b06c0b7603b7548f26d9bbda39a571a50400260e4dd62733bc4d1e3aa1031413",
+  "target": "perl"
+}

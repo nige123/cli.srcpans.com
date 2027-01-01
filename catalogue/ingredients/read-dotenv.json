@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "read-dotenv",
+  "title": "Read settings from a .env file",
+  "does": "Gives each name and value in the text of a .env file.",
+  "status": "ready",
+  "catches": "A # in a password cuts it short, or a broken line is skipped.",
+  "contract": {
+    "id": "read-dotenv",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "text",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

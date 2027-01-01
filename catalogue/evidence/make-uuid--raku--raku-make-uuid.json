@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-make-uuid@1+f8854e933109d7d6",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 13,
+  "provider": "raku-make-uuid",
+  "provider_version": "6.d",
+  "ran_at": "2027-01-01T15:04:41Z",
+  "recipe": "make-uuid",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "8943d6e740d1eba8f1ffaf61d51b1c3a3fbb2069a0868c360e22e08a7754dcd3",
+  "target": "raku"
+}

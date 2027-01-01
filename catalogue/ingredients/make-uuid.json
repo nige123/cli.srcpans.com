@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "make-uuid",
+  "title": "Make a unique ID from random bytes",
+  "does": "Turns 16 random bytes into a version 4 UUID.",
+  "status": "ready",
+  "catches": "Two things get the same identifier because random bits were lost.",
+  "contract": {
+    "id": "make-uuid",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "bytes",
+        "type": "text",
+        "error": "INVALID_BYTES"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

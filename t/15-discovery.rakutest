@@ -117,12 +117,12 @@ throws-like { proposal-for('npm:left-pad', [], fetching('kept')) }, X::SRCPANS, 
 # ---- the catalogue
 
 my @all = capabilities-in($repo.add('catalogue'));
-is +@all, 301, 'there are 301 capabilities';
-is +@all.map(*<slug>).unique, 301, '  and no two are the same';
+is +@all, 304, 'there are 304 capabilities';
+is +@all.map(*<slug>).unique, 304, '  and no two are the same';
 
 my $catalogue = SRCPANS::Catalogue.load(from => $repo.add('resources/index.json'));
 my %counts    = counts-of($catalogue);
-is %counts<candidates>, 301, 'the count of candidates is a count';
+is %counts<candidates>, 304, 'the count of candidates is a count';
 ok %counts<verified> <= %counts<identified> <= %counts<candidates>, '  and none is larger than what it is part of';
 my $unchecked = $catalogue.capability('hash-password');
 is maturity-of($catalogue, $unchecked)<verification>, 'not-assessed', 'a lead is not checked';

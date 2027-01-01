@@ -1,0 +1,44 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "read-dotenv",
+  "release": "1.0.0",
+  "title": "Read settings from a .env file",
+  "problem": "Gives each name and value in the text of a .env file.",
+  "terms": [
+    "dotenv",
+    ".env file",
+    "env file",
+    "environment variables"
+  ],
+  "example": {
+    "words": "The quotes go and the # inside them stays.",
+    "input": "PORT=8080\nNAME=\"Ann #1\"",
+    "output": "{\"PORT\": \"8080\", \"NAME\": \"Ann #1\"}"
+  },
+  "ingredient": "read-dotenv",
+  "ingredients": [
+    "read-dotenv"
+  ],
+  "targets": {
+    "raku": [
+      "raku-read-dotenv"
+    ],
+    "perl": [
+      "perl-read-dotenv"
+    ],
+    "python": [
+      "python-read-dotenv"
+    ]
+  },
+  "code": {
+    "raku": "sub run($given) {\n    my regex space   { <[\\x20 \\x09]> }\n    my regex name    { <[A..Z a..z _]> <[A..Z a..z 0..9 _]>* }\n    my regex comment { '#' <-[\\x0A]>* }\n    my regex single  { \"'\" (<-[']>*) \"'\" }\n    my regex double  { '\"' ([ <-[\"\\\\]> || '\\\\' . ]*) '\"' }\n    my regex quoted  { <space>* [ <single> || <double> ] <space>* <comment>? }\n    my regex plain   { <!before <space>* <['\"]>> (<-[\\x0A]>*) }\n    my regex setting { [ 'export' <space>+ ]? <name> <space>* '=' [ <quoted> || <plain> ] }\n    my regex line    { <space>* [ <setting> || <comment> ]? [ \\x0A || $ ] }\n    my %escapes = n => \"\\n\", r => \"\\r\", t => \"\\t\", '\"' => '\"', '\\\\' => '\\\\';\n\n    my $text = $given.subst(/ ^ \\xFEFF /, '').subst(/ \\x0D* \"\\r\\n\" /, \"\\n\", :g);\n    my ($at, %settings) = 0;\n    while $at < $text.chars {\n        my $read = $text ~~ m:pos($at)/ <line> /;\n        die \"INVALID_SETTINGS: line { 1 + $text.substr(0, $at).comb(\"\\n\") } cannot be read\" unless $read;\n        $at = $read.to;\n        my $setting = $read<line><setting> or next;\n        my $quoted  = $setting<quoted>;\n        %settings{~$setting<name>} = do {\n            if    not $quoted      { $setting<plain>[0].subst(/ <space> '#' .* /, '').subst(/ ^ <space>+ || <space>+ $ /, '', :g) }\n            elsif $quoted<single>  { ~$quoted<single>[0] }\n            else                   { $quoted<double>[0].subst(/ '\\\\' (.) /, { %escapes{~$0} // ~$/ }, :g) }\n        };\n    }\n    %settings\n}",
+    "perl": "sub ($text) {\n    my $setting = qr/(?:export[ \\t]+)?([A-Za-z_][A-Za-z0-9_]*)[ \\t]*=/;\n    my $quoted  = qr/[ \\t]*(?:'([^']*)'|\"((?:[^\"\\\\]|\\\\.)*)\")[ \\t]*(?:\\#[^\\n]*)?/s;\n    my $plain   = qr/(?![ \\t]*['\"])([^\\n]*)/;\n    my %escapes = (n => \"\\n\", r => \"\\r\", t => \"\\t\", '\"' => '\"', '\\\\' => '\\\\');\n\n    $text = $text =~ s/\\A\\x{FEFF}//r =~ s/\\r+\\n/\\n/gr;\n    my %settings;\n    pos($text) = 0;\n    while (pos($text) < length $text) {\n        my $at = pos $text;\n        $text =~ /\\G[ \\t]*(?:$setting(?:$quoted|$plain)|\\#[^\\n]*)?(?:\\n|\\z)/gc\n            or die 'INVALID_SETTINGS: line ' . (1 + (substr($text, 0, $at) =~ tr/\\n//)) . \" cannot be read\\n\";\n        my ($name, $single, $double, $bare) = ($1, $2, $3, $4);\n        next unless defined $name;\n        $settings{$name} = $single // (defined $double\n            ? $double =~ s/\\\\(.)/$escapes{$1} \\/\\/ \"\\\\$1\"/gser\n            : $bare =~ s/[ \\t]#.*//r =~ s/\\A[ \\t]+|[ \\t]+\\z//gr);\n    }\n    return \\%settings;\n};",
+    "python": "def run(text):\n    import re\n    setting = r\"\"\"(?:export[ \\t]+)?([A-Za-z_][A-Za-z0-9_]*)[ \\t]*=\"\"\"\n    quoted = r\"\"\"[ \\t]*(?:'([^']*)'|\"((?:[^\"\\\\]|\\\\.)*)\")[ \\t]*(?:\\#[^\\n]*)?\"\"\"\n    plain = r\"\"\"(?![ \\t]*['\"])([^\\n]*)\"\"\"\n    line = re.compile(rf\"[ \\t]*(?:{setting}(?:{quoted}|{plain})|\\#[^\\n]*)?(?:\\n|\\Z)\", re.DOTALL)\n    escapes = {\"n\": \"\\n\", \"r\": \"\\r\", \"t\": \"\\t\", '\"': '\"', \"\\\\\": \"\\\\\"}\n\n    text = re.sub(r\"\\r+\\n\", \"\\n\", text.removeprefix(\"\\ufeff\"))\n    settings, at = {}, 0\n    while at < len(text):\n        read = line.match(text, at)\n        if not read:\n            number = text.count(\"\\n\", 0, at) + 1\n            raise ValueError(f\"INVALID_SETTINGS: line {number} cannot be read\")\n        at = read.end()\n        name, single, double, bare = read.groups()\n        if single is not None:\n            settings[name] = single\n        elif double is not None:\n            settings[name] = re.sub(r\"\\\\(.)\", lambda m: escapes.get(m[1], m[0]), double, flags=re.DOTALL)\n        elif name:\n            settings[name] = re.sub(r\"[ \\t]#.*\", \"\", bare).strip(\" \\t\")\n    return settings"
+  },
+  "gaps": [
+    "$NAME inside a value is left as it is, not filled in",
+    "It returns the settings. It does not put them in the environment",
+    "Programs disagree about .env files: here a # starts a comment only after a space, and the last of two settings with one name wins"
+  ],
+  "credits": []
+}

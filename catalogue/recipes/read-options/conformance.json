@@ -1,0 +1,758 @@
+{
+  "cases": [
+    {
+      "id": "nothing",
+      "inputs": [
+        [],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [],
+        "words": []
+      }
+    },
+    {
+      "id": "only-words",
+      "inputs": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [],
+        "words": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "flag",
+      "inputs": [
+        [
+          "--verbose"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [
+          [
+            "verbose",
+            true
+          ]
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "value-in-the-next-word",
+      "inputs": [
+        [
+          "--out",
+          "a.txt",
+          "in.txt"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [
+          [
+            "out",
+            "a.txt"
+          ]
+        ],
+        "words": [
+          "in.txt"
+        ]
+      }
+    },
+    {
+      "id": "value-after-equals",
+      "inputs": [
+        [
+          "--out=a.txt"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [
+          [
+            "out",
+            "a.txt"
+          ]
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "equals-inside-a-value",
+      "inputs": [
+        [
+          "--out=a=b"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [
+          [
+            "out",
+            "a=b"
+          ]
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "empty-value-after-equals",
+      "inputs": [
+        [
+          "--out="
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [
+          [
+            "out",
+            ""
+          ]
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "empty-value-in-the-next-word",
+      "inputs": [
+        [
+          "--out",
+          ""
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [
+          [
+            "out",
+            ""
+          ]
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "short-flags-together",
+      "inputs": [
+        [
+          "-vx"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [
+          [
+            "v",
+            true
+          ],
+          [
+            "x",
+            true
+          ]
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "short-value-joined-on",
+      "inputs": [
+        [
+          "-oa.txt"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [
+          [
+            "o",
+            "a.txt"
+          ]
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "short-value-in-the-next-word",
+      "inputs": [
+        [
+          "-o",
+          "a.txt"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [
+          [
+            "o",
+            "a.txt"
+          ]
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "short-flags-then-a-value",
+      "inputs": [
+        [
+          "-vo",
+          "a.txt"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [
+          [
+            "v",
+            true
+          ],
+          [
+            "o",
+            "a.txt"
+          ]
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "negative-number-as-a-value",
+      "inputs": [
+        [
+          "--by",
+          "-5"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [
+          [
+            "by",
+            "-5"
+          ]
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "options-after-words",
+      "inputs": [
+        [
+          "in.txt",
+          "-v"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [
+          [
+            "v",
+            true
+          ]
+        ],
+        "words": [
+          "in.txt"
+        ]
+      }
+    },
+    {
+      "id": "repeated-in-order",
+      "inputs": [
+        [
+          "--out",
+          "a",
+          "-v",
+          "--out",
+          "b"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [
+          [
+            "out",
+            "a"
+          ],
+          [
+            "v",
+            true
+          ],
+          [
+            "out",
+            "b"
+          ]
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "after-two-dashes-all-are-words",
+      "inputs": [
+        [
+          "-v",
+          "--",
+          "--out",
+          "-x",
+          "--"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [
+          [
+            "v",
+            true
+          ]
+        ],
+        "words": [
+          "--out",
+          "-x",
+          "--"
+        ]
+      }
+    },
+    {
+      "id": "two-dashes-as-a-value",
+      "inputs": [
+        [
+          "--out",
+          "--",
+          "-v"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [
+          [
+            "out",
+            "--"
+          ],
+          [
+            "v",
+            true
+          ]
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "one-dash-is-a-word",
+      "inputs": [
+        [
+          "-"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [],
+        "words": [
+          "-"
+        ]
+      }
+    },
+    {
+      "id": "empty-word",
+      "inputs": [
+        [
+          ""
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [],
+        "words": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "other-languages",
+      "inputs": [
+        [
+          "--out",
+          "naïve 日本"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [
+          [
+            "out",
+            "naïve 日本"
+          ]
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "value-over-two-lines",
+      "inputs": [
+        [
+          "--out=a\nb"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "expected": {
+        "options": [
+          [
+            "out",
+            "a\nb"
+          ]
+        ],
+        "words": []
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "id": "unknown-long",
+      "inputs": [
+        [
+          "--verbsoe"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "error": "UNKNOWN_OPTION"
+    },
+    {
+      "id": "unknown-short",
+      "inputs": [
+        [
+          "-vq"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "error": "UNKNOWN_OPTION"
+    },
+    {
+      "id": "part-of-a-name",
+      "inputs": [
+        [
+          "--verb"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "error": "UNKNOWN_OPTION"
+    },
+    {
+      "id": "one-letter-with-two-dashes",
+      "inputs": [
+        [
+          "--v"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "error": "UNKNOWN_OPTION"
+    },
+    {
+      "id": "long-name-with-one-dash",
+      "inputs": [
+        [
+          "-by",
+          "1"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "error": "UNKNOWN_OPTION"
+    },
+    {
+      "id": "value-missing",
+      "inputs": [
+        [
+          "--out"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "error": "MISSING_VALUE"
+    },
+    {
+      "id": "short-value-missing",
+      "inputs": [
+        [
+          "-o"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "error": "MISSING_VALUE"
+    },
+    {
+      "id": "flag-given-a-value",
+      "inputs": [
+        [
+          "--verbose=yes"
+        ],
+        [
+          "verbose",
+          "v",
+          "x"
+        ],
+        [
+          "out",
+          "o",
+          "by"
+        ]
+      ],
+      "error": "UNEXPECTED_VALUE"
+    }
+  ]
+}

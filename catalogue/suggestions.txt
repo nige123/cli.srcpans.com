@@ -230,3 +230,7 @@ check-port-open: zef:CheckSocket
 encode-hex: zef:HexDump::Tiny
 write-query-string: zef:URI::Query::FromHash
 parse-email: cpan:Email-Simple cpan:Email-MIME zef:Email::Simple zef:Email::MIME
+read-options: pypi:click pypi:typer pypi:docopt-ng cpan:Getopt-Long cpan:Getopt-Long-Descriptive zef:Getopt::Long
+strip-terminal-codes: pypi:strip-ansi pypi:colorama cpan:Term-ANSIColor cpan:Text-ANSI-Util zef:Terminal::ANSIColor
+choose-content-type: pypi:mimetype-match
+read-dotenv: pypi:python-dotenv pypi:environs cpan:Dotenv cpan:Env-Dot zef:Dotenv

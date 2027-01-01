@@ -248,6 +248,38 @@
         "log rotation",
         "logrotate"
       ]
+    },
+    {
+      "slug": "read-options",
+      "title": "Read command line options",
+      "does": "Sorts the words of a command into options, their values and the rest.",
+      "terms": [
+        "command line options",
+        "command line arguments",
+        "parse arguments",
+        "getopt",
+        "argparse",
+        "flags"
+      ],
+      "takes": "words, flags, options with a value",
+      "gives": "options and words",
+      "always": "Account for every word: it is an option, an option's value or an ordinary word, and an option nobody named is refused.",
+      "recipe": "read-options"
+    },
+    {
+      "slug": "read-dotenv",
+      "title": "Read settings from a .env file",
+      "does": "Gives each name and value in the text of a .env file.",
+      "terms": [
+        "dotenv",
+        ".env file",
+        "env file",
+        "environment variables"
+      ],
+      "takes": "text",
+      "gives": "names and values",
+      "always": "Give each setting exactly the value written, run nothing and fill nothing in, and refuse a line that cannot be read.",
+      "recipe": "read-dotenv"
     }
   ]
 }

@@ -1,0 +1,97 @@
+{
+  "cases": [
+    {
+      "id": "from-the-standard",
+      "inputs": [
+        "919108f752d133205bacf847db4148a8"
+      ],
+      "expected": "919108f7-52d1-4320-9bac-f847db4148a8"
+    },
+    {
+      "id": "all-zeros",
+      "inputs": [
+        "00000000000000000000000000000000"
+      ],
+      "expected": "00000000-0000-4000-8000-000000000000"
+    },
+    {
+      "id": "all-ones",
+      "inputs": [
+        "ffffffffffffffffffffffffffffffff"
+      ],
+      "expected": "ffffffff-ffff-4fff-bfff-ffffffffffff"
+    },
+    {
+      "id": "counting",
+      "inputs": [
+        "000102030405060708090a0b0c0d0e0f"
+      ],
+      "expected": "00010203-0405-4607-8809-0a0b0c0d0e0f"
+    },
+    {
+      "id": "capitals-become-small",
+      "inputs": [
+        "ABCDEFABCDEFABCDEFABCDEFABCDEFAB"
+      ],
+      "expected": "abcdefab-cdef-4bcd-afab-cdefabcdefab"
+    },
+    {
+      "id": "variant-bits-only",
+      "inputs": [
+        "00000000000000007f00000000000000"
+      ],
+      "expected": "00000000-0000-4000-bf00-000000000000"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "too-short",
+      "inputs": [
+        "000000000000000000000000000000"
+      ],
+      "error": "INVALID_BYTES"
+    },
+    {
+      "id": "too-long",
+      "inputs": [
+        "0000000000000000000000000000000000"
+      ],
+      "error": "INVALID_BYTES"
+    },
+    {
+      "id": "empty",
+      "inputs": [
+        ""
+      ],
+      "error": "INVALID_BYTES"
+    },
+    {
+      "id": "not-hex",
+      "inputs": [
+        "gggggggggggggggggggggggggggggggg"
+      ],
+      "error": "INVALID_BYTES"
+    },
+    {
+      "id": "already-a-uuid",
+      "inputs": [
+        "919108f7-52d1-4320-9bac-f847db4148a8"
+      ],
+      "error": "INVALID_BYTES"
+    },
+    {
+      "id": "line-after",
+      "inputs": [
+        "00000000000000000000000000000000\n"
+      ],
+      "error": "INVALID_BYTES"
+    },
+    {
+      "id": "other-digits",
+      "inputs": [
+        "٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠"
+      ],
+      "error": "INVALID_BYTES"
+    }
+  ]
+}

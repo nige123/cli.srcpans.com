@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-strip-terminal-codes@1+fd8c80f6b6726666",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 21,
+  "provider": "raku-strip-terminal-codes",
+  "provider_version": "6.d",
+  "ran_at": "2027-01-01T15:04:39Z",
+  "recipe": "strip-terminal-codes",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "8fe2e2ff82177f929623198085d056f07f928a4f7c1dac2f0fb2f36570e370c4",
+  "target": "raku"
+}

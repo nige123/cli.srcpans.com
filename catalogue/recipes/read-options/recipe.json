@@ -1,0 +1,46 @@
+{
+  "schema": "srcpans.recipe/1",
+  "slug": "read-options",
+  "release": "1.0.0",
+  "title": "Read command line options",
+  "problem": "Sorts the words of a command into options, their values and the rest.",
+  "terms": [
+    "command line options",
+    "command line arguments",
+    "parse arguments",
+    "getopt",
+    "argparse",
+    "flags"
+  ],
+  "example": {
+    "words": "The option gets its value, and the file is left over.",
+    "input": "[\"--out\", \"a.txt\", \"-v\", \"in.txt\"]",
+    "output": "{\"options\": [[\"out\", \"a.txt\"], [\"v\", true]], \"words\": [\"in.txt\"]}"
+  },
+  "ingredient": "read-options",
+  "ingredients": [
+    "read-options"
+  ],
+  "targets": {
+    "raku": [
+      "raku-read-options"
+    ],
+    "perl": [
+      "perl-read-options"
+    ],
+    "python": [
+      "python-read-options"
+    ]
+  },
+  "code": {
+    "raku": "sub run(@given, @flags, @valued) {\n    my @words = @given;\n    my (@options, @rest);\n    while @words {\n        my $word = @words.shift;\n        return %( :@options, words => [|@rest, |@words] ) if $word eq '--';\n        if $word eq '-' or not $word.starts-with('-') { @rest.push($word); next }\n\n        my $is-long  = $word.starts-with('--');\n        my $equals   = $is-long && $word.contains('=');\n        my $name     = $is-long ?? $word.substr(2).split('=', 2)[0] !! $word.substr(1, 1);\n        my $value    = $is-long ?? ($equals ?? $word.split('=', 2)[1] !! '') !! $word.substr(2);\n        my $is-known = not $is-long && $name.chars < 2;\n        if $is-known and $name eq any(@valued) {\n            die \"MISSING_VALUE: $name needs a value\" unless $equals or $value.chars or @words;\n            $value = @words.shift unless $equals or $value.chars;\n            @options.push([$name, $value]);\n        }\n        elsif $is-known and $name eq any(@flags) {\n            die \"UNEXPECTED_VALUE: $name takes no value\" if $equals;\n            @options.push([$name, True]);\n            @words.unshift(\"-$value\") if $value.chars;\n        }\n        else { die \"UNKNOWN_OPTION: there is no option $name\" }\n    }\n    %( :@options, words => @rest )\n}",
+    "perl": "sub ($words, $flags, $valued) {\n    my @words = @$words;\n    my (@options, @rest);\n    while (@words) {\n        my $word = shift @words;\n        return { options => \\@options, words => [@rest, @words] } if $word eq '--';\n        if ($word eq '-' or $word !~ /\\A-/) { push @rest, $word; next }\n\n        my ($name, $equals, $value) = $word =~ /\\A--([^=]*)(=?)(.*)\\z/s;\n        my $is_known = length($name // '') > 1;\n        ($name, $equals, $value, $is_known) = (substr($word, 1, 1), '', substr($word, 2), 1) if $word !~ /\\A--/;\n        if ($is_known and grep { $_ eq $name } @$valued) {\n            die \"MISSING_VALUE: $name needs a value\\n\" unless $equals or length $value or @words;\n            $value = shift @words unless $equals or length $value;\n            push @options, [$name, $value];\n        }\n        elsif ($is_known and grep { $_ eq $name } @$flags) {\n            die \"UNEXPECTED_VALUE: $name takes no value\\n\" if $equals;\n            push @options, [$name, JSON::PP::true];\n            unshift @words, \"-$value\" if length $value;\n        }\n        else { die \"UNKNOWN_OPTION: there is no option $name\\n\" }\n    }\n    return { options => \\@options, words => \\@rest };\n};",
+    "python": "def run(words, flags, valued):\n    words, options, rest = list(words), [], []\n    while words:\n        word = words.pop(0)\n        if word == \"--\":\n            return {\"options\": options, \"words\": rest + words}\n        if word == \"-\" or not word.startswith(\"-\"):\n            rest.append(word)\n            continue\n        if word.startswith(\"--\"):\n            name, equals, value = word[2:].partition(\"=\")\n            known = len(name) > 1\n        else:\n            name, value, equals, known = word[1], word[2:], \"\", True\n        if known and name in valued:\n            if not equals and not value:\n                if not words:\n                    raise ValueError(f\"MISSING_VALUE: {name} needs a value\")\n                value = words.pop(0)\n            options.append([name, value])\n        elif known and name in flags:\n            if equals:\n                raise ValueError(f\"UNEXPECTED_VALUE: {name} takes no value\")\n            options.append([name, True])\n            if value:\n                words.insert(0, \"-\" + value)\n        else:\n            raise ValueError(f\"UNKNOWN_OPTION: there is no option {name}\")\n    return {\"options\": options, \"words\": rest}"
+  },
+  "gaps": [
+    "It does not turn values into numbers or dates, or fill in defaults",
+    "Long names cannot be shortened: --verb is not --verbose",
+    "It writes no help screen"
+  ],
+  "credits": []
+}

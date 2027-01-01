@@ -332,6 +332,21 @@
       "takes": "text",
       "gives": "lines",
       "always": "Keep every line, blank ones too."
+    },
+    {
+      "slug": "strip-terminal-codes",
+      "title": "Take the colour codes out of terminal text",
+      "does": "Removes colour, cursor and link codes, and leaves the words.",
+      "terms": [
+        "strip ansi",
+        "ansi escape codes",
+        "terminal colour codes",
+        "remove colour codes"
+      ],
+      "takes": "text",
+      "gives": "text",
+      "always": "Remove only the codes, and keep every character a reader would have seen.",
+      "recipe": "strip-terminal-codes"
     }
   ]
 }

@@ -1,0 +1,43 @@
+{
+  "schema": "srcpans.provider/1",
+  "id": "raku-read-options",
+  "title": "Plain Raku",
+  "package": "pkg:raku/rakudo",
+  "archive": "rakudo",
+  "language": "raku",
+  "version": "6.d",
+  "authors": [
+    "The Raku community"
+  ],
+  "source_url": "https://docs.raku.org/",
+  "imports": "(built in)",
+  "callable": "read-options",
+  "adapter": "raku-op-read-options",
+  "rights": {
+    "licence": "Artistic-2.0",
+    "licence_url": "https://www.perlfoundation.org/artistic-license-20.html",
+    "notice": "Artistic License 2.0. Keep the copyright notices of the original package.",
+    "actions": {
+      "fetch": "allowed",
+      "install": "allowed",
+      "run": "allowed",
+      "inspect": "allowed",
+      "send-to-model": "unknown",
+      "adapt": "allowed",
+      "bundle": "allowed",
+      "redistribute": "allowed"
+    },
+    "basis": "The adapter was written by srcpans and is Apache-2.0. What it calls keeps its own licence, read from the licence published with it. A person should confirm it. Sending source to a model is left undecided because the licence does not mention it."
+  },
+  "requires": [
+    "raku"
+  ],
+  "limits": [
+    "Checked on this recipe's own cases, and no more"
+  ],
+  "platforms": [
+    "linux-x86_64"
+  ],
+  "dependencies": [],
+  "template": "# %CREDIT%\nuse v6.d;\nunit module %MODULE%;\n\nsub %ROUTINE% (@given, @flags, @valued) is export {\n    my @words = @given;\n    my (@options, @rest);\n    while @words {\n        my $word = @words.shift;\n        return %( :@options, words => [|@rest, |@words] ) if $word eq '--';\n        if $word eq '-' or not $word.starts-with('-') { @rest.push($word); next }\n\n        my $is-long  = $word.starts-with('--');\n        my $equals   = $is-long && $word.contains('=');\n        my $name     = $is-long ?? $word.substr(2).split('=', 2)[0] !! $word.substr(1, 1);\n        my $value    = $is-long ?? ($equals ?? $word.split('=', 2)[1] !! '') !! $word.substr(2);\n        my $is-known = not $is-long && $name.chars < 2;\n        if $is-known and $name eq any(@valued) {\n            die \"MISSING_VALUE: $name needs a value\" unless $equals or $value.chars or @words;\n            $value = @words.shift unless $equals or $value.chars;\n            @options.push([$name, $value]);\n        }\n        elsif $is-known and $name eq any(@flags) {\n            die \"UNEXPECTED_VALUE: $name takes no value\" if $equals;\n            @options.push([$name, True]);\n            @words.unshift(\"-$value\") if $value.chars;\n        }\n        else { die \"UNKNOWN_OPTION: there is no option $name\" }\n    }\n    %( :@options, words => @rest )\n}\n"
+}

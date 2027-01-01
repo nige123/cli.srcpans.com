@@ -187,11 +187,14 @@
       "does": "Gives the content type for a file name.",
       "terms": [
         "mime type",
-        "content-type"
+        "content-type",
+        "media type",
+        "file extension"
       ],
       "takes": "name",
       "gives": "text",
-      "always": "Say it is plain bytes when the ending is unknown."
+      "always": "Say it is plain bytes when the ending is unknown.",
+      "recipe": "choose-content-type"
     },
     {
       "slug": "set-security-headers",

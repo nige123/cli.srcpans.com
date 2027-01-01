@@ -1,0 +1,36 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "read-options",
+  "title": "Read command line options",
+  "does": "Sorts the words of a command into options, their values and the rest.",
+  "status": "ready",
+  "catches": "A mistyped option is ignored, or its value is taken for a file name.",
+  "contract": {
+    "id": "read-options",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "words",
+        "type": "strings",
+        "error": "INVALID_WORDS"
+      },
+      {
+        "name": "flags",
+        "type": "strings",
+        "error": "INVALID_FLAGS"
+      },
+      {
+        "name": "valued",
+        "type": "strings",
+        "error": "INVALID_OPTIONS"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

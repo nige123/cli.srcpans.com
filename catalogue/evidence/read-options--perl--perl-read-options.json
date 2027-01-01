@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-read-options@1+024df5d3c53fcdbc",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 29,
+  "provider": "perl-read-options",
+  "provider_version": "5.42",
+  "ran_at": "2027-01-01T15:04:39Z",
+  "recipe": "read-options",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "440bd8a035f88654c04d6ff63cd4bba37f77747a60b2c364f0962e8d26dd1d9b",
+  "target": "perl"
+}

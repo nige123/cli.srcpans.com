@@ -1,0 +1,180 @@
+{
+  "cases": [
+    {
+      "id": "page",
+      "inputs": [
+        "index.html"
+      ],
+      "expected": "text/html"
+    },
+    {
+      "id": "capitals",
+      "inputs": [
+        "photo.JPG"
+      ],
+      "expected": "image/jpeg"
+    },
+    {
+      "id": "script",
+      "inputs": [
+        "app.js"
+      ],
+      "expected": "text/javascript"
+    },
+    {
+      "id": "module",
+      "inputs": [
+        "app.mjs"
+      ],
+      "expected": "text/javascript"
+    },
+    {
+      "id": "data",
+      "inputs": [
+        "a.json"
+      ],
+      "expected": "application/json"
+    },
+    {
+      "id": "drawing",
+      "inputs": [
+        "logo.svg"
+      ],
+      "expected": "image/svg+xml"
+    },
+    {
+      "id": "only-the-last-ending",
+      "inputs": [
+        "backup.tar.gz"
+      ],
+      "expected": "application/gzip"
+    },
+    {
+      "id": "double-ending-is-the-last",
+      "inputs": [
+        "page.html.exe"
+      ],
+      "expected": "application/octet-stream"
+    },
+    {
+      "id": "in-a-folder",
+      "inputs": [
+        "/srv/files/a.pdf"
+      ],
+      "expected": "application/pdf"
+    },
+    {
+      "id": "windows-folder",
+      "inputs": [
+        "C:\\files\\a.png"
+      ],
+      "expected": "image/png"
+    },
+    {
+      "id": "dot-in-the-folder",
+      "inputs": [
+        "site.html/readme"
+      ],
+      "expected": "application/octet-stream"
+    },
+    {
+      "id": "no-ending",
+      "inputs": [
+        "README"
+      ],
+      "expected": "application/octet-stream"
+    },
+    {
+      "id": "unknown",
+      "inputs": [
+        "data.qqq"
+      ],
+      "expected": "application/octet-stream"
+    },
+    {
+      "id": "hidden-file",
+      "inputs": [
+        ".html"
+      ],
+      "expected": "application/octet-stream"
+    },
+    {
+      "id": "hidden-file-with-an-ending",
+      "inputs": [
+        ".notes.txt"
+      ],
+      "expected": "text/plain"
+    },
+    {
+      "id": "ends-with-a-dot",
+      "inputs": [
+        "a."
+      ],
+      "expected": "application/octet-stream"
+    },
+    {
+      "id": "empty",
+      "inputs": [
+        ""
+      ],
+      "expected": "application/octet-stream"
+    },
+    {
+      "id": "space-after",
+      "inputs": [
+        "a.html "
+      ],
+      "expected": "application/octet-stream"
+    },
+    {
+      "id": "line-after",
+      "inputs": [
+        "a.html\n"
+      ],
+      "expected": "application/octet-stream"
+    },
+    {
+      "id": "other-languages",
+      "inputs": [
+        "日本.csv"
+      ],
+      "expected": "text/csv"
+    },
+    {
+      "id": "document",
+      "inputs": [
+        "letter.docx"
+      ],
+      "expected": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    },
+    {
+      "id": "font",
+      "inputs": [
+        "a.woff2"
+      ],
+      "expected": "font/woff2"
+    },
+    {
+      "id": "sound",
+      "inputs": [
+        "a.mp3"
+      ],
+      "expected": "audio/mpeg"
+    },
+    {
+      "id": "film",
+      "inputs": [
+        "a.mp4"
+      ],
+      "expected": "video/mp4"
+    },
+    {
+      "id": "lookalike-letter",
+      "inputs": [
+        "a.ſvg"
+      ],
+      "expected": "application/octet-stream"
+    }
+  ],
+  "invalid": []
+}

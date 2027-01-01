@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "choose-content-type",
+  "title": "Tell a file's type from its name",
+  "does": "Gives the content type for a file name.",
+  "status": "ready",
+  "catches": "A file of an unknown kind is sent as a web page.",
+  "contract": {
+    "id": "choose-content-type",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "name",
+        "type": "text",
+        "error": "INVALID_NAME"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

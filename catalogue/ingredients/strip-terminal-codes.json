@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "strip-terminal-codes",
+  "title": "Take the colour codes out of terminal text",
+  "does": "Removes colour, cursor and link codes, and leaves the words.",
+  "status": "ready",
+  "catches": "Words vanish with the codes, or stray codes are left in a log.",
+  "contract": {
+    "id": "strip-terminal-codes",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "text",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "text"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}

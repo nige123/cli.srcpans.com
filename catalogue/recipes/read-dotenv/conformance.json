@@ -1,0 +1,300 @@
+{
+  "cases": [
+    {
+      "id": "two",
+      "inputs": [
+        "A=1\nB=two\n"
+      ],
+      "expected": {
+        "A": "1",
+        "B": "two"
+      }
+    },
+    {
+      "id": "empty",
+      "inputs": [
+        ""
+      ],
+      "expected": {}
+    },
+    {
+      "id": "blank-lines-and-comments",
+      "inputs": [
+        "# hi\n\n  # there\nA=1\n  \n"
+      ],
+      "expected": {
+        "A": "1"
+      }
+    },
+    {
+      "id": "no-last-line-end",
+      "inputs": [
+        "A=1"
+      ],
+      "expected": {
+        "A": "1"
+      }
+    },
+    {
+      "id": "empty-value",
+      "inputs": [
+        "A=\nB=2"
+      ],
+      "expected": {
+        "A": "",
+        "B": "2"
+      }
+    },
+    {
+      "id": "spaces-around",
+      "inputs": [
+        "  A = one two  \n"
+      ],
+      "expected": {
+        "A": "one two"
+      }
+    },
+    {
+      "id": "export",
+      "inputs": [
+        "export A=1\nexport\tB=2"
+      ],
+      "expected": {
+        "A": "1",
+        "B": "2"
+      }
+    },
+    {
+      "id": "called-export",
+      "inputs": [
+        "export=1"
+      ],
+      "expected": {
+        "export": "1"
+      }
+    },
+    {
+      "id": "equals-in-a-value",
+      "inputs": [
+        "URL=postgres://u:p@h/db?a=b"
+      ],
+      "expected": {
+        "URL": "postgres://u:p@h/db?a=b"
+      }
+    },
+    {
+      "id": "comment-after-a-space",
+      "inputs": [
+        "A=1 # one\nB= # none"
+      ],
+      "expected": {
+        "A": "1",
+        "B": ""
+      }
+    },
+    {
+      "id": "hash-in-a-password",
+      "inputs": [
+        "A=pa#ss\nB=#x"
+      ],
+      "expected": {
+        "A": "pa#ss",
+        "B": "#x"
+      }
+    },
+    {
+      "id": "single-quotes-are-exact",
+      "inputs": [
+        "A='a\\n $B #c '"
+      ],
+      "expected": {
+        "A": "a\\n $B #c "
+      }
+    },
+    {
+      "id": "double-quotes",
+      "inputs": [
+        "A=\"a\\nb\\t\\\"c\\\" \\\\ #d\""
+      ],
+      "expected": {
+        "A": "a\nb\t\"c\" \\ #d"
+      }
+    },
+    {
+      "id": "unknown-escape-stays",
+      "inputs": [
+        "A=\"C:\\dir\""
+      ],
+      "expected": {
+        "A": "C:\\dir"
+      }
+    },
+    {
+      "id": "escaped-backslash-before-n",
+      "inputs": [
+        "A=\"\\\\n\""
+      ],
+      "expected": {
+        "A": "\\n"
+      }
+    },
+    {
+      "id": "quoted-over-two-lines",
+      "inputs": [
+        "KEY=\"one\ntwo\"\nB=2"
+      ],
+      "expected": {
+        "KEY": "one\ntwo",
+        "B": "2"
+      }
+    },
+    {
+      "id": "comment-after-quotes",
+      "inputs": [
+        "A=\"x\" # note\nB='y'#z"
+      ],
+      "expected": {
+        "A": "x",
+        "B": "y"
+      }
+    },
+    {
+      "id": "quote-inside-a-plain-value",
+      "inputs": [
+        "A=it's"
+      ],
+      "expected": {
+        "A": "it's"
+      }
+    },
+    {
+      "id": "nothing-is-run-or-filled-in",
+      "inputs": [
+        "A=$(whoami)\nB=${A}\nC=`id`"
+      ],
+      "expected": {
+        "A": "$(whoami)",
+        "B": "${A}",
+        "C": "`id`"
+      }
+    },
+    {
+      "id": "last-one-wins",
+      "inputs": [
+        "A=1\nA=2"
+      ],
+      "expected": {
+        "A": "2"
+      }
+    },
+    {
+      "id": "network-line-endings",
+      "inputs": [
+        "A=1\r\nB=\"x\"\r\n"
+      ],
+      "expected": {
+        "A": "1",
+        "B": "x"
+      }
+    },
+    {
+      "id": "mark-at-the-start",
+      "inputs": [
+        "﻿A=1"
+      ],
+      "expected": {
+        "A": "1"
+      }
+    },
+    {
+      "id": "other-languages",
+      "inputs": [
+        "A=naïve 日本"
+      ],
+      "expected": {
+        "A": "naïve 日本"
+      }
+    },
+    {
+      "id": "numbers-stay-words",
+      "inputs": [
+        "A=007\nB=true"
+      ],
+      "expected": {
+        "A": "007",
+        "B": "true"
+      }
+    },
+    {
+      "id": "return-inside-a-value",
+      "inputs": [
+        "A=1\rB=2\nC=3"
+      ],
+      "expected": {
+        "A": "1\rB=2",
+        "C": "3"
+      }
+    },
+    {
+      "id": "two-returns-before-a-line-end",
+      "inputs": [
+        "A=1\r\r\nB=2"
+      ],
+      "expected": {
+        "A": "1",
+        "B": "2"
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "id": "only-a-return",
+      "inputs": [
+        "\r"
+      ],
+      "error": "INVALID_SETTINGS"
+    },
+    {
+      "id": "no-equals",
+      "inputs": [
+        "A"
+      ],
+      "error": "INVALID_SETTINGS"
+    },
+    {
+      "id": "broken-line-in-the-middle",
+      "inputs": [
+        "A=1\nnonsense\nB=2"
+      ],
+      "error": "INVALID_SETTINGS"
+    },
+    {
+      "id": "name-starts-with-a-number",
+      "inputs": [
+        "1A=x"
+      ],
+      "error": "INVALID_SETTINGS"
+    },
+    {
+      "id": "space-in-a-name",
+      "inputs": [
+        "A B=1"
+      ],
+      "error": "INVALID_SETTINGS"
+    },
+    {
+      "id": "quotes-never-closed",
+      "inputs": [
+        "A=\"x\nB=2"
+      ],
+      "error": "INVALID_SETTINGS"
+    },
+    {
+      "id": "words-after-quotes",
+      "inputs": [
+        "A=\"x\" y"
+      ],
+      "error": "INVALID_SETTINGS"
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "cases": [
+    {
+      "id": "plain",
+      "inputs": [
+        "Hello"
+      ],
+      "expected": "Hello"
+    },
+    {
+      "id": "empty",
+      "inputs": [
+        ""
+      ],
+      "expected": ""
+    },
+    {
+      "id": "colour",
+      "inputs": [
+        "\u001b[31mred\u001b[0m"
+      ],
+      "expected": "red"
+    },
+    {
+      "id": "several-settings",
+      "inputs": [
+        "\u001b[1;38;5;208mhot\u001b[m"
+      ],
+      "expected": "hot"
+    },
+    {
+      "id": "true-colour-with-colons",
+      "inputs": [
+        "\u001b[38:2::255:0:0mred\u001b[0m"
+      ],
+      "expected": "red"
+    },
+    {
+      "id": "cursor-and-clear",
+      "inputs": [
+        "\u001b[2J\u001b[10;5Hhere\u001b[K"
+      ],
+      "expected": "here"
+    },
+    {
+      "id": "private-mode",
+      "inputs": [
+        "\u001b[?25lwait\u001b[?25h"
+      ],
+      "expected": "wait"
+    },
+    {
+      "id": "link-keeps-its-words",
+      "inputs": [
+        "\u001b]8;;https://example.com\u001b\\docs\u001b]8;;\u001b\\"
+      ],
+      "expected": "docs"
+    },
+    {
+      "id": "window-title-ended-by-a-bell",
+      "inputs": [
+        "\u001b]0;my title\u0007ready"
+      ],
+      "expected": "ready"
+    },
+    {
+      "id": "two-titles-keep-what-is-between",
+      "inputs": [
+        "\u001b]0;a\u0007one\u001b]0;b\u0007two"
+      ],
+      "expected": "onetwo"
+    },
+    {
+      "id": "character-set",
+      "inputs": [
+        "\u001b(Btext"
+      ],
+      "expected": "text"
+    },
+    {
+      "id": "save-and-restore",
+      "inputs": [
+        "\u001b7x\u001b8"
+      ],
+      "expected": "x"
+    },
+    {
+      "id": "one-character-form",
+      "inputs": [
+        "31mred0m"
+      ],
+      "expected": "red"
+    },
+    {
+      "id": "brackets-without-the-code",
+      "inputs": [
+        "[31m is red"
+      ],
+      "expected": "[31m is red"
+    },
+    {
+      "id": "lines-and-tabs-stay",
+      "inputs": [
+        "a\n\u001b[32m\tb\u001b[0m\nc\n"
+      ],
+      "expected": "a\n\tb\nc\n"
+    },
+    {
+      "id": "network-line-endings-stay",
+      "inputs": [
+        "\u001b[32ma\u001b[0m\r\nb"
+      ],
+      "expected": "a\r\nb"
+    },
+    {
+      "id": "other-languages",
+      "inputs": [
+        "\u001b[35m日本 naïve 👋\u001b[0m"
+      ],
+      "expected": "日本 naïve 👋"
+    },
+    {
+      "id": "cut-short-at-the-end",
+      "inputs": [
+        "ok\u001b[3"
+      ],
+      "expected": "ok"
+    },
+    {
+      "id": "unfinished-title-keeps-the-words",
+      "inputs": [
+        "\u001b]0;title and words"
+      ],
+      "expected": "0;title and words"
+    },
+    {
+      "id": "device-string",
+      "inputs": [
+        "\u001bPq#0\u001b\\after"
+      ],
+      "expected": "after"
+    },
+    {
+      "id": "codes-side-by-side",
+      "inputs": [
+        "\u001b[1m\u001b[4mx\u001b[0m\u001b[0m"
+      ],
+      "expected": "x"
+    }
+  ],
+  "invalid": []
+}
