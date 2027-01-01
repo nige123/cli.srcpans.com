@@ -56,8 +56,9 @@ on-the-mirror("kind/author/$commit/share.py", q:to/PYTHON/);
 on-the-mirror("kind/author/$commit/theirs.py", "# SPDX-License-Identifier: GPL-3.0-only\ndef in_two(items):\n    return []\n");
 on-the-mirror("closed/author/$commit/share.py", "def in_two(items):\n    return []\n");
 
+my $library = "file#$repo,{%*ENV<RAKULIB> // ''}";
 sub port(*@words, *%env) {
-    my %its = |%*ENV, SRCPANS_SOURCE_FROM => ~$root.add('mirror'), SRCPANS_HOME => ~$root.add('home'), |%env;
+    my %its = |%*ENV, RAKULIB => $library, SRCPANS_SOURCE_FROM => ~$root.add('mirror'), SRCPANS_HOME => ~$root.add('home'), |%env;
     my $ran = run |srcpans-command($repo), 'port', |@words, '--json', :out, :err, env => %its, cwd => $root;
     my %said = from-json($ran.out.slurp(:close));
     $ran.err.slurp(:close);
@@ -124,6 +125,6 @@ my %first = %index<providers><raku-divide-evenly>;
 is %first<rights><licence>, 'MIT', 'a ported recipe keeps the licence of what it was made from';
 ok %first<template>.contains('Copyright (c) 2012 Erik Rose'), '  and a copy taken home carries the notice';
 ok $repo.add('resources/operations/raku/divide-evenly.raku').slurp.contains('Copyright (c) 2012 Erik Rose'), '  as does the one srcpans carries';
-my $told = run |srcpans-command($repo), 'solve', 'divide a list into equal parts', '--for', 'raku', '--json', :out, :!err, env => %( |%*ENV, SRCPANS_HOME => ~$root.add('home') );
+my $told = run |srcpans-command($repo), 'solve', 'divide a list into equal parts', '--for', 'raku', '--json', :out, :!err, env => %( |%*ENV, RAKULIB => $library, SRCPANS_HOME => ~$root.add('home') );
 is from-json($told.out.slurp(:close))<adds>, '', '  and it is plain Raku, which adds no package';
 done-testing;
