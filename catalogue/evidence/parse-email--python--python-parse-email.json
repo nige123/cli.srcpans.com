@@ -1,0 +1,25 @@
+{
+  "adapter": "python-op-parse-email@1+c1ca7d12a2100b1f",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "python": "Python 3.12.3",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 19,
+  "provider": "python-parse-email",
+  "provider_version": "3.12",
+  "ran_at": "2027-01-01T12:54:05Z",
+  "recipe": "parse-email",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "194d7bfb55ba2429fce00febdf0d6f2718ae8bedf0124d7b62869f96336dbfa6",
+  "target": "python"
+}

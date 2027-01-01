@@ -1,0 +1,259 @@
+{
+  "cases": [
+    {
+      "id": "simple",
+      "inputs": [
+        "From: ann@example.com\nSubject: Hello\n\nHi Bob\n"
+      ],
+      "expected": {
+        "headers": [
+          [
+            "From",
+            "ann@example.com"
+          ],
+          [
+            "Subject",
+            "Hello"
+          ]
+        ],
+        "body": "Hi Bob\n"
+      }
+    },
+    {
+      "id": "no-body",
+      "inputs": [
+        "Subject: Hi"
+      ],
+      "expected": {
+        "headers": [
+          [
+            "Subject",
+            "Hi"
+          ]
+        ],
+        "body": ""
+      }
+    },
+    {
+      "id": "folded",
+      "inputs": [
+        "Subject: A long\n subject\n\nText"
+      ],
+      "expected": {
+        "headers": [
+          [
+            "Subject",
+            "A long subject"
+          ]
+        ],
+        "body": "Text"
+      }
+    },
+    {
+      "id": "folded-with-a-tab-twice",
+      "inputs": [
+        "Subject: A\n\tB\n   C\n\nx"
+      ],
+      "expected": {
+        "headers": [
+          [
+            "Subject",
+            "A B C"
+          ]
+        ],
+        "body": "x"
+      }
+    },
+    {
+      "id": "value-starts-on-the-next-line",
+      "inputs": [
+        "Subject:\n Hello\n\nx"
+      ],
+      "expected": {
+        "headers": [
+          [
+            "Subject",
+            "Hello"
+          ]
+        ],
+        "body": "x"
+      }
+    },
+    {
+      "id": "empty-header-keeps-the-next-one",
+      "inputs": [
+        "Subject:\nTo: bob@example.com\n\nx"
+      ],
+      "expected": {
+        "headers": [
+          [
+            "Subject",
+            ""
+          ],
+          [
+            "To",
+            "bob@example.com"
+          ]
+        ],
+        "body": "x"
+      }
+    },
+    {
+      "id": "network-line-endings",
+      "inputs": [
+        "To: bob@example.com\r\n\r\nOne\r\nTwo"
+      ],
+      "expected": {
+        "headers": [
+          [
+            "To",
+            "bob@example.com"
+          ]
+        ],
+        "body": "One\nTwo"
+      }
+    },
+    {
+      "id": "repeated-headers-in-order",
+      "inputs": [
+        "Received: from a\nTo: b\nreceived: from c\n\nx"
+      ],
+      "expected": {
+        "headers": [
+          [
+            "Received",
+            "from a"
+          ],
+          [
+            "To",
+            "b"
+          ],
+          [
+            "received",
+            "from c"
+          ]
+        ],
+        "body": "x"
+      }
+    },
+    {
+      "id": "colon-in-a-value-and-a-header-in-the-body",
+      "inputs": [
+        "Subject: Re: Lunch\n\nFirst\n\nTo: nobody"
+      ],
+      "expected": {
+        "headers": [
+          [
+            "Subject",
+            "Re: Lunch"
+          ]
+        ],
+        "body": "First\n\nTo: nobody"
+      }
+    },
+    {
+      "id": "accents-and-emoji",
+      "inputs": [
+        "Subject: Café ☕\n\nNaïve 🎉\n"
+      ],
+      "expected": {
+        "headers": [
+          [
+            "Subject",
+            "Café ☕"
+          ]
+        ],
+        "body": "Naïve 🎉\n"
+      }
+    },
+    {
+      "id": "body-starts-with-blank-lines",
+      "inputs": [
+        "To: b\n\n\n\n  x"
+      ],
+      "expected": {
+        "headers": [
+          [
+            "To",
+            "b"
+          ]
+        ],
+        "body": "\n\n  x"
+      }
+    },
+    {
+      "id": "parts-stay-as-text",
+      "inputs": [
+        "Content-Type: multipart/mixed; boundary=Z\n\n--Z\nContent-Type: text/plain\n\nhi\n--Z--\n"
+      ],
+      "expected": {
+        "headers": [
+          [
+            "Content-Type",
+            "multipart/mixed; boundary=Z"
+          ]
+        ],
+        "body": "--Z\nContent-Type: text/plain\n\nhi\n--Z--\n"
+      }
+    },
+    {
+      "id": "numbers-stay-text",
+      "inputs": [
+        "X-Order: 007\n\n010"
+      ],
+      "expected": {
+        "headers": [
+          [
+            "X-Order",
+            "007"
+          ]
+        ],
+        "body": "010"
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "id": "empty",
+      "inputs": [
+        ""
+      ],
+      "error": "INVALID_MESSAGE"
+    },
+    {
+      "id": "only-spaces",
+      "inputs": [
+        "  \n "
+      ],
+      "error": "INVALID_MESSAGE"
+    },
+    {
+      "id": "not-an-email",
+      "inputs": [
+        "Hello there\n\nThis is not an email"
+      ],
+      "error": "INVALID_MESSAGE"
+    },
+    {
+      "id": "a-broken-second-header",
+      "inputs": [
+        "To: b\nnonsense\n\nx"
+      ],
+      "error": "INVALID_MESSAGE"
+    },
+    {
+      "id": "starts-with-a-blank-line",
+      "inputs": [
+        "\nTo: b\n\nx"
+      ],
+      "error": "INVALID_MESSAGE"
+    },
+    {
+      "id": "space-before-the-colon",
+      "inputs": [
+        "To : b\n\nx"
+      ],
+      "error": "INVALID_MESSAGE"
+    }
+  ]
+}

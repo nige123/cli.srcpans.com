@@ -327,6 +327,21 @@
         "charset",
         "iconv"
       ]
+    },
+    {
+      "slug": "parse-email",
+      "title": "Parse an email message",
+      "does": "Splits the text of one email into its headers, in order, and its body.",
+      "terms": [
+        "email",
+        "parse an email",
+        "rfc 5322",
+        "mail headers"
+      ],
+      "takes": "text",
+      "gives": "headers and a body",
+      "always": "Return every header once, in its original order, and start the body straight after the first blank line.",
+      "recipe": "parse-email"
     }
   ]
 }

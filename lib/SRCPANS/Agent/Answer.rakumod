@@ -19,7 +19,7 @@ my constant OTHERS  = 3;                         # near recipes named, in case t
 sub answer-to(Str $problem, $catalogue, Str :$language! --> Hash) is export {
     my @found = $catalogue.find($problem, target => $language).List;
     my @leads = $catalogue.find-untested($problem).head(OTHERS).map(*<capability>);
-    @found    = () if @found and @leads and is-only-faint(@found[0]);
+    @found    = () if @found and @leads and (is-only-faint(@found[0]) or is-nearer(@leads[0], @found[0], $problem));
     return from-leads(@leads, :$language) unless @found;
 
     my %recipe = @found[0]<recipe>;

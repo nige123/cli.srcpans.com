@@ -1,0 +1,26 @@
+{
+  "schema": "srcpans.ingredient/1",
+  "slug": "parse-email",
+  "title": "Parse an email message into headers and body",
+  "does": "Splits the text of one email into its headers, in order, and its body.",
+  "status": "ready",
+  "catches": "An empty Subject swallows the header after it, or body text is read as a header.",
+  "contract": {
+    "id": "parse-email",
+    "version": 1,
+    "inputs": [
+      {
+        "name": "message",
+        "type": "text",
+        "error": "INVALID_TEXT"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "json"
+    },
+    "guarantees": [],
+    "effects": []
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them."
+}
