@@ -24,6 +24,7 @@ has $.pack is required;
 has $.profile is required;
 has $.catalogue is required;
 has $.project;
+has $.trust is required;            # names who should have published what
 
 my constant %OUTCOMES = %( pass => 'passed', fail => 'failed' );
 
@@ -42,7 +43,7 @@ method sign(Str $kind, Str $name, Str $subject, %predicate --> Str) {
 #| The records of one provider for one recipe, each by its digest.
 method release(%recipe, Str $target, %provider, %rights --> Hash) {
     my %record  = provider-record(%provider);
-    my %digests = provider_sha256 => self!keep-record(%record), lineage_sha256 => self!keep-record(lineage-record(%provider)),
+    my %digests = provider_sha256 => self!keep-record(%record), lineage_sha256 => self!keep-record(lineage-record(%provider, :$!trust)),
                   rights_sha256 => self!keep-record(%( schema => 'srcpans.rights/1', |%rights ));
     self!keep-value(%recipe<cases>);
     my %promise = published-promise(%recipe);

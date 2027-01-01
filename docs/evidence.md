@@ -110,6 +110,35 @@ own code that took its place. It changes nothing.
 `licence-change`. If `source` is not `read`, the news itself could not be had,
 and the answer is that nothing is known.
 
+## Who published a package
+
+PyPI keeps a signed record for packages published from a known workflow. Say
+who you expect, and where Sigstore’s list of its authorities is, in the trust
+list:
+
+```json
+"publishers": { "pkg:pypi/sampleproject": { "repository": "pypa/sampleproject", "workflow": "release.yml" } },
+"authorities": "/home/me/keys/trusted_root.json"
+```
+
+```sh
+srcpans upstream publisher FILE --package pkg:pypi/sampleproject --record FILE.provenance.json
+```
+
+It settles one thing: that workflow uploaded these bytes. It is not about the
+source in the repository, or a part taken out of the package, which needs a
+claim and checks of its own. srcpans asks PyPI for the record when it fetches
+a release, and reads it afterwards with no network. An old list of authorities
+may not know a newer key, so renew it from time to time.
+
+## Asking for more before adopting
+
+`"adopt_needs": ["publisher", "evidence"]` in the trust list holds a new
+adoption until the publisher is the one you named, or somebody you trust has
+signed a check of that very software. A known mismatch fails. Anything that
+could not be found out holds. It is looked at again when the change is
+accepted. Software already in use goes on running.
+
 ## A signed index
 
 If the trust list gives somebody the role `catalogue` for `srcpans.com`, then
@@ -141,5 +170,6 @@ and the review a person would read.
 ## Not there yet
 
 - Keyless signatures, made with a certificate, are `unsupported`.
-- Who published an upstream package is not checked, and every record says so.
+- Who published a package is only checked for PyPI, and only where it was
+  published from GitHub. Every other record says it was not.
 - Nothing is sent to a register. Carry the folder yourself.

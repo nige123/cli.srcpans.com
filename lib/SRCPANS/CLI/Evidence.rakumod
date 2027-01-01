@@ -14,6 +14,7 @@ use SRCPANS::Proof::Pack;
 use SRCPANS::Proof::Upstream;
 use SRCPANS::Signing::Cosign;
 use SRCPANS::Signing::Profile;
+use SRCPANS::Signing::Publisher;
 use SRCPANS::Signing::Snapshot;
 use SRCPANS::Signing::Trust;
 use SRCPANS::Change::Workspace;
@@ -36,13 +37,13 @@ method !folder-of($project?) { self.asked.flag('project') ?? self.asked.flag('pr
 #| The pack a command reads: one it is given, or the one kept here.
 method !pack(--> SRCPANS::Proof::Pack) {
     return SRCPANS::Proof::Pack.read-from(self.asked.flag('pack').IO) if self.asked.flag('pack');
-    my $kept = kept-pack-folder();
-    $kept.add('manifest.json').f ?? SRCPANS::Proof::Pack.read-from($kept) !! SRCPANS::Proof::Pack.new;
+    kept-pack();
 }
 
-method book(--> SRCPANS::Proof::Book) { SRCPANS::Proof::Book.new(pack => self!pack, trust => SRCPANS::Signing::Trust.load(project => self!folder-of)) }
+method book(--> SRCPANS::Proof::Book) { SRCPANS::Proof::Book.new(pack => self!pack, trust => self!trust-list) }
 
-method !profile() { SRCPANS::Signing::Profile.named(self.asked.needed-flag('profile'), project => self!folder-of) }
+method !trust-list() { SRCPANS::Signing::Trust.load(project => self!folder-of) }
+method !profile()    { SRCPANS::Signing::Profile.named(self.asked.needed-flag('profile'), project => self!folder-of) }
 
 # ---- Whose word counts here
 
@@ -85,7 +86,7 @@ method !make-a-release() {
     stop-with('INVALID_ARGUMENT', phrase('actions.is-already-there-choose', :$into)) if $into.e;
 
     my %provider = $catalogue.provider(%mix<provider>);
-    my $maker    = SRCPANS::Proof::Maker.new(pack => SRCPANS::Proof::Pack.new, profile => self!profile, :$catalogue);
+    my $maker    = SRCPANS::Proof::Maker.new(pack => SRCPANS::Proof::Pack.new, profile => self!profile, trust => self!trust-list, :$catalogue);
     my %made     = $maker.implementation(%recipe, $target, %provider, %provider<rights>);
     my $release  = $maker.sign-release(%recipe, $target, $maker.release(%recipe, $target, %provider, %provider<rights>));
     $maker.pack.write-to($into);
@@ -95,7 +96,7 @@ method !make-a-release() {
 #| Everything in a pack, judged by the list on this machine.  One that cannot
 #| be used is said; it is never passed over.
 method !verify-a-pack(Str $folder) {
-    my $book = SRCPANS::Proof::Book.new(pack => SRCPANS::Proof::Pack.read-from($folder.IO), trust => SRCPANS::Signing::Trust.load(project => self!folder-of));
+    my $book = SRCPANS::Proof::Book.new(pack => SRCPANS::Proof::Pack.read-from($folder.IO), trust => self!trust-list);
     my @all  = $book.statements.map({ %( |(.<kind name subject sha256 finding reason why signer about>:p) ) });
     my @bad  = (|@all.grep(*<finding> ne 'valid_trusted'), |$book.refused);
     my $missing = self!missing-from($book);
@@ -141,7 +142,7 @@ method !make-evidence() {
     stop-with('UNKNOWN_BINDING', phrase($prepared ?? 'change.nothing-is-prepared-for-start' !! 'change.is-not-in-use', :$name)) without $binding;
 
     my $pack   = SRCPANS::Proof::Pack.new;
-    my $maker  = SRCPANS::Proof::Maker.new(:$pack, profile => self!profile, catalogue => self.catalogue, project => self.project);
+    my $maker  = SRCPANS::Proof::Maker.new(:$pack, profile => self!profile, trust => self!trust-list, catalogue => self.catalogue, project => self.project);
     my $target = self.project.uses{$name}<target> // 'raku';
     $target    = $binding<provider><language> if $prepared;
     my %recipe = self.catalogue.wanted-recipe($binding<recipe>);
@@ -166,10 +167,9 @@ method !already-claimed(%made) {
 }
 
 sub keep-with(SRCPANS::Proof::Pack $new) {
-    my $kept = kept-pack-folder();
-    my $pack = $kept.add('manifest.json').f ?? SRCPANS::Proof::Pack.read-from($kept) !! SRCPANS::Proof::Pack.new;
+    my $pack = kept-pack();
     $pack.add-all($new);
-    $pack.write-to($kept);
+    $pack.write-to(kept-pack-folder());
 }
 
 #| Somebody else's pack, put with ours.  Taking it in trusts nobody new.
@@ -192,7 +192,7 @@ method !export-evidence() {
 #| What each statement would tell whoever received it.  It sends nothing.
 method !preview-evidence() {
     my $folder = self.asked.words[1] // stop-with('INVALID_ARGUMENT', phrase('proof.which-pack'));
-    my $book   = SRCPANS::Proof::Book.new(pack => SRCPANS::Proof::Pack.read-from($folder.IO), trust => SRCPANS::Signing::Trust.load(project => self!folder-of));
+    my $book   = SRCPANS::Proof::Book.new(pack => SRCPANS::Proof::Pack.read-from($folder.IO), trust => self!trust-list);
     my @each   = what-would-leave($book);
     my $kept   = @each.grep(*<stays>).elems;
     outcome('SHOWN', phrase('proof.would-leave', count => @each - $kept, :$kept), destination => (self.asked.flag('destination') // Nil), sent => False, statements => @each.Array);
@@ -202,7 +202,7 @@ method !withdraw-evidence() {
     my $digest = self.asked.words[1] // '';
     my $claim  = self.book.claim($digest) // stop-with('EVIDENCE_MISSING', phrase('proof.no-such-statement'));
     my $pack   = SRCPANS::Proof::Pack.new;
-    my $maker  = SRCPANS::Proof::Maker.new(:$pack, profile => self!profile, catalogue => self.catalogue);
+    my $maker  = SRCPANS::Proof::Maker.new(:$pack, profile => self!profile, trust => self!trust-list, catalogue => self.catalogue);
     my $taken  = $maker.withdraw($claim, self.asked.needed-flag('because'));
     keep-with($pack);
     outcome('EVIDENCE_MADE', phrase('proof.taken-back', name => $claim<name>), claim => $digest, withdrawal => $taken);
@@ -220,7 +220,7 @@ method promises() {
 }
 
 method upstream() {
-    self!what-to-do('upstream', 'assess');
+    return self!who-published if self!what-to-do('upstream', 'assess', 'publisher') eq 'publisher';
     my %event = read-event(self.asked.words[1] // stop-with('INVALID_ARGUMENT', phrase('proof.which-event')));
     return outcome('UNASSESSED', phrase('proof.source-not-read', package => %event<package>), :!ok, :%event) unless was-read(%event);
     my @here   = made-from(self.project, %event);
@@ -232,4 +232,20 @@ method upstream() {
     return outcome('FLAW_FOUND', phrase('proof.known-affected', count => $known, :$maybe), :!ok, |%facts) if $known and %event<happened> eq any(<flaw withdrawn>);
     return outcome('UNASSESSED', phrase('proof.maybe-affected', count => $known + $maybe), :!ok, |%facts) if $known or $maybe;
     outcome('NO_ALERTS', phrase('proof.not-affected', package => %event<package>), |%facts);
+}
+
+#| Who published a file from an archive, from the record kept with it.
+method !who-published() {
+    my $file    = (self.asked.words[1] // stop-with('INVALID_ARGUMENT', phrase('proof.which-release'))).IO;
+    my $package = self.asked.needed-flag('package');
+    my $record  = self.asked.flag('record');
+    stop-with('INVALID_ARGUMENT', phrase('proof.which-release')) unless $file.f and (not $record.defined or $record.IO.f);
+    my %found = publisher-of($file, $package, $record.defined ?? $record.IO.slurp !! Nil, trust => self!trust-list);
+    my $code  = do given %found<finding> {
+        when 'valid_trusted'   { 'VERIFIED'           }
+        when 'valid_untrusted' { 'EVIDENCE_UNTRUSTED' }
+        when 'invalid'         { 'EVIDENCE_INVALID'   }
+        default                { 'EVIDENCE_MISSING'   }
+    };
+    outcome($code, %found<why>, ok => $code eq 'VERIFIED', |%found, :$package, sha256 => digest-of-file($file), covers => phrase('signing.publisher-covers'));
 }

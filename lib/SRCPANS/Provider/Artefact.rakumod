@@ -7,6 +7,7 @@ use SRCPANS::Document;
 use SRCPANS::Home;
 use SRCPANS::Rights;
 use SRCPANS::Provider::Worker;
+use SRCPANS::Signing::Publisher;
 use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Provider::Artefact;
@@ -19,6 +20,23 @@ sub keep-artefact(%provider, %policy, Bool :$offline) is export {
     check-permission($_, %provider, %policy) for <fetch install>;
     stop-with('ARTEFACT_MISSING', phrase('provider.is-not-on-this-machine', file => $artefact<file>)) if $offline;
     unpack(fetched($artefact), $artefact);
+    ask-who-published(%provider) if (%provider<package> // '').starts-with('pkg:pypi/');
+}
+
+#| PyPI's own record of who uploaded it, asked of PyPI, where the release came
+#| from.  Not getting an answer is no trouble, and is not taken for a no.
+sub ask-who-published(%provider) {
+    my ($name, $version) = %provider<package>.subst('pkg:pypi/', '').split('@');
+    my %ended = run-bounded(
+        ['curl', '-sS', '--proto', '=https', '--max-filesize', '5000000', '-w', '\n%{http_code}', '--', "https://pypi.org/integrity/$name/$version/%provider<artefact><file>/provenance"],
+        '',
+        seconds => 30,
+    );
+    return if %ended<exit>;
+    given %ended<out>.lines.tail {
+        when '200' { keep-record(%provider<artefact>, %ended<out>.lines.head(*-1).join("\n")) }
+        when '404' { keep-record(%provider<artefact>, 'none') }
+    }
 }
 
 sub fetched(%artefact --> IO::Path) {

@@ -71,6 +71,7 @@ sub who-uses(%r --> List) is export {
 }
 
 sub came-from(%r --> List) is export {
+    return (|table((['package', %r<package>], ['published by', %r<publisher> // 'not known'], ['covers', %r<covers>])), '', 'next:  srcpans help upstream').List if %r<covers>;
     my @here   = (%r<here> // []).map({ [.<operation>, .<relation>.subst('-', ' ', :g), .<version> // '', .<relevance>.subst('-', ' ', :g), .<tests>.join(', ')] });
     my @others = (%r<others> // []).map({ [.<consumer>, 'says it runs it', '', .<relevance>.subst('-', ' ', :g), ''] });
     my $first  = (%r<here> // []).first(*<relevance> ne 'not-this-version');

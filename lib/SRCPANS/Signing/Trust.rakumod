@@ -8,7 +8,9 @@
 #                      "may": { "verify": ["dispatch.example"] }, "until": "…", "revoked": false } ],
 #       "needs":   { "implementation": ["conformance"], "reliance": [] },
 #       "consumers": { "dispatch.example": ["promise:…"] },
-#       "suites": ["…"], "fresh_for_days": 90 }
+#       "suites": ["…"], "fresh_for_days": 90,
+#       "publishers": { "pkg:pypi/NAME": { "repository": "OWNER/NAME", "workflow": "release.yml" } },
+#       "authorities": "/path/to/trusted_root.json", "adopt_needs": ["publisher", "evidence"] }
 use v6.d;
 use Digest::SHA256::Native;
 use SRCPANS::Settings;
@@ -24,7 +26,8 @@ has DateTime $.now = DateTime.now(:0timezone);
 has %!by-hint;
 
 my constant ROLES  = <declare implement rely verify release catalogue>;
-my constant FIELDS = <schema revision signers needs consumers suites fresh_for_days>;
+my constant FIELDS = <schema revision signers needs consumers suites fresh_for_days publishers authorities adopt_needs>;
+my constant WANTS  = <publisher evidence>;
 
 #| What a signer must be allowed to do, to make each kind of statement.
 my constant %ROLE-FOR = %( promise => 'declare', implementation => 'implement', reliance => 'rely', verification => 'verify', release => 'release', catalogue => 'catalogue' );
@@ -46,6 +49,7 @@ method load(IO::Path :$project, *%rest) {
 method from-said(%said, *%rest) {
     my $wrong = ((%said<schema> // '') ne 'srcpans.trust/1' or so %said.keys.first({ $_ eq none(FIELDS) }) or %said<signers> !~~ Positional);
     stop-with('INVALID_DOCUMENT', phrase('signing.trust-not-read')) if $wrong;
+    stop-with('INVALID_DOCUMENT', phrase('signing.trust-not-read')) if (%said<adopt_needs> // []).list.first({ $_ eq none(WANTS) }).defined;
     for %said<signers>.list -> $signer {
         my $is-whole = ($signer<may> ~~ Associative and not $signer<may>.keys.first({ $_ eq none(ROLES) }));
         stop-with('INVALID_DOCUMENT', phrase('signing.trust-not-read')) unless $is-whole and $signer<name> and $signer<public_key>;
@@ -57,6 +61,21 @@ method signers(--> List)   { %!said<signers>.list }
 method revision(--> Str)   { ~(%!said<revision> // 'none') }
 method is-empty(--> Bool)  { not %!said<signers>.elems }
 method fresh-for(--> Int)  { (%!said<fresh_for_days> // EVIDENCE-DAYS).Int }
+
+#| Whether a new adoption has to have this before it may be approved.
+method wants(Str $what --> Bool) { so (%!said<adopt_needs> // []).list.first(* eq $what) }
+
+#| The one who should have published a package, whatever its version.
+method publisher-for(Str $package) {
+    my $found = (%!said<publishers> // {}){$package.split('@')[0]};
+    ($found<repository> and $found<workflow>) ?? $found !! Nil;
+}
+
+#| Sigstore's list of its own authorities, kept where this list says.
+method authorities() {
+    my $file = (%!said<authorities> // return Nil).IO;
+    $file.f ?? $file.slurp !! Nil;
+}
 
 #| The signer whose key a bundle names.  A bundle names a key; only this list
 #| says whose it is.

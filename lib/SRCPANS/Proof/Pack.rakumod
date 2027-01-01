@@ -23,6 +23,11 @@ my constant SCHEMA = 'iz4-exchange/1';
 #| The one this machine keeps.  Nothing is sent from it.
 sub kept-pack-folder(--> IO::Path) is export { private-folder('evidence') }
 
+sub kept-pack(--> SRCPANS::Proof::Pack) is export {
+    my $kept = kept-pack-folder();
+    $kept.add('manifest.json').f ?? SRCPANS::Proof::Pack.read-from($kept) !! SRCPANS::Proof::Pack.new;
+}
+
 method add-bundle(Str $text --> Str)  { my $bytes = $text.encode; my $digest = digest-of-bytes($bytes); %!bundles{$digest} = $bytes; $digest }
 method add-object(Blob $bytes --> Str) { my $digest = digest-of-bytes($bytes); %!objects{$digest} = $bytes; $digest }
 

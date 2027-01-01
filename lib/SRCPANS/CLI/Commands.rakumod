@@ -233,10 +233,10 @@ constant @COMMANDS is export = (
         name    => 'upstream',
         group   => 'Evidence',
         does    => 'news about a package: what here came from it?',
-        usage   => 'srcpans upstream assess FILE',
+        usage   => 'srcpans upstream [assess FILE | publisher FILE --package PACKAGE --record FILE]',
         example => 'srcpans upstream assess news.json',
-        flags   => <pack>,
-        more    => 'Finds what runs it, and your own code that took its place. It changes nothing.',
+        flags   => <pack package record>,
+        more    => 'assess finds what runs it, and your own code that took its place. publisher checks who uploaded a file, from PyPI’s signed record. Neither changes anything.',
     },
 
     {

@@ -1,0 +1,10 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Recorded for t/40-publisher.rakutest, and never installed or run.
+#
+# sampleproject-4.0.0-py3-none-any.whl and its .provenance.json are from PyPI,
+# as published by the Python Packaging Authority in November 2024. MIT
+# licence, which is inside the wheel. Copyright (c) 2016 The Python Packaging
+# Authority (PyPA). They do not endorse srcpans.
+#
+# sigstore-trusted-root.json is Sigstore's public list of its own authorities,
+# copied from the sigstore packages that come with npm. Apache-2.0.

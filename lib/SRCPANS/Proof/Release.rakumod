@@ -10,6 +10,7 @@ use SRCPANS::Home;
 use SRCPANS::Provider::Adapter;
 use SRCPANS::Provider::Runtime;
 use SRCPANS::Provider::Worker;
+use SRCPANS::Signing::Publisher;
 use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Proof::Release;
@@ -62,16 +63,16 @@ sub adapter-files(Str $adapter --> List) {
     (%( path => "workers/{$file.basename}", bytes => $file.s, sha256 => digest-of-file($file) ),);
 }
 
-#| Where it came from.  The package archive's own signature was not looked at
-#| unless this says so: a name and a digest are not who published it.
-sub lineage-record(%provider --> Hash) is export {
+#| Where it came from, and what is known of who published it.  A name and a
+#| digest are not who published it.  A translation has no publisher but us.
+sub lineage-record(%provider, :$trust! --> Hash) is export {
     my $origin    = %provider<origin>;
     my $published = (%provider<artefact>.defined and not $origin.defined);
     %(
         schema    => 'srcpans.lineage/1',
         relation  => ($origin.defined ?? 'translation' !! (%provider<kind> // '') eq 'local' ?? 'uncertain' !! %provider<artefact> ?? 'unchanged' !! 'native'),
         upstream  => %( package => %provider<package>, version => %provider<version>, |(distribution_sha256 => .<sha256>, unpacked_sha256 => .<tree_sha256> with %provider<artefact>) ),
-        publisher => %( finding => $published ?? 'unsupported' !! 'absent', why => phrase($published ?? 'signing.publisher-not-checked' !! 'signing.no-publisher') ),
+        publisher => ($published ?? publisher-of-kept(%provider, :$trust) !! %( finding => 'absent', why => phrase('signing.no-publisher') )),
         |(:$origin with $origin),
     );
 }

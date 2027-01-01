@@ -63,6 +63,20 @@ method agrees(Str $bundle, Str :$key!, Str :$subject!, Str :$address! --> Bool) 
     %ended<exit> == 0;
 }
 
+#| Whether an identity like this one published this file, by a certificate
+#| from Sigstore's own authorities and its public log.  All of that is in the
+#| bundle and the list of authorities, so nobody is asked.
+method published(Str $bundle, IO::Path :$file!, Str :$identity!, Str :$issuer!, Str :$address!, Str :$authorities! --> Bool) {
+    must-be-tested(self);
+    my %ended = self!run-it(
+        -> $folder { ('verify-blob-attestation', '--bundle', "$folder/bundle", '--type', $address, '--trusted-root', "$folder/authorities",
+            '--certificate-identity-regexp', $identity, '--certificate-oidc-issuer', $issuer, $file.absolute) },
+        { :$bundle, :$authorities },
+    );
+    stop-with('UNASSESSED', phrase('signing.took-too-long')) if %ended<timed-out>;
+    %ended<exit> == 0;
+}
+
 sub must-be-tested($cosign) {
     return if $cosign.is-tested;
     stop-with('TOOL_UNAVAILABLE', phrase('signing.untested-cosign', version => $cosign.version, tested => COSIGN-TESTED.join(', ')));

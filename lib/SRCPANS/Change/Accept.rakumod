@@ -13,6 +13,7 @@ use SRCPANS::Change::Prepare;
 use SRCPANS::Change::Review;
 use SRCPANS::Change::Workspace;
 use SRCPANS::Rights;
+use SRCPANS::Proof::Assurance;
 use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Change::Accept;
@@ -43,6 +44,8 @@ sub check-still-true($project, $catalogue, %kept) {
     my $moved = %now.keys.sort.first({ canonical(%now{$_}) ne canonical(%change<base>{$_}) });
     stale(phrase('change.the-project-changed', :$moved)) with $moved;
     check-provider-is-as-reviewed($catalogue, %change<proposed>, $project);
+    my $unmet = assurance-checks($project, $catalogue, %change<proposed>).first(*<outcome> ne 'pass');
+    stale($unmet<why>) with $unmet;
 }
 
 sub check-provider-is-as-reviewed($catalogue, %proposed, $project) {

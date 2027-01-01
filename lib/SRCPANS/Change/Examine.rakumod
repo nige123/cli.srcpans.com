@@ -13,6 +13,7 @@ use SRCPANS::Provider::Worker;
 use SRCPANS::Provider::Runtime;
 use SRCPANS::Change::Prepare;
 use SRCPANS::Evidence::Trial;
+use SRCPANS::Proof::Assurance;
 use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Change::Examine;
@@ -20,7 +21,7 @@ unit module SRCPANS::Change::Examine;
 sub examine($project, $catalogue, Str $name, Str :$against = 'locked' --> Hash) is export {
     my ($work, $candidate) = current-candidate($project, $name);
     my %binding = $candidate<proposed>;
-    my @checks  = |provider-checks($project, $catalogue, $work, $candidate, $against), promise-check($work, %binding<promise><consumer>);
+    my @checks  = |provider-checks($project, $catalogue, $work, $candidate, $against), promise-check($work, %binding<promise><consumer>), |assurance-checks($project, $catalogue, %binding);
 
     $work.keep('evidence', {
         schema => 'srcpans.trial/1', binding => $name, outcome => overall(@checks), :@checks, candidate => digest-of($candidate),

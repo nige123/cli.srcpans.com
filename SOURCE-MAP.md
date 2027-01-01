@@ -44,6 +44,8 @@ and every source file in the repo is named here.
 | what the review advises about a prepared change | `lib/SRCPANS/Proof/Decision.rakumod` | `t/37-evidence.rakutest` | |
 | what may leave in a pack | `lib/SRCPANS/Proof/Disclosure.rakumod` | `t/37-evidence.rakutest` | `docs/evidence.md`. Nothing sends one |
 | what news about a package finds | `lib/SRCPANS/Proof/Upstream.rakumod` | `t/39-upstream-news.rakutest` | `docs/evidence.md` |
+| who published an upstream package | `lib/SRCPANS/Signing/Publisher.rakumod` | `t/40-publisher.rakutest` | `docs/evidence.md` |
+| what a team may require before an adoption | `lib/SRCPANS/Proof/Assurance.rakumod` | `t/40-publisher.rakutest` | `docs/evidence.md` |
 | when a signed index may replace the one here | `lib/SRCPANS/Signing/Snapshot.rakumod` | `t/38-evidence-that-lies.rakutest` | `tools/sign-index`; the website serves the signature |
 | how srcpans updates itself | `lib/SRCPANS/Update.rakumod` | `t/31-update.rakutest` | the names in `.github/workflows/binaries.yml` |
 | an outcome's exit code | `lib/SRCPANS/Settings.rakumod` | `t/20-agent-cases.rakutest`, `t/22-agent-decisions.rakutest` | `docs/cli.md` |
@@ -67,6 +69,8 @@ and every source file in the repo is named here.
 |---|---|
 | `lib/SRCPANS/CLI/Evidence.rakumod` | The commands about signed evidence. |
 | `lib/SRCPANS/CLI/Screens/Evidence.rakumod` | Signed evidence as a person reads it. |
+| `lib/SRCPANS/Proof/Assurance.rakumod` | What a team may ask for before new software is adopted. |
+| `lib/SRCPANS/Signing/Publisher.rakumod` | Who published an upstream package, from the archive’s signed record. |
 | `lib/SRCPANS/Proof/Book.rakumod` | What signed statements add up to: who keeps a promise, and who relies on it. |
 | `lib/SRCPANS/Proof/Decision.rakumod` | Keep, compare or investigate a prepared change, and why. |
 | `lib/SRCPANS/Proof/Disclosure.rakumod` | What a pack would tell somebody. |

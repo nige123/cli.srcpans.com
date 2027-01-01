@@ -1,0 +1,105 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Who published a real package, from PyPI's real record of it, and what a
+# team that insists on knowing is told.  The record and the release were
+# saved once; the network is never used.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use Disposable;
+use Signers;
+
+unless cosign-is-here() { skip-rest 'Cosign is not kept here'; exit }
+
+my $fixtures = $repo.add('t/fixtures/pypi');
+my $wheel    = $fixtures.add('sampleproject-4.0.0-py3-none-any.whl');
+my $record   = $fixtures.add('sampleproject-4.0.0-py3-none-any.whl.provenance.json');
+my $root     = $*HOME.add(".local/share/srcpans-dev/red/publisher-$*PID");
+$root.mkdir;
+END { run 'rm', '-rf', '--', ~$root if $root.defined and $root.Str.contains('/srcpans-dev/red/') }
+
+my %known    = 'pkg:pypi/sampleproject' => { repository => 'pypa/sampleproject', workflow => 'release.yml' };
+my $signers  = Signers.make($root, { recipes => %( implement => ['recipes.example'], verify => ['recipes.example'], release => ['batch-orders'] ) });
+my $project  = Disposable.make(:$repo);
+END { .remove with $project }
+
+#| A trust list of its own for each case, so that they can run together.
+sub trusting(Str $name, *%more --> Hash) {
+    my $file = $root.add("$name.json");
+    $file.spurt(to-json(%( |from-json($signers.trust.slurp), authorities => ~$fixtures.add('sigstore-trusted-root.json'), publishers => %known, |%more )));
+    %( |$signers.environment, SRCPANS_TRUST => ~$file );
+}
+sub asked(%env, IO::Path $file, $with = $record, Str :$package = 'pkg:pypi/sampleproject@4.0.0') {
+    $project.srcpans('upstream', 'publisher', ~$file, '--package', $package, |(('--record', ~$_) with $with), :%env);
+}
+sub altered(Str $name, &change --> IO::Path) {
+    my $said = from-json($record.slurp);
+    change($said);
+    my $file = $root.add("$name.record");
+    $file.spurt(to-json($said));
+    $file;
+}
+my $changed = $root.add('changed.whl');
+$changed.spurt($wheel.slurp(:bin) ~ 'x'.encode);
+my %env = trusting('usual');
+
+my %cases = await (
+    expected    => { asked(%env, $wheel) },
+    stranger    => { asked(trusting('stranger', publishers => { 'pkg:pypi/sampleproject' => { repository => 'somebody/sampleproject', workflow => 'release.yml' } }), $wheel) },
+    workflow    => { asked(trusting('workflow', publishers => { 'pkg:pypi/sampleproject' => { repository => 'pypa/sampleproject', workflow => 'release' } }), $wheel) },
+    nobody      => { asked(trusting('nobody', publishers => {}), $wheel) },
+    bytes       => { asked(%env, $changed) },
+    signature   => { asked(%env, $wheel, altered('signature', { .<attestation_bundles>[0]<attestations>[0]<envelope><signature> = 'AAAA' })) },
+    liar        => { asked(trusting('liar', publishers => { 'pkg:pypi/sampleproject' => { repository => 'good/one', workflow => 'release.yml' } }), $wheel, altered('liar', { .<attestation_bundles>[0]<publisher><repository> = 'good/one' })) },
+    other-kind  => { asked(%env, $wheel, altered('other', { .<attestation_bundles>[0]<publisher><kind> = 'GitLab' })) },
+    no-record   => { asked(%env, $wheel, Nil) },
+    authorities => { asked(trusting('authorities', authorities => '/nowhere'), $wheel) },
+    archive     => { asked(%env, $wheel, package => 'pkg:cpan/Text-CSV@1.0') },
+).map(-> $case { start { $case.key => $case.value.() } });
+sub found(Str $name) { %cases{$name}<document><finding> }
+
+is %cases<expected><code>, 'VERIFIED', 'the real release was published by who it should be' or diag %cases<expected><out>;
+ok %cases<expected><document><covers>.contains('not its source'), '  and it says what that does not cover';
+is found('stranger'), 'valid_untrusted', 'a genuine record from somebody else is not who was expected';
+is found('workflow'), 'valid_untrusted', 'nor is another workflow whose name only begins the same';
+is found('nobody'), 'valid_untrusted', 'with nobody named, being genuine is not enough';
+is found('bytes'), 'invalid', 'a changed file does not fit the record';
+is found('signature'), 'invalid', 'a changed signature is called wrong, never missing';
+is found('liar'), 'valid_untrusted', 'a record that only says it is from somebody else is not believed';
+is found('other-kind'), 'unsupported', 'a publisher of a kind it cannot read is said to be that';
+is found('no-record'), 'unavailable', 'no record here is not a no';
+is found('authorities'), 'unavailable', 'nothing can be checked without Sigstore’s authorities';
+is found('archive'), 'unsupported', 'other archives are not checked yet';
+is %cases<no-record><exit>, 4, 'and a script can tell';
+
+# ---- A team that insists
+
+$project.test-promise('order-batches', 'every-order.dispatch.example');
+sub try-to-adopt(%env) {
+    my %plan = $project.srcpans('plan', 'batch-orders@1', '--for', 'raku', '--as', 'order-batches', '--promise', 'every-order.dispatch.example', '--from', 'more-itertools', :%env);
+    $project.srcpans('prepare', 'order-batches', '--plan', ~(%plan<document><id> // 'none'), :%env);
+    $project.srcpans(<test order-batches>, :%env);
+}
+my %wants-publisher = trusting('wants-publisher', adopt_needs => ['publisher']);
+my %held = try-to-adopt(%wants-publisher);
+nok %held<document><ok>, 'without a record of its publisher a package is not adopted' or diag %held<out>;
+is %held<document><checks>.first(*<name> eq 'publisher')<outcome>, 'unassessed', '  because it is not known' or diag %held<out>;
+
+my %wants-evidence = trusting('wants-evidence', adopt_needs => ['evidence']);
+is try-to-adopt(%wants-evidence)<document><checks>.first(*<name> eq 'evidence')<outcome>, 'unassessed', 'with no signed check it is held too';
+my $signed = $root.add('signed');
+$project.srcpans('release', 'make', 'batch-orders', '--for', 'python', '--into', ~$signed, '--profile', 'recipes', env => %wants-evidence);
+$project.srcpans('evidence', 'take', ~$signed, env => %wants-evidence);
+my %now = $project.srcpans(<test order-batches>, env => %wants-evidence);
+is %now<document><checks>.first(*<name> eq 'evidence')<outcome>, 'pass', 'a check signed by somebody trusted lets it go on' or diag %now<out>;
+
+# ---- And it is looked at again when the change is accepted
+
+my %review = $project.srcpans(<review order-batches>, env => %wants-evidence);
+$project.approve(%review<document><change>);
+my %both = trusting('both', adopt_needs => ['publisher', 'evidence']);
+is $project.srcpans('accept', %review<document><change>, env => %both)<code>, 'STALE_REVIEW', 'a rule made since the review still holds it';
+is $project.srcpans('accept', %review<document><change>, env => %wants-evidence)<code>, 'ACCEPTED', 'under the rule it was reviewed by it goes in';
+
+done-testing;
