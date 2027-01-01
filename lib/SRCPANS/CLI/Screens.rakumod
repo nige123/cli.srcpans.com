@@ -245,7 +245,7 @@ sub ahead($outlook --> List) {
     (|table(@promises), '', |table((
         ['signed checks', $outlook<evidence><why>], ['publisher', $outlook<publisher><why>],
         ['adds', $outlook<dependencies><added>.join(', ') || 'nothing'], ['tells', $outlook<disclosure>], ['way back', $outlook<rollback>],
-        |(['or keep', $outlook<keep>],) xx so($outlook<keep>),
+        |($outlook<keep> ?? (['or keep', $outlook<keep>],) !! ()),
     )), '').List;
 }
 
@@ -368,7 +368,7 @@ sub updated(%r --> List) {
 
 sub simply(%r --> List) {
     my @said = |(%r<said> // []).list, |(%r<files> // []).list.map('  ' ~ *);
-    (|@said, |('' if @said), 'next:  ' ~ (%r<command> // (%r<next><action> // '' eq 'add-promise' ?? 'iz4 add' !! 'srcpans status'))).List;
+    (|@said, |('' if @said), |(%r<note> ?? (|folded(%r<note>, width => 76), '') !! ()), 'next:  ' ~ (%r<command> // (%r<next><action> // '' eq 'add-promise' ?? 'iz4 add' !! 'srcpans status'))).List;
 }
 
 # ---- Help

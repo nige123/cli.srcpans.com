@@ -457,7 +457,8 @@ method retire() {
 #| what the project is for.  Nobody's words are made up for them.
 method init() {
     my %intent = ask-iz4-kindly($.project.folder);
-    stop-with('IZ4_INVALID', %intent<message>) if %intent<present> and not %intent<valid>;
+    my $has-iz4 = (%intent<code> // '') ne 'TOOL_UNAVAILABLE';          # agents can look without it
+    stop-with('IZ4_INVALID', %intent<message>) if $has-iz4 and %intent<present> and not %intent<valid>;
 
     my @said    = %intent<valid> ?? () !! self!say-what-it-is-for();
     my @files   = install-for-agents($.project.folder);
@@ -466,6 +467,7 @@ method init() {
 }
 
 sub what-is-next(%intent, @said --> Hash) {
+    return %( command => 'srcpans find "what you want to do"', next => { action => 'find' }, note => phrase('actions.iz4-comes-later') ) if (%intent<code> // '') eq 'TOOL_UNAVAILABLE';
     return %( command => 'srcpans find "what you want to do"', next => { action => 'find' } ) if %intent<valid>;
     return %( command => 'iz4 add', next => { action => 'add-promise', human_input => ['promise'] } ) if @said;
     %( command => 'iz4 init', next => { action => 'init', human_input => <purpose people namespace>.Array } );
@@ -480,6 +482,7 @@ method !say-what-it-is-for(--> List) {
         phrase('actions.a-person-says-what', missing => @missing.map('--' ~ *).join(', ')),
         next => { action => 'init', human_input => @missing.Array },
     ) if @missing;
+    stop-with('TOOL_UNAVAILABLE', phrase('project.the-iz4-tool')) without on-path('iz4');
 
     my %ended = run-bounded(
         ['iz4', 'init', "--for-what={$!asked.flag('purpose')}", "--for-who={$!asked.flag('people')}", "--namespace={$!asked.flag('namespace')}"],

@@ -40,4 +40,28 @@ $project.folder.add('t/every-order.rakutest').unlink;
 is $project.srcpans('accept', $change)<code>, 'STALE_REVIEW', 'removing the test afterwards stops it';
 is $project.lock-text, '', 'and nothing was ever put into use';
 
+# ---- The project's own tests are found and run the way the project runs them
+
+{
+    my $theirs = Disposable.make(:$repo);
+    LEAVE $theirs.remove;
+    $theirs.write('t/own-words.sh', "# Tests of the promise $promise.\nexit 1\n");
+    $theirs.commit('A test that names its promise in a sentence');
+    my %theirs = $theirs.srcpans(|@plan);
+    is %theirs<code>, 'PLANNED', 'a test that names a promise in a sentence counts, as it does for iz4';
+
+    my &tried = {
+        $theirs.srcpans('prepare', 'order-batches', '--plan', %theirs<document><id>);
+        $theirs.srcpans('test', 'order-batches')<document><checks>.first(*<name> eq 'promise');
+    };
+    is tried()<outcome>, 'fail', '  and it is run';
+    $theirs.shell('git', 'config', 'iz4.checkCmd', 'true {file}');
+    is tried()<outcome>, 'pass', "  by the project's own setting, where it has one";
+
+    $theirs.shell('git', 'config', 'iz4.checkCmd', 'no-such-program {file}');
+    my %never = tried();
+    is %never<outcome>, 'unassessed', 'a test that could not start is not a failure';
+    ok %never<why>.contains('could not be run') && not %never<discrepancy>, '  and nobody is told that it failed';
+}
+
 done-testing;

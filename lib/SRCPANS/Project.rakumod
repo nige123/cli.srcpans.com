@@ -9,6 +9,8 @@ use SRCPANS::Words::Dictionary;
 
 unit class SRCPANS::Project;
 
+my constant NOT-A-TEST = <md markdown txt rst adoc org html htm pdf json yml yaml toml csv svg png jpg jpeg gif css>;     # as iz4 has it
+
 has IO::Path $.folder is required;
 
 method at(IO() $folder) {
@@ -38,14 +40,20 @@ method uses(--> Hash) {
 
 method policy(--> Hash)   { (self.manifest<policy> // {}).hash }
 
-#| The tests that name a promise in iz4's own way: # INVARIANT its.name
+#| The tests that name a promise.  iz4 takes its whole name anywhere in a test,
+#| a heading or a sentence, and so do we: these are the tests iz4 will run.
 method tests-naming(Str $promise --> List) {
-    self!test-files.grep({ (try .slurp andthen .lines.first({ $_ ~~ / 'INVARIANT' \s+ (\S+) / and ~$0 eq $promise })).defined })
-        .map(*.relative($!folder)).sort.List;
+    self!test-files.grep({ names-whole((try .slurp) // '', $promise) }).map(*.relative($!folder)).sort.List;
+}
+
+#| The name itself, and not a part of a longer one.  A full stop after it ends
+#| a sentence.
+sub names-whole(Str $text, Str $name --> Bool) is export {
+    so $text ~~ / <!after <[A..Z a..z 0..9 . \-]>> $name <!before <[A..Z a..z 0..9 \-]> | '.' <[A..Z a..z 0..9]>> /;
 }
 
 method !test-files(--> List) {
-    self.files.grep(/ ^ [ t | xt | test | tests ] '/' /).map({ $!folder.add($_) }).List;
+    self.files.grep(/ ^ [ t | xt | test | tests ] '/' /).map({ $!folder.add($_) }).grep({ .extension.lc ne any(NOT-A-TEST) }).List;
 }
 
 #| Every file Git tracks or would track here, by its path in the project.

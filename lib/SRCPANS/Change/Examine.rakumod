@@ -84,7 +84,15 @@ sub promise-check($work, Str $promise --> Hash) {
     my $outcome = @bad ?? (@bad.first(*<outcome> eq 'failed') ?? 'fail' !! 'unassessed') !! 'pass';
     %( name => 'promise', required => True, :$outcome, passed => @runs - @bad, failed => +@bad.grep(*<outcome> eq 'failed'),
        :$promise, tests => @runs.map(*<file>).Array, stage => stage-from(%gate<protection>{$promise}), gate => %gate<outcome>, proposal => %gate<proposal_digest>,
-       |(discrepancy => { words => phrase('change.does-not-pass', file => @bad[0]<file>), log => @bad[0]<detail> } if @bad) );
+       |(what-went-wrong(@bad.first(*<outcome> eq 'failed') // @bad[0]) if @bad) );
+}
+
+#| A test that could not start says nothing about the candidate, and is never
+#| told as one that failed.
+sub what-went-wrong(%run --> Hash) {
+    my $detail = %run<detail> // '';
+    return %( discrepancy => { words => phrase('change.does-not-pass', file => %run<file>), log => $detail } ) if %run<outcome> eq 'failed';
+    %( why => phrase('change.could-not-be-run', file => %run<file>, why => $detail.lines.head // '').trim, log => $detail );
 }
 
 #| iz4's gate calls an established promise solid.  Nothing else decides it.

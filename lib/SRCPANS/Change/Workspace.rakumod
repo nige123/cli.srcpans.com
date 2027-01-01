@@ -31,9 +31,19 @@ method lay-out(%files) {
         $!project.folder.add($name).copy($copy);
     }
     git-or-stop($.tree, <init -q>);
+    self!run-tests-as-the-project-does;
     commit($.tree, phrase('change.the-project-as-it-is'));
     for %files.kv -> $name, $text { write-whole($.tree.add($name), $text) }
     git-or-stop($.tree, <add -A -f --> , %files.keys.sort.List);
+}
+
+#| How iz4 runs this project's tests is a setting of its clone, and a copy
+#| of the files does not bring it.  Without it the wrong program runs them.
+method !run-tests-as-the-project-does() {
+    for <iz4.checkCmd iz4.jobs> -> $setting {
+        my $said = git($!project.folder, 'config', '--get', $setting)<out>.trim;
+        git-or-stop($.tree, 'config', $setting, $said) if $said;
+    }
 }
 
 #| Exactly what would change, as a person would review it.

@@ -17,6 +17,22 @@ ok reads('AGENTS.md').contains(CHECK-FIRST), '  its agents are told to check src
 ok reads('AGENTS.md').contains('Never approve a change'), '  and that approving is not theirs to do';
 ok reads('CLAUDE.md').starts-with("# House rules\n\nTabs, please.\n") && reads('CLAUDE.md').contains('@AGENTS.md'), '  what was there is kept, and Claude is sent to the same words';
 is-deeply %first<document><next><human_input>, ['purpose', 'people', 'namespace'], '  and a person is asked for the rest';
+
+{
+    my $alone = Disposable.make(:$repo, :!with-intent);
+    LEAVE $alone.remove;
+    my $tools = $alone.home.add('tools');
+    $tools.mkdir;
+    for <git raku rakudo env sh> -> $name { with %*ENV<PATH>.split(':').map(*.IO.add($name)).first(*.e) { .resolve.symlink($tools.add($name)) } }
+    my %env = PATH => "$tools:/usr/bin:/bin";
+    my %without = $alone.srcpans('init', :%env);
+    is %without<code>, 'INITIALISED', 'agents can be told to look before iz4 is installed';
+    ok $alone.folder.add('AGENTS.md').f, '  and are';
+    ok %without<document><note>.contains('https://iz4.you'), '  and a person hears what bringing a recipe in will need';
+    is %without<document><next><action>, 'find', '  with looking as the next step';
+    is $alone.srcpans('init', '--purpose', 'a', '--people', 'b', '--namespace', 'c.example', :%env)<code>, 'TOOL_UNAVAILABLE', 'writing down what it is for does need iz4';
+}
+
 my @before = reads('AGENTS.md'), reads('CLAUDE.md');
 nok $new.srcpans('init')<document><project_changed>, 'a second time changes nothing';
 is (reads('AGENTS.md'), reads('CLAUDE.md')).join, @before.join, '  not a letter';

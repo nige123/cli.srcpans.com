@@ -18,6 +18,9 @@ my constant %SENTENCES = %(
     'declared-when-the-candidate' =>
         'Declared when the candidate was offered; a reviewer should confirm it.',
 
+    'could-not-be-run' =>
+        '{file} could not be run here, so it says nothing about this candidate. {why}',
+
     'does-not-pass' =>
         '{file} does not pass with this candidate',
 

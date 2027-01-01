@@ -21,6 +21,9 @@ my constant %SENTENCES = %(
     'coding-agents-here-already-check' =>
         'Coding agents here already check srcpans first',
 
+    'iz4-comes-later' =>
+        'Looking needs nothing more. To bring a recipe into this project you will also need iz4, from https://iz4.you: it holds what the project promises.',
+
     'coding-agents-here-will-now' =>
         'Coding agents here will now check srcpans first',
 
