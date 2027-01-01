@@ -38,6 +38,13 @@ and every source file in the repo is named here.
 | how a project's own code is shared inside its organisation | `lib/SRCPANS/Registry/OwnWork.rakumod` | `t/35-own-work.rakutest` | the private registry reads and keeps the release, and tests the whole journey |
 | what may leave in a copy to give away, and what is looked for in it | `lib/SRCPANS/Change/Contribution.rakumod` | `t/36-contributing.rakutest` | `docs/cli.md`. Nothing sends it, and it stays so until a person decides otherwise |
 | when a build is stopped by what was approved | `lib/SRCPANS/Registry/Compliance.rakumod` | `t/34-registry.rakutest` | `docs/cli.md` |
+| whose signature counts, and for what | `lib/SRCPANS/Signing/Trust.rakumod` | `t/38-evidence-that-lies.rakutest` | `docs/evidence.md` |
+| what may be signed, field by field | `lib/SRCPANS/Signing/Statement.rakumod` | `t/38-evidence-that-lies.rakutest` | iz4 reads and writes the same statements: agree it there first |
+| when a claim counts as checked | `lib/SRCPANS/Proof/Book.rakumod` | `t/37-evidence.rakutest`, `t/38-evidence-that-lies.rakutest` | `docs/evidence.md` |
+| what the review advises about a prepared change | `lib/SRCPANS/Proof/Decision.rakumod` | `t/37-evidence.rakutest` | |
+| what may leave in a pack | `lib/SRCPANS/Proof/Disclosure.rakumod` | `t/37-evidence.rakutest` | `docs/evidence.md`. Nothing sends one |
+| what news about a package finds | `lib/SRCPANS/Proof/Upstream.rakumod` | `t/39-upstream-news.rakutest` | `docs/evidence.md` |
+| when a signed index may replace the one here | `lib/SRCPANS/Signing/Snapshot.rakumod` | `t/38-evidence-that-lies.rakutest` | `tools/sign-index`; the website serves the signature |
 | how srcpans updates itself | `lib/SRCPANS/Update.rakumod` | `t/31-update.rakutest` | the names in `.github/workflows/binaries.yml` |
 | an outcome's exit code | `lib/SRCPANS/Settings.rakumod` | `t/20-agent-cases.rakutest`, `t/22-agent-decisions.rakutest` | `docs/cli.md` |
 | which licences are allowed | `lib/SRCPANS/Rights.rakumod` | `t/intent/respect-authors.rakutest` | `docs/rights.md`; a person decides |
@@ -58,6 +65,27 @@ and every source file in the repo is named here.
 
 | Module | Holds |
 |---|---|
+| `lib/SRCPANS/CLI/Evidence.rakumod` | The commands about signed evidence. |
+| `lib/SRCPANS/CLI/Screens/Evidence.rakumod` | Signed evidence as a person reads it. |
+| `lib/SRCPANS/Proof/Book.rakumod` | What signed statements add up to: who keeps a promise, and who relies on it. |
+| `lib/SRCPANS/Proof/Decision.rakumod` | Keep, compare or investigate a prepared change, and why. |
+| `lib/SRCPANS/Proof/Disclosure.rakumod` | What a pack would tell somebody. |
+| `lib/SRCPANS/Proof/Maker.rakumod` | Runs the checks, and has the result signed. |
+| `lib/SRCPANS/Proof/Pack.rakumod` | Signed statements and what they are about, as a folder. |
+| `lib/SRCPANS/Proof/Release.rakumod` | Exactly what was made, and from what, written down to be signed. |
+| `lib/SRCPANS/Proof/Upstream.rakumod` | What of ours came from a package there is news about. |
+| `lib/SRCPANS/Signing/Base64.rakumod` | Bytes as text and back, strictly. |
+| `lib/SRCPANS/Signing/Cosign.rakumod` | Sigstore’s own tool, run with no network. |
+| `lib/SRCPANS/Signing/Judge.rakumod` | What one signed bundle is worth here. |
+| `lib/SRCPANS/Signing/Profile.rakumod` | A key to sign with, and whose word it is. |
+| `lib/SRCPANS/Signing/PromiseRef.rakumod` | One promise, named exactly. |
+| `lib/SRCPANS/Signing/Published.rakumod` | The exact promise of each published recipe. |
+| `lib/SRCPANS/Signing/Snapshot.rakumod` | The offline index, signed, and never put back by mistake. |
+| `lib/SRCPANS/Signing/Statement.rakumod` | What can be signed, and the strict form of it. |
+| `lib/SRCPANS/Signing/Trust.rakumod` | Who is trusted here, for what. |
+| `lib/SRCPANS/Words/EN/Proof.rakumod` | In English: what was made and checked, and what to do. |
+| `lib/SRCPANS/Words/EN/Signing.rakumod` | In English: signatures, keys and whose word counts. |
+| `tools/sign-index` | Signs the public index. A person runs it. |
 | `bin/srcpans` | The srcpans command: reuse software, keep control. |
 | `rakupp/Digest/SHA256/Native.rakumod` | SHA-256 under Raku++, from the compiler. |
 | `lib/SRCPANS/Binding.rakumod` | From a local name to the approved provider, using only what is on this machine: the lock, the project's files and the kept upstream releases. |

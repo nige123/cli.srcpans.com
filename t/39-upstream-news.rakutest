@@ -1,0 +1,50 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# News about a package has to find everything that came from it, and code of
+# our own that took its place most of all: nothing else would.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use Disposable;
+
+my $project = Disposable.make(:$repo);
+END { .remove with $project }
+$project.test-promise('order-batches', 'every-order.dispatch.example');
+
+sub news(*%more) {
+    my $file = $project.root.add("news-{(^1_000_000_000).pick}.json");
+    $file.spurt(to-json({ schema => 'srcpans.upstream-event/1', id => 'EXAMPLE-1', happened => 'flaw', package => 'pkg:pypi/more-itertools', versions => ['11.2.1'], symbols => ['chunked'], source => 'read', |%more }));
+    $project.srcpans('upstream', 'assess', ~$file);
+}
+
+is news()<code>, 'NO_ALERTS', 'a project that never had it hears that';
+is $project.adopt('batch-orders@1', 'order-batches', 'every-order.dispatch.example', '--from', 'more-itertools')<code>, 'ACCEPTED', 'it takes the package in';
+$project.commit('In use');
+
+my %found = news();
+is %found<code>, 'FLAW_FOUND', 'the version that runs here is known to be affected' or diag %found<out>;
+is-deeply %found<document><here>.map({ .<relation relevance>.join(' ') }).List, ('runs known',).List, '  because it runs';
+is-deeply %found<document><here>[0]<tests>.List, ('t/every-order.rakutest',).List, '  with the test to run';
+is news(versions => ['9.0.0'])<document><here>[0]<relevance>, 'not-this-version', 'another version is told apart';
+is news(versions => [])<code>, 'UNASSESSED', 'news that names no version is for a person to look at';
+my %silent = news(source => 'unreachable');
+is %silent<code>, 'UNASSESSED', 'news that could not be read is never good news';
+is %silent<exit>, 4, '  and a script can tell';
+is news(happened => 'party')<code>, 'INVALID_DOCUMENT', 'what it cannot read it refuses';
+is news(run => 'rm -rf .')<code>, 'INVALID_DOCUMENT', '  with any field it was not told of';
+
+my $before = $project.folder.add('srcpans.lock').slurp;
+$project.write('ours.py', "def order_batches(items, size):\n    return [items[i:i + size] for i in range(0, len(items), size)]\n");
+$project.commit('Our own');
+$project.srcpans(<inhouse order-batches --to python --candidate>, ~$project.folder.add('ours.py'));
+is-deeply news()<document><here>.map({ .<state relation>.join(' ') }).List, ('installed runs', 'candidate took-its-place').List, 'a change being made is looked at too';
+is $project.folder.add('srcpans.lock').slurp, $before, 'looking changes nothing';
+is $project.settle('order-batches')<code>, 'ACCEPTED', 'our own code takes its place';
+$project.commit('Ours now');
+%found = news();
+is %found<document><here>[0]<relation>, 'took-its-place', 'the package is gone, and its news still finds our code' or diag %found<out>;
+is %found<document><here>[0]<relevance>, 'possible', '  as something to look at, not something known';
+is %found<document><here>[0]<file>, 'lib/local/order_batches.py', '  with the file to open' or diag %found<out>;
+
+done-testing;

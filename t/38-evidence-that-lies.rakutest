@@ -1,0 +1,212 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# What signed evidence must survive: changed bytes, strangers' keys, roles
+# nobody gave, replays, withdrawals, late passes and packs that are not what
+# they say.  The signatures are real, made by Cosign with throwaway keys.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use Signers;
+use SRCPANS::Document;
+use SRCPANS::Failure;
+use SRCPANS::Proof::Book;
+use SRCPANS::Proof::Pack;
+use SRCPANS::Signing::Cosign;
+use SRCPANS::Signing::Judge;
+use SRCPANS::Signing::Profile;
+use SRCPANS::Signing::Statement;
+use SRCPANS::Signing::Trust;
+
+unless cosign-is-here() { skip-rest 'Cosign is not kept here'; exit }
+
+my $root = $*HOME.add(".local/share/srcpans-dev/red/hostile-$*PID");
+$root.mkdir;
+END { run 'rm', '-rf', '--', ~$root if $root.defined and $root.Str.contains('/srcpans-dev/red/') }
+my $signers = Signers.make($root, {
+    maker    => %( implement => ['acme.example'], verify => ['acme.example'] ),
+    checker  => %( verify => ['acme.example'] ),
+    user     => %( rely => ['orders.example'], verify => ['orders.example'] ),
+    library  => %( catalogue => ['srcpans.com'] ),
+    stranger => %( verify => ['elsewhere.example'] ),
+});
+%*ENV{.key} = .value for $signers.environment;
+
+my $elsewhere = $root.add('a project');
+$elsewhere.mkdir;
+sub trust(*%changed) { $signers.write-trust(|%changed); SRCPANS::Signing::Trust.load(project => $elsewhere) }
+my $trust = trust();
+sub profile(Str $name) { SRCPANS::Signing::Profile.named($name, project => $elsewhere) }
+sub refuses(Str $code, Str $what, &try-it) {
+    my $went = 'it was let through';
+    { try-it(); CATCH { when X::SRCPANS { $went = .code }; default { $went = .^name ~ ' ' ~ .message } } }
+    is $went, $code, $what;
+}
+
+# ---- The words that are signed
+
+my %promise = authority => 'pay.example', invariant_id => 'once.pay.example', revision => 'iz4-invariant/5:' ~ 'a' x 64, document_sha256 => 'b' x 64, foundation => 'iz4.you/foundation sha256:' ~ 'c' x 64, profile => 'iz4-card/1';
+my $provider = digest-of-text('the software');
+my $suite    = digest-of-text('the suite');
+sub claims(*%more) { %( promise => %promise, software => 'acme.example/pay', revision => 'sha256:' ~ 'd' x 64, target => 'raku-2026.09-linux-x86_64', |%more ) }
+sub reports(Str $claim, Str $at, *%outcomes) {
+    %( claim_sha256 => $claim, run_id => "run-$at", finished_at => $at, suite_sha256 => $suite, environment_sha256 => 'e' x 64, report_sha256 => 'f' x 64,
+       checks => %outcomes.sort(*.key).map({ %( id => .key, outcome => .value ) }).Array, limitations => ['one machine'] );
+}
+my $now   = DateTime.now(:0timezone).truncated-to('second');
+sub ago(Int $minutes --> Str) { $now.earlier(:$minutes).Str }
+
+my $words = statement-bytes('implementation', 'pay', $provider, claims());
+is read-statement($words)<kind>, 'implementation', 'a statement reads back as what it is';
+refuses 'INVALID_DOCUMENT', 'a field nobody agreed on is refused', { statement-bytes('implementation', 'pay', $provider, claims(price => 3)) };
+refuses 'INVALID_DOCUMENT', '  in the promise it names too', { statement-bytes('implementation', 'pay', $provider, claims(promise => %( |%promise, note => 'x' ))) };
+refuses 'INVALID_DOCUMENT', 'a promise with no exact revision is refused', { statement-bytes('implementation', 'pay', $provider, claims(promise => %( |%promise, revision => '' ))) };
+refuses 'UNSUPPORTED_CONTRACT', 'a kind of statement nobody knows is refused', { read-statement(from-json-and-back($words, { $_<predicateType> = 'https://example.test/other/v1' })) };
+refuses 'INVALID_DOCUMENT', 'one about two things is refused', { read-statement(from-json-and-back($words, { $_<subject>.push($_<subject>[0]) })) };
+sub from-json-and-back($bytes, &change) { my $said = from-json($bytes.decode); change($said); to-json($said, :!pretty).encode }
+
+# ---- Whose word counts
+
+my ($signed, $by-stranger) = await <maker stranger>.map(-> $who { start { profile($who).sign($words) } });
+my $judge = SRCPANS::Signing::Judge.new(:$trust);
+sub judge-it(Str $bundle, $by = $judge) { my %j = $by.judged($bundle.encode); %j<statement> ?? $by.weighed(%j, 'acme.example/pay') !! %j }
+
+is judge-it($signed)<finding>, 'valid_trusted', 'the maker may say what their own software does';
+is judge-it($by-stranger)<finding>, 'valid_untrusted', 'a stranger signs it properly, and it does not count';
+is judge-it($by-stranger)<reason>, 'ROLE_NOT_GIVEN', '  for want of leave to say it';
+is judge-it($signed, SRCPANS::Signing::Judge.new(trust => trust(maker => %( revoked => True ))))<finding>, 'valid_untrusted', 'a key that was taken back counts for nothing';
+is judge-it($signed, SRCPANS::Signing::Judge.new(trust => trust(maker => %( until => '2020-01-01T00:00:00Z' ))))<reason>, 'KEY_EXPIRED', 'nor does one past its date';
+is judge-it($signed, SRCPANS::Signing::Judge.new(trust => trust(maker => %( may => %( implement => ['acme.exam'] ) ))))<reason>, 'SCOPE_NOT_GIVEN', 'a name that only begins the same is another name';
+$trust = trust();
+
+my $changed = from-json($signed);
+$changed<dsseEnvelope><payload> = to-base64-here(statement-bytes('implementation', 'pay', digest-of-text('other software'), claims()));
+sub to-base64-here(Blob $bytes) { use SRCPANS::Signing::Base64; to-base64($bytes) }
+is judge-it(to-json($changed))<finding>, 'invalid', 'the signature does not carry over to other words';
+$changed = from-json($signed);
+$changed<verificationMaterial><publicKey><hint> = 'bm90IGhlcmU=';
+is judge-it(to-json($changed))<finding>, 'unavailable', 'a key nobody here knows is not a verdict either way';
+{
+    temp %*ENV<SRCPANS_COSIGN> = ~$root.add('no-such-tool');
+    is judge-it($signed, SRCPANS::Signing::Judge.new(:$trust))<finding>, 'unavailable', 'with no Cosign nothing is called genuine';
+}
+{
+    my $liar = $root.add('liar');
+    $liar.spurt("#!/bin/sh\necho 'GitVersion: v9.9.9'\nexit 0\n");
+    $liar.chmod(0o755);
+    temp %*ENV<SRCPANS_COSIGN> = ~$liar;
+    isnt judge-it($signed, SRCPANS::Signing::Judge.new(:$trust))<finding>, 'valid_trusted', 'a tool that agrees to everything is not believed';
+}
+refuses 'AUTHORITY_INVALID', 'a project cannot choose who it is trusted by', {
+    $elsewhere.add('trust.json').spurt($signers.trust.slurp);
+    temp %*ENV<SRCPANS_TRUST> = ~$elsewhere.add('trust.json');
+    SRCPANS::Signing::Trust.load(project => $elsewhere);
+};
+
+# ---- What the reports add up to, in whatever order they came
+
+my $claim = digest-of-bytes($words);
+sub signed(Str $who, Str $kind, Str $subject, %predicate) { start { profile($who).sign(statement-bytes($kind, 'pay', $subject, %predicate)) } }
+my ($pass, $fail, $late, $skips, $other, $taken-back, $old, $tie) = await
+    signed('checker', 'verification', $provider, reports($claim, ago(60), conformance => 'passed')),
+    signed('checker', 'verification', $provider, reports($claim, ago(30), conformance => 'failed')),
+    signed('checker', 'verification', $provider, reports($claim, ago(45), conformance => 'passed')),
+    signed('checker', 'verification', $provider, reports($claim, ago(10), conformance => 'skipped')),
+    signed('stranger', 'verification', $provider, reports($claim, ago(5), conformance => 'passed')),
+    signed('maker', 'withdrawal', $claim, %( reason_code => 'superseded', effective_at => ago(1) )),
+    signed('checker', 'verification', $provider, reports($claim, $now.earlier(:400days).Str, conformance => 'passed')),
+    signed('checker', 'verification', $provider, %( |reports($claim, ago(60), conformance => 'failed'), run_id => 'another' ));
+
+sub standing(*@bundles) {
+    my $pack = SRCPANS::Proof::Pack.new;
+    $pack.add-bundle($_) for $signed, |@bundles;
+    SRCPANS::Proof::Book.new(:$pack, :$trust).uses-of('once.pay.example')<implementations>[0]<standing>;
+}
+is standing(), 'declared', 'a claim with no report is only a claim';
+is standing($pass), 'evidenced', 'a report that passed makes it evidence';
+is standing($pass, $pass, $pass), 'evidenced', '  once, however often it comes';
+is standing($pass, $fail), 'failed', 'a later failure overturns it';
+is standing($fail, $late), 'failed', 'a pass that arrives late does not hide that failure';
+is standing($skips), 'failed', 'a check that was skipped did not pass';
+is standing($other), 'declared', 'a stranger’s report adds nothing';
+is standing($pass, $taken-back), 'withdrawn', 'what its maker took back is gone';
+is standing($taken-back, $pass), 'withdrawn', '  whichever came first';
+is standing($old), 'stale', 'an old pass is called old';
+is standing($pass, $tie), 'held', 'two reports of one moment that disagree settle nothing';
+
+my $elsewhere-promise = SRCPANS::Proof::Pack.new;
+$elsewhere-promise.add-bundle($_) for $signed, $pass;
+my $book = SRCPANS::Proof::Book.new(pack => $elsewhere-promise, :$trust);
+is $book.uses-of('once.pay.example', revision => 'iz4-invariant/5:' ~ 'a' x 64)<implementations>.elems, 1, 'it is found by the very wording it was checked for';
+is $book.uses-of('once.pay.example', revision => 'iz4-invariant/5:' ~ '9' x 64)<implementations>.elems, 0, '  and not by another';
+
+# ---- Packs that are not what they say
+
+my $made = SRCPANS::Proof::Pack.new;
+$made.add-bundle($signed);
+my $object = $made.add-object('the software'.encode);
+sub spoilt(Str $name, &spoil) {
+    my $folder = $root.add("pack-$name");
+    $made.write-to($folder);
+    spoil($folder);
+    SRCPANS::Proof::Pack.read-from($folder);
+}
+is spoilt('whole', -> $ { }).bundles.elems, 1, 'a whole pack reads back';
+refuses 'INVALID_DOCUMENT', 'one changed byte spoils a pack',      { spoilt('byte', { .add("objects/$object").spurt('the softwarE') }) };
+refuses 'INVALID_DOCUMENT', 'so does a file it does not list',     { spoilt('extra', { .add('objects/extra').spurt('x') }) };
+refuses 'INVALID_DOCUMENT', 'so does one that is missing',         { spoilt('missing', { .add("objects/$object").unlink }) };
+refuses 'INVALID_DOCUMENT', 'so does a link to somewhere else',    { spoilt('link', { .add("objects/$object").unlink; '/etc/hostname'.IO.symlink(.add("objects/$object")) }) };
+refuses 'INVALID_DOCUMENT', 'so does a path that climbs out',      { spoilt('climb', { my $m = from-json(.add('manifest.json').slurp); $m<objects>[0] = '../../outside'; .add('manifest.json').spurt(to-json($m)) }) };
+refuses 'INVALID_DOCUMENT', 'so does a list with something added', { spoilt('field', { my $m = from-json(.add('manifest.json').slurp); $m<trusted> = True; .add('manifest.json').spurt(to-json($m)) }) };
+
+# ---- A second tool agrees, which is not srcpans marking its own work
+
+my $openssl = $root.add('openssl');
+$openssl.mkdir;
+my $said = from-json($signed)<dsseEnvelope>;
+{
+    use SRCPANS::Signing::Base64;
+    my $payload = from-base64($said<payload>, what => 'it');
+    my $type    = $said<payloadType>;
+    $openssl.add('signed').spurt("DSSEv1 {$type.chars} $type {$payload.bytes} ".encode ~ $payload);
+    $openssl.add('signature').spurt(from-base64($said<signatures>[0]<sig>, what => 'it'));
+}
+my $ran = run 'openssl', 'dgst', '-sha256', '-verify', $root.add('signing/maker.pub').Str, '-signature', $openssl.add('signature').Str, $openssl.add('signed').Str, :out, :err;
+is $ran.out.slurp(:close).trim, 'Verified OK', 'OpenSSL by itself finds the same signature good';
+
+# ---- The offline index
+
+use SRCPANS::Signing::Snapshot;
+my %index  = schema => 'srcpans.index/1', revision => 'aaaa', recipes => {};
+my %other  = |%index, revision => 'bbbb';
+my ($first, $second, $forged) = await
+    (start { profile('library').sign(snapshot-bytes(%index, number => 7)) }),
+    (start { profile('library').sign(snapshot-bytes(%other, number => 6)) }),
+    (start { profile('stranger').sign(snapshot-bytes(%index, number => 9)) });
+my %taken = checked-snapshot(%index, $first, :$trust, last => Nil);
+is %taken<signature>, 'valid_trusted', 'an index signed by the library is taken';
+refuses 'EVIDENCE_INVALID', 'another index under that signature is not', { checked-snapshot(%other, $first, :$trust, last => Nil) };
+refuses 'EVIDENCE_UNTRUSTED', 'nor one a stranger signed', { checked-snapshot(%index, $forged, :$trust, last => Nil) };
+refuses 'EVIDENCE_UNTRUSTED', 'nor an older one sent again', { checked-snapshot(%other, $second, :$trust, last => %taken) };
+refuses 'EVIDENCE_UNTRUSTED', 'nor one past its date', { checked-snapshot(%index, $first, :$trust, last => Nil, now => DateTime.now.later(:40days)) };
+is checked-snapshot(%index, $first, :$trust, last => %taken)<number>, 7, 'the same one again is no trouble';
+
+# ---- A project's own promise has to have been tested
+
+my %own     = |%promise, authority => 'orders.example', invariant_id => 'every-order.orders.example';
+my $binding = 'b' x 64;
+my $uses    = statement-bytes('reliance', 'orders', digest-of-text('the project'), %(
+    consumer => 'orders.example', revision => 'abc', local_promise => %own, required_promise => %promise, mapping => 'local_stronger',
+    implementation_statement_sha256 => $claim, provider_sha256 => $provider, binding_sha256 => $binding ));
+sub uses-with(*%outcomes) {
+    my %seen = observed_binding_sha256 => $binding, observed_provider_sha256 => $provider;
+    my ($use, $report) = await (start { profile('user').sign($uses) }), signed('user', 'verification', digest-of-text('the project'), %( |reports(digest-of-bytes($uses), ago(3), |%outcomes), |%seen ));
+    my $pack = SRCPANS::Proof::Pack.new;
+    $pack.add-bundle($_) for $signed, $pass, $use, $report;
+    SRCPANS::Proof::Book.new(:$pack, :$trust).uses-of('once.pay.example')<consumers>[0]<standing>;
+}
+is uses-with(|{ 'promise:every-order.orders.example' => 'passed' }), 'evidenced', 'a use stands when the project’s own promise was tested';
+is uses-with(|{ 'promise:every-order.orders.example' => 'skipped' }), 'held', '  and is held when it was skipped';
+is uses-with(|{ 'something-else' => 'passed' }), 'held', '  or never looked at';
+
+done-testing;

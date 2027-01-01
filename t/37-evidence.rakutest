@@ -1,0 +1,125 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# The whole story of one promise with real signatures and keys made for it.
+# Orders runs Raku, Dispatch runs Python, Reporting only says it relies.  A
+# careless change to Python is caught, Dispatch keeps what it has, and a
+# careful one replaces it.  The network is never used.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use Disposable;
+use Signers;
+
+unless cosign-is-here() { skip-rest 'Cosign is not kept here'; exit }
+
+my constant PROMISE = 'every-item.batch-orders.recipes.srcpans.com';
+my $root = $*HOME.add(".local/share/srcpans-dev/red/evidence-$*PID");
+$root.mkdir;
+my $signers = Signers.make($root, {
+    recipes   => %( implement => ['recipes.example'], verify => ['recipes.example'], release => ['batch-orders'] ),
+    orders    => %( rely => ['orders.example'], verify => ['orders.example'] ),
+    dispatch  => %( rely => ['dispatch.example'], verify => ['dispatch.example'], implement => ['dispatch.example'] ),
+    reporting => %( rely => ['reporting.example'] ),
+});
+my %env = $signers.environment;
+
+my %projects = await <orders dispatch reporting>.map(-> $name { start {
+    my $project = Disposable.make(:$repo, namespace => "$name.example");
+    $project.test-promise('order-batches', "every-order.$name.example");
+    $name => $project;
+} });
+END { .remove for (%projects // {}).values; run 'rm', '-rf', '--', ~$root if $root.defined and $root.Str.contains('/srcpans-dev/red/') }
+my ($orders, $dispatch, $reporting) = %projects<orders dispatch reporting>;
+
+sub says($project, *@words) { $project.srcpans(|@words, :%env) }
+sub share($from, $to) {
+    my $folder = $root.add("pack-{(^1_000_000_000).pick}");
+    is says($from, 'evidence', 'export', '--into', ~$folder)<code>, 'EXPORTED', '  handed on as a folder';
+    is says($to, 'evidence', 'take', ~$folder)<code>, 'SHOWN', '  and taken in';
+}
+sub standing-of(%uses, Str $kind, Str $name) { %uses{$kind}.grep({ (.<consumer> // .<software>).starts-with($name) }).map(*<standing>).join(' ') }
+
+# ---- Two implementations of one promise
+
+my ($raku-made, $python-made) = await <raku python>.map(-> $to { start { says($orders, 'release', 'make', 'batch-orders', '--for', $to, '--into', ~$root.add($to), '--profile', 'recipes') } });
+my %raku   := $raku-made;
+my %python := $python-made;
+is %raku<code>, 'EVIDENCE_MADE', 'the Raku release is checked and signed' or diag %raku<out> ~ %raku<err>;
+is %python<code>, 'EVIDENCE_MADE', 'and so is the Python one' or diag %python<out> ~ %python<err>;
+isnt %raku<document><provider>, %python<document><provider>, '  which is other software';
+is says($orders, 'release', 'verify', ~$root.add($_))<code>, 'VERIFIED', "$_ verifies" for <raku python>;
+is says($_[0], 'evidence', 'take', ~$root.add($_[1]))<code>, 'SHOWN', 'a project takes one in' for ($orders, 'raku'), ($dispatch, 'python'), ($reporting, 'raku');
+
+# ---- Three projects
+
+await (start { is $orders.adopt('batch-orders@1', 'order-batches', 'every-order.orders.example')<code>, 'ACCEPTED', 'Orders adopts Raku' }),
+      (start { is $dispatch.adopt('batch-orders@1', 'order-batches', 'every-order.dispatch.example', '--from', 'more-itertools')<code>, 'ACCEPTED', 'Dispatch adopts Python' }),
+      (start { is $reporting.adopt('batch-orders@1', 'order-batches', 'every-order.reporting.example')<code>, 'ACCEPTED', 'Reporting adopts Raku' });
+.commit('In use') for $orders, $dispatch, $reporting;
+
+is says($orders, <evidence make order-batches --profile orders --mapping local_stronger>)<code>, 'CHOICE_REQUIRED', 'two promises that differ need a reason';
+my @because = '--mapping', 'local_subset', '--because', 'We need every order; it keeps every item.';
+my ($orders-says, $dispatch-says, $reporting-says) = await
+    (start { says($orders, <evidence make order-batches --profile orders>, |@because) }),
+    (start { says($dispatch, <evidence make order-batches --profile dispatch>, |@because) }),
+    (start { says($reporting, <evidence make order-batches --profile reporting --only-say>, |@because) });
+my %used := $orders-says;
+is %used<code>, 'EVIDENCE_MADE', 'Orders says it relies on it, and runs its own tests' or diag %used<out> ~ %used<err>;
+is %used<document><said_by>, 'recipes', '  on the one claim there is for that software';
+is $dispatch-says<code>, 'EVIDENCE_MADE', 'so does Dispatch';
+is $reporting-says<code>, 'EVIDENCE_MADE', 'Reporting only says so';
+share($_, $dispatch) for $orders, $reporting;
+
+my %uses = says($dispatch, 'promises', 'who-uses', PROMISE)<document>;
+is standing-of(%uses, 'implementations', 'recipes.example'), 'evidenced evidenced', 'one promise, two ways checked';
+is standing-of(%uses, 'consumers', $_[0]), $_[1], "$_[0] is $_[1]" for ('orders', 'evidenced'), ('dispatch', 'evidenced'), ('reporting', 'declared');
+
+# ---- A careless change
+
+$dispatch.write('careless.py', "def order_batches(items, size):\n    kept = list(dict.fromkeys(items))\n    return [kept[i:i + size] for i in range(0, len(kept), size)]\n");
+$dispatch.commit('A careless candidate');
+is says($dispatch, <inhouse order-batches --to python --candidate>, ~$dispatch.folder.add('careless.py'))<code>, 'PREPARED', 'somebody writes Python of their own';
+my %tried = says($dispatch, <test order-batches>);
+is %tried<code>, 'PROMISE_FAILED', '  and it loses a repeated order';
+my %failed = says($dispatch, <evidence make order-batches --prepared --profile dispatch>);
+is %failed<code>, 'EVIDENCE_MADE', 'the failure is signed like any other result';
+ok %failed<document><checks>.first(*<outcome> eq 'failed'), '  and says it failed';
+
+my %decision = says($dispatch, <deps review>)<document><decisions>[0];
+is %decision<advice>, 'keep', 'the review says to keep what runs';
+is %decision<signature>, 'valid_trusted', '  though the change is properly signed';
+ok %decision<why>.join(' ').contains('item '), "  because {%decision<why>[0]}";
+is-deeply %decision<others>.map({ .<consumer> => .<standing> }).sort.List, ('orders.example' => 'evidenced', 'reporting.example' => 'declared').List, '  and who else relies on the promise';
+nok %decision<others>.first(*<consumer> eq 'orders.example')<same_software>, '  Orders runs other software';
+my $screen = $dispatch.srcpans(<deps review>, :%env, :!json)<out>;
+ok $screen.contains('Keep order-batches on more-itertools 11.2.1 (Python).'), 'a person is told the same' or diag $screen ~ $dispatch.srcpans(<deps review>, :%env, :!json)<err>;
+
+%uses = says($dispatch, 'promises', 'who-uses', PROMISE)<document>;
+is standing-of(%uses, 'consumers', 'dispatch'), 'evidenced', 'Dispatch as it runs is not broken by it';
+is standing-of(%uses, 'implementations', 'dispatch'), 'failed', '  only the change is';
+
+# ---- A careful one
+
+$dispatch.write('careful.py', "def order_batches(items, size):\n    return [items[i:i + size] for i in range(0, len(items), size)]\n");
+$dispatch.commit('A careful candidate');
+says($dispatch, <inhouse order-batches --to python --candidate>, ~$dispatch.folder.add('careful.py'));
+is $dispatch.settle('order-batches')<code>, 'ACCEPTED', 'a careful one passes and a person approves it';
+$dispatch.commit('Now ours');
+is says($dispatch, <evidence make order-batches --profile dispatch>, |@because)<code>, 'EVIDENCE_MADE', '  with evidence of its own';
+is says($dispatch, 'evidence', 'withdraw', %failed<document><claim>, <--because superseded --profile dispatch>)<code>, 'EVIDENCE_MADE', 'the careless claim is taken back';
+%uses = says($dispatch, 'promises', 'who-uses', PROMISE)<document>;
+is standing-of(%uses, 'implementations', 'dispatch').words.sort.join(' '), 'evidenced withdrawn', 'one stands and one is gone';
+nok says($dispatch, <deps review>)<document><decisions>, 'there is nothing left to decide';
+
+# ---- What may leave
+
+share($dispatch, $orders);
+my $all = $root.add('all');
+says($dispatch, 'evidence', 'export', '--into', ~$all);
+my %would = says($dispatch, 'evidence', 'preview', ~$all, '--destination', 'https://register.example')<document>;
+is-deeply %would<sent>, False, 'looking at what would leave sends nothing';
+nok %would<statements>.grep({ not .<stays> }).map({ .<names>.Slip }).first(*.contains(any(<orders.example dispatch.example reporting.example>))), '  and no project is in what could';
+ok %would<statements>.grep({ .<kind> eq 'release' and not .<stays> }), '  but a published recipe could be';
+
+done-testing;

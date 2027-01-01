@@ -22,6 +22,7 @@ my constant CORE-MODULES = set <Test NativeCall Telemetry experimental strict fa
 #| home: only how the recipe's own checks went is told.
 sub own-release-paper($project, $catalogue, Str $name, %binding --> Hash) is export {
     my %provider = %binding<provider>;
+    stop-with('INVALID_ARGUMENT', phrase('registry.only-raku-is-shared', :$name)) unless %provider<adapter> eq 'raku-local';
     my $file     = file-in-project($project.folder, %provider<file>);
     stop-with('PROVIDER_CHANGED', phrase('provider.is-not-the-code', file => %provider<file>)) unless $file.f and digest-of-file($file) eq %provider<digest>;
     my $code     = $file.slurp;

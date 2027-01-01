@@ -5,6 +5,7 @@ use v6.d;
 use SRCPANS::Settings;
 use SRCPANS::CLI::Dress;
 use SRCPANS::CLI::Commands;
+use SRCPANS::CLI::Screens::Evidence;
 use SRCPANS::Change::Authority;
 use SRCPANS::Catalogue::Maturity;
 use SRCPANS::Catalogue::Search;
@@ -21,6 +22,10 @@ sub screen-for(Str $command, %r --> List) is export {
         when 'registry'          { registry(%r)  }
         when 'deps'              { dependencies(%r) }
         when 'propose'           { proposal(%r)  }
+        when 'trust'             { trusted(%r)   }
+        when 'evidence' | 'release' { evidence(%r) }
+        when 'promises'          { who-uses(%r)  }
+        when 'upstream'          { came-from(%r) }
         when 'prompt'            { prompt(%r)    }
         when 'status'            { status(%r)    }
         when 'alerts'            { alerts(%r)    }
@@ -78,6 +83,7 @@ sub dependencies(%r --> List) {
     my @kept  = %r<findings>.grep({ .<advice> eq 'keep' });
     my $first = @worth.first({ .<next> });
     (
+        |decisions((%r<decisions> // []).list),
         |@worth.head(MOST-SHOWN).map({ |(|about-one($_), '') }),
         |(phrase('screens.and-more-with-json', more => @worth - MOST-SHOWN), '' if @worth > MOST-SHOWN),
         |(|folded(phrase('review.also-keep', count => +@kept, names => @kept.map(*<name>).join(', '))), '' if @kept),

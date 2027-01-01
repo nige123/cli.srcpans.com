@@ -36,7 +36,7 @@ method start-from-template(Str $namespace, Str $promise) {
     my $template  = $templates.add("$version-$promise.$namespace");
     unless $template.d {
         self.say-what-it-is-for($namespace, $promise);
-        my $beside = $templates.add(".making-$*PID");
+        my $beside = $templates.add(".making-$*PID-{(^1_000_000_000).pick}");
         $beside.mkdir;
         $.folder.add($_).copy($beside.add($_)) for <IZ4 AGENTS.md>;
         $beside.rename($template) unless $template.d;

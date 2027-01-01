@@ -16,10 +16,10 @@ unit module SRCPANS::Review;
 my constant ORDER  = <reuse adopt combine look unknown keep>;
 my constant EFFORT = <small medium large>;
 
-sub review-of(IO::Path $folder, $catalogue, %lock --> Hash) is export {
+sub review-of(IO::Path $folder, $catalogue, %lock, Bool :$may-be-none --> Hash) is export {
     my $files = SRCPANS::Review::Files.new(:$folder);
     my @seen  = (raku-dependencies($folder, $files), npm-dependencies($folder, $files)).grep(*.defined);
-    stop-with('INVALID_ARGUMENT', phrase('review.nothing-to-read')) unless @seen;
+    stop-with('INVALID_ARGUMENT', phrase('review.nothing-to-read')) unless @seen or $may-be-none;
 
     my @findings = @seen.map({ |judged($_, $catalogue, %lock) }).sort({ ORDER.first(.<advice>, :k), EFFORT.first(.<effort>, :k), .<ecosystem>, .<name> });
     %(

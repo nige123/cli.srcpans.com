@@ -1,0 +1,19 @@
+#!/usr/bin/env -S raku -I.
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Sign the public index for people who keep it offline.  This is a person's
+# to run, with a key of their own: see docs/evidence.md.
+#
+#     tools/sign-index PROFILE OUT
+use v6.d;
+use SRCPANS::Document;
+use SRCPANS::Signing::Profile;
+use SRCPANS::Signing::Snapshot;
+
+sub MAIN(Str $profile, IO() $out) {
+    my $repo   = $*PROGRAM.absolute.IO.parent.parent;
+    my %index  = read-json-file($repo.add('resources/index.json'));
+    my $number = DateTime.now(:0timezone).posix.Int;
+    my $bundle = SRCPANS::Signing::Profile.named($profile, project => $repo).sign(snapshot-bytes(%index, :$number));
+    write-whole($out, $bundle);
+    say "$out signs revision %index<revision> as number $number";
+}

@@ -88,7 +88,7 @@ my constant %SENTENCES = %(
         '--offline says not to use the network, and {command} needs it.',
 
     'only-raku-can-be-brought' =>
-        'Only Raku can be brought home so far: --to raku.',
+        'Only Raku and Python can be brought home so far: --to raku or --to python.',
 
     'operation-in-use-as-approved' =>
         '{count} operation{s} in use, as approved',

@@ -1,5 +1,6 @@
 # Copyright Nige Ltd. Author: Nigel Hamilton.
-# A provider the team owns: readable Raku in the project's own repository.
+# A provider the team owns: readable Raku or Python in the project's own
+# repository.
 use v6.d;
 use SRCPANS::Failure;
 use SRCPANS::Document;
@@ -25,6 +26,16 @@ sub exported-routine(IO::Path $folder, Str $module, Str $routine --> Callable) {
     require ::($module);
     ::("{$module}::EXPORT::ALL").WHO{"&$routine"}
         // stop-with('ADAPTER_FAILED', phrase('provider.does-not-export', :$module, :$routine));
+}
+
+#| The same for Python, as text for the worker.  It is never run in this
+#| process, and only ever as the bytes that were reviewed.
+sub local-python(%provider, IO::Path $project --> Hash) is export {
+    my $file = file-in-project($project, %provider<file>);
+    stop-with('PROVIDER_CHANGED', phrase('provider.is-not-the-code', file => %provider<file>)) unless is-as-approved($file, %provider);
+    my $name = %provider<routine>;
+    stop-with('INVALID_DOCUMENT', phrase('provider.is-not-a-python-name', :$name)) unless $name ~~ / ^ <[A..Z a..z _]> <[A..Z a..z 0..9 _]>* $ /;
+    %( $name => $file.slurp ~ "\n\nrun = $name\n" );
 }
 
 #| A path the project names stays inside the project.

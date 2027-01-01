@@ -25,6 +25,8 @@ my constant %SENTENCES = %(
         'an organisation with no policy yet',
     'not-tested-in' =>
         '{slug} has no tested way to work in {target}, so there is nothing to put to anybody',
+    'only-raku-is-shared' =>
+        'only code in Raku can be shared this way yet, and {name} is not',
     'not-alone' =>
         'it calls {module}, which is this project’s own too, so it cannot be shared by itself',
     'no-evidence' =>

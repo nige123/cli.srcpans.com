@@ -115,8 +115,8 @@ constant @COMMANDS is export = (
     {
         name    => 'inhouse',
         group   => 'Decide',
-        does    => 'bring one operation home as readable Raku',
-        usage   => 'srcpans inhouse NAME --to raku [--module MODULE] [--candidate FILE] [--from SOURCE]',
+        does    => 'bring one operation home as readable code',
+        usage   => 'srcpans inhouse NAME --to raku|python [--module MODULE] [--candidate FILE] [--from SOURCE]',
         example => 'srcpans inhouse order-batches --to raku',
         flags   => <to module candidate from>,
         more    => '--candidate offers code you wrote. --from OWNER/REPO@COMMIT:PATH#FUNCTION says what it was made from, and checks that its licence allows it. Give --from alone to look first.',
@@ -194,6 +194,52 @@ constant @COMMANDS is export = (
     },
 
     {
+        name    => 'trust',
+        group   => 'Evidence',
+        does    => 'whose signature counts here, and is the tool ready?',
+        usage   => 'srcpans trust doctor',
+        example => 'srcpans trust doctor',
+        flags   => (),
+        more    => 'The list is yours, in ~/.config/srcpans/trust.json or SRCPANS_TRUST. Nothing that arrives with evidence can add to it.',
+    },
+    {
+        name    => 'evidence',
+        group   => 'Evidence',
+        does    => 'sign what was checked here, failures too',
+        usage   => 'srcpans evidence [show | make NAME --profile WHO | take FOLDER | export --into FOLDER | preview FOLDER | withdraw DIGEST --because CODE --profile WHO]',
+        example => 'srcpans evidence make order-batches --profile local --mapping exact',
+        flags   => <profile prepared only-say mapping because into pack destination>,
+        more    => '--prepared signs the trial of a change that is not in use. --only-say claims a use and checks nothing. --mapping says how your promise compares with the recipe’s. It all stays on this machine: preview shows what a pack would tell somebody, and nothing is sent.',
+    },
+    {
+        name    => 'promises',
+        group   => 'Evidence',
+        does    => 'who keeps a promise, and who relies on it?',
+        usage   => 'srcpans promises who-uses PROMISE [--revision DIGEST]',
+        example => 'srcpans promises who-uses every-item.batch-orders.recipes.srcpans.com',
+        flags   => <revision pack>,
+        more    => 'Answers from the signed evidence on this machine, and says so. Others may know more.',
+    },
+    {
+        name    => 'release',
+        group   => 'Evidence',
+        does    => 'sign one recipe for one language, or check a signed one',
+        usage   => 'srcpans release [make RECIPE --for LANGUAGE --into FOLDER --profile WHO | verify FOLDER]',
+        example => 'srcpans release verify ../batch-orders-raku',
+        flags   => <for into profile>,
+        more    => 'A signature says who made it. Whether it works is what the checks say.',
+    },
+    {
+        name    => 'upstream',
+        group   => 'Evidence',
+        does    => 'news about a package: what here came from it?',
+        usage   => 'srcpans upstream assess FILE',
+        example => 'srcpans upstream assess news.json',
+        flags   => <pack>,
+        more    => 'Finds what runs it, and your own code that took its place. It changes nothing.',
+    },
+
+    {
         name    => 'help',
         group   => 'More',
         does    => 'this list, or more on one command',
@@ -241,7 +287,7 @@ constant @COMMANDS is export = (
 constant COMMON-FLAGS is export = <json brief plain help offline project catalogue>;
 
 #| Flags that stand alone; every other flag is followed by its value.
-constant BARE-FLAGS   is export = set <all json brief plain help offline send>;
+constant BARE-FLAGS   is export = set <all json brief plain help offline send prepared only-say>;
 
 sub command-named(Str $name) is export { @COMMANDS.first(*<name> eq $name) }
 

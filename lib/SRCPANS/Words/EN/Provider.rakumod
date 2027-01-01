@@ -27,6 +27,9 @@ my constant %SENTENCES = %(
     'is-not-on-this-machine' =>
         '{file} is not on this machine, and --offline says not to fetch it.',
 
+    'is-not-a-python-name' =>
+        '{name} is not the name of a Python function',
+
     'is-not-the-code' =>
         '{file} is not the code that was approved. Review the change, or put the approved code back.',
 

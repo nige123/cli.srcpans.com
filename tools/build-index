@@ -6,8 +6,19 @@ use v6.d;
 use SRCPANS::Catalogue::Builder;
 use SRCPANS::Catalogue::Promise;
 use SRCPANS::Document;
+use SRCPANS::Project::Intent;
+use SRCPANS::Signing::PromiseRef;
+use SRCPANS::Signing::Published;
 
 my $repo  = $?FILE.IO.parent.parent;
 my %index = SRCPANS::Catalogue::Builder.new(source => $repo.add('catalogue'), schemas => $repo.add('contracts/v1'), read-promise => &read-promise-once).build;
 write-whole($repo.add('resources/index.json'), canonical(%index) ~ "\n");
 say "resources/index.json is revision %index<revision>: {%index<recipes>.elems} recipes, {%index<providers>.elems} providers, {%index<evidence>.elems} results";
+
+#| Exactly which promise each recipe makes, for evidence to point at.
+my %references = $repo.add('catalogue/recipes').dir.hyper(:batch(1), :degree(6)).map(-> $folder {
+    my %intent = governing-intent($folder);
+    $folder.basename => promise-ref(%intent, own-promises(%intent)[0]<id>);
+});
+write-whole($repo.add('resources/promise-refs.json'), canonical({ schema => REFERENCES, :%references }) ~ "\n");
+say "resources/promise-refs.json has {%references.elems} references";

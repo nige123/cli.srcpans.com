@@ -58,6 +58,12 @@ constant SOURCE-URL            is export = 'https://raw.githubusercontent.com/';
 constant MOST-SOURCE-LINES     is export = 400;         # one function; more is a library
 constant MOST-SOURCE-FILE-BYTES is export = 5_000_000;
 constant REGISTRY-SECONDS      is export = 20;          # one small question to our own registry
+constant SIGNING-SECONDS       is export = 30;          # one signature, made or checked on this machine
+constant SNAPSHOT-DAYS is export = 35;          # a signed index is in date this long
+constant COSIGN-TESTED         is export = ('v3.1.7',);  # the versions the tests have run against
+constant NEEDED-CHECKS         is export = ('conformance',);       # of an implementation; a trust list can ask for more
+constant MOST-IN-A-PACK        is export = 2_000;       # files; no honest pack is near it
+constant MOST-PACK-BYTES       is export = 50_000_000;
 constant FETCH-CONNECT-SECONDS is export = 15;
 constant FETCH-SECONDS         is export = 600;         # a slow line, and thirty megabytes
 
@@ -67,7 +73,8 @@ constant CONTRIBUTIONS-GO-TO is export = 'https://github.com/nige123/cli.srcpans
 constant %EXIT-FOR is export = %(
     (<FOUND PLANNED PREPARED TESTED REVIEW_READY ACCEPTED STATUS_OK INITIALISED
       ROLLBACK_READY EXPORTED REFRESHED SHOWN UPDATED RETIRABLE NO_ALERTS ALERTS_FOUND REVIEWED
-      PROPOSED ALREADY_HERE SOURCE_READ POLICY_MET REPORTED CONTRIBUTION_MADE MAY_LEAVE> X=> 0).Slip,
+      PROPOSED ALREADY_HERE SOURCE_READ POLICY_MET REPORTED CONTRIBUTION_MADE MAY_LEAVE
+      EVIDENCE_MADE VERIFIED USES_FOUND> X=> 0).Slip,
     (<INVALID_ARGUMENT INVALID_DOCUMENT TOOL_UNAVAILABLE UNSUPPORTED_CONTRACT
       UNKNOWN_BINDING UNKNOWN_RECIPE UNKNOWN_CHANGE INTERNAL_ERROR> X=> 1).Slip,
     (<IZ4_REQUIRED PROMISE_REQUIRED TEST_REQUIRED REVIEW_REQUIRED
@@ -75,7 +82,8 @@ constant %EXIT-FOR is export = %(
     (<IZ4_INVALID RIGHTS_UNCLEARED PROMISE_FAILED STALE_REVIEW PROMISE_MISMATCH
       PROVIDER_CHANGED LIVE_EFFECT RUNTIME_STILL_NEEDED INVALID_COMPOSITION
       AUTHORITY_INVALID FLAW_FOUND POLICY_DENIED NOT_SIGNED_IN NOT_ALLOWED
-      RELEASE_REVOKED WOULD_DISCLOSE> X=> 3).Slip,
-    (<UNASSESSED SOURCE_UNAVAILABLE BUDGET_SPENT RUNTIME_MISSING NO_TARGET_MIX ARTEFACT_MISSING ADAPTER_FAILED>
+      RELEASE_REVOKED WOULD_DISCLOSE EVIDENCE_INVALID EVIDENCE_UNTRUSTED> X=> 3).Slip,
+    (<UNASSESSED SOURCE_UNAVAILABLE BUDGET_SPENT RUNTIME_MISSING NO_TARGET_MIX ARTEFACT_MISSING ADAPTER_FAILED
+      EVIDENCE_MISSING>
       X=> 4).Slip,
 );

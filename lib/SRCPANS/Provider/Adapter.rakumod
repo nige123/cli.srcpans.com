@@ -18,6 +18,7 @@ my constant %ADAPTERS = %(
     'raku-text-csv'       => { version => 1, language => 'raku'   },
     'raku-cro-template'   => { version => 1, language => 'raku'   },
     'raku-local'          => { version => 1, language => 'raku'   },
+    'python-local'        => { version => 1, language => 'python', in-worker => True },
     'effect-queue'        => { version => 1, language => 'raku'   },
     'python-more-itertools-chunked' => { version => 1, language => 'python', operation => 'more_itertools.chunked' },
     'python-csv-reader'   => { version => 1, language => 'python', operation => 'csv.reader' },
@@ -39,7 +40,7 @@ sub shipped-adapter(Str $name) {
 sub adapter-identity(Str $name --> Str) is export {
     my %adapter = adapter-named($name);
     return "$name\@1+{shipped-digest(%adapter<shipped>)}" if %adapter<shipped>;
-    my $worker  = %adapter<operation> ?? '+' ~ worker-digest(%adapter<language>).substr(0, 16) !! '';
+    my $worker  = %adapter<operation> || %adapter<in-worker> ?? '+' ~ worker-digest(%adapter<language>).substr(0, 16) !! '';
     $name ~ "\@" ~ %adapter<version> ~ $worker;
 }
 
@@ -60,6 +61,7 @@ sub routine-for(%provider, IO::Path :$project, IO::Path :$artefact, :%effects --
         when 'raku-text-csv'     { &read-csv }
         when 'raku-cro-template' { &render-cro-template }
         when 'raku-local'        { local-routine(%provider, $project) }
+        when 'python-local'      { local-python-routine(%provider, $project) }
         when 'effect-queue'      { queueing-with(%effects<queue>) }
         default                  { bridged-routine(adapter-named($name), $artefact) }
     }
@@ -69,6 +71,11 @@ sub routine-for(%provider, IO::Path :$project, IO::Path :$artefact, :%effects --
 sub shipped-routine(%shipped --> Callable) {
     return routine-in-raku(%shipped) if %shipped<language> eq 'raku';
     -> |inputs { ask-worker(%shipped<language>, %shipped<name>, inputs.list, sources => sources-of(%shipped)) }
+}
+
+sub local-python-routine(%provider, IO::Path $project --> Callable) {
+    my %sources = local-python(%provider, $project);
+    -> |inputs { ask-worker('python', %provider<routine>, inputs.list, :%sources) }
 }
 
 sub bridged-routine(%adapter, $artefact --> Callable) {
@@ -83,6 +90,7 @@ sub answers-from(%provider, @many, IO::Path :$project, IO::Path :$artefact --> L
         return ask-worker-many($shipped<language>, $shipped<name>, @many, sources => sources-of($shipped));
     }
     return ask-worker-many(%adapter<language>, %adapter<operation>, @many, |(code => $_ with $artefact)) if %adapter<operation>;
+    return ask-worker-many('python', %provider<routine>, @many, sources => local-python(%provider, $project)) if %provider<adapter> eq 'python-local';
     if %provider<adapter> eq 'raku-local' {
         return ask-worker-many('raku', "%provider<module>#%provider<routine>", @many, code => $project.add('lib'));
     }

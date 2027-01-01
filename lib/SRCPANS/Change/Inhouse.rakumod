@@ -1,5 +1,5 @@
 # Copyright Nige Ltd. Author: Nigel Hamilton.
-# Bringing one operation home: readable Raku in the project's own
+# Bringing one operation home: readable code in the project's own
 # repository, in place of a package.
 use v6.d;
 use SRCPANS::Failure;
@@ -15,20 +15,30 @@ use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Change::Inhouse;
 
+#| How each language a project can keep for itself lays a file out.
+my constant %HOMES = %(
+    raku   => { ending => '.rakumod', between => '::', adapter => 'raku-local'   },
+    python => { ending => '.py',      between => '.',  adapter => 'python-local' },
+);
+
+sub can-come-home(Str $language --> Bool) is export { %HOMES{$language}:exists }
+
 #| Propose code of the project's own for an operation it already uses.
 #|   source  code somebody wrote for this; without it, a reviewed native way
 #|   origin  the function in somebody's repository that it was made from
-sub bring-home($project, $catalogue, Str $name, Str :$module, Str :$source, :$origin --> Hash) is export {
+sub bring-home($project, $catalogue, Str $name, Str :$language = 'raku', Str :$module, Str :$source, :$origin --> Hash) is export {
     my $binding  = $project.binding($name) // stop-with('UNKNOWN_BINDING', phrase('change.is-not-in-use', :$name));
 
-    my $home   = $module // default-module($name);
+    stop-with('INVALID_ARGUMENT', phrase('change.python-needs-a-candidate')) if $language ne 'raku' and not $source;
+    my %lives  = %HOMES{$language};
+    my $home   = $module // default-module($name, $language);
     my %native = $source ?? {} !! native-way($catalogue, $binding);
     my $text   = $origin ?? with-credit($source, $origin, $binding<rights>) !! $source // written-out(%native, $home, $name);
-    my $file   = "lib/{$home.subst('::', '/', :g)}.rakumod";
-    my %provider = id => 'local', title => phrase('change.this-project-own', :$home), package => $file, version => digest-of-text($text).substr(0, 12), language => 'raku',
-                   adapter => 'raku-local', adapter_identity => adapter-identity('raku-local'), kind => 'local',
-                   :$file, module => $home, routine => routine-name($text, $name), digest => digest-of-text($text), |(origin => where-from($_) with $origin);
-    lay-out-candidate($project, plan-from($project, $name, $binding, %native, adapts => $origin.defined), %provider, code => { $file => $text });
+    my $file   = "lib/{$home.subst(%lives<between>, '/', :g)}%lives<ending>";
+    my %provider = id => 'local', title => phrase('change.this-project-own', :$home), package => $file, version => digest-of-text($text).substr(0, 12), :$language,
+                   adapter => %lives<adapter>, adapter_identity => adapter-identity(%lives<adapter>), kind => 'local',
+                   :$file, module => $home, routine => routine-name($text, $name, $language), digest => digest-of-text($text), |(origin => where-from($_) with $origin);
+    lay-out-candidate($project, plan-from($project, $name, $binding, %native, adapts => $origin.defined, :$language), %provider, code => { $file => $text });
 }
 
 #| Raku that already does this, reviewed and with a source to start from.
@@ -46,16 +56,20 @@ sub written-out(%native, Str $module, Str $name --> Str) {
         .subst('%CREDIT%', "Uses {%native<title>}: {%native<source_url>}\n# {phrase('change.adapted-from-srcpans')}");
 }
 
-sub default-module(Str $name --> Str) { 'Local::' ~ $name.split('-').map(*.tc).join }
+sub default-module(Str $name, Str $language --> Str) {
+    return "local.{$name.subst('-', '_', :g)}" if $language eq 'python';
+    'Local::' ~ $name.split('-').map(*.tc).join;
+}
 
 #| The exported routine a person called it, or the operation's own name.
-sub routine-name(Str $text, Str $name --> Str) {
+sub routine-name(Str $text, Str $name, Str $language --> Str) {
+    return ($text ~~ / ^^ 'def ' (<[\w]>+) / ?? ~$0 !! $name.subst('-', '_', :g)) if $language eq 'python';
     $text ~~ / ^^ \h* [our \h+]? sub \h+ (<[\w-]>+) .*? 'is export' / ?? ~$0 !! $name;
 }
 
 #| The project's own work carries its own rights; adapted work keeps the
 #| terms and notice of what it came from.
-sub plan-from($project, Str $name, %binding, %native, Bool :$adapts --> Hash) {
+sub plan-from($project, Str $name, %binding, %native, Bool :$adapts, Str :$language = 'raku' --> Hash) {
     my %intent  = governing-intent($project.folder);
     my $promise = promise-named(%intent, %binding<promise><consumer>) // stop-with(
         'PROMISE_REQUIRED',
@@ -65,7 +79,7 @@ sub plan-from($project, Str $name, %binding, %native, Bool :$adapts --> Hash) {
     %(
         binding => $name,
         contract => %binding<contract>, release => %binding<release>, recipe => SRCPANS::Contract.from-record(%binding<contract>).selector,
-        target => 'raku', promise => %( |%binding<promise>, consumer_digest => $promise<digest> ), :%rights, catalogue_revision => %binding<catalogue_revision>,
+        target => $language, promise => %( |%binding<promise>, consumer_digest => $promise<digest> ), :%rights, catalogue_revision => %binding<catalogue_revision>,
         replaced => what-it-replaces(%binding),
     );
 }

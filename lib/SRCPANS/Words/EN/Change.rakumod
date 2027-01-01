@@ -132,6 +132,9 @@ my constant %SENTENCES = %(
     'there-is-no-reviewed-change' =>
         'There is no reviewed change {id} for this project.',
 
+    'python-needs-a-candidate' =>
+        'srcpans has no Python of its own to start from. Write it, then offer it with --candidate FILE.',
+
     'there-is-no-reviewed-raku' =>
         'There is no reviewed Raku way to do {recipe} yet. Offer one with --candidate FILE.',
 

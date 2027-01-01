@@ -9,8 +9,12 @@ use SRCPANS::Document;
 use SRCPANS::Home;
 use SRCPANS::Agent::Answer;
 use SRCPANS::Catalogue;
+use SRCPANS::CLI::Evidence;
 use SRCPANS::Catalogue::Records;
 use SRCPANS::Project;
+use SRCPANS::Proof::Decision;
+use SRCPANS::Signing::Snapshot;
+use SRCPANS::Signing::Trust;
 use SRCPANS::Project::Agents;
 use SRCPANS::Project::Alerts;
 use SRCPANS::Project::Intent;
@@ -38,7 +42,7 @@ use SRCPANS::Rights;
 use SRCPANS::Update;
 use SRCPANS::Words::Dictionary;
 
-unit class SRCPANS::CLI::Actions;
+unit class SRCPANS::CLI::Actions does SRCPANS::CLI::Evidence;
 
 has $.asked is required;
 has $!catalogue;
@@ -114,13 +118,14 @@ method !untested-capability(Str $slug) {
 #| What the project depends on, and whether each still earns its place.
 method deps() {
     stop-with('INVALID_ARGUMENT', phrase('review.only-review')) unless ($!asked.words[0] // 'review') eq 'review';
-    my %review  = review-of($.project.folder, $.catalogue, $.project.lock);
+    my @changes = $.project.lock<bindings> ?? decisions-for($.project, self.book) !! ();
+    my %review  = review-of($.project.folder, $.catalogue, $.project.lock, may-be-none => so @changes);
     my %shared  = shareable(%review, $.catalogue);
     my $file    = $!asked.flag('export') ?? $!asked.flag('export').IO !! Nil;
     write-copy(%shared, $file) if $file;
     my $worth   = worth-a-look(%review<findings>).elems;
     my $message = phrase($worth ?? 'review.summary' !! 'review.summary-none', count => %review<findings>.elems, :$worth);
-    result('REVIEWED', $message, |%review, |(shared => %( file => ~$file, told => %shared<findings>.elems, kept => %shared<kept-back> ) if $file));
+    result('REVIEWED', $message, |%review, |(decisions => @changes.Array if @changes), |(shared => %( file => ~$file, told => %shared<findings>.elems, kept => %shared<kept-back> ) if $file));
 }
 
 #| For somebody who wrote a package: what it could offer here.  Only the
@@ -393,7 +398,7 @@ method rollback() {
 
 method inhouse() {
     my $name = $!asked.word('operation');
-    stop-with('INVALID_ARGUMENT', phrase('actions.only-raku-can-be-brought')) if self.language($!asked.flag('to') // 'raku') ne 'raku';
+    stop-with('INVALID_ARGUMENT', phrase('actions.only-raku-can-be-brought')) unless can-come-home(my $language = self.language($!asked.flag('to') // 'raku'));
     my $file = $!asked.flag('candidate');
     stop-with('INVALID_ARGUMENT', phrase('actions.there-is-no-file', :$file)) if $file.defined and not $file.IO.f;
     my $origin = self!origin-for($name, $_) with $!asked.flag('from');
@@ -404,6 +409,7 @@ method inhouse() {
             $.project,
             $.catalogue,
             $name,
+            :$language,
             module => $!asked.flag('module') // Str,
             source => ($file.defined ?? $file.IO.slurp !! Str),
             :$origin,
@@ -472,13 +478,25 @@ method !say-what-it-is-for(--> List) {
 
 method refresh() {
     my $catalogue = SRCPANS::Catalogue.from-index(self!public-document('index.json', 'the index', phrase('actions.the-one-kept-here-still')));
+    my %signed    = self!signature-of-the-index($catalogue.index);
     write-json(private-folder('index').add('index.json'), $catalogue.index);
+    keep-snapshot(%signed) if %signed<number>;
     result(
         'REFRESHED',
         phrase('actions.the-index-is-revision', revision => $catalogue.revision),
         revision => $catalogue.revision,
         recipes  => +$catalogue.recipes,
+        signature => %signed<signature>,
     );
+}
+
+#| Asked for only where somebody is trusted to sign the catalogue.  Where
+#| nobody is, it is said that no signature was looked at.
+method !signature-of-the-index(%index --> Hash) {
+    my $trust = SRCPANS::Signing::Trust.load(project => $*CWD);
+    return %( signature => 'not_checked' ) unless $trust.expects('catalogue');
+    my %bundle = self!public-document('index-signature.json', 'the index’s signature', phrase('actions.the-one-kept-here-still'));
+    checked-snapshot(%index, canonical(%bundle), :$trust);
 }
 
 #| One whole public document from the site.  Nothing about this project is in

@@ -47,6 +47,20 @@ sub promises-that-hold(IO::Path $project --> Hash) is export {
     %said<invariants>.grep({ .<mark> eq 'held' }).map({ .<id> => True }).hash;
 }
 
+#| How each of the project's own promises went when iz4 ran their tests just
+#| now, shut in as the gate is.  A test is the project's own code, so it has no
+#| network and sees none of the files in @hide, which are the signer's.  One
+#| that no test names was not checked, and is skipped.
+sub how-promises-went(IO::Path $project, :@hide --> Hash) is export {
+    my @shut-in = around-the-gate($project);
+    my @masks   = @shut-in ?? @hide.map({ |('--ro-bind', '/dev/null', .Str) }) !! ();
+    my %ended   = run-bounded([|@shut-in, |@masks, 'iz4', |<status --recheck --json>], '', seconds => patience(), cwd => $project, env => gate-environment($project));
+    my $said    = try read-json(%ended<out>, what => "iz4's answer");
+    stop-with('UNASSESSED', phrase('project.iz4-took-too-long', command => 'status')) if %ended<timed-out>;
+    stop-with('UNASSESSED', phrase('project.iz4-gave-no-answer'), log => %ended<err>.substr(0, 300)) unless $said ~~ Associative and ($said<schema> // '') eq 'iz4-status/1';
+    $said<invariants>.grep({ not .<foundation> }).map({ .<id> => (.<mark> eq 'held' ?? 'passed' !! .<mark> eq 'broken' ?? 'failed' !! 'skipped') }).hash;
+}
+
 #| Put the staged candidate to iz4's own gate, away from the network and
 #| able to write only to its own folder.
 sub gate-on(IO::Path $tree --> Hash) is export {
