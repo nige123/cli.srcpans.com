@@ -194,3 +194,21 @@ and the review a person would read.
 - Who published a package is only checked for PyPI, and only where it was
   published from GitHub. Every other record says it was not.
 - Nothing is sent to IZ4 or to any public register. Carry the folder yourself.
+
+## The key that signs the public index
+
+The index at [srcpans.com](https://srcpans.com/v1/index.json) is signed by its publisher,
+Nigel Hamilton, with this key, first used on 1 January 2027:
+
+```
+-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEdbm/Y+zDegKlm8XDxUuMp9/3DaSD
+LSjO0Vqb03gEqfVcICOTgs2Uz7tuKwnx5EC0S7L6W6u0q3E92RyYkyIt9g==
+-----END PUBLIC KEY-----
+```
+
+To insist on it, add a signer to your trust list with this `public_key` and
+`"may": { "catalogue": ["srcpans.com"] }`. From then on `srcpans refresh` takes a
+new index only when this key signed it, it is in date, and it is not an older one
+sent again. The signature says who published the index. It does not say that any
+software in it works.
