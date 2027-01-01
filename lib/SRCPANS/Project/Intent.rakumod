@@ -7,6 +7,7 @@ use SRCPANS::Failure;
 use SRCPANS::Document;
 use SRCPANS::Provider::Worker;
 use SRCPANS::Home;
+use SRCPANS::Project;
 use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Project::Intent;
@@ -39,11 +40,20 @@ sub own-promises(%intent --> List) is export {
     %intent<invariants>.grep({ not .<foundation> }).List;
 }
 
+#| The promise something in use was approved under, with the words the project
+#| has for it now.  One that rests on its recipe has no words here to change.
+sub promise-as-it-is(%intent, %promise --> Hash) is export {
+    return %promise if rests-on-recipe(%promise);
+    my $now = promise-named(%intent, %promise<consumer>)
+        // stop-with('PROMISE_REQUIRED', phrase('change.is-no-longer-one', consumer => %promise<consumer>));
+    %( |%promise, consumer_digest => $now<digest> );
+}
+
 #| The project's own promises that its linked tests kept just now.  iz4 runs
 #| them; one with no test, or that failed, is not here.
 sub promises-that-hold(IO::Path $project --> Hash) is export {
     governing-intent($project);
-    my %said = ask-iz4($project, <status --recheck --json>, schema => 'iz4-status/1', seconds => patience());
+    my %said = ask-iz4($project, <status --recheck --json>, schema => 'iz4-status/1', seconds => patience($project));
     %said<invariants>.grep({ .<mark> eq 'held' }).map({ .<id> => True }).hash;
 }
 
@@ -54,7 +64,7 @@ sub promises-that-hold(IO::Path $project --> Hash) is export {
 sub how-promises-went(IO::Path $project, :@hide --> Hash) is export {
     my @shut-in = around-the-gate($project);
     my @masks   = @shut-in ?? @hide.map({ |('--ro-bind', '/dev/null', .Str) }) !! ();
-    my %ended   = run-bounded([|@shut-in, |@masks, 'iz4', |<status --recheck --json>], '', seconds => patience(), cwd => $project, env => gate-environment($project));
+    my %ended   = run-bounded([|@shut-in, |@masks, 'iz4', |<status --recheck --json>], '', seconds => patience($project), cwd => $project, env => gate-environment($project));
     my $said    = try read-json(%ended<out>, what => "iz4's answer");
     stop-with('UNASSESSED', phrase('project.iz4-took-too-long', command => 'status')) if %ended<timed-out>;
     stop-with('UNASSESSED', phrase('project.iz4-gave-no-answer'), log => %ended<err>.substr(0, 300)) unless $said ~~ Associative and ($said<schema> // '') eq 'iz4-status/1';
@@ -65,8 +75,8 @@ sub how-promises-went(IO::Path $project, :@hide --> Hash) is export {
 #| able to write only to its own folder.
 sub gate-on(IO::Path $tree --> Hash) is export {
     my @command = |around-the-gate($tree), 'iz4', <gate --staged --json --enforce>.Slip;
-    my %ended   = run-bounded(@command, '', seconds => patience(), cwd => $tree, env => gate-environment($tree));
-    return unassessed(phrase('project.the-linked-tests-took-longer', seconds => patience())) if %ended<timed-out>;
+    my %ended   = run-bounded(@command, '', seconds => patience($tree), cwd => $tree, env => gate-environment($tree));
+    return unassessed(phrase('project.the-linked-tests-took-longer', seconds => patience($tree))) if %ended<timed-out>;
 
     my $gate = try read-json(%ended<out>, what => "iz4's answer");
     return unassessed(phrase('project.iz4-gave-no-answer')) unless is-a-gate-answer($gate);
@@ -81,8 +91,16 @@ sub is-a-gate-answer($gate --> Bool) {
     ($gate<schema> // '') eq 'iz4-gate/3';
 }
 
+#| How long this project's tests may take: its clone's own setting, or ours.
 #| SRCPANS_GATE_SECONDS can make the wait shorter, never longer.
-sub patience(--> Int) { min(GATE-SECONDS, (%*ENV<SRCPANS_GATE_SECONDS> // GATE-SECONDS).Int) }
+sub patience(IO::Path $project --> Int) {
+    my $own = git($project, <config --get srcpans.testSeconds>)<out>.trim;
+    stop-with('INVALID_ARGUMENT', phrase('project.test-seconds', :$own, most => MOST-GATE-SECONDS)) if $own and not is-a-wait($own);
+    my $wait = $own ?? $own.Int !! GATE-SECONDS;
+    min($wait, (%*ENV<SRCPANS_GATE_SECONDS> // $wait).Int);
+}
+
+sub is-a-wait(Str $said --> Bool) { so $said ~~ / ^ \d ** 1..5 $ / and 1 <= $said.Int <= MOST-GATE-SECONDS }
 
 sub around-the-gate(IO::Path $tree --> List) {
     my $bwrap = sandbox-program();

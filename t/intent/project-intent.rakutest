@@ -3,6 +3,7 @@
 # The project's own promise decides, not the recipe's good record.
 use v6.d;
 use Test;
+use JSON::Fast;
 use lib $?FILE.IO.parent.parent.add('lib');
 use DevSetup;
 use Disposable;

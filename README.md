@@ -16,7 +16,8 @@ chmod +x srcpans
 ./srcpans
 ```
 
-One file, with nothing else to install. On a Mac, end the address with
+One file is all it takes to look. To bring a recipe into a project you also need
+[iz4](https://iz4.you), which holds what the project promises. On a Mac, end the address with
 `srcpans-macos-universal`. Put it on your `PATH`, and `srcpans update` keeps it current.
 
 Have [Raku](https://raku.org)? `zef install srcpans`. Or just

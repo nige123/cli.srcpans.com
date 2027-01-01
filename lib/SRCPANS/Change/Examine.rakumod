@@ -21,7 +21,7 @@ unit module SRCPANS::Change::Examine;
 sub examine($project, $catalogue, Str $name, Str :$against = 'locked' --> Hash) is export {
     my ($work, $candidate) = current-candidate($project, $name);
     my %binding = $candidate<proposed>;
-    my @checks  = |provider-checks($project, $catalogue, $work, $candidate, $against), promise-check($work, %binding<promise><consumer>), |assurance-checks($project, $catalogue, %binding);
+    my @checks  = |provider-checks($project, $catalogue, $work, $candidate, $against), promise-check($work, %binding<promise>), |assurance-checks($project, $catalogue, %binding);
 
     $work.keep('evidence', {
         schema => 'srcpans.trial/1', binding => $name, outcome => overall(@checks), :@checks, candidate => digest-of($candidate),
@@ -74,10 +74,15 @@ sub reference-for($project, $catalogue, %recipe, $candidate, Str $against) {
 }
 
 #| The project's own words on it: iz4 runs the tests that name the promise.
-sub promise-check($work, Str $promise --> Hash) {
+#| One that rests on its recipe touches no promise by name, so every linked test
+#| must still pass with it in.
+sub promise-check($work, %promise --> Hash) {
+    my $promise = %promise<consumer>;
     return omitted('promise', phrase('change.the-candidate-folder')) unless $work.is-as-staged;
     my %gate = gate-on($work.tree);
-    my @runs = (%gate<checks> // []).grep({ $promise eq any(.<invariants>.list) });
+    my $on-recipe = rests-on-recipe(%promise);
+    my @runs = (%gate<checks> // []).grep({ $on-recipe or $promise eq any(.<invariants>.list) });
+    return nothing-linked($promise) if $on-recipe and not @runs and (%gate<outcome> // 'unassessed') ne 'unassessed';
     return omitted('promise', %gate<reason> // phrase('change.iz4-ran-no-test', :$promise)) unless @runs;
 
     my @bad = @runs.grep(*<outcome> ne 'passed');
@@ -85,6 +90,10 @@ sub promise-check($work, Str $promise --> Hash) {
     %( name => 'promise', required => True, :$outcome, passed => @runs - @bad, failed => +@bad.grep(*<outcome> eq 'failed'),
        :$promise, tests => @runs.map(*<file>).Array, stage => stage-from(%gate<protection>{$promise}), gate => %gate<outcome>, proposal => %gate<proposal_digest>,
        |(what-went-wrong(@bad.first(*<outcome> eq 'failed') // @bad[0]) if @bad) );
+}
+
+sub nothing-linked(Str $promise --> Hash) {
+    %( name => 'promise', required => True, outcome => 'pass', passed => 0, failed => 0, :$promise, why => phrase('change.no-linked-tests') );
 }
 
 #| A test that could not start says nothing about the candidate, and is never

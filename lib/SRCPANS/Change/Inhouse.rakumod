@@ -71,15 +71,12 @@ sub routine-name(Str $text, Str $name, Str $language --> Str) {
 #| terms and notice of what it came from.
 sub plan-from($project, Str $name, %binding, %native, Bool :$adapts, Str :$language = 'raku' --> Hash) {
     my %intent  = governing-intent($project.folder);
-    my $promise = promise-named(%intent, %binding<promise><consumer>) // stop-with(
-        'PROMISE_REQUIRED',
-        phrase('change.is-no-longer-one', consumer => %binding<promise><consumer>),
-    );
+    my %promise = promise-as-it-is(%intent, %binding<promise>);
     my %rights  = $adapts ?? %binding<rights> !! rights-to-ours(%native) // own-rights(%binding<rights>);
     %(
         binding => $name,
         contract => %binding<contract>, release => %binding<release>, recipe => SRCPANS::Contract.from-record(%binding<contract>).selector,
-        target => $language, promise => %( |%binding<promise>, consumer_digest => $promise<digest> ), :%rights, catalogue_revision => %binding<catalogue_revision>,
+        target => $language, :%promise, :%rights, catalogue_revision => %binding<catalogue_revision>,
         replaced => what-it-replaces(%binding),
     );
 }

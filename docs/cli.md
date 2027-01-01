@@ -164,3 +164,23 @@ this machine), and does not follow a redirect.
 An exploring promise may be planned, prepared and tested against. Changing
 what is in use needs an established one, a passing linked test and an
 approval. That is srcpans' rule; iz4's own meaning of exploring is unchanged.
+
+## A small recipe that touches none of your promises
+
+Wrapping text or comparing two versions may serve no promise of yours. For a
+recipe that only works out an answer, `srcpans plan RECIPE ... --promise recipe`
+keeps the recipe's own promise instead. Its checks must pass, every linked test
+of yours must still pass with it in, and a person still signs the change. The
+lock says `"rests_on": "recipe"`, so it never looks like a promise you made. A
+recipe that acts on the world cannot rest on its own.
+
+## When your tests take a while
+
+srcpans waits three minutes for your linked tests. Where yours take longer, say
+so once in your clone, in seconds and up to two hours:
+
+```sh
+git config srcpans.testSeconds 1800
+```
+
+They are run as `git config iz4.checkCmd` says, if you have set it.

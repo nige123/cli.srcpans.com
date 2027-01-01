@@ -64,6 +64,11 @@ my constant %SENTENCES = %(
     'back-to-before'  => 'srcpans rollback {name} prepares the way back, for a person to approve',
     'back-to-nothing' => '{name} is new here: undo the commit that brings it in',
     'the-same-words'  => 'the same words as yours, so your tests are its tests',
+    'no-promise-to-sign' =>
+        '{name} rests on its recipe\'s own promise, so there is none of yours to sign for. Plan it again with one of your promises first.',
+
+    'rests-on-recipe' => 'it touches none of yours, as you said. Its own checks and every linked test of yours must pass.',
+
     'nobody-compared' => 'its words are not yours. Your own tests decide, and a person says how the two compare.',
     'stays-unknown'   => 'what it is about is not here to look at',
     # ---- What to do about a prepared change

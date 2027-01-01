@@ -69,15 +69,21 @@ method head(--> Str) {
 }
 
 #| What a decision was made against.  Any difference makes it out of date.
-method picture(Str :$promise! --> Hash) {
+#| Where no promise of the project's own is named, all of its tests count.
+method picture(%promise --> Hash) {
+    my @tests = rests-on-recipe(%promise) ?? self!test-files.map(*.relative($!folder)) !! self.tests-naming(%promise<consumer>);
     %(
         head     => self.head,
         lock     => digest-if-there($.lock-file),
         manifest => digest-if-there($.manifest-file),
         intent   => digest-if-there($!folder.add('IZ4')),
-        tests    => self.tests-naming($promise).map({ $_ => digest-of-file($!folder.add($_)) }).hash,
+        tests    => @tests.map({ $_ => digest-of-file($!folder.add($_)) }).hash,
     );
 }
+
+#| A small recipe may keep only its own promise, where a person chose that.
+#| It is written in the lock, so it never passes for one of the project's.
+sub rests-on-recipe(%promise --> Bool) is export { (%promise<rests_on> // '') eq 'recipe' }
 
 sub digest-if-there(IO::Path $file --> Str) { $file.f ?? digest-of-file($file) !! 'absent' }
 

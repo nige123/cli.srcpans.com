@@ -10,6 +10,7 @@ constant WORKER-SECONDS      is export = 20;          # a foreign call that hang
 constant MAX-WORKER-BYTES    is export = 8_000_000;   # and one that floods is too
 constant MAX-WORKER-MEMORY    is export = 8 * 1024 ** 3; # address space: Rakudo reserves far more than it uses
 constant GATE-SECONDS        is export = 180;         # iz4 runs the project's linked tests
+constant MOST-GATE-SECONDS   is export = 7_200;       # the longest a project may ask us to wait for them
 constant IZ4-SECONDS         is export = 60;
 constant EVIDENCE-DAYS       is export = 90;          # older checks need running again
 constant ALERT-DAYS          is export = 3;           # after this a look upstream is too old to call clear

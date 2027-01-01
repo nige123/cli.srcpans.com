@@ -51,7 +51,7 @@ has $.asked is required;
 has $!catalogue;
 has $!project;
 
-constant VERSION is export = '0.5.1';
+constant VERSION is export = '0.5.2';
 
 method catalogue() { $!catalogue //= SRCPANS::Catalogue.load(|(from => $_ with $!asked.flag('catalogue') // %*ENV<SRCPANS_CATALOGUE>)) }
 method project()   { $!project //= SRCPANS::Project.at($!asked.flag('project') // $*CWD) }
@@ -296,16 +296,23 @@ sub next-for(%intent, @bindings) {
 method !standing-of-binding(Str $name, %binding, %intent --> Hash) {
     my %provider = %binding<provider>;
     my @drift = gather {
-        my $promise = (%intent<promises> // []).first(*<id> eq %binding<promise><consumer>);
-        take phrase('actions.its-promise-is-gone-from')       if %intent<valid> and not $promise;
-        take phrase('actions.its-promise-has-been-reworded')          if $promise and $promise<digest> ne %binding<promise><consumer_digest>;
-        take phrase('actions.no-test-names-its-promise')     unless $.project.tests-naming(%binding<promise><consumer>);
+        .take for |self!promise-drift(%binding<promise>, %intent);
         take $_ with self!provider-drift(%provider);
     };
     my $home = %provider<kind> ne 'local' && 'raku' ne %provider<language> && self!has-native-way(%binding<recipe>);
     %( :$name, recipe => "%binding<recipe>\@%binding<release>", provider => %provider<id>, title => %provider<title>, version => %provider<version>,
        kind => %provider<kind>, language => %provider<language>, promise => %binding<promise><consumer>, drift => @drift.Array,
        |(opportunity => 'inhouse' if $home) );
+}
+
+method !promise-drift(%approved, %intent --> List) {
+    return () if rests-on-recipe(%approved);            # nothing of this project's to move
+    my $promise = (%intent<promises> // []).first(*<id> eq %approved<consumer>);
+    gather {
+        take phrase('actions.its-promise-is-gone-from')      if %intent<valid> and not $promise;
+        take phrase('actions.its-promise-has-been-reworded') if $promise and $promise<digest> ne %approved<consumer_digest>;
+        take phrase('actions.no-test-names-its-promise')     unless $.project.tests-naming(%approved<consumer>);
+    }.List;
 }
 
 method !provider-drift(%provider) {

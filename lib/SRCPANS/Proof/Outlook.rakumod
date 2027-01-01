@@ -4,6 +4,7 @@
 # is not, what would be added, who would be told, and the way back.  It only
 # reads.
 use v6.d;
+use SRCPANS::Project;
 use SRCPANS::Document;
 use SRCPANS::Proof::Pack;
 use SRCPANS::Proof::Release;
@@ -34,6 +35,7 @@ sub outlook-for($project, $catalogue, $book, %plan --> Hash) is export {
 #| recipe's is its maker's to show.  Unless the two are word for word the
 #| same, how they compare is for a person to say.
 sub promises-covered($project, %promise --> List) {
+    return (%( promise => %promise<publisher>, whose => 'the recipe’s', covered => True, by => [], why => phrase('proof.rests-on-recipe') ),) if rests-on-recipe(%promise);
     my $same  = %promise<consumer_digest> eq %promise<publisher_digest>;
     my @tests = $project.tests-naming(%promise<consumer>).map({ .IO.basename });
     (

@@ -1,0 +1,69 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# A recipe that touches none of the project's promises, and a project whose
+# own tests take longer than most.
+use v6.d;
+use Test;
+use JSON::Fast;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use Disposable;
+
+my $promise = 'every-order.dispatch.example';
+my @plan    = 'plan', 'batch-orders@1', '--for', 'raku', '--as', 'order-batches', '--promise', $promise;
+
+# ---- A small recipe that touches none of the project's promises
+
+{
+    my $small = Disposable.make(:$repo);
+    LEAVE $small.remove;
+    my @wrap = 'plan', 'wrap-text@1', '--for', 'raku', '--as', 'wrap-words';
+    my %asked = $small.srcpans(|@wrap);
+    is %asked<code>, 'PROMISE_REQUIRED', 'nobody rests on the recipe without saying so';
+    ok %asked<document><may_rest_on_recipe> && %asked<document><message>.contains('--promise recipe'), '  but they are told that they may';
+    is $small.srcpans('plan', 'queue-job@1', '--for', 'raku', '--as', 'jobs', '--promise', 'recipe')<code>, 'PROMISE_REQUIRED', 'one that acts on the world may not';
+
+    my %small = $small.srcpans(|@wrap, '--promise', 'recipe');
+    is %small<code>, 'PLANNED', 'one that only works out an answer may';
+    my &tried = {
+        $small.srcpans('prepare', 'wrap-words', '--plan', $small.srcpans(|@wrap, '--promise', 'recipe')<document><id>);
+        $small.srcpans('test', 'wrap-words');
+    };
+    $small.write('t/other.sh', "# INVARIANT $promise\nexit 1\n");
+    $small.commit('A promise of the project is broken');
+    is tried()<code>, 'PROMISE_FAILED', "  but not while a test of the project's own fails with it in";
+
+    $small.write('t/other.sh', "# INVARIANT $promise\nexit 0\n");
+    $small.commit('And is kept');
+    is tried()<code>, 'TESTED', '  and it is tested when they pass';
+    my $change = $small.srcpans('review', 'wrap-words')<document><change>;
+    is $small.srcpans('accept', $change)<code>, 'REVIEW_REQUIRED', '  a person still has to sign it';
+    $small.approve($change);
+    $small.write('t/unlinked.sh', "exit 0\n");
+    is $small.srcpans('accept', $change)<code>, 'STALE_REVIEW', '  for the tests as they were';
+    $small.folder.add('t/unlinked.sh').unlink;
+    is $small.srcpans('accept', $change)<exit>, 0, '  and then it is in use';
+    is from-json($small.lock-text)<bindings><wrap-words><promise><rests_on>, 'recipe', '  with the lock saying what it rests on';
+    is-deeply $small.srcpans('status')<document><bindings>[0]<drift>, [], '  and nothing of the project to drift from';
+}
+
+# ---- How long a project's tests may take is the project's to say
+
+{
+    my $slow = Disposable.make(:$repo);
+    LEAVE $slow.remove;
+    $slow.test-promise('order-batches', $promise);
+    my &tried = {
+        $slow.srcpans('prepare', 'order-batches', '--plan', $slow.srcpans(|@plan)<document><id>);
+        $slow.srcpans('test', 'order-batches');
+    };
+    $slow.shell('git', 'config', 'srcpans.testSeconds', '1');
+    my %cut = tried();
+    is %cut<code>, 'INCOMPLETE' | 'UNASSESSED', "a project's own limit is kept to";
+    ok %cut<document><message>.contains('srcpans.testSeconds'), '  and the way to change it is said';
+    $slow.shell('git', 'config', 'srcpans.testSeconds', 'ages');
+    is tried()<code>, 'INVALID_ARGUMENT', 'one that is no number of seconds is refused';
+    $slow.shell('git', 'config', 'srcpans.testSeconds', '600');
+    is tried()<code>, 'TESTED', 'a longer one gives them time';
+}
+
+done-testing;

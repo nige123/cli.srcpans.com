@@ -45,6 +45,7 @@ and every source file in the repo is named here.
 | what may leave in a pack | `lib/SRCPANS/Proof/Disclosure.rakumod` | `t/37-evidence.rakutest` | `docs/evidence.md` |
 | what a plan says is covered, signed and added | `lib/SRCPANS/Proof/Outlook.rakumod` | `t/42-before-you-decide.rakutest` | |
 | when an approval stops counting, and the way back | `lib/SRCPANS/Change/Authority.rakumod`, `lib/SRCPANS/Change/Accept.rakumod` | `t/43-changed-since.rakutest` | |
+| whether a small recipe may rest on its own promise, and how long a project's tests may take | `lib/SRCPANS/Change/Plan.rakumod`, `lib/SRCPANS/Project/Intent.rakumod` | `t/45-small-recipes.rakutest` | `docs/cli.md`, `contracts/v1/lock.schema.json` |
 | what may take the place of the index kept here | `lib/SRCPANS/Signing/Snapshot.rakumod` | `t/44-refresh.rakutest`, `t/38-evidence-that-lies.rakutest` | `tools/sign-index`; the website serves the signature |
 | how evidence is agreed to, sent to an organisation’s registry and stopped | `lib/SRCPANS/Proof/Outbox.rakumod`, `lib/SRCPANS/CLI/Sending.rakumod` | `t/41-sending.rakutest` | the registry’s `srcpans.evidence-offer/1`, in another repo |
 | what news about a package finds | `lib/SRCPANS/Proof/Upstream.rakumod` | `t/39-upstream-news.rakutest` | `docs/evidence.md` |

@@ -16,7 +16,7 @@ unit module SRCPANS::Change::Prepare;
 
 #| The candidate a plan describes.
 sub prepare-plan($project, %plan, Bool :$offline --> Hash) is export {
-    my %picture = $project.picture(promise => %plan<promise><consumer>);
+    my %picture = $project.picture(%plan<promise>);
     stop-with('STALE_REVIEW', phrase('change.the-project-changed-since')) unless canonical(%picture) eq canonical(%plan<base>);
 
     my %provider = selected-provider(%plan);
@@ -54,7 +54,7 @@ sub keep-candidate($project, Str $name, %files, %binding, %plan --> Hash) is exp
     $work.lay-out(%files);
     $work.keep('candidate', {
         schema => 'srcpans.candidate/1', binding => $name, plan => %plan<id> // Nil, proposed => %binding,
-        previous => $project.binding($name) // Nil, base => $project.picture(promise => %binding<promise><consumer>),
+        previous => $project.binding($name) // Nil, base => $project.picture(%binding<promise>),
         files => %files.map({ .key => digest-of-text(.value) }).hash, contents => %files,
     });
 }

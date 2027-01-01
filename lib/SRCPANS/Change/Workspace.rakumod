@@ -37,10 +37,10 @@ method lay-out(%files) {
     git-or-stop($.tree, <add -A -f --> , %files.keys.sort.List);
 }
 
-#| How iz4 runs this project's tests is a setting of its clone, and a copy
+#| How this project's tests are run, and for how long, is a setting of its clone, and a copy
 #| of the files does not bring it.  Without it the wrong program runs them.
 method !run-tests-as-the-project-does() {
-    for <iz4.checkCmd iz4.jobs> -> $setting {
+    for <iz4.checkCmd iz4.jobs srcpans.testSeconds> -> $setting {
         my $said = git($!project.folder, 'config', '--get', $setting)<out>.trim;
         git-or-stop($.tree, 'config', $setting, $said) if $said;
     }

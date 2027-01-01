@@ -22,7 +22,7 @@ sub accept-change($project, $catalogue, Str $id --> Hash) is export {
     one-at-a-time $project, {
         my %kept = kept-change($project, $id);
         check-still-true($project, $catalogue, %kept);
-        check-promise-is-established(%kept<evidence><checks>, %kept<change><proposed><promise><consumer>);
+        check-promise-is-established(%kept<evidence><checks>, %kept<change><proposed><promise>);
         my $reviewer = approving-reviewer($project, %kept<change><id>);
         put-into-use($project, %kept, $reviewer);
     };
@@ -40,7 +40,7 @@ sub check-still-true($project, $catalogue, %kept) {
     my %change = %kept<change>;
     stale(phrase('change.the-reviewed-change-was-altered')) unless is-unaltered(%kept);
 
-    my %now = $project.picture(promise => %change<proposed><promise><consumer>);
+    my %now = $project.picture(%change<proposed><promise>);
     my $moved = %now.keys.sort.first({ canonical(%now{$_}) ne canonical(%change<base>{$_}) });
     stale(phrase('change.the-project-changed', :$moved)) with $moved;
     check-provider-is-as-reviewed($catalogue, %change<proposed>, $project);
@@ -66,7 +66,10 @@ sub stale(Str $why) {
 }
 
 #| The IZ4 is the one that was tested, so what iz4 said of it then still holds.
-sub check-promise-is-established(@checks, Str $promise) {
+#| A recipe's own promise is its maker's, and no person here has words to agree.
+sub check-promise-is-established(@checks, %promise) {
+    return if rests-on-recipe(%promise);
+    my $promise = %promise<consumer>;
     return if (@checks.first(*<name> eq 'promise')<stage> // '') eq 'established';
     stop-with(
         'PROMISE_EXPLORING',
@@ -132,11 +135,7 @@ sub prepare-rollback($project, Str $id --> Hash) is export {
     kept-artefact($previous<provider><artefact>) if $previous<provider><artefact>;
 
     my %intent  = governing-intent($project.folder);
-    my $promise = promise-named(%intent, $previous<promise><consumer>) // stop-with(
-        'PROMISE_REQUIRED',
-        phrase('change.is-no-longer-one', consumer => $previous<promise><consumer>),
-    );
-    my %binding = |$previous, promise => %( |$previous<promise>, consumer_digest => $promise<digest> );
+    my %binding = |$previous, promise => promise-as-it-is(%intent, $previous<promise>);
     my %lock    = $project.lock;
     %lock<bindings>{$name} = %binding;
     keep-candidate($project, $name, %( 'srcpans.lock' => pretty-json(%lock) ~ "\n", |earlier-code($project, %binding<provider>) ), %binding, {});

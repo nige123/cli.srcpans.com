@@ -77,8 +77,8 @@ sub what-shows(Str $line, @ours --> List) is export {
 #| What this project and its people are called, in small letters.
 sub names-of-ours($project, %binding --> List) {
     my &setting = -> *@words { git($project.folder, |@words)<out>.trim };
-    my @promise = %binding<promise><consumer>.split('.');
-    my @labels  = @promise.tail(@promise - 1).grep({ $_ ne any(<com org net example co uk io dev recipes srcpans>) });
+    my @promise = rests-on-recipe(%binding<promise>) ?? () !! %binding<promise><consumer>.split('.');      # a recipe's is public
+    my @labels  = @promise.skip.grep({ $_ ne any(<com org net example co uk io dev recipes srcpans>) });
     my @remote  = setting(<config --get remote.origin.url>).subst(/ '.git' $ /, '').split(/ <[/:@]> /).tail(2);
     (@promise.join('.'), |@labels, |@remote, $project.folder.basename, setting(<config user.name>), setting(<config user.email>))
         .map(*.lc).grep(*.chars >= TOO-SHORT).unique.List;

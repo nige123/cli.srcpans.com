@@ -9,6 +9,7 @@ use SRCPANS::Contract;
 use SRCPANS::Home;
 use SRCPANS::Change::Workspace;
 use SRCPANS::Evidence::Trial;
+use SRCPANS::Project;
 use SRCPANS::Project::Intent;
 use SRCPANS::Proof::Release;
 use SRCPANS::Provider::Adapter;
@@ -116,6 +117,7 @@ method !report(Str $name, Str $subject, Str $claim, %report, @checks, Str :$suit
 #|   only-say  say it and check nothing, which is then all anybody sees
 method reliance(Str $name, %binding, Str $claim, %made, Str :$mapping!, Str :$because, Bool :$only-say --> Hash) {
     stop-with('CHOICE_REQUIRED', phrase('proof.say-why', :$mapping)) if $mapping ne 'exact' and not $because;
+    stop-with('PROMISE_REQUIRED', phrase('proof.no-promise-to-sign', :$name)) if rests-on-recipe(%binding<promise>);
     my %intent = governing-intent($!project.folder);
     my $record = self!keep-record(consumer-record($!project, $name, %binding, provider_sha256 => %made<provider>, :$mapping, |(:$because with $because)));
     my $use    = self.sign('reliance', $name, $record, %(

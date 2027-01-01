@@ -17,7 +17,7 @@ sub plan-adoption($project, $catalogue, Str :$recipe!, Str :$target!, Str :$as, 
     my %intent   = governing-intent($project.folder);
     my %mix      = choose-mix($catalogue, %recipe, $target, $from);
     my $name     = $as // %recipe<slug>;
-    my %promise  = map-promise($project, %intent, %recipe, $name, $promise);
+    my %promise  = map-promise($project, %intent, %recipe, $name, $promise, acts => so $catalogue.contract-of(%recipe).effects);
     my %provider = $catalogue.provider(%mix<provider>);
     check-permissive(%provider);
 
@@ -37,7 +37,7 @@ sub plan-adoption($project, $catalogue, Str :$recipe!, Str :$target!, Str :$as, 
         rights             => %provider<rights>,
         prerequisites      => %provider<requires>,
         limits             => %provider<limits>,
-        base               => $project.picture(promise => %promise<consumer>),
+        base               => $project.picture(%promise),
         catalogue_revision => $catalogue.revision,
         next               => { action => 'prepare', binding => $name };
     keep-plan(%plan);
@@ -78,12 +78,16 @@ sub choose-mix($catalogue, %recipe, Str $target, $from --> Hash) {
 }
 
 #| Which of the project's own promises this operation must keep, and
-#| whether a test protects it.
-sub map-promise($project, %intent, %recipe, Str $name, $asked --> Hash) is export {
+#| whether a test protects it.  One that acts on nothing may rest on its
+#| recipe's promise instead, when somebody says so.
+sub map-promise($project, %intent, %recipe, Str $name, $asked, Bool :$acts = True --> Hash) is export {
     my $id = $asked // $project.manifest<operations>{$name}<promise>;
     my @own = own-promises(%intent).map({ %( id => .<id>, summary => .<summary> ) });
+    return on-its-own-promise(%recipe, :$acts) if $id and is-the-recipes($id, %recipe) and not promise-named(%intent, $id);
     without $id {
-        stop-with('PROMISE_REQUIRED', phrase('change.which-of-this-project-promises', slug => %recipe<slug>),
+        my $words = phrase('change.which-of-this-project-promises', slug => %recipe<slug>);
+        $words   ~= ' ' ~ phrase('change.or-the-recipes-own') unless $acts;
+        stop-with('PROMISE_REQUIRED', $words, may_rest_on_recipe => not($acts),
             promises => @own.Array, suggestion => %recipe<promise>, next => { action => 'choose-promise', human_input => ['promise'] });
     }
     my $promise = promise-named(%intent, $id)
@@ -97,6 +101,14 @@ sub map-promise($project, %intent, %recipe, Str $name, $asked --> Hash) is expor
         );
     }
     %( consumer => $id, consumer_digest => $promise<digest>, publisher => %recipe<promise><id>, publisher_digest => %recipe<promise><digest> );
+}
+
+sub is-the-recipes(Str $id, %recipe --> Bool) { $id eq 'recipe' or $id eq %recipe<promise><id> }
+
+sub on-its-own-promise(%recipe, Bool :$acts --> Hash) {
+    stop-with('PROMISE_REQUIRED', phrase('change.acts-on-the-world', slug => %recipe<slug>)) if $acts;
+    my ($id, $digest) = %recipe<promise><id digest>;
+    %( consumer => $id, consumer_digest => $digest, publisher => $id, publisher_digest => $digest, rests_on => 'recipe' );
 }
 
 sub selection(%provider, %mix --> Hash) {

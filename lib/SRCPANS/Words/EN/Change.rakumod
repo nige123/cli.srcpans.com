@@ -18,6 +18,9 @@ my constant %SENTENCES = %(
     'declared-when-the-candidate' =>
         'Declared when the candidate was offered; a reviewer should confirm it.',
 
+    'acts-on-the-world' =>
+        '{slug} does more than work out an answer, so it must keep one of this project\'s own promises. Name it with --promise.',
+
     'could-not-be-run' =>
         '{file} could not be run here, so it says nothing about this candidate. {why}',
 
@@ -155,6 +158,12 @@ my constant %SENTENCES = %(
 
     'was-new-in-that-change' =>
         '{binding} was new in that change, so there is nothing before it to go back to.',
+
+    'no-linked-tests' =>
+        'this project has no linked tests to run with it: only the recipe was checked',
+
+    'or-the-recipes-own' =>
+        'If it touches none of them, say --promise recipe: it then keeps only its own, and your tests must still pass.',
 
     'which-of-this-project-promises' =>
         'Which of this project\'s promises must {slug} keep? Name it with --promise.',

@@ -132,6 +132,9 @@
               "publisher_digest": {
                 "type": "string",
                 "pattern": "^[0-9a-f]{64}$"
+              },
+              "rests_on": {
+                "const": "recipe"
               }
             },
             "required": [

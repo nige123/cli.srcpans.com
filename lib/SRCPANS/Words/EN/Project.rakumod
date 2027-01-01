@@ -40,7 +40,10 @@ my constant %SENTENCES = %(
         'The iz4 tool is not installed here. Get it from https://iz4.you and try again.',
 
     'the-linked-tests-took-longer' =>
-        'the linked tests took longer than {seconds} seconds',
+        'the linked tests took longer than {seconds} seconds. To allow half an hour: git config srcpans.testSeconds 1800',
+
+    'test-seconds' =>
+        'srcpans.testSeconds is {own}. It must be a whole number of seconds, from 1 to {most}.',
 
     'the-srcpans-marks' =>
         'The srcpans marks in {name} are not one whole pair. Remove what is left of them and run srcpans init again.',
