@@ -1,0 +1,25 @@
+{
+  "adapter": "javascript-op-read-options@1+1656179f7cd77e79",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "node": "v24.21.0",
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 29,
+  "provider": "javascript-read-options",
+  "provider_version": "24",
+  "ran_at": "2027-01-01T17:04:19Z",
+  "recipe": "read-options",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "440bd8a035f88654c04d6ff63cd4bba37f77747a60b2c364f0962e8d26dd1d9b",
+  "target": "javascript"
+}

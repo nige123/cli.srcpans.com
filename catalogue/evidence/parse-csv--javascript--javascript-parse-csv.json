@@ -1,0 +1,25 @@
+{
+  "adapter": "javascript-op-parse-csv@1+254fd993b859c50b",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "node": "v24.21.0",
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 8,
+  "provider": "javascript-parse-csv",
+  "provider_version": "24",
+  "ran_at": "2027-01-01T17:04:19Z",
+  "recipe": "parse-csv",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "d7c799deaa1879cacc44450415447fa469d0aa99fae7735c1aa3cce5fc61842f",
+  "target": "javascript"
+}

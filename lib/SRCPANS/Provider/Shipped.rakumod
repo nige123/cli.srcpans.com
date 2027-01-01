@@ -4,7 +4,8 @@
 # name one of them.  It can never supply one, because a public index must not
 # be able to put code on somebody's machine.
 #
-# A file may be made of others.  Its second line then says which:
+# A file may be made of others.  Its second line then says which, as a
+# comment of its language:
 #     # uses: escape-html, parse-csv
 use v6.d;
 use MONKEY-SEE-NO-EVAL;
@@ -14,12 +15,12 @@ use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Provider::Shipped;
 
-my constant %ENDINGS = %( raku => 'raku', perl => 'pl', python => 'py' );
+my constant %ENDINGS = %( raku => 'raku', perl => 'pl', python => 'py', javascript => 'js' );
 
 #| 'python-op-parse-json' is the Python file called parse-json; anything
 #| else is not one of these.
 sub shipped-operation(Str $adapter) is export {
-    return Nil unless $adapter ~~ / ^ (raku | perl | python) '-op-' (<[a..z]> <[a..z 0..9 \-]>*) $ /;
+    return Nil unless $adapter ~~ / ^ (raku | perl | python | javascript) '-op-' (<[a..z]> <[a..z 0..9 \-]>*) $ /;
     my ($language, $name) = ~$0, ~$1;
     return Nil without text-of($language, $name);
     %( :$language, :$name );
@@ -46,8 +47,8 @@ sub sources-of(%operation --> Hash) is export {
 }
 
 sub used-by(Str $text --> List) is export {
-    my $line = $text.lines.first(*.starts-with('# uses:'));
-    $line.defined ?? $line.substr(7).split(',').map(*.trim).List !! ();
+    my $line = $text.lines.first(*.starts-with('# uses:' | '// uses:'));
+    $line.defined ?? $line.split(':', 2)[1].split(',').map(*.trim).List !! ();
 }
 
 #| Change any of the text and it is another operation, to be checked again.

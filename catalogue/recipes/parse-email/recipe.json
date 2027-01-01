@@ -29,12 +29,16 @@
     ],
     "python": [
       "python-parse-email"
+    ],
+    "javascript": [
+      "javascript-parse-email"
     ]
   },
   "code": {
     "raku": "sub run($message) {\n    my ($head, $body) = $message.subst(\"\\r\\n\", \"\\n\", :g).split(\"\\n\\n\", 2);\n    my @lines   = $head.subst(/ \\n $ /, '').subst(/ \\n <[\\x20 \\x09]>+ /, ' ', :g).split(\"\\n\");\n    my @headers = @lines.map({\n        / ^ (<[\\x21..\\x39 \\x3B..\\x7E]>+) ':' <[\\x20 \\x09]>* (<-[\\r]>*?) <[\\x20 \\x09]>* $ /\n            ?? [ ~$0, ~$1 ]\n            !! die 'INVALID_MESSAGE: the message does not begin with well formed headers'\n    });\n    %( :@headers, body => $body // '' )\n}",
     "perl": "sub ($message) {\n    my ($head, $body) = split /\\n\\n/, $message =~ s/\\r\\n/\\n/gr, 2;\n    my @lines = split /\\n/, ($head // '') =~ s/\\n\\z//r =~ s/\\n[ \\t]+/ /gr, -1;\n    my @headers = map { /\\A([!-9;-~]+):[ \\t]*([^\\r]*?)[ \\t]*\\z/ ? [$1, $2] : die \"INVALID_MESSAGE: the message does not begin with well formed headers\\n\" } @lines ? @lines : ('');\n    return { headers => \\@headers, body => $body // '' };\n};",
-    "python": "def run(message):\n    import re\n    from email.parser import HeaderParser\n    head, _, body = message.replace(\"\\r\\n\", \"\\n\").partition(\"\\n\\n\")\n    head = head.removesuffix(\"\\n\")\n    for line in re.sub(r\"\\n[ \\t]+\", \" \", head).split(\"\\n\"):\n        if \"\\r\" in line or not re.match(r\"[!-9;-~]+:\", line):\n            raise ValueError(\"INVALID_MESSAGE: the message does not begin with well formed headers\")\n    read = HeaderParser().parsestr(head + \"\\n\\n\")\n    headers = [[name, re.sub(r\"\\n[ \\t]+\", \" \", value).strip(\" \\t\")] for name, value in read.items()]\n    return {\"headers\": headers, \"body\": body}"
+    "python": "def run(message):\n    import re\n    from email.parser import HeaderParser\n    head, _, body = message.replace(\"\\r\\n\", \"\\n\").partition(\"\\n\\n\")\n    head = head.removesuffix(\"\\n\")\n    for line in re.sub(r\"\\n[ \\t]+\", \" \", head).split(\"\\n\"):\n        if \"\\r\" in line or not re.match(r\"[!-9;-~]+:\", line):\n            raise ValueError(\"INVALID_MESSAGE: the message does not begin with well formed headers\")\n    read = HeaderParser().parsestr(head + \"\\n\\n\")\n    headers = [[name, re.sub(r\"\\n[ \\t]+\", \" \", value).strip(\" \\t\")] for name, value in read.items()]\n    return {\"headers\": headers, \"body\": body}",
+    "javascript": "function run(message) {\n    const text = message.replaceAll(\"\\r\\n\", \"\\n\");\n    const gap = text.indexOf(\"\\n\\n\");\n    const head = gap < 0 ? text : text.slice(0, gap);\n    const lines = head.replace(/\\n$/, \"\").replace(/\\n[ \\t]+/g, \" \").split(\"\\n\");\n    return { headers: lines.map(headerIn), body: gap < 0 ? \"\" : text.slice(gap + 2) };\n}\n\nfunction headerIn(line) {\n    const colon = line.indexOf(\":\");\n    const name = line.slice(0, Math.max(colon, 0));\n    if (!/^[!-9;-~]+$/.test(name) || line.includes(\"\\r\")) {\n        throw new Error(\"INVALID_MESSAGE: the message does not begin with well formed headers\");\n    }\n    return [name, line.slice(colon + 1).replace(/^[ \\t]+/, \"\").replace(/[ \\t]+$/, \"\")];\n}"
   },
   "gaps": [
     "It reads a whole message. It does not check an email address",

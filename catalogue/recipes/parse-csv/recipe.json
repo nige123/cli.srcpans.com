@@ -32,12 +32,16 @@
     "python": [
       "python-csv",
       "python-parse-csv"
+    ],
+    "javascript": [
+      "javascript-parse-csv"
     ]
   },
   "code": {
     "raku": "use srcpans;\n\nmy &records = mixin 'import-records',\n    :iz4<identifiers-intact.your.example>;\n\nmy @rows = records($text);",
     "perl": "use Text::CSV_XS;\n\nmy $csv = Text::CSV_XS->new({ binary => 1 });\nwhile (my $row = $csv->getline($file)) {\n    say $row->[0];    # 007\n}",
-    "python": "import csv\n\nwith open(\"orders.csv\", newline=\"\") as file:\n    rows = list(csv.reader(file, strict=True))"
+    "python": "import csv\n\nwith open(\"orders.csv\", newline=\"\") as file:\n    rows = list(csv.reader(file, strict=True))",
+    "javascript": "function run(text) {\n    const field = /(?:\"((?:[^\"]|\"\")*)\"|([^\",\\r\\n]*))(,|\\r\\n|\\n|\\r|$)/y;\n    const records = [];\n    while (field.lastIndex < text.length) {\n        const record = [];\n        let end;\n        do {\n            const read = field.exec(text);\n            if (!read) throw new Error(\"INVALID_CSV: a quoted field is not closed, or a quote is out of place\");\n            record.push(read[1] === undefined ? read[2] : read[1].replaceAll('\"\"', '\"'));\n            end = read[3];\n        } while (end === \",\");\n        records.push(record);\n    }\n    return records;\n}"
   },
   "gaps": [
     "No other separators, headers or type guessing"

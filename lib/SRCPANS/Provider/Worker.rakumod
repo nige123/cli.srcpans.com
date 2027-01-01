@@ -16,6 +16,7 @@ my constant %WORKERS = %(
     python => { program => 'python3', file => 'python-worker.py',  flags => <-I -B>   },
     perl   => { program => 'perl',    file => 'perl-worker.pl',    flags => ()        },
     raku   => { program => 'raku',    file => 'raku-worker.raku',  flags => ()        },
+    javascript => { program => 'node', file => 'javascript-worker.mjs', flags => ()   },
 );
 
 #| The worker files, from the installed distribution or the checkout.

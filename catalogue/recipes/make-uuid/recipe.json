@@ -28,15 +28,19 @@
     ],
     "python": [
       "python-make-uuid"
+    ],
+    "javascript": [
+      "javascript-make-uuid"
     ]
   },
   "code": {
     "raku": "sub run($bytes) {\n    die 'INVALID_BYTES: give 16 bytes, as 32 hex digits' unless $bytes ~~ / ^ <[0..9 a..f A..F]> ** 32 $ /;\n    my @bytes = $bytes.comb(2).map({ :16($_) });\n    @bytes[6] = @bytes[6] +& 0x0f +| 0x40;    # version 4\n    @bytes[8] = @bytes[8] +& 0x3f +| 0x80;    # the variant in the standard\n    @bytes.fmt('%02x').words.rotor(4, 2, 2, 2, 6)».join.join('-')\n}",
     "perl": "sub ($bytes) {\n    die \"INVALID_BYTES: give 16 bytes, as 32 hex digits\\n\" unless $bytes =~ /\\A[0-9a-fA-F]{32}\\z/;\n    my @bytes = unpack 'C16', pack 'H32', $bytes;\n    $bytes[6] = $bytes[6] & 0x0f | 0x40;    # version 4\n    $bytes[8] = $bytes[8] & 0x3f | 0x80;    # the variant in the standard\n    return join '-', unpack 'H8 H4 H4 H4 H12', pack 'C16', @bytes;\n};",
-    "python": "def run(bytes):\n    import re\n    import uuid\n    if not re.fullmatch(r\"[0-9a-fA-F]{32}\", bytes):\n        raise ValueError(\"INVALID_BYTES: give 16 bytes, as 32 hex digits\")\n    return str(uuid.UUID(hex=bytes, version=4))"
+    "python": "def run(bytes):\n    import re\n    import uuid\n    if not re.fullmatch(r\"[0-9a-fA-F]{32}\", bytes):\n        raise ValueError(\"INVALID_BYTES: give 16 bytes, as 32 hex digits\")\n    return str(uuid.UUID(hex=bytes, version=4))",
+    "javascript": "function run(bytes) {\n    if (!/^[0-9a-fA-F]{32}$/.test(bytes)) throw new Error(\"INVALID_BYTES: give 16 bytes, as 32 hex digits\");\n    const kept = bytes.toLowerCase().match(/../g).map((pair) => parseInt(pair, 16));\n    kept[6] = (kept[6] & 0x0f) | 0x40; // version 4\n    kept[8] = (kept[8] & 0x3f) | 0x80; // the variant in the standard\n    const hex = kept.map((byte) => byte.toString(16).padStart(2, \"0\")).join(\"\");\n    return hex.replace(/^(.{8})(.{4})(.{4})(.{4})/, \"$1-$2-$3-$4-\");\n}"
   },
   "gaps": [
-    "You give it the random bytes. Take 16 from your system's secure source each time: secrets.token_hex(16) in Python, /dev/urandom on Linux and macOS",
+    "You give it the random bytes. Take 16 from your system's secure source each time: secrets.token_hex(16) in Python, crypto.randomBytes(16).toString('hex') in Node.js, /dev/urandom on Linux and macOS",
     "It is an identifier, not a password",
     "It does not make version 7 UUIDs, which sort by time"
   ],

@@ -25,7 +25,7 @@ constant REVIEW-SMALL-JOB    is export = 3;            # places to change
 constant REVIEW-MEDIUM-JOB   is export = 12;
 constant REVIEW-PASSES-OVER  is export = <node_modules .git .hg .svn .precomp dist build out coverage vendor local target .next .cache .venv __pycache__>;
 
-constant COMES-WITH-A-LANGUAGE is export = <perl python rakudo>;    # the archives that are a language itself
+constant COMES-WITH-A-LANGUAGE is export = <perl python rakudo node>;    # the archives that are a language itself
 constant LETTERS-A-TOKEN      is export = 4;           # near enough to say about how much an agent read
 constant MAX-PAGE-SIZE       is export = 50;
 constant RANDOM-CASES        is export = 60;          # seeded, so a failure can be repeated

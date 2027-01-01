@@ -60,7 +60,7 @@ and every source file in the repo is named here.
 | an archive that is asked about software | `lib/SRCPANS/Discovery/Source.rakumod` and a class beside it | `t/15-discovery.rakutest` | `tools/catalogue`, `lib/SRCPANS/Discovery/Proposal.rakumod` |
 | how gently archives are asked, and the budget | `lib/SRCPANS/Discovery/Settings.rakumod` | `t/15-discovery.rakutest` | |
 | how a stated licence is read | `lib/SRCPANS/Discovery/Licence.rakumod` | `t/15-discovery.rakutest` | `docs/rights.md` |
-| an operation that travels with srcpans | `resources/operations` | `t/14-operations.rakutest` | its evidence must be gathered again |
+| an operation that travels with srcpans | `resources/operations` | `t/14-operations.rakutest`, `t/46-javascript.rakutest` | its evidence must be gathered again |
 | the counts srcpans quotes | `lib/SRCPANS/Catalogue/Maturity.rakumod` | `t/15-discovery.rakutest` | the website shows the same |
 | a recipe, a provider or an ingredient | `catalogue/recipes`, `catalogue/providers`, `catalogue/ingredients` | `t/13-documents.rakutest` | run `tools/gather-evidence`, then `tools/build-index` |
 | how a provider is joined on | `lib/SRCPANS/Provider/Adapter.rakumod` | `t/10-providers.rakutest` | its evidence must be gathered again |
@@ -190,6 +190,7 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Words/EN/Origin.rakumod` | In English: where a function came from, and what may be done with it. |
 | `lib/SRCPANS/Update.rakumod` | srcpans replaces its own file with the latest release's, once that is proven. |
 | `lib/SRCPANS/Update/Release.rakumod` | The latest release: its file for this system, its sha256 and the fetching. |
+| `resources/workers/javascript-worker.mjs` | One question in, one answer out, in Node.js. |
 | `resources/workers/perl-worker.pl` | One question in, one answer out. |
 | `resources/workers/python-worker.py` | One question in, one answer out.  Only the operations named here can run. |
 | `resources/workers/raku-worker.raku` | Tries one local Raku routine that nobody has approved yet, in the sandbox. |

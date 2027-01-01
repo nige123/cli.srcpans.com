@@ -1,0 +1,25 @@
+{
+  "adapter": "javascript-op-strip-terminal-codes@1+5f4af46561831b07",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "node": "v24.21.0",
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 21,
+  "provider": "javascript-strip-terminal-codes",
+  "provider_version": "24",
+  "ran_at": "2027-01-01T17:04:19Z",
+  "recipe": "strip-terminal-codes",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "8fe2e2ff82177f929623198085d056f07f928a4f7c1dac2f0fb2f36570e370c4",
+  "target": "javascript"
+}

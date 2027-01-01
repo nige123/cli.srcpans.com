@@ -18,6 +18,7 @@ unit module SRCPANS::Proof::Release;
 my constant %ASKING-ITS-VERSION = %(
     python => ('python3', '-I', '-c', 'import platform; print(platform.python_version())'),
     perl   => ('perl', '-e', 'printf "%vd", $^V'),
+    javascript => ('node', '-p', 'process.versions.node'),
 );
 
 #| The bytes a record is signed as.

@@ -27,12 +27,16 @@
     ],
     "python": [
       "python-escape-html"
+    ],
+    "javascript": [
+      "javascript-escape-html"
     ]
   },
   "code": {
     "raku": "my constant SAFE = %( '&' => '&amp;', '<' => '&lt;', '>' => '&gt;', '\"' => '&quot;', \"'\" => '&#39;' );\n\nsub run($text) { $text.subst(/ <[&<>\"']> /, { SAFE{~$_} }, :g) }",
     "perl": "my %safe = ('&' => '&amp;', '<' => '&lt;', '>' => '&gt;', '\"' => '&quot;', \"'\" => '&#39;');\n\nsub ($text) { return $text =~ s/([&<>\"'])/$safe{$1}/gr };",
-    "python": "from html import escape\n\n\ndef run(text):\n    return escape(text, quote=True).replace(\"&#x27;\", \"&#39;\")"
+    "python": "from html import escape\n\n\ndef run(text):\n    return escape(text, quote=True).replace(\"&#x27;\", \"&#39;\")",
+    "javascript": "const SAFE = { \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", '\"': \"&quot;\", \"'\": \"&#39;\" };\n\nfunction run(text) {\n    return text.replace(/[&<>\"']/g, (letter) => SAFE[letter]);\n}"
   },
   "gaps": [
     "Only what its cases cover has been checked"

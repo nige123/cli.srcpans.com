@@ -56,6 +56,28 @@ if sandbox-program() {
     is tried("import os\ndef run():\n    return sorted(k for k in os.environ if 'TOKEN' in k or 'KEY' in k or 'SECRET' in k)")<result>.elems, 0, '  nor see a token';
 }
 else { skip 'there is no sandbox on this machine', 5 }
+
+# ---- and in JavaScript
+
+sub tried-in-node(Str $code) { ask-worker-many('javascript', 'hostile', [[],], sources => { hostile => $code })[0] }
+
+if sandbox-program() {
+    my $secret = $*HOME.add('.local/share/srcpans-dev/home/not-for-node');
+    $secret.spurt('a secret');
+    LEAVE $secret.unlink;
+    my $files = "const files = process.getBuiltinModule('fs');\n";
+    like tried-in-node($files ~ "function run() \{ return files.readFileSync('$secret', 'utf8') }")<error>, /ENOENT/, 'JavaScript cannot read a file of this person\'s';
+    like tried-in-node($files ~ "function run() \{ files.writeFileSync('/usr/srcpans-was-here', '') }")<error>, /EROFS/, '  nor write outside its own folder';
+    is tried-in-node("function run() \{ return Object.keys(process.getBuiltinModule('os').networkInterfaces()).filter((name) => name !== 'lo') }")<result>.elems, 0, '  nor find a network';
+    is tried-in-node("function run() \{ return Object.keys(process.env).filter((name) => /TOKEN|KEY|SECRET/.test(name)) }")<result>.elems, 0, '  nor see a token';
+    throws-like { tried-in-node("function run() \{ const all = []; for (;;) all.push(new Array(1e6).fill(all.length)) }") }, X::SRCPANS, '  nor take all the memory';
+}
+else { skip 'there is no sandbox on this machine', 5 }
+is tried-in-node("function run() \{ throw new Error('NOT_FOUND: no such thing') }")<error>, 'NOT_FOUND', 'it refuses with a code of its own';
+throws-like { tried-in-node("function run( \{") }, X::SRCPANS, '  and code that will not load is a failure';
+is sources-of({ language => 'javascript', name => 'make-slug' }).keys.join, 'make-slug', 'its operations travel with srcpans too';
+is used-by("// A notice\n// uses: parse-csv, make-slug").join(' '), 'parse-csv make-slug', '  and can be made of others';
+
 throws-like { ask-worker-many('python', 'x', [[],], sources => { x => "def run():\n    return 'x' * 9_000_000" }) }, X::SRCPANS, 'an answer without end is stopped';
 
 # ---- evidence
@@ -67,7 +89,7 @@ my %evidence  = $catalogue.index<evidence>{evidence-key('make-slug', 'python', '
 my $now       = DateTime.new(%evidence<ran_at>);
 is standing-of(%recipe, %provider, 'python', %evidence, $now), 'native', 'a pass on this very code counts';
 is standing-of(%recipe, %provider, 'python', %( |%evidence, adapter => 'python-op-make-slug@1+0000000000000000' ), $now), 'needs-recheck', '  and on other code it does not';
-is +%recipe<targets>.keys.grep({ $catalogue.mix(%recipe, $_)<standing> eq 'native' }), 3, 'three languages keep one contract';
+is +%recipe<targets>.keys.grep({ $catalogue.mix(%recipe, $_)<standing> eq 'native' }), 4, 'four languages keep one contract';
 is %recipe<targets>.keys.map({ $catalogue.mix(%recipe, $_)<evidence><suite> }).unique.elems, 1, '  each checked by the same cases';
 
 for $catalogue.recipes.map({ |.<targets>.kv.map(-> $target, @ids { $target }).map(-> $t { ($_, $t) }) }) -> ($each, $target) {

@@ -1,0 +1,35 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# INVARIANT local-use.srcpans.com
+# A recipe in JavaScript is adopted like any other: it runs in Node.js, in the
+# project, with nothing to ask over the internet.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use Disposable;
+use SRCPANS::Provider::Worker;
+
+plan :skip-all('Node.js is not on this machine') unless on-path('node');
+
+my $promise = 'every-order.dispatch.example';
+my $project = Disposable.make(:$repo);
+LEAVE $project.remove;
+$project.write('t/every-order.rakutest', qq:to/TEST/);
+    # INVARIANT $promise
+    use Test;
+    use srcpans;
+    my &slug = mixin 'page-name', :iz4<$promise>;
+    is slug('Two Large Pans'), 'two-large-pans', 'a title becomes a name for its page';
+    done-testing;
+    TEST
+$project.commit('Test the promise');
+
+my %plan = $project.srcpans('plan', 'make-slug@1', '--for', 'javascript', '--as', 'page-name', '--promise', $promise);
+is $project.srcpans('prepare', 'page-name', '--plan', %plan<document><id>)<code>, 'PREPARED', 'a JavaScript recipe is planned and prepared';
+is $project.settle('page-name')<code>, 'ACCEPTED', '  and adopted once a person has approved it';
+ok $project.lock-text.contains('javascript-make-slug'), '  and the lock says what runs';
+
+$project.write('app.raku', "use srcpans;\nmy &slug = mixin 'page-name', :iz4<$promise>;\nprint slug('Crème Brûlée');\n");
+my $ran = run $*EXECUTABLE.Str, 'app.raku', :cwd($project.folder), :out, :err, :env($project.environment(SRCPANS_CATALOGUE => '/nowhere/index.json'));
+is $ran.out.slurp(:close) ~ $ran.err.slurp(:close), 'creme-brulee', '  and it works with no catalogue to ask';
+done-testing;

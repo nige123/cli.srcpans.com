@@ -24,11 +24,15 @@
     ],
     "python": [
       "python-compare-versions"
+    ],
+    "javascript": [
+      "javascript-compare-versions"
     ]
   },
   "code": {
     "raku": "sub run($first, $second) { (parts-of($first) cmp parts-of($second)).Int }\n\n#| A release comes after everything that led up to it, and words after numbers.\nsub parts-of(Str $version --> List) {\n    my ($release, $before) = $version.split('-', 2);\n    my @led-up = ($before // '').split('.', :skip-empty).map({ / ^ \\d+ $ / ?? (0, .Int, '') !! (1, 0, $_) });\n    ($release.split('.').map(*.Int).List, $before.defined ?? 0 !! 1, @led-up.List);\n}",
-    "python": "def parts_of(version):\n    release, _, before = version.partition(\"-\")\n    led_up = [(0, int(part), \"\") if part.isdigit() else (1, 0, part) for part in before.split(\".\") if part]\n    return [int(part) for part in release.split(\".\")], not before, led_up\n\n\ndef run(first, second):\n    one, two = parts_of(first), parts_of(second)\n    return (one > two) - (one < two)"
+    "python": "def parts_of(version):\n    release, _, before = version.partition(\"-\")\n    led_up = [(0, int(part), \"\") if part.isdigit() else (1, 0, part) for part in before.split(\".\") if part]\n    return [int(part) for part in release.split(\".\")], not before, led_up\n\n\ndef run(first, second):\n    one, two = parts_of(first), parts_of(second)\n    return (one > two) - (one < two)",
+    "javascript": "function run(first, second) {\n    return compare(partsOf(first), partsOf(second));\n}\n\n// A release comes after everything that led up to it, and words after numbers.\nfunction partsOf(version) {\n    const [release, ...led] = version.split(\"-\");\n    const before = led.join(\"-\");\n    const ledUp = before.split(\".\").filter((part) => part !== \"\");\n    return [\n        release.split(\".\").map(numberIn),\n        before === \"\" ? 1 : 0,\n        ledUp.map((part) => (/^[0-9]+$/.test(part) ? [0, BigInt(part), \"\"] : [1, 0n, part])),\n    ];\n}\n\nfunction numberIn(part) {\n    if (!/^[0-9]+$/.test(part)) throw new Error(\"INVALID_VERSION: a release is numbers with dots between them\");\n    return BigInt(part);\n}\n\n// Lists are compared piece by piece, and a list that ends first comes first.\nfunction compare(one, two) {\n    if (!Array.isArray(one)) return Number(one > two) - Number(one < two);\n    const shared = Math.min(one.length, two.length);\n    for (let at = 0; at < shared; at++) {\n        const order = compare(one[at], two[at]);\n        if (order) return order;\n    }\n    return compare(one.length, two.length);\n}"
   },
   "gaps": [
     "Only what its cases cover has been checked"

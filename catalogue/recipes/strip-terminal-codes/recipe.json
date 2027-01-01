@@ -28,12 +28,16 @@
     ],
     "python": [
       "python-strip-terminal-codes"
+    ],
+    "javascript": [
+      "javascript-strip-terminal-codes"
     ]
   },
   "code": {
     "raku": "sub run($text) {\n    my regex ending  { \\x07 || \\x1b '\\\\' }\n    my regex string  { \\x1b <[\\] P X ^ _]> <-[\\x07 \\x1b]>* <ending> }\n    my regex control { [ \\x1b '[' || \\x9b ] <[\\x30..\\x3F]>* <[\\x20..\\x2F]>* [ <[\\x40..\\x7E]> || $ ] }\n    my regex other   { \\x1b <[\\x20..\\x2F]>* <[\\x30..\\x7E]> }\n    $text.subst(/ <string> || <control> || <other> /, '', :g)\n}",
     "perl": "sub ($text) {\n    my $string  = qr/\\x1b[\\]PX^_][^\\x07\\x1b]*(?:\\x07|\\x1b\\\\)/;\n    my $control = qr/(?:\\x1b\\[|\\x9b)[0-?]*[ -\\/]*(?:[\\@-~]|\\z)/;\n    my $other   = qr/\\x1b[ -\\/]*[0-~]/;\n    return $text =~ s/$string|$control|$other//gr;\n};",
-    "python": "def run(text):\n    import re\n    strings = r\"\\x1b[\\]PX^_][^\\x07\\x1b]*(?:\\x07|\\x1b\\\\)\"\n    controls = r\"(?:\\x1b\\[|\\x9b)[0-?]*[ -/]*(?:[@-~]|\\Z)\"\n    others = r\"\\x1b[ -/]*[0-~]\"\n    return re.sub(f\"{strings}|{controls}|{others}\", \"\", text)"
+    "python": "def run(text):\n    import re\n    strings = r\"\\x1b[\\]PX^_][^\\x07\\x1b]*(?:\\x07|\\x1b\\\\)\"\n    controls = r\"(?:\\x1b\\[|\\x9b)[0-?]*[ -/]*(?:[@-~]|\\Z)\"\n    others = r\"\\x1b[ -/]*[0-~]\"\n    return re.sub(f\"{strings}|{controls}|{others}\", \"\", text)",
+    "javascript": "function run(text) {\n    const strings = /\\x1b[\\]PX^_][^\\x07\\x1b]*(?:\\x07|\\x1b\\\\)/;\n    const controls = /(?:\\x1b\\[|\\x9b)[0-?]*[ -/]*(?:[@-~]|$)/;\n    const others = /\\x1b[ -/]*[0-~]/;\n    return text.replace(new RegExp([strings, controls, others].map((code) => code.source).join(\"|\"), \"g\"), \"\");\n}"
   },
   "gaps": [
     "It does not act out cursor moves: text that was written over is kept",

@@ -1,0 +1,42 @@
+{
+  "schema": "srcpans.provider/1",
+  "id": "javascript-read-options",
+  "title": "Node.js",
+  "package": "pkg:generic/node@24",
+  "archive": "node",
+  "language": "javascript",
+  "version": "24",
+  "authors": [
+    "The Node.js contributors"
+  ],
+  "source_url": "https://nodejs.org/docs/latest-v24.x/api/",
+  "imports": "(built in)",
+  "callable": "read-options",
+  "adapter": "javascript-op-read-options",
+  "rights": {
+    "licence": "MIT",
+    "licence_url": "https://github.com/nodejs/node/blob/main/LICENSE",
+    "notice": "MIT. Keep the Node.js copyright notice.",
+    "actions": {
+      "fetch": "allowed",
+      "install": "allowed",
+      "run": "allowed",
+      "inspect": "allowed",
+      "send-to-model": "unknown",
+      "adapt": "allowed",
+      "bundle": "allowed",
+      "redistribute": "allowed"
+    },
+    "basis": "The adapter was written by srcpans and is Apache-2.0. What it calls keeps its own licence, read from the licence published with it. A person should confirm it. Sending source to a model is left undecided because the licence does not mention it."
+  },
+  "requires": [
+    "node"
+  ],
+  "limits": [
+    "Checked on this recipe's own cases, and no more"
+  ],
+  "platforms": [
+    "linux-x86_64"
+  ],
+  "dependencies": []
+}

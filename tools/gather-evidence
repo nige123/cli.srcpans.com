@@ -124,6 +124,7 @@ sub environment-of(%provider --> Hash) {
     my %versions = os => "{$*KERNEL.name} {$*KERNEL.arch}", raku => $*RAKU.compiler.version.Str;
     %versions<python> = first-line('python3', '--version') if %provider<language> eq 'python';
     %versions<perl>   = first-line('perl', '-e', 'print $^V')  if %provider<language> eq 'perl';
+    %versions<node>   = first-line('node', '--version')        if %provider<language> eq 'javascript';
     %versions;
 }
 

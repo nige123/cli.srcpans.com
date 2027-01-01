@@ -32,7 +32,7 @@ that disagree are all unresolved, and an unresolved package cannot be adopted.
    each answer out from the rule or a published test value. Never copy it from
    a provider: two libraries can share a mistake.
 3. Add the operation. A small one goes in `resources/operations/LANGUAGE/NAME`:
-   a `run` in Python or Raku, a `sub` in Perl. It refuses by failing with a
+   a `run` in Python, Raku or JavaScript, a `sub` in Perl. It refuses by failing with a
    code first, as in `INVALID_DATE: there is no such day`. One made of others
    says so on its second line: `# uses: parse-csv`.
 4. Add `catalogue/ingredients/NAME.json` and `catalogue/providers/ID.json`:
