@@ -125,11 +125,25 @@ is says($dispatch, 'evidence', 'withdraw', %failed<document><claim>, <--because 
 is standing-of(%uses, 'implementations', 'dispatch').words.sort.join(' '), 'evidenced withdrawn', 'one stands and one is gone';
 nok says($dispatch, <deps review>)<document><decisions>, 'there is nothing left to decide';
 
+# ---- Every record fits the shape that is published for it
+
+sub misfits(IO::Path $folder --> List) {
+    use SRCPANS::Schema;
+    my %shape = $repo.add('contracts/v1').dir.map({ .basename.subst('.schema.json', '') => from-json(.slurp) });
+    my @wrong = faults-in(from-json($folder.add('manifest.json').slurp), %shape<iz4-exchange>);
+    for $folder.add('objects').dir.map({ from-json(.slurp) }).grep({ $_ ~~ Associative and .<schema> }) -> %record {
+        my $shape = %shape{%record<schema>.subst('srcpans.', '').subst('/1', '')};
+        @wrong.push($shape.defined ?? |faults-in(%record, $shape) !! "nobody published %record<schema>");
+    }
+    (|@wrong, |faults-in(from-json($signers.trust.slurp), %shape<trust>)).List;
+}
+
 # ---- What may leave
 
 share($dispatch, $orders);
 my $all = $root.add('all');
 says($dispatch, 'evidence', 'export', '--into', ~$all);
+is-deeply misfits($all), (), 'every record fits its published schema';
 my %would = says($dispatch, 'evidence', 'preview', ~$all, '--destination', 'https://register.example')<document>;
 is-deeply %would<sent>, False, 'looking at what would leave sends nothing';
 nok %would<statements>.grep({ not .<stays> }).map({ .<names>.Slip }).first(*.contains(any(<orders.example dispatch.example reporting.example>))), '  and no project is in what could';

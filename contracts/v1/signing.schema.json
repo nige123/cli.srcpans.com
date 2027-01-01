@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srcpans.com/contracts/v1/signing.schema.json",
+  "type": "object",
+  "required": [
+    "schema",
+    "speaks_for",
+    "key"
+  ],
+  "properties": {
+    "schema": {
+      "const": "srcpans.signing/1"
+    },
+    "speaks_for": {
+      "type": "string",
+      "minLength": 1
+    },
+    "key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "password_file": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

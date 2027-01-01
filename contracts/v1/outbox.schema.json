@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srcpans.com/contracts/v1/outbox.schema.json",
+  "type": "object",
+  "required": [
+    "schema",
+    "key",
+    "destination",
+    "kind",
+    "sha256",
+    "bundle",
+    "records",
+    "text",
+    "objects",
+    "state",
+    "agreed_at",
+    "tries"
+  ],
+  "properties": {
+    "schema": {
+      "const": "srcpans.outbox/1"
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "destination": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "bundle": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "waiting",
+        "received",
+        "refused",
+        "stopped"
+      ]
+    },
+    "agreed_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tries": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "why": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "receipt": {
+      "type": "object",
+      "required": [
+        "id",
+        "at"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "at": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

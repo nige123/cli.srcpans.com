@@ -48,6 +48,12 @@ my constant TOOLS = (
     asks-nothing('status', 'agent.status-does'),
     asks-nothing('policy', 'agent.policy-does'),
     asks-nothing('news',   'agent.news-does'),
+    asks-nothing('review', 'agent.review-does'),
+    {
+        name        => 'who-uses',
+        description => 'agent.who-uses-does',
+        inputSchema => { type => 'object', properties => { promise => { type => 'string', description => 'agent.which-promise' } }, required => ['promise'] },
+    },
 );
 
 #| Answer until there is nobody left to ask.
@@ -104,6 +110,8 @@ sub words-for(Str $name, %given --> List) {
         when 'alerts' | 'status' { ($_,) }
         when 'policy'            { <registry check> }
         when 'news'              { <registry news> }
+        when 'review'            { <deps review> }
+        when 'who-uses'          { %given<promise> ~~ Str && %given<promise>.trim ?? ('promises', '--', 'who-uses', %given<promise>) !! () }
         when 'inspect'           {
             my ($recipe, $language) = %given<recipe>, (%given<language> // '');
             return () unless all($recipe, $language) ~~ Str and $recipe.trim;

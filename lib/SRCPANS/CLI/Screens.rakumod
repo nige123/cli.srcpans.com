@@ -233,9 +233,20 @@ sub plan(%r --> List) {
             ['uses', "{%s<title>} {%s<version>}, {%s<words>.lc}"], ['why', %s<why>], ['promise', %r<promise><consumer>],
             ['licence', %r<rights><licence>], ['needs', %r<prerequisites>.join(', ')], ['effects', %r<contract><effects>.join(', ') || phrase('screens.none-it-only-works-out')],
             |%r<alternatives>.map({ ['or', "{.<provider>}, {.<words>.lc}"] }),
-        )), '', phrase('screens.nothing-has-changed-this-plan'), '',
+        )), '', |ahead(%r<outlook>), phrase('screens.nothing-has-changed-this-plan'), '',
         "next:  srcpans prepare {%r<binding>} --plan {%r<id>}",
     ).List;
+}
+
+#| What is covered, what is signed, and the way back.
+sub ahead($outlook --> List) {
+    return () without $outlook;
+    my @promises = $outlook<promises>.map({ ["{%MARKS{.<covered> ?? 'done' !! 'needs-recheck'}} {.<whose>}", .<promise>, .<covered> ?? .<why> // "tested by {.<by>.join(', ')}" !! .<why>] });
+    (|table(@promises), '', |table((
+        ['signed checks', $outlook<evidence><why>], ['publisher', $outlook<publisher><why>],
+        ['adds', $outlook<dependencies><added>.join(', ') || 'nothing'], ['tells', $outlook<disclosure>], ['way back', $outlook<rollback>],
+        |(['or keep', $outlook<keep>],) xx so($outlook<keep>),
+    )), '').List;
 }
 
 #| A function in somebody's repository, before anybody writes their own.

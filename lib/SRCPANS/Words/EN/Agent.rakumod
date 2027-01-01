@@ -30,6 +30,15 @@ my constant %SENTENCES = %(
     'policy-does' =>
         'Whether everything this project uses is what its organisation approved. Asks the organisation’s own registry, if there is one.',
 
+    'who-uses-does' =>
+        'Who keeps a promise and who relies on it, from the signed evidence on this machine. A claim nobody checked is marked as only declared. It sends nothing.',
+
+    'review-does' =>
+        'What this project depends on, and for a change somebody prepared, whether to keep what runs or compare the new one. It is advice: a person decides.',
+
+    'which-promise' =>
+        'The whole name of the promise, such as every-item.batch-orders.recipes.srcpans.com',
+
     'news-does' =>
         'News of the original software that touches what this project uses, from the organisation’s own registry, if there is one.',
 

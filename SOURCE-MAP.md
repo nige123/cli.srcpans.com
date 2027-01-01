@@ -42,7 +42,11 @@ and every source file in the repo is named here.
 | what may be signed, field by field | `lib/SRCPANS/Signing/Statement.rakumod` | `t/38-evidence-that-lies.rakutest` | iz4 reads and writes the same statements: agree it there first |
 | when a claim counts as checked | `lib/SRCPANS/Proof/Book.rakumod` | `t/37-evidence.rakutest`, `t/38-evidence-that-lies.rakutest` | `docs/evidence.md` |
 | what the review advises about a prepared change | `lib/SRCPANS/Proof/Decision.rakumod` | `t/37-evidence.rakutest` | |
-| what may leave in a pack | `lib/SRCPANS/Proof/Disclosure.rakumod` | `t/37-evidence.rakutest` | `docs/evidence.md`. Nothing sends one |
+| what may leave in a pack | `lib/SRCPANS/Proof/Disclosure.rakumod` | `t/37-evidence.rakutest` | `docs/evidence.md` |
+| what a plan says is covered, signed and added | `lib/SRCPANS/Proof/Outlook.rakumod` | `t/42-before-you-decide.rakutest` | |
+| when an approval stops counting, and the way back | `lib/SRCPANS/Change/Authority.rakumod`, `lib/SRCPANS/Change/Accept.rakumod` | `t/43-changed-since.rakutest` | |
+| what may take the place of the index kept here | `lib/SRCPANS/Signing/Snapshot.rakumod` | `t/44-refresh.rakutest`, `t/38-evidence-that-lies.rakutest` | `tools/sign-index`; the website serves the signature |
+| how evidence is agreed to, sent to an organisation’s registry and stopped | `lib/SRCPANS/Proof/Outbox.rakumod`, `lib/SRCPANS/CLI/Sending.rakumod` | `t/41-sending.rakutest` | the registry’s `srcpans.evidence-offer/1`, in another repo |
 | what news about a package finds | `lib/SRCPANS/Proof/Upstream.rakumod` | `t/39-upstream-news.rakutest` | `docs/evidence.md` |
 | who published an upstream package | `lib/SRCPANS/Signing/Publisher.rakumod` | `t/40-publisher.rakutest` | `docs/evidence.md` |
 | what a team may require before an adoption | `lib/SRCPANS/Proof/Assurance.rakumod` | `t/40-publisher.rakutest` | `docs/evidence.md` |
@@ -68,6 +72,7 @@ and every source file in the repo is named here.
 | Module | Holds |
 |---|---|
 | `lib/SRCPANS/CLI/Evidence.rakumod` | The commands about signed evidence. |
+| `lib/SRCPANS/CLI/Sending.rakumod` | The commands that carry signed evidence to an organisation’s registry and back. |
 | `lib/SRCPANS/CLI/Screens/Evidence.rakumod` | Signed evidence as a person reads it. |
 | `lib/SRCPANS/Proof/Assurance.rakumod` | What a team may ask for before new software is adopted. |
 | `lib/SRCPANS/Signing/Publisher.rakumod` | Who published an upstream package, from the archive’s signed record. |
@@ -75,6 +80,8 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Proof/Decision.rakumod` | Keep, compare or investigate a prepared change, and why. |
 | `lib/SRCPANS/Proof/Disclosure.rakumod` | What a pack would tell somebody. |
 | `lib/SRCPANS/Proof/Maker.rakumod` | Runs the checks, and has the result signed. |
+| `lib/SRCPANS/Proof/Outbox.rakumod` | Signed statements on their way to the organisation’s own registry. |
+| `lib/SRCPANS/Proof/Outlook.rakumod` | What a person would want to know before a plan is carried out. |
 | `lib/SRCPANS/Proof/Pack.rakumod` | Signed statements and what they are about, as a folder. |
 | `lib/SRCPANS/Proof/Release.rakumod` | Exactly what was made, and from what, written down to be signed. |
 | `lib/SRCPANS/Proof/Upstream.rakumod` | What of ours came from a package there is news about. |
@@ -87,6 +94,7 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Signing/Snapshot.rakumod` | The offline index, signed, and never put back by mistake. |
 | `lib/SRCPANS/Signing/Statement.rakumod` | What can be signed, and the strict form of it. |
 | `lib/SRCPANS/Signing/Trust.rakumod` | Who is trusted here, for what. |
+| `lib/SRCPANS/Words/EN/Sending.rakumod` | In English: evidence on its way to a registry. |
 | `lib/SRCPANS/Words/EN/Proof.rakumod` | In English: what was made and checked, and what to do. |
 | `lib/SRCPANS/Words/EN/Signing.rakumod` | In English: signatures, keys and whose word counts. |
 | `tools/evidence-demo` | Leaves the evidence of the three-project story in a folder, for another tool to check. |

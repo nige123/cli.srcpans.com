@@ -59,7 +59,7 @@ sub kept-plan(Str $id --> Hash) is export {
 }
 
 sub checked-plan(%plan --> Hash) is export {
-    my $id = digest-of(%plan.grep({ .key ne 'id' }).hash);
+    my $id = digest-of(%plan.grep({ .key ne 'id' | 'message' | 'outlook' }).hash);      # said about a plan, and no part of it
     stop-with('INVALID_DOCUMENT', phrase('change.this-plan-was-changed')) if $id ne (%plan<id> // '');
     %plan;
 }

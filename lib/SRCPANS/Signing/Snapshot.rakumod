@@ -42,6 +42,7 @@ sub checked-snapshot(%index, Str $bundle, :$trust!, :$last = kept-snapshot(), Da
     my $judge  = SRCPANS::Signing::Judge.new(:$trust);
     my %judged = $judge.judged($bundle.encode);
     %judged    = $judge.weighed(%judged, CATALOGUE) if %judged<finding> eq 'valid_trusted';
+    refuse('UNASSESSED', 'signing.index-not-looked-at', why => %judged<why>)     if %judged<finding> eq 'unavailable' | 'unsupported';
     refuse('EVIDENCE_INVALID', 'signing.index-not-signed', why => %judged<why>)   if %judged<finding> eq 'invalid';
     refuse('EVIDENCE_UNTRUSTED', 'signing.index-not-signed', why => %judged<why>) unless %judged<finding> eq 'valid_trusted';
 

@@ -68,7 +68,7 @@ record. Only the first three can carry a pass.
 `--prepared` signs the trial of a change that is not in use. It never touches
 the evidence for what is.
 
-Nothing is sent. `export` writes a folder and `preview` says what it would tell
+Nothing is sent by these. `export` writes a folder and `preview` says what it would tell
 whoever received it. Evidence about a project, and about your own code, is
 marked as staying.
 
@@ -160,6 +160,27 @@ the SHA-256 of its bytes. srcpans measures all of it before using any.
 Promises are named exactly: whose they are, the whole name, iz4’s digest of
 the wording, the digest of the file, and the foundation under it.
 
+## Sending it to your organisation’s own registry
+
+With `SRCPANS_REGISTRY` set, as for `srcpans registry`:
+
+```sh
+srcpans evidence send ../pack                    # what would go, and where
+srcpans evidence send ../pack --agree DIGEST     # send exactly that
+srcpans evidence waiting                         # how each one stands
+srcpans evidence stop                            # hold back what has not gone
+srcpans evidence fetch PROMISE                   # bring back what it holds
+```
+
+`DIGEST` covers every statement, every record with it and the address. If any of
+them changes, the yes no longer counts. A statement about a project, or about your own
+code, goes without its records, which hold the lock and your reasons. Only
+statements from people you trust go.
+
+What could not be delivered waits until you run `srcpans evidence send` again.
+Sending twice gets the same receipt. A receipt says it arrived. What comes back
+with `fetch` is judged by your own trust list, like any other pack.
+
 ## See all of it work
 
 `tools/evidence-demo FOLDER` plays out one promise with three projects, two
@@ -172,4 +193,4 @@ and the review a person would read.
 - Keyless signatures, made with a certificate, are `unsupported`.
 - Who published a package is only checked for PyPI, and only where it was
   published from GitHub. Every other record says it was not.
-- Nothing is sent to a register. Carry the folder yourself.
+- Nothing is sent to IZ4 or to any public register. Carry the folder yourself.

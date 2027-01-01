@@ -27,7 +27,7 @@ my $signers = Signers.make($root, {
     maker    => %( implement => ['acme.example'], verify => ['acme.example'] ),
     checker  => %( verify => ['acme.example'] ),
     user     => %( rely => ['orders.example'], verify => ['orders.example'] ),
-    library  => %( catalogue => ['srcpans.com'] ),
+    library  => %( catalogue => ['srcpans.com'], release => ['batch-orders'] ),
     stranger => %( verify => ['elsewhere.example'] ),
 });
 %*ENV{.key} = .value for $signers.environment;
@@ -173,6 +173,28 @@ my $said = from-json($signed)<dsseEnvelope>;
 }
 my $ran = run 'openssl', 'dgst', '-sha256', '-verify', $root.add('signing/maker.pub').Str, '-signature', $openssl.add('signature').Str, $openssl.add('signed').Str, :out, :err;
 is $ran.out.slurp(:close).trim, 'Verified OK', 'OpenSSL by itself finds the same signature good';
+
+# ---- Passing software on, where its terms do not clearly allow it
+
+use SRCPANS::Catalogue;
+use SRCPANS::Proof::Disclosure;
+use SRCPANS::Proof::Maker;
+my $shelf = SRCPANS::Catalogue.from-index(from-json($repo.add('resources/index.json').slurp));
+my %batch = $shelf.wanted-recipe('batch-orders');
+my %from  = $shelf.provider('more-itertools-chunked');
+sub released-with(Str $redistribute) {
+    my $made   = SRCPANS::Proof::Pack.new;
+    my $maker  = SRCPANS::Proof::Maker.new(pack => $made, profile => profile('library'), :$trust, catalogue => $shelf);
+    my %rights = |%from<rights>, actions => %( |%from<rights><actions>, :$redistribute );
+    $maker.sign-release(%batch, 'python', $maker.release(%batch, 'python', %from, %rights));
+    SRCPANS::Proof::Book.new(pack => $made, :$trust);
+}
+my ($unclear, $clear) = await (start { released-with('unknown') }), (start { released-with('allowed') });
+ok what-would-leave($unclear)[0]<stays>, 'a signed release whose terms do not clearly allow passing it on stays here';
+ok what-would-leave($unclear)[0]<why>, '  and it says why';
+nok what-would-leave($clear)[0]<stays>, '  where one that may be passed on does not';
+my $release = $unclear.pack.document($unclear.statements[0]<subject>);
+is $unclear.pack.document($release<rights_sha256>)<notice>, %from<rights><notice>, 'it can still be looked at, with its authors’ notice';
 
 # ---- The offline index
 

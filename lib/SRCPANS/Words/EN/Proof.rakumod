@@ -60,6 +60,11 @@ my constant %SENTENCES = %(
     'stays-private'   => 'it is about a project',
     'stays-own-code'  => 'it describes your own code',
     'stays-rights'    => 'the software’s terms are not known to allow passing it on',
+    'tells-nobody'    => 'nobody. Planning and adopting send nothing.',
+    'back-to-before'  => 'srcpans rollback {name} prepares the way back, for a person to approve',
+    'back-to-nothing' => '{name} is new here: undo the commit that brings it in',
+    'the-same-words'  => 'the same words as yours, so your tests are its tests',
+    'nobody-compared' => 'its words are not yours. Your own tests decide, and a person says how the two compare.',
     'stays-unknown'   => 'what it is about is not here to look at',
     # ---- What to do about a prepared change
     'keep'            => 'Keep {name} on {now}.',

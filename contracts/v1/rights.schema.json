@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srcpans.com/contracts/v1/rights.schema.json",
+  "type": "object",
+  "required": [
+    "schema",
+    "licence",
+    "actions"
+  ],
+  "properties": {
+    "schema": {
+      "const": "srcpans.rights/1"
+    },
+    "licence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actions": {
+      "type": "object"
+    }
+  }
+}

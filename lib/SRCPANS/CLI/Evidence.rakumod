@@ -1,8 +1,8 @@
 # Copyright Nige Ltd. Author: Nigel Hamilton.
 # The commands about signed evidence: whose word counts, what was made and
 # checked, who relies on a promise, and what came from software upstream.
-# Making it, reading it and showing what would leave are separate; sending
-# it is not something srcpans does.
+# Making it, reading it and showing what would leave are separate.  Sending it
+# is another act again: see SRCPANS::CLI::Sending.
 use v6.d;
 use SRCPANS::Failure;
 use SRCPANS::Document;
@@ -116,13 +116,17 @@ method !missing-from($book --> List) {
 # ---- Evidence from this project
 
 method evidence() {
-    given self!what-to-do('evidence', 'show', 'make', 'take', 'export', 'preview', 'withdraw') {
+    given self!what-to-do('evidence', 'show', 'make', 'take', 'export', 'preview', 'withdraw', 'send', 'waiting', 'stop', 'fetch') {
         when 'show'     { self!show-evidence     }
         when 'make'     { self!make-evidence     }
         when 'take'     { self!take-evidence     }
         when 'export'   { self!export-evidence   }
         when 'preview'  { self!preview-evidence  }
         when 'withdraw' { self!withdraw-evidence }
+        when 'send'     { self.send-evidence     }
+        when 'waiting'  { self.waiting-evidence  }
+        when 'stop'     { self.stop-evidence     }
+        when 'fetch'    { self.fetch-evidence    }
     }
 }
 

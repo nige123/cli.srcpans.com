@@ -1,0 +1,166 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# INVARIANT private-stays-private.srcpans.com
+# Signed evidence on its way to an organisation's own registry: nothing goes
+# before a person agreed to exactly that, what has not gone can be stopped, and
+# an answer never counts as proof.  The registry is a stand-in that writes
+# down all it hears.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use Command;
+use Signers;
+use SRCPANS::Document;
+use SRCPANS::Proof::Pack;
+use SRCPANS::Signing::Base64;
+use SRCPANS::Signing::Profile;
+use SRCPANS::Signing::Statement;
+
+unless cosign-is-here() { skip-rest 'Cosign is not kept here'; exit }
+
+my $root = $*HOME.add(".local/share/srcpans-dev/red/sending-$*PID");
+$root.add($_).mkdir for 'a project', 'home';
+END { run 'rm', '-rf', '--', ~$root if $root.defined and $root.Str.contains('/srcpans-dev/red/') }
+my $signers = Signers.make($root, {
+    maker    => %( implement => ['acme.example'] ),
+    orders   => %( rely => ['orders.example'] ),
+    stranger => %( verify => ['elsewhere.example'] ),
+});
+%*ENV{.key} = .value for $signers.environment;
+
+# ---- The stand-in
+
+my $mood = 'takes it';
+my @heard;
+my %kept;
+my $listening = IO::Socket::Async.listen('127.0.0.1', 0).tap(-> $line { start answer-one($line) });
+my $address   = "http://127.0.0.1:{await $listening.socket-port}";
+
+sub answer-one($line) {
+    my $heard = '';
+    react whenever $line.Supply(:bin) -> $part { $heard ~= $part.decode('latin-1'); done if is-whole($heard) }
+    @heard.push($heard);
+    my $says = to-json({ schema => 'srcpans.registry/1', |said-to($heard.subst("\r\n", "\n", :g)) });
+    await $line.print("HTTP/1.1 200 OK\r\nContent-Length: {$says.encode.bytes}\r\nConnection: close\r\n\r\n$says");
+    $line.close;
+}
+
+sub is-whole(Str $heard --> Bool) {
+    my $request = $heard.subst("\r\n", "\n", :g);
+    return False unless $request.contains("\n\n");
+    my $length = $request ~~ m:i/ 'content-length:' \s* (\d+) / ?? +$0 !! 0;
+    $request.split("\n\n", 2)[1].encode('latin-1').bytes >= $length;
+}
+
+sub said-to(Str $request --> Hash) {
+    return %( ok => False, code => 'NOT_ALLOWED', message => 'Not with that credential.' ) if $mood eq 'says no';
+    return %( ok => False, code => 'INTERNAL_ERROR', message => 'Something went wrong.' )  if $mood eq 'is down';
+    return about-it($request) if $request.starts-with('GET');
+    my %offer  = from-json($request.split("\n\n", 2)[1]);
+    my $digest = digest-of-text(%offer<bundle>);
+    %kept{$digest} = %offer;
+    %( ok => True, code => 'RECEIVED', checked => False, receipt => %( id => 7, at => '2027-01-01T00:00:00Z', digest => $mood eq 'muddles' ?? 'f' x 64 !! $digest ) );
+}
+
+sub about-it(Str $request --> Hash) {
+    return %( ok => True, code => 'FOUND', evidence => %kept.keys.sort.map({ %( digest => $_ ) }).Array ) if $request.contains('?promise=');
+    my %one = %kept{$request.words[1].split('/').tail};
+    %( ok => True, code => 'SHOWN', bundle => %one<bundle> ~ ($mood eq 'alters' ?? ' ' !! ''), objects => %one<objects> );
+}
+
+sub srcpans(*@words, Str :$to = $address, Str :$home = 'home' --> Hash) {
+    my %env = |%*ENV, RAKULIB => "file#$repo,{%*ENV<RAKULIB> // ''}", SRCPANS_HOME => ~$root.add($home), SRCPANS_REGISTRY => $to, SRCPANS_REGISTRY_KEY => 'srcpans_' ~ 'ab' x 32;
+    my $ran = run |srcpans-command($repo), |@words, '--json', '--project', ~$root.add('a project'), :out, :err, :%env;
+    my $out = $ran.out.slurp(:close) ~ $ran.err.slurp(:close);
+    %( exit => $ran.exitcode, :$out, |((try from-json($out)) // %( code => "no answer: $out" )) );
+}
+sub standing(--> Str) { srcpans(<evidence waiting>)<outbox>.map(*<state>).sort.join(' ') }
+
+# ---- A pack: software anybody may pass on, and a project that relies on it
+
+my constant CANARY = 'the-canary-is-private';
+my $name     = 'once.pay.example';
+my %promise  = authority => 'pay.example', invariant_id => $name, revision => 'iz4-invariant/5:' ~ 'a' x 64, document_sha256 => 'b' x 64, foundation => 'f', profile => 'iz4-card/1';
+my $pack     = SRCPANS::Proof::Pack.new;
+sub record(%what) { $pack.add-object(canonical(%what).encode) }
+sub sign(Str $who, Str $kind, Str $subject, %says) {
+    my $bytes = statement-bytes($kind, 'pay', $subject, %says);
+    $pack.add-bundle(SRCPANS::Signing::Profile.named($who, project => $root.add('a project')).sign($bytes));
+    digest-of-bytes($bytes);
+}
+my $provider = record(%( software => 'pay' ));
+my $rights   = record(%( actions => %( redistribute => 'allowed' ) ));
+my $release  = record(%( rights_sha256 => $rights ));
+my $claim    = sign('maker', 'implementation', $provider, %( promise => %promise, software => 'acme.example/pay', revision => 'sha256:' ~ 'd' x 64, target => 'raku', release_sha256 => $release ));
+my $use      = record(%( because => CANARY ));
+my $lock     = record(%( lock => CANARY ));
+sign('orders', 'reliance', $use, %( consumer => 'orders.example', revision => 'r1', local_promise => %promise, required_promise => %promise, mapping => 'exact', implementation_statement_sha256 => $claim, provider_sha256 => $provider, binding_sha256 => $lock ));
+sign('stranger', 'implementation', $provider, %( promise => %promise, software => 'acme.example/other', revision => 'r', target => 'raku' ));
+my $folder   = $root.add('pack');
+$pack.write-to($folder);
+
+# ---- Looking, and agreeing
+
+my %would = srcpans('evidence', 'send', ~$folder);
+is %would<code>, 'SHOWN', 'first it says what would go' or diag %would<out>;
+is +@heard, 0, '  and tells nobody';
+my @going = %would<would_go><statements>.list;
+is @going.map(*<kind>).sort.join(' '), 'implementation reliance', '  which is only what somebody trusted here signed';
+is @going.first(*<kind> eq 'reliance')<records>.elems, 0, '  and of a project, the statement alone';
+is @going.first(*<kind> eq 'implementation')<records>.elems, 2, '  and of public software, its records too';
+my $agree = %would<would_go><agree>;
+
+is srcpans('evidence', 'send', ~$folder, '--agree', 'f' x 64)<code>, 'STALE_REVIEW', 'a yes to something else is no yes';
+is srcpans('evidence', 'send', ~$folder, '--agree', $agree, to => 'http://127.0.0.1:1')<code>, 'STALE_REVIEW', '  nor is a yes to another address';
+is srcpans('evidence', 'send', ~$folder, '--agree', $agree, '--offline')<code>, 'INVALID_ARGUMENT', '  and offline means offline';
+is +@heard, 0, '  so still nobody was told';
+
+# ---- Waiting, stopping and going
+
+$mood = 'is down';
+my %late = srcpans('evidence', 'send', ~$folder, '--agree', $agree);
+is %late<code>, 'SOURCE_UNAVAILABLE', 'a registry that is down is said';
+is standing(), 'waiting waiting', '  and both wait';
+is srcpans(<evidence stop>)<code>, 'SHOWN', 'somebody thinks again';
+($mood, @heard) = 'takes it', ;
+is srcpans(<evidence send>)<code>, 'NO_ALERTS', '  and then nothing goes';
+is +@heard, 0, '  not even to ask';
+is standing(), 'stopped stopped', '  and it says so';
+
+$mood = 'says no';
+is srcpans('evidence', 'send', ~$folder, '--agree', $agree)<code>, 'NOT_ALLOWED', 'agreed to again, and turned away';
+@heard = ();
+srcpans(<evidence send>);
+is +@heard, 0, '  which is not asked again by itself';
+
+$mood = 'muddles';
+is srcpans('evidence', 'send', ~$folder, '--agree', $agree)<code>, 'SOURCE_UNAVAILABLE', 'a receipt for something else is no receipt';
+$mood = 'takes it';
+my %went = srcpans(<evidence send>);
+is %went<code>, 'REPORTED', 'then it goes' or diag %went<out>;
+ok %went<message>.contains('not being checked'), '  and arriving is not called proof';
+is standing(), 'received received', '  both have a receipt';
+{
+    use SRCPANS::Schema;
+    my %shape = from-json($repo.add('contracts/v1/outbox.schema.json').slurp);
+    is-deeply $root.add('home/outbox').dir(test => / '.json' $ /).map({ |faults-in(from-json(.slurp), %shape) }).List, (), '  and are kept in the published form';
+}
+nok @heard.join.contains(CANARY) || @heard.join.contains(to-base64(canonical(%( lock => CANARY )).encode)), 'the lock and the reasons were never sent';
+@heard = ();
+srcpans('evidence', 'send', ~$folder, '--agree', $agree);
+is +@heard, 0, 'sent once is enough';
+
+# ---- Having it back, on another machine
+
+is srcpans('evidence', 'fetch', $name, home => 'other')<fetched>, 2, 'another machine fetches both';
+my %uses = srcpans('promises', 'who-uses', $name, home => 'other');
+is %uses<implementations>[0]<standing>, 'declared', '  and a receipt made neither of them checked';
+is %uses<consumers>[0]<standing>, 'declared', '  only said';
+is srcpans('evidence', 'fetch', $name, home => 'other')<fetched>, 0, '  and there is nothing new the next time';
+$mood = 'alters';
+is srcpans('evidence', 'fetch', $name, home => 'third')<code>, 'EVIDENCE_INVALID', 'bytes that are not what was listed are refused';
+is srcpans('evidence', 'show', home => 'third')<code>, 'EVIDENCE_MISSING', '  and none of them kept';
+is srcpans('evidence', 'fetch', 'x&y=z', home => 'third')<code>, 'INVALID_ARGUMENT', 'a promise’s name cannot ask for something else';
+
+done-testing;

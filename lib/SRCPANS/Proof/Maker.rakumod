@@ -70,7 +70,7 @@ method implementation(%recipe, Str $target, %provider, %rights, IO::Path :$tree 
         promise => %made<promise>, software => "{$!profile.speaks-for}/{%recipe<slug>}-{%provider<language>}",
         revision => revision-of(%provider), target => target-in-words(%made<runtime>), release_sha256 => %made<release_sha256>,
     ));
-    my @checks = %trial<checks>.grep(*<name> ne 'comparison').map({ %( id => .<name>, outcome => %OUTCOMES{.<outcome>} // 'skipped' ) });
+    my @checks = %trial<checks>.grep(*<id> ne 'comparison').map({ %( |(.<id outcome>:p) ) });
     my $report = self!report($name, %made<provider_sha256>, $claim, %trial, @checks, suite => digest-of(%recipe<cases>), runtime => %made<runtime>);
     %( :$claim, :$report, :@checks, provider => %made<provider_sha256>, release => %made<release_sha256> );
 }
@@ -81,7 +81,14 @@ method !tried(%recipe, %provider, $tree --> Hash) {
     my $contract = $!catalogue.contract-of(%recipe);
     my %where    = |(artefact => kept-artefact($_) with %provider<artefact>), |(project => $_ with $tree);
     my $trial    = SRCPANS::Evidence::Trial.new(:$contract, :%provider, cases => %recipe<cases>, |%where);
-    %( schema => 'srcpans.report/1', checks => $trial.checks.Array );
+    %( schema => 'srcpans.report/1', checks => $trial.checks.map(&as-reported).Array );
+}
+
+#| A check as every report writes it: what it is called, how it went in the
+#| words the signed statement uses, and whatever else it found.
+sub as-reported(%check --> Hash) {
+    my %detail = %check.grep({ .value.defined and .key eq none(<name outcome>) });
+    %( |%detail, id => %check<name>, outcome => %OUTCOMES{%check<outcome>} // 'skipped' );
 }
 
 #| The signed report: what ran, where, when, and each outcome.

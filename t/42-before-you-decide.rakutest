@@ -1,0 +1,67 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# What a person is shown before anything is decided: recipes for one exact
+# promise, which promises a plan covers and by what, what nobody signed, who
+# would be told and the way back.  Looking changes nothing.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use JSON::Fast;
+use Disposable;
+
+my constant RECIPE = 'every-item.batch-orders.recipes.srcpans.com';
+my $project = Disposable.make(:$repo, namespace => 'dispatch.example');
+END { .remove with $project }
+$project.test-promise('order-batches', 'every-order.dispatch.example');
+$project.commit('Ready');
+sub says(*@words) { my %r = $project.srcpans(|@words); %r<document> // %( code => "%r<out>%r<err>" ) }
+
+# ---- One exact promise
+
+my ($exact, $digest, $near, $words) = await
+    (start { says('find', '--promise', RECIPE) }),
+    (start { says('find', '--promise', RECIPE, '--revision', 'iz4-invariant/5:' ~ '0' x 64) }),
+    (start { says('find', '--promise', RECIPE.chop) }),
+    (start { says('find', 'batch orders') });
+is $exact<recipes>.map(*<slug>).join(' '), 'batch-orders', 'a promise finds the recipe made to keep it' or diag $exact;
+is $exact<matched>, 'exact_promise', '  and it says that is how';
+is $digest<recipes>.elems, 0, 'another wording of it is another promise';
+is $near<recipes>.elems, 0, '  and a name that is nearly right finds nothing';
+is $words<matched>, 'words', 'ordinary words say they are a broader search';
+
+# ---- A plan
+
+my $before = $project.shell('git', 'status', '--porcelain', '--ignored');
+my ($raku, $python) = await <raku python>.map(-> $for { start { says('plan', 'batch-orders@1', '--for', $for, '--as', 'order-batches', '--promise', 'every-order.dispatch.example') } });
+is $raku<code>, 'PLANNED', 'a plan is made' or diag $raku;
+is-deeply $project.shell('git', 'status', '--porcelain', '--ignored'), $before, '  and the project is as it was';
+my %ahead = $raku<outlook>;
+my ($ours, $theirs) = %ahead<promises>.list;
+ok $ours<covered>, 'the project’s own promise is covered';
+ok $ours<by>[0].ends-with('.rakutest'), '  by its own test';
+nok $theirs<covered>, 'the recipe’s is not assumed to be the same';
+is-deeply %ahead<uncovered>.List, (RECIPE,), '  and is said to be open';
+is %ahead<evidence><standing>, 'absent', 'evidence nobody signed is absent, not good';
+is %ahead<dependencies><added>.elems, 0, 'Raku’s own needs no package';
+is $python<outlook><dependencies><added>[0], 'pkg:pypi/more-itertools@11.2.1', '  and Python’s names the one it adds' or diag $python;
+ok %ahead<disclosure>.contains('send nothing'), 'it says nobody would be told';
+nok %ahead<keep>.defined, 'there is nothing to keep yet';
+
+# ---- A plan written to a file is still that plan
+
+my $file = $project.folder.add('plan.json');
+$file.spurt(to-json($raku));
+is says('prepare', 'order-batches', '--plan', ~$file)<code>, 'PREPARED', 'a plan saved as it was shown can be carried out';
+$raku<target> = 'python';
+$file.spurt(to-json($raku));
+is says('prepare', 'order-batches', '--plan', ~$file)<code>, 'INVALID_DOCUMENT', '  and one that was edited cannot';
+$file.unlink;
+
+is $project.adopt('batch-orders@1', 'order-batches', 'every-order.dispatch.example')<code>, 'ACCEPTED', 'once it is in use';
+%ahead = says('plan', 'batch-orders@1', '--for', 'python', '--as', 'order-batches', '--promise', 'every-order.dispatch.example')<outlook>;
+ok %ahead<keep>.starts-with('raku-batch'), '  the next plan offers to keep it';
+ok %ahead<rollback>.contains('srcpans rollback order-batches'), '  and names the way back';
+my $screen = $project.srcpans('plan', 'batch-orders@1', '--for', 'python', '--as', 'order-batches', '--promise', 'every-order.dispatch.example', :!json)<out>;
+ok $screen.contains(any('or keep')) && $screen.contains('way back'), 'a person sees the same' or diag $screen;
+
+done-testing;

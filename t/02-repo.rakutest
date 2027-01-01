@@ -23,6 +23,10 @@ is @source.grep({ not $map.contains("`$_`") }).join(', '), '', 'every source fil
 my @named = $map.match(/ '`' (<[\w./-]>+ '/' <[\w./-]>+) '`' /, :g).map(~*[0]).grep({ $repo.add(.split('/')[0]).e });
 is @named.grep({ not $repo.add($_).e }).join(', '), '', 'and the map names nothing that has gone';
 
+use SRCPANS::Settings;
+my %told = $repo.add('docs/cli.md').lines.grep(/ ^ '| ' \d ' |' /).map({ my $exit = +.split('|')[1].trim; |.comb(/ '`' <( <[A..Z _ 0..9]>+ )> '`' /).map(* => $exit) });
+is-deeply %told, %( %EXIT-FOR.map({ .key => .value }) ), 'docs/cli.md lists every outcome, each under its exit code';
+
 my %meta = from-json($repo.add('META6.json').slurp);
 is-deeply %meta<provides>.values.sort.List, @files.grep(/ ^ 'lib/' .* '.rakumod' $ /).sort.List, 'every module is in META6.json';
 is %meta<resources>.sort.join(' '), @files.grep(/ ^ 'resources/' /).map(*.subst('resources/', '')).sort.join(' '), 'and every resource';

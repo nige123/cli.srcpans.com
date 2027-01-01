@@ -10,6 +10,9 @@ use SRCPANS::Home;
 use SRCPANS::Agent::Answer;
 use SRCPANS::Catalogue;
 use SRCPANS::CLI::Evidence;
+use SRCPANS::Proof::Outlook;
+use SRCPANS::Signing::Published;
+use SRCPANS::CLI::Sending;
 use SRCPANS::Catalogue::Records;
 use SRCPANS::Project;
 use SRCPANS::Proof::Decision;
@@ -42,7 +45,7 @@ use SRCPANS::Rights;
 use SRCPANS::Update;
 use SRCPANS::Words::Dictionary;
 
-unit class SRCPANS::CLI::Actions does SRCPANS::CLI::Evidence;
+unit class SRCPANS::CLI::Actions does SRCPANS::CLI::Evidence does SRCPANS::CLI::Sending;
 
 has $.asked is required;
 has $!catalogue;
@@ -66,6 +69,7 @@ method language($value --> Str) {
 # ---- Look
 
 method find() {
+    return self!find-by-promise($!asked.flag('promise')) if $!asked.flag('promise');
     my $query    = $!asked.words.join(' ') || $!asked.word('question');
     my $all      = so $!asked.flag('all');
     my $language = $!asked.flag('for') ?? self.language($!asked.flag('for')) !! Str;
@@ -74,7 +78,18 @@ method find() {
     my @recipes  = @found.map({ %( |found-record($.catalogue, $_, |(language => $_ with $language)), |(approved => $_ with %approved<releases>{.<recipe><slug>}) ) }).sort({ not .<approved>:exists });
     my @untested = $query ?? $.catalogue.find-untested($query).head(MOST-UNTESTED).map({ capability-record($.catalogue, .<capability>) }) !! ();
     result('FOUND', found-in-words($query, +@recipes, +@untested),
-        :$query, target => $language, recipes => @recipes.Array, untested => @untested.Array, revision => $.catalogue.revision, |(registry => $_ with %approved<said>));
+        :$query, matched => 'words', target => $language, recipes => @recipes.Array, untested => @untested.Array, revision => $.catalogue.revision, |(registry => $_ with %approved<said>));
+}
+
+#| The very promise, by its whole name and, if it was given, its digest.
+#| Nothing that only sounds like it is offered.
+method !find-by-promise(Str $asked --> Hash) {
+    my $revision = $!asked.flag('revision');
+    my $language = $!asked.flag('for') ?? self.language($!asked.flag('for')) !! Str;
+    my @exact    = $.catalogue.recipes.grep({ .<promise><id> eq $asked and (not $revision or published-promise($_)<revision> eq $revision) });
+    my @recipes  = @exact.map({ found-record($.catalogue, %( recipe => $_, why => [phrase('catalogue.its-very-promise')] ), |(:$language with $language)) });
+    result('FOUND', phrase(@recipes ?? 'catalogue.keeps-that-promise' !! 'catalogue.none-keeps-it', promise => $asked, count => +@recipes),
+        query => $asked, matched => 'exact_promise', target => $language, recipes => @recipes.Array, untested => [], revision => $.catalogue.revision);
 }
 
 sub found-in-words(Str $query, Int $recipes, Int $untested --> Str) {
@@ -312,7 +327,7 @@ method !has-native-way(Str $slug --> Bool) {
 method plan() {
     my %plan = plan-adoption($.project, $.catalogue, recipe => $!asked.word('recipe'), target => self.language($!asked.flag('for') // 'raku'),
         as => $!asked.flag('as') // Str, promise => $!asked.flag('promise') // Str, from => $!asked.flag('from') // Str);
-    %( |%plan, message => "%plan<recipe> for %plan<target>, as %plan<binding>" );
+    %( |%plan, message => "%plan<recipe> for %plan<target>, as %plan<binding>", outlook => outlook-for($.project, $.catalogue, self.book, %plan) );
 }
 
 method prepare() {

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srcpans.com/contracts/v1/lineage.schema.json",
+  "type": "object",
+  "required": [
+    "schema",
+    "relation",
+    "upstream",
+    "publisher"
+  ],
+  "properties": {
+    "schema": {
+      "const": "srcpans.lineage/1"
+    },
+    "relation": {
+      "type": "string",
+      "enum": [
+        "native",
+        "unchanged",
+        "translation",
+        "uncertain"
+      ]
+    },
+    "upstream": {
+      "type": "object",
+      "required": [
+        "package"
+      ],
+      "properties": {
+        "package": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "distribution_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "unpacked_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "publisher": {
+      "type": "object",
+      "required": [
+        "finding",
+        "why"
+      ],
+      "properties": {
+        "finding": {
+          "type": "string",
+          "enum": [
+            "absent",
+            "unsupported",
+            "unavailable",
+            "invalid",
+            "valid_untrusted",
+            "valid_trusted"
+          ]
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "origin": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

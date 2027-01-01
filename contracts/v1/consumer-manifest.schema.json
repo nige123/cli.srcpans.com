@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srcpans.com/contracts/v1/consumer-manifest.schema.json",
+  "type": "object",
+  "required": [
+    "schema",
+    "operation",
+    "revision",
+    "binding_sha256",
+    "lock_sha256",
+    "files_sha256",
+    "provider_sha256",
+    "mapping"
+  ],
+  "properties": {
+    "schema": {
+      "const": "srcpans.consumer-manifest/1"
+    },
+    "operation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "binding_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "lock_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "files_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "provider_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "mapping": {
+      "type": "string",
+      "enum": [
+        "exact",
+        "local_stronger",
+        "local_subset",
+        "partial",
+        "related",
+        "incompatible"
+      ]
+    },
+    "because": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

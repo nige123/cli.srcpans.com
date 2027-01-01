@@ -1,0 +1,97 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# An approval is for one change, by somebody who may still give it.  When the
+# lock was edited by hand, or the reviewer was taken off the list or their
+# time ran out, it does not go in.  The way back needs a yes like any other.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use Disposable;
+
+my constant PROMISE = 'every-order.dispatch.example';
+
+#| A project of its own for each story, so they can run side by side.
+sub a-project(--> Disposable) {
+    my $project = Disposable.make(:$repo, namespace => 'dispatch.example');
+    $project.test-promise('order-batches', PROMISE);
+    $project.commit('Ready');
+    $project;
+}
+
+#| A change that is tested, reviewed and approved, and not yet in use.
+sub approved-change($project --> Str) {
+    my %plan = $project.srcpans('plan', 'batch-orders@1', '--for', 'raku', '--as', 'order-batches', '--promise', PROMISE);
+    $project.srcpans('prepare', 'order-batches', '--plan', %plan<document><id>);
+    $project.srcpans('test', 'order-batches');
+    my $change = $project.srcpans('review', 'order-batches')<document><change>;
+    $project.approve($change);
+    $change;
+}
+
+sub reviewer-who-left(--> List) {
+    my $project = a-project();
+    LEAVE { .remove with $project }
+    my $change  = approved-change($project);
+    my $listed  = $project.reviewers.slurp;
+    $project.reviewers.spurt('');
+    my $gone    = $project.srcpans('accept', $change)<code>;
+    $project.reviewers.spurt($listed.subst('reviewer@example.test ', 'reviewer@example.test valid-before="20200101" '));
+    my $expired = $project.srcpans('accept', $change)<code>;
+    my $unmoved = $project.lock-text;
+    $project.reviewers.spurt($listed);
+    ($gone, $expired, $unmoved, $project.srcpans('accept', $change)<code>);
+}
+
+sub lock-edited-by-hand(--> List) {
+    my $project = a-project();
+    LEAVE { .remove with $project }
+    my $first  = $project.adopt('batch-orders@1', 'order-batches', PROMISE)<code>;
+    my $change = approved-change($project);
+    my $edited = $project.lock-text.subst('"raku-batch"', '"another-batch"', :g);
+    $project.folder.add('srcpans.lock').spurt($edited);
+    ($first, $project.srcpans('accept', $change)<code>, $project.lock-text eq $edited);
+}
+
+sub the-way-back(--> List) {
+    my $project = a-project();
+    LEAVE { .remove with $project }
+    my %first    = $project.adopt('batch-orders@1', 'order-batches', PROMISE);
+    my $before   = $project.lock-text;
+    my $home     = $project.srcpans('inhouse', 'order-batches', '--to', 'raku');
+    my %second   = $project.settle('order-batches');
+    my $moved    = $project.lock-text;
+    my %back     = $project.srcpans('rollback', %second<document><change>);
+    my $waiting  = $project.lock-text;
+    $project.srcpans('test', 'order-batches');
+    my $change   = $project.srcpans('review', 'order-batches')<document><change>;
+    my $unsigned = $project.srcpans('accept', $change)<code>;
+    $project.approve($change);
+    my $returned = $project.srcpans('accept', $change)<code>;
+    my $as-was   = $project.lock-text;
+    (%first<code>, $home<code>, %second<code>, $moved ne $before, %back<code>, $waiting eq $moved, $unsigned, $returned, provider-in($as-was) eq provider-in($before));
+}
+
+use JSON::Fast;
+sub provider-in(Str $lock --> Str) { to-json(from-json($lock)<bindings><order-batches><provider>, :sorted-keys) }
+
+my ($left, $edited, $back) = await (start { reviewer-who-left() }), (start { lock-edited-by-hand() }), (start { the-way-back() });
+
+is $left[0], 'REVIEW_REQUIRED', 'a reviewer taken off the list after approving no longer counts';
+is $left[1], 'REVIEW_REQUIRED', '  nor one whose time ran out before they signed';
+is $left[2], '', '  and nothing went into use';
+is $left[3], 'ACCEPTED', '  while the same approval, from somebody still listed, does';
+
+is $edited[0], 'ACCEPTED', 'an operation is in use';
+is $edited[1], 'STALE_REVIEW', 'a lock edited by hand after the review undoes the approval';
+ok $edited[2], '  and is left for a person to look at';
+
+is $back[0], 'ACCEPTED', 'a first change is in use';
+is $back[2], 'ACCEPTED', '  and then a second' or diag $back.raku;
+ok $back[3], '  which changed what runs';
+is $back[4], 'ROLLBACK_READY', 'the way back can be prepared';
+ok $back[5], '  and preparing it changes nothing';
+is $back[6], 'REVIEW_REQUIRED', '  and it waits for a yes like any other change';
+is $back[7], 'ACCEPTED', 'once approved, it goes in';
+ok $back[8], '  and what runs is what ran before';
+
+done-testing;

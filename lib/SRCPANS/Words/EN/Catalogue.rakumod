@@ -63,6 +63,15 @@ my constant %SENTENCES = %(
     'its-example' =>
         'its example',
 
+    'its-very-promise' =>
+        'it keeps this very promise',
+
+    'keeps-that-promise' =>
+        '{count} here made to keep {promise}',
+
+    'none-keeps-it' =>
+        'nothing here is made to keep {promise}. Search in words to see what comes near.',
+
     'its-promise' =>
         'its promise',
 

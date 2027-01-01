@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srcpans.com/contracts/v1/upstream-event.schema.json",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "happened",
+    "package"
+  ],
+  "properties": {
+    "schema": {
+      "const": "srcpans.upstream-event/1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "happened": {
+      "type": "string",
+      "enum": [
+        "flaw",
+        "withdrawn",
+        "new-version",
+        "source-change",
+        "licence-change"
+      ]
+    },
+    "package": {
+      "type": "string",
+      "minLength": 1
+    },
+    "versions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "symbols": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "url": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

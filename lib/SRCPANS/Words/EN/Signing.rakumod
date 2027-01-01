@@ -33,6 +33,7 @@ my constant %SENTENCES = %(
     'profile-not-read'    => 'the signing profile {name} does not name whose word it is and a key that is there',
     'key-in-the-project'  => 'The signing key is inside this project, where code that is being tried could read it. Keep it outside.',
     'key-is-open'         => 'Others on this machine can read {file}. Make it yours alone: chmod 600.',
+    'index-not-looked-at' => 'Whether the index is properly signed could not be checked, so the one kept here stays: {why}',
     'index-not-signed'    => 'The new index was not used, and the one here stays: {why}.',
     'index-is-another'    => 'The new index is not the one that was signed, so it was not used. The one here stays.',
     'index-out-of-date'   => 'The new index was signed to last until {until}, so it was not used. The one here stays.',

@@ -39,9 +39,21 @@ sub index-in-words(%index --> Str) {
 }
 
 sub evidence(%r --> List) is export {
+    return would-go(%r) if %r<would_go>;
+    return in-line(%r<outbox>) if %r<outbox>:exists;
     return statements(%r) if %r<statements>;
     return (|checks-made(%r), '', 'next:  srcpans evidence show').List if %r<checks>;
     ('next:  srcpans evidence show',);
+}
+
+sub would-go(%r --> List) {
+    my @each = %r<would_go><statements>.map({ [.<kind>, .<names>.join(', '), .<records> ?? phrase('sending.record-goes', count => +.<records>) !! phrase('sending.only-statement')] });
+    (|table(@each), '', "next:  srcpans evidence send %r<folder> --agree %r<would_go><agree>").List;
+}
+
+sub in-line(@outbox --> List) {
+    my @waiting = @outbox.grep(*<state> eq 'waiting');
+    (|table(@outbox.tail(3 * MOST-SHOWN).map({ [.<kind>, .<state>, .<destination>] })), '', 'next:  srcpans evidence ' ~ (@waiting ?? 'send' !! 'show')).List;
 }
 
 sub checks-made(%r --> List) {

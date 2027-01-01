@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srcpans.com/contracts/v1/evidence-offer.schema.json",
+  "type": "object",
+  "required": [
+    "schema",
+    "bundle",
+    "objects"
+  ],
+  "properties": {
+    "schema": {
+      "const": "srcpans.evidence-offer/1"
+    },
+    "bundle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "additionalProperties": false
+}
