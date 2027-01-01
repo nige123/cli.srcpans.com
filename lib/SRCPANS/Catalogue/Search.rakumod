@@ -98,3 +98,13 @@ sub comes-from($catalogue, %recipe, Str $origin --> Bool) {
 
 #| A word in the description and nowhere else: a lead may be nearer.
 sub is-only-faint(%found --> Bool) is export { %found<why>.join eq phrase('catalogue.the-problem-it-solves') }
+
+#| A task nobody has tested, and yet more of what was asked for.  "Send an
+#| email" is not answered by a recipe that reads one.
+sub is-nearer(%task, %found, Str $query --> Bool) is export {
+    my @words = words-in($query);
+    share-of(@words, %task) > share-of(@words, %found<recipe>);
+}
+
+#| How many of the words are in its name, its title or what people call it.
+sub share-of(@words, %it --> Int) { +(@words ∩ words-in("{%it<slug>} {%it<title>} {%it<terms>.join(' ')}")) }

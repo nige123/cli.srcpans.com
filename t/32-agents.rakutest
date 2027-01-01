@@ -49,6 +49,10 @@ my %leads = $project.srcpans('solve', 'send an email', '--for', 'python')<docume
 is %leads<found>, 'leads', 'packages nobody has tested are only leads';
 nok %leads<snippet>:exists, '  with no code';
 nok %leads<checks>:exists, '  and no checks';
+for 'send an email', 'validate an email address', 'extract email addresses from text' -> $asked {
+    is $project.srcpans('solve', $asked, '--for', 'python')<document><found>, 'leads', "a recipe that reads an email is no answer to: $asked";
+}
+is $project.srcpans('solve', 'parse an email', '--for', 'python')<document><recipe>, 'parse-email@1', '  and it is the answer to what it does';
 is $project.srcpans('solve', 'bake a cake')<document><found>, 'nothing', 'and nothing is nothing';
 
 my @said = say-to-mcp(

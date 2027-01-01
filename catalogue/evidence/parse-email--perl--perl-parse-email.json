@@ -1,0 +1,25 @@
+{
+  "adapter": "perl-op-parse-email@1+898bac7e84f40281",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "perl": "v5.42.0",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 19,
+  "provider": "perl-parse-email",
+  "provider_version": "5.42",
+  "ran_at": "2027-01-01T12:54:05Z",
+  "recipe": "parse-email",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "194d7bfb55ba2429fce00febdf0d6f2718ae8bedf0124d7b62869f96336dbfa6",
+  "target": "perl"
+}

@@ -229,3 +229,4 @@ import-contacts: pypi:vobject cpan:Text-vCard
 check-port-open: zef:CheckSocket
 encode-hex: zef:HexDump::Tiny
 write-query-string: zef:URI::Query::FromHash
+parse-email: cpan:Email-Simple cpan:Email-MIME zef:Email::Simple zef:Email::MIME
