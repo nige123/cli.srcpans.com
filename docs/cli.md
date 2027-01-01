@@ -174,6 +174,11 @@ of yours must still pass with it in, and a person still signs the change. The
 lock says `"rests_on": "recipe"`, so it never looks like a promise you made. A
 recipe that acts on the world cannot rest on its own.
 
+A linked test that fails is run again without the recipe. If it fails there
+too, the recipe is not blamed: the answer is `UNASSESSED`, and it is still
+held. Your tests run with no network and an empty `/tmp`, so one that needs
+either fails both ways until it can do without.
+
 ## When your tests take a while
 
 srcpans waits three minutes for your linked tests. Where yours take longer, say

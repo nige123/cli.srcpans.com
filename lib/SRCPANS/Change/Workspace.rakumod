@@ -19,30 +19,42 @@ method for-operation($project, Str $name) {
     self.new(:$folder, :$project);
 }
 
-method tree(--> IO::Path) { $!folder.add('tree') }
+method tree(--> IO::Path)   { $!folder.add('tree') }
+method before(--> IO::Path) { $!folder.add('before') }
 
 #| Start again from the project as it is, with these files on top.
 method lay-out(%files) {
-    remove-folder($.tree) if $.tree.d;
-    $.tree.mkdir;
-    for $!project.files -> $name {
-        my $copy = $.tree.add($name);
-        $copy.parent.mkdir;
-        $!project.folder.add($name).copy($copy);
-    }
-    git-or-stop($.tree, <init -q>);
-    self!run-tests-as-the-project-does;
-    commit($.tree, phrase('change.the-project-as-it-is'));
+    self!copy-the-project($.tree, $!project.files);
     for %files.kv -> $name, $text { write-whole($.tree.add($name), $text) }
     git-or-stop($.tree, <add -A -f --> , %files.keys.sort.List);
 }
 
+#| The project without the candidate, and without the tests nobody needs to
+#| see again: what fails here fails whatever the candidate does.
+method lay-out-before(@leave-out --> IO::Path) {
+    self!copy-the-project($.before, $!project.files.grep({ $_ eq none(@leave-out) }));
+    $.before;
+}
+
+method !copy-the-project(IO::Path $tree, @names) {
+    remove-folder($tree) if $tree.d;
+    $tree.mkdir;
+    for @names -> $name {
+        my $copy = $tree.add($name);
+        $copy.parent.mkdir;
+        $!project.folder.add($name).copy($copy);
+    }
+    git-or-stop($tree, <init -q>);
+    self!run-tests-as-the-project-does($tree);
+    commit($tree, phrase('change.the-project-as-it-is'));
+}
+
 #| How this project's tests are run, and for how long, is a setting of its clone, and a copy
 #| of the files does not bring it.  Without it the wrong program runs them.
-method !run-tests-as-the-project-does() {
+method !run-tests-as-the-project-does(IO::Path $tree) {
     for <iz4.checkCmd iz4.jobs srcpans.testSeconds> -> $setting {
         my $said = git($!project.folder, 'config', '--get', $setting)<out>.trim;
-        git-or-stop($.tree, 'config', $setting, $said) if $said;
+        git-or-stop($tree, 'config', $setting, $said) if $said;
     }
 }
 

@@ -24,6 +24,9 @@ my constant %SENTENCES = %(
     'could-not-be-run' =>
         '{file} could not be run here, so it says nothing about this candidate. {why}',
 
+    'fails-anyway' =>
+        '{file}{more} did not pass here without this candidate either, so it cannot say whether the candidate is safe. Make it pass where there is no network and /tmp is empty.',
+
     'does-not-pass' =>
         '{file} does not pass with this candidate',
 

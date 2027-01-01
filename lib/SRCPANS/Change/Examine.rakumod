@@ -85,11 +85,25 @@ sub promise-check($work, %promise --> Hash) {
     return nothing-linked($promise) if $on-recipe and not @runs and (%gate<outcome> // 'unassessed') ne 'unassessed';
     return omitted('promise', %gate<reason> // phrase('change.iz4-ran-no-test', :$promise)) unless @runs;
 
-    my @bad = @runs.grep(*<outcome> ne 'passed');
+    my @bad = ($on-recipe ?? blamed-fairly($work, @runs) !! @runs).grep(*<outcome> ne 'passed');
     my $outcome = @bad ?? (@bad.first(*<outcome> eq 'failed') ?? 'fail' !! 'unassessed') !! 'pass';
     %( name => 'promise', required => True, :$outcome, passed => @runs - @bad, failed => +@bad.grep(*<outcome> eq 'failed'),
        :$promise, tests => @runs.map(*<file>).Array, stage => stage-from(%gate<protection>{$promise}), gate => %gate<outcome>, proposal => %gate<proposal_digest>,
        |(what-went-wrong(@bad.first(*<outcome> eq 'failed') // @bad[0]) if @bad) );
+}
+
+#| For a candidate that touches none of the project's promises, a test that
+#| fails without it too says nothing about it.  Each failure is tried again on
+#| the project as it is; only one that passes there is the candidate's doing.
+#| A promise the candidate is for is never excused so: its test may well fail
+#| before, because what it tests is not there yet.
+sub blamed-fairly($work, @runs --> List) {
+    my @failed = @runs.grep(*<outcome> eq 'failed').map(*<file>);
+    return @runs.List unless @failed;
+    my %before = gate-on($work.lay-out-before(@runs.map(*<file>).grep({ $_ eq none(@failed) }).List));
+    my @anyway = (%before<checks> // []).grep(*<outcome> eq 'failed').map(*<file>);
+    my $count  = +@failed.grep({ $_ eq any(@anyway) });
+    @runs.map({ .<file> eq any(@anyway) && .<outcome> eq 'failed' ?? %( |$_, outcome => 'unassessed', anyway => $count ) !! $_ }).List;
 }
 
 sub nothing-linked(Str $promise --> Hash) {
@@ -101,6 +115,7 @@ sub nothing-linked(Str $promise --> Hash) {
 sub what-went-wrong(%run --> Hash) {
     my $detail = %run<detail> // '';
     return %( discrepancy => { words => phrase('change.does-not-pass', file => %run<file>), log => $detail } ) if %run<outcome> eq 'failed';
+    return %( why => phrase('change.fails-anyway', file => %run<file>, more => %run<anyway> > 1 ?? " and {%run<anyway> - 1} more" !! ''), log => $detail ) if %run<anyway>;
     %( why => phrase('change.could-not-be-run', file => %run<file>, why => $detail.lines.head // '').trim, log => $detail );
 }
 
