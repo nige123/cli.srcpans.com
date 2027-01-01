@@ -99,6 +99,19 @@ ok $screen.contains('Keep order-batches on more-itertools 11.2.1 (Python).'), 'a
 is standing-of(%uses, 'consumers', 'dispatch'), 'evidenced', 'Dispatch as it runs is not broken by it';
 is standing-of(%uses, 'implementations', 'dispatch'), 'failed', '  only the change is';
 
+leave-a-copy(%*ENV<SRCPANS_KEEP_EVIDENCE>.IO) if %*ENV<SRCPANS_KEEP_EVIDENCE>;
+
+#| For whoever reads these statements with another tool: the pack, the public
+#| halves of the keys, and what srcpans makes of it.  tools/evidence-demo asks.
+sub leave-a-copy(IO::Path $folder) {
+    $folder.add('keys').mkdir;
+    says($dispatch, 'evidence', 'export', '--into', ~$folder.add('pack'));
+    $root.add("signing/$_.pub").copy($folder.add("keys/$_.pub")) for $signers.may.keys;
+    $signers.trust.copy($folder.add('trust.json'));
+    $folder.add('expected.json').spurt(to-json(%uses, :sorted-keys));
+    $folder.add('review.txt').spurt($screen);
+}
+
 # ---- A careful one
 
 $dispatch.write('careful.py', "def order_batches(items, size):\n    return [items[i:i + size] for i in range(0, len(items), size)]\n");

@@ -1,0 +1,15 @@
+#!/bin/sh
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# One promise, three projects, two languages and a change that fails, signed
+# with keys made for it and thrown away.  It leaves the evidence in FOLDER for
+# another tool to check.
+#
+#     tools/evidence-demo FOLDER
+set -eu
+[ $# -eq 1 ] || { echo "tools/evidence-demo FOLDER" >&2; exit 2; }
+[ ! -e "$1" ] || { echo "$1 is already there. Choose another." >&2; exit 2; }
+mkdir -p "$1"
+SRCPANS_KEEP_EVIDENCE=$(cd "$1" && pwd)
+export SRCPANS_KEEP_EVIDENCE
+cd "$(dirname "$0")/.."
+tools/run-tests t/37-evidence.rakutest

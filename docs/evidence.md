@@ -131,6 +131,13 @@ the SHA-256 of its bytes. srcpans measures all of it before using any.
 Promises are named exactly: whose they are, the whole name, iz4’s digest of
 the wording, the digest of the file, and the foundation under it.
 
+## See all of it work
+
+`tools/evidence-demo FOLDER` plays out one promise with three projects, two
+languages and a change that fails, with throwaway keys and no network. It
+leaves the pack, the public keys, what srcpans makes of it in `expected.json`
+and the review a person would read.
+
 ## Not there yet
 
 - Keyless signatures, made with a certificate, are `unsupported`.

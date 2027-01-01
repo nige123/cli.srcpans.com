@@ -85,6 +85,7 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Signing/Trust.rakumod` | Who is trusted here, for what. |
 | `lib/SRCPANS/Words/EN/Proof.rakumod` | In English: what was made and checked, and what to do. |
 | `lib/SRCPANS/Words/EN/Signing.rakumod` | In English: signatures, keys and whose word counts. |
+| `tools/evidence-demo` | Leaves the evidence of the three-project story in a folder, for another tool to check. |
 | `tools/sign-index` | Signs the public index. A person runs it. |
 | `bin/srcpans` | The srcpans command: reuse software, keep control. |
 | `rakupp/Digest/SHA256/Native.rakumod` | SHA-256 under Raku++, from the compiler. |

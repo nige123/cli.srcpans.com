@@ -68,7 +68,8 @@ method signer-for(Str $hint) {
 #| Cosign's name for a key: the SHA-256 of its plain form, in base64.
 sub hint-for(Str $pem --> Str) is export {
     my $inside = $pem.lines.grep({ .trim and not .starts-with('-----') }).map(*.trim).join;
-    to-base64(sha256(from-base64($inside, what => phrase('signing.a-public-key'))));
+    my $digest = sha256-hex(from-base64($inside, what => phrase('signing.a-public-key')));
+    to-base64(Blob.new($digest.comb(2).map({ :16($_) })));
 }
 
 #| Why this signer's word does not count for this, or nothing when it does.
