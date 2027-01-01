@@ -80,6 +80,12 @@ is used-by("// A notice\n// uses: parse-csv, make-slug").join(' '), 'parse-csv m
 
 throws-like { ask-worker-many('python', 'x', [[],], sources => { x => "def run():\n    return 'x' * 9_000_000" }) }, X::SRCPANS, 'an answer without end is stopped';
 
+# ---- a line ending is one of three, and nothing else
+
+my &read-csv = routine-in-raku({ language => 'raku', name => 'parse-csv' });
+is-deeply read-csv("a\r\rb\r"), [['a'], [''], ['b']], 'a blank line ending in a lone carriage return is kept';
+is-deeply read-csv("a\x[0B]\x[0C]b\x[85]c\x[2028],d\r\n"), [["a\x[0B]\x[0C]b\x[85]c\x[2028]", 'd'],], '  and a rarer mark is part of its field';
+
 # ---- evidence
 
 my $catalogue = SRCPANS::Catalogue.load(from => $repo.add('resources/index.json'));

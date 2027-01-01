@@ -35,6 +35,10 @@ use SRCPANS::Change::Retire;
 use SRCPANS::Change::Review;
 use SRCPANS::Discovery::Fetch;
 use SRCPANS::Discovery::Proposal;
+use SRCPANS::Evidence::Trial;
+use SRCPANS::Port::Check;
+use SRCPANS::Port::Draft;
+use SRCPANS::Port::Source;
 use SRCPANS::Registry;
 use SRCPANS::Registry::Compliance;
 use SRCPANS::Registry::Papers;
@@ -570,6 +574,44 @@ method export() {
 }
 
 #| Nothing here leaves: it is made to be read, and a person sends it.
+#| Another language has it and Raku does not: take the part that matters, with
+#| its author's name on it, and write it again.
+method port() {
+    return self!port-as-it-stands($!asked.words[1] // '') if ($!asked.words[0] // '') eq 'check';
+    my $name = $!asked.word('name');
+    stop-with('INVALID_ARGUMENT', phrase('port.not-a-name', :$name)) unless $name ~~ / ^ <[a..z]> <[a..z 0..9]>* ['-' <[a..z 0..9]>+]* $ /;
+    stop-with('INVALID_ARGUMENT', phrase('port.already-in-raku', :$name)) if self!is-in-raku($name);
+
+    my %origin = essential-part($!asked.needed-flag('from'), $.project.policy, offline => so $!asked.flag('offline'));
+    my $folder = ($!asked.flag('into') // $name).IO;
+    my %files  = lay-out-port($name, %origin, $folder);
+    my $symbols = %origin<parts>.map(*<symbol>).join(', ');
+    result('PORT_STARTED', phrase('port.started', :$folder, :$symbols, language => %origin<language>, licence => %origin<licence>), folder => ~$folder, files => %files.keys.sort.Array,
+        origin => %origin.grep(*.key ne 'text' | 'notice').hash, ai_reading => phrase('port.not-for-a-model'));
+}
+
+method !is-in-raku(Str $name --> Bool) {
+    my $recipe = $.catalogue.recipe($name) // return False;
+    so $recipe<targets><raku>;
+}
+
+method !port-as-it-stands(Str $said) {
+    my %port = port-in($said.IO);
+    check-credit(%port);
+    my $name = %port<recipe><slug>;
+    my @left = left-to-say(%port);
+    stop-with('PORT_UNFINISHED', phrase('port.still-to-say', left => @left.join(', ')), left => @left.Array) if @left;
+
+    my @checks  = checks-on(%port);
+    my $overall = overall(@checks);
+    my %about   = :$name, folder => $said, checks => @checks.Array, licence => %port<origin><licence>, send => CONTRIBUTIONS-GO-TO;
+    given $overall {
+        when 'pass' { result('PORT_READY', phrase('port.ready', :$name), |%about) }
+        when 'fail' { %( |result('PROMISE_FAILED', phrase('port.not-yet', :$name), |%about), :!ok ) }
+        default     { %( |result('UNASSESSED', phrase('port.not-known', :$name), |%about), :!ok ) }
+    }
+}
+
 method contribute() {
     return self!may-it-leave($!asked.words[1] // '') if ($!asked.words[0] // '') eq 'check';
     my $name    = $!asked.word('operation');

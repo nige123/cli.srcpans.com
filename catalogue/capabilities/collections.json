@@ -180,6 +180,20 @@
       "recipe": "sliding-windows"
     },
     {
+      "slug": "divide-evenly",
+      "title": "Divide a list into equal parts",
+      "does": "Splits a list into a set number of parts whose sizes differ by one at most.",
+      "terms": [
+        "split into n parts",
+        "share out evenly",
+        "columns"
+      ],
+      "takes": "strings",
+      "gives": "records",
+      "always": "Put every item in exactly one part, in order, with no part more than one longer than another.",
+      "recipe": "divide-evenly"
+    },
+    {
       "slug": "partition-list",
       "title": "Split a list in two by a length",
       "does": "Separates short items from long ones.",

@@ -45,6 +45,27 @@ that disagree are all unresolved, and an unresolved package cannot be adopted.
 A recipe made of sound ingredients is checked as a whole. A sound CSV parser
 followed by a careless number still turns 007 into 7.
 
+## Making a Raku version of something
+
+When another language has it and Raku does not:
+
+1. `srcpans port NAME --from OWNER/REPO@VERSION:PATH#FUNCTION` copies only the
+   functions you name, in one file. Use `#ONE,TWO` for more than one. It stops
+   unless the licence at that version is, word for word, a permissive one.
+2. Fill in `recipe.json`: what it must do, and at least three answers you
+   worked out yourself.
+3. Write `run.raku`. The author's notice is at the top and has to stay.
+4. `srcpans port check NAME` tries it. A Python original is asked the same
+   questions, in the sandbox, and any difference is shown. For a difference
+   you chose, say why in `gaps`.
+5. To share it, attach the folder to an issue. In this repo,
+   `tools/take-in-port FOLDER` makes it a recipe. It fetches the original
+   again first, and stops if anything about it is not as the folder says. It
+   puts the Nige Ltd notice above the author's, so the port has to be ours.
+
+It keeps the original's licence, because it was made from it. `divide-evenly`
+was the first, from more-itertools.
+
 ## Taking something out
 
 `tools/catalogue withdraw NAME --why="..."`, then `tools/build-index`. A recipe,

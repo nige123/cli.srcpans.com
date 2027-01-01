@@ -1,9 +1,10 @@
 # Copyright Nige Ltd. Author: Nigel Hamilton.
+# Line endings are spelt out: a bare \n in a pattern means any of Unicode's.
 grammar CSV {
     token TOP    { [ <record> <end> ]* }
     token record { <!before $> <field>+ % ',' }
-    token field  { '"' $<quoted>=[ <-["]> | '""' ]* '"' | $<plain>=<-[",\r\n]>* }
-    token end    { \r\n | \n | \r | $ }
+    token field  { '"' $<quoted>=[ <-["]> | '""' ]* '"' | $<plain>=[ <!before "\r\n"> <-[",\x[0A]\x[0D]]> ]* }
+    token end    { "\r\n" | "\n" | "\r" | $ }
 }
 
 sub run($text) {

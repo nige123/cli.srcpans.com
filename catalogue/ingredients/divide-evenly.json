@@ -1,0 +1,33 @@
+{
+  "catches": "Dividing by rounding leaves the last items out, or gives all the extra ones to one part.",
+  "contract": {
+    "effects": [
+    ],
+    "guarantees": [
+    ],
+    "id": "divide-evenly",
+    "inputs": [
+      {
+        "error": "INVALID_COUNT",
+        "name": "count",
+        "type": "positive-integer"
+      },
+      {
+        "error": "INVALID_ITEMS",
+        "name": "items",
+        "type": "strings"
+      }
+    ],
+    "output": {
+      "name": "answer",
+      "type": "records"
+    },
+    "version": 1
+  },
+  "credit": "The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them.",
+  "does": "Splits a list into a set number of parts whose sizes differ by one at most.",
+  "schema": "srcpans.ingredient/1",
+  "slug": "divide-evenly",
+  "status": "ready",
+  "title": "Divide a list into equal parts"
+}

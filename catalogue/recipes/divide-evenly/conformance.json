@@ -1,0 +1,156 @@
+{
+  "cases": [
+    {
+      "expected": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "d",
+          "e"
+        ],
+        [
+          "f",
+          "g"
+        ]
+      ],
+      "id": "seven-in-three",
+      "inputs": [
+        3,
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g"
+        ]
+      ]
+    },
+    {
+      "expected": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "d",
+          "e",
+          "f"
+        ]
+      ],
+      "id": "six-in-two",
+      "inputs": [
+        2,
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f"
+        ]
+      ]
+    },
+    {
+      "expected": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "id": "one-part",
+      "inputs": [
+        1,
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ]
+    },
+    {
+      "expected": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ],
+        [
+          "c"
+        ],
+        [
+        ],
+        [
+        ]
+      ],
+      "id": "more-parts-than-items",
+      "inputs": [
+        5,
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ]
+    },
+    {
+      "expected": [
+        [
+        ],
+        [
+        ],
+        [
+        ]
+      ],
+      "id": "nothing-to-share",
+      "inputs": [
+        3,
+        [
+        ]
+      ]
+    },
+    {
+      "expected": [
+        [
+          "7",
+          "A",
+          "7"
+        ],
+        [
+          "7",
+          "A"
+        ]
+      ],
+      "id": "repeats-are-kept",
+      "inputs": [
+        2,
+        [
+          "7",
+          "A",
+          "7",
+          "7",
+          "A"
+        ]
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "error": "INVALID_COUNT",
+      "id": "no-parts",
+      "inputs": [
+        0,
+        [
+          "a"
+        ]
+      ]
+    }
+  ]
+}

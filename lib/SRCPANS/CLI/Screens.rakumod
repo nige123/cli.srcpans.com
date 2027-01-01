@@ -34,6 +34,7 @@ sub screen-for(Str $command, %r --> List) is export {
         when 'review'            { review(%r)    }
         when 'prepare' | 'inhouse' | 'rollback' { %r<origin> ?? function-read(%r) !! prepared(%r) }
         when 'accept'            { accepted(%r)  }
+        when 'port'              { ported(%r)    }
         when 'contribute'        { given-away(%r) }
         when 'update'            { updated(%r)   }
         when 'version'           { (|logo-lines(), '', |simply(%r)) }
@@ -339,6 +340,19 @@ sub review(%r --> List) {
         |(%r<ok> ?? (|%r<patch>.lines.head(60).map('  ' ~ *), '', "change        {%r<change>}", '',
             phrase('screens.a-listed-reviewer-says-yes'), "  {how-to-approve(%r<change>)}", '', "next:  srcpans accept {%r<change>.substr(0, 16)}")
           !! (phrase('screens.it-is-held-stays', in-use => (%r<in_use> // 'Nothing')), '', phrase('screens.next-repair-it-then-prepare', binding => %r<binding>))),
+    ).List;
+}
+
+#| A port that has begun, or how far it has come.
+sub ported(%r --> List) {
+    return (|%r<files>.map('  ' ~ *), '', phrase('port.write-it'), '', %r<ai_reading>, '', "next:  srcpans port check %r<folder>").List unless %r<checks>;
+    my %bad   = %r<checks>.first({ .<required> and .<outcome> eq 'fail' }) // {};
+    my $apart = %r<checks>.first(*<first_difference>);
+    (
+        |checks-table(%r<checks>), '',
+        |what-differed(%bad<discrepancy>),
+        |(phrase('port.they-differ', case => $apart<first_difference><case>), '' if $apart),
+        %r<ok> ?? "next:  {phrase('port.give-it', where => %r<send>)}" !! "next:  srcpans port check %r<folder>",
     ).List;
 }
 

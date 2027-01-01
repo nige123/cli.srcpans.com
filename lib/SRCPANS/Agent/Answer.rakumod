@@ -58,7 +58,7 @@ sub from-recipe($catalogue, %recipe, Str $where, Str :$language --> Hash) {
         checks   => %mix<evidence><passed> // 0,
         checked  => (%mix<evidence><ran_at> // '').substr(0, 10),
         gaps     => (%recipe<gaps> // []).Array,
-        next     => $is-here ?? what-to-do($adds, $selector, $language) !! phrase('agent.no-tested-code-in', language => name-of($language), where => name-of($where)),
+        next     => $is-here ?? what-to-do($adds, $selector, $language, ported => %provider<archive> eq 'github') !! phrase('agent.no-tested-code-in', language => name-of($language), where => name-of($where)),
     );
 }
 
@@ -66,11 +66,12 @@ sub from-recipe($catalogue, %recipe, Str $where, Str :$language --> Hash) {
 #| brings the operation with it and the code goes straight to it.
 sub what-it-adds(%provider, Str $snippet --> Str) {
     return 'srcpans' if $snippet.contains('use srcpans');
-    %provider<archive> eq any(COMES-WITH-A-LANGUAGE) ?? '' !! %provider<package>;
+    %provider<archive> eq any(ADDS-NO-PACKAGE) ?? '' !! %provider<package>;
 }
 
 #| Only new software waits for a person.
-sub what-to-do(Str $adds, Str $selector, Str $language --> Str) {
+sub what-to-do(Str $adds, Str $selector, Str $language, Bool :$ported --> Str) {
+    return phrase('agent.use-it-with-its-notice', language => name-of($language)) if $ported;
     return phrase('agent.just-use-it', language => name-of($language)) unless $adds;
     phrase('agent.ask-first', :$adds, command => "srcpans plan $selector --for $language --as NAME --promise PROMISE");
 }

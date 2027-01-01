@@ -20,7 +20,7 @@ sub release-paper($catalogue, %recipe, Str $target --> Hash) is export {
         provider     => %( <id version language title package>.map({ $_ => %provider{$_} }) ),
         requires     => %provider<requires>.Array,
         dependencies => %( runtime => what-it-installs(%provider).Array, build => [] ),
-        sources      => [%( locator => %provider<source_url>, revision => %provider<version>, relation => comes-with-a-language(%provider) ?? 'native' !! 'dependency' ),],
+        sources      => [%( locator => %provider<source_url>, revision => %provider<version>, relation => relation-to(%provider) ),],
         rights       => %( licence => %provider<rights><licence>, notice => %provider<rights><notice> // '', actions => %provider<rights><actions> ),
         evidence     => evidence-paper(%mix<evidence>),
         files        => %(),
@@ -47,10 +47,17 @@ sub evidence-paper(%evidence --> Hash) {
     %( |<passed failed suite ran_at environment>.map({ $_ => %evidence{$_} }), omitted => (%evidence<omitted> // []).map(*.Str).Array );
 }
 
-sub comes-with-a-language(%provider --> Bool) { so %provider<archive> eq any(COMES-WITH-A-LANGUAGE) }
+#| How a provider stands to the software it names: part of a language, written
+#| again from it, or the thing itself.
+sub relation-to(%provider --> Str) {
+    return 'native' if %provider<archive> eq any(COMES-WITH-A-LANGUAGE);
+    adds-no-package(%provider) ?? 'translation' !! 'dependency';
+}
+
+sub adds-no-package(%provider --> Bool) { so %provider<archive> eq any(ADDS-NO-PACKAGE) }
 
 sub what-it-installs(%provider --> List) {
-    return () if comes-with-a-language(%provider);
+    return () if adds-no-package(%provider);
     (with-its-version(%provider), |(%provider<dependencies> // []).map(&in-words)).List;
 }
 

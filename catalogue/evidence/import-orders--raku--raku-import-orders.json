@@ -1,5 +1,5 @@
 {
-  "adapter": "raku-op-import-orders@1+75d3efcc66cadae9",
+  "adapter": "raku-op-import-orders@1+b8b9c266ac00d9ac",
   "artefact": "",
   "attested_by": "srcpans maintainers, on a development machine",
   "discrepancy": null,
@@ -15,7 +15,7 @@
   "passed": 3,
   "provider": "raku-import-orders",
   "provider_version": "6.d",
-  "ran_at": "2026-12-30T18:14:40Z",
+  "ran_at": "2027-01-01T17:29:02Z",
   "recipe": "import-orders",
   "release": "1.0.0",
   "schema": "srcpans.evidence/1",

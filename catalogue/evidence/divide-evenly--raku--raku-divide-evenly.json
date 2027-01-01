@@ -1,0 +1,24 @@
+{
+  "adapter": "raku-op-divide-evenly@1+2de0d84097b03898",
+  "artefact": "",
+  "attested_by": "srcpans maintainers, on a development machine",
+  "discrepancy": null,
+  "environment": {
+    "os": "linux x86_64",
+    "raku": "2026.09"
+  },
+  "failed": 0,
+  "isolation": "bwrap, no network",
+  "omitted": [
+  ],
+  "outcome": "pass",
+  "passed": 7,
+  "provider": "raku-divide-evenly",
+  "provider_version": "4aeb4338ae1407d8da9723e86da99efeb446f719",
+  "ran_at": "2027-01-01T16:56:34Z",
+  "recipe": "divide-evenly",
+  "release": "1.0.0",
+  "schema": "srcpans.evidence/1",
+  "suite": "f78087eb9de576fbb924b0f3117f7bf133eee24b8b7552f6ea8a8227d1fd093d",
+  "target": "raku"
+}
