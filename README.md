@@ -52,6 +52,7 @@ A passing check is about one version on one machine. What you adopt is yours to 
 
 - **Watch** or star this repository to hear about new recipes and releases.
 - **Browse** the recipes, and ask for one that is missing, at [srcpans.com](https://srcpans.com).
+- **More than one team?** Approve once and share it through a private registry, like ours at [registry.srcpans.com](https://registry.srcpans.com) (by invitation).
 - **Wrote a package?** `srcpans propose pypi:NAME` (or `cpan:`, `zef:`) says where it might fit.
 - **Read more**: [using it](https://github.com/nige123/cli.srcpans.com/blob/main/docs/using.md), [every command](https://github.com/nige123/cli.srcpans.com/blob/main/docs/cli.md), [approving](https://github.com/nige123/cli.srcpans.com/blob/main/docs/approving.md), [adding a recipe](https://github.com/nige123/cli.srcpans.com/blob/main/docs/adding-a-recipe.md), [rights](https://github.com/nige123/cli.srcpans.com/blob/main/docs/rights.md), [the code](https://github.com/nige123/cli.srcpans.com/blob/main/SOURCE-MAP.md).
 

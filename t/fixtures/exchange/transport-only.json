@@ -1,0 +1,26 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "provider",
+      "digest": {
+        "sha256": "981fa71e3504e0185cba28c84fef03a50556b1967cdee58e59bfc202106a7c87"
+      }
+    }
+  ],
+  "predicateType": "https://iz4.you/attestations/implementation/v1",
+  "predicate": {
+    "promise": {
+      "authority": "publisher.example",
+      "invariant_id": "every-occurrence.publisher.example",
+      "revision": "fixture-r1",
+      "document_sha256": "0c893de4a074844d3c6d59fb308bbd67c3751601db0680694e0c9b7f6d94dc80",
+      "foundation": "fixture-f1",
+      "profile": "fixture-only"
+    },
+    "software": "publisher.example/batch-orders",
+    "revision": "fixture-commit",
+    "target": "raku-fixture",
+    "release_sha256": "7521fb6ea44ad15b9d5c54104cd91b7920b76349b1be9dc7d33ae70692c9ec3b"
+  }
+}

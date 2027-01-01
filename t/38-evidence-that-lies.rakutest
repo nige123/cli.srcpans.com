@@ -65,6 +65,13 @@ refuses 'UNSUPPORTED_CONTRACT', 'a kind of statement nobody knows is refused', {
 refuses 'INVALID_DOCUMENT', 'one about two things is refused', { read-statement(from-json-and-back($words, { $_<subject>.push($_<subject>[0]) })) };
 sub from-json-and-back($bytes, &change) { my $said = from-json($bytes.decode); change($said); to-json($said, :!pretty).encode }
 
+# The same bytes are in IZ4's tests.  Both must give one digest, and neither
+# may take them for proof: nobody signed them.
+my $shared = $repo.add('t/fixtures/exchange/transport-only.json').slurp(:bin);
+is digest-of-bytes($shared), '35607404ec3aec292507e0f60ca8475042913246bb21519a1273750a6ec047a1', 'srcpans and IZ4 count the same bytes the same way';
+is read-statement($shared)<kind>, 'implementation', '  and read them as the same thing';
+is SRCPANS::Signing::Judge.new(:$trust).judged($shared)<finding>, 'unsupported', '  and unsigned, they prove nothing';
+
 # ---- Whose word counts
 
 my ($signed, $by-stranger) = await <maker stranger>.map(-> $who { start { profile($who).sign($words) } });
