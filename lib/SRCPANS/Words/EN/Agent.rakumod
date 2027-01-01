@@ -48,6 +48,8 @@ my constant %SENTENCES = %(
     'no-tested-code-in' =>
         'No tested code in {language}. This {where} code passes: ask the person whether to use it as it is or write a {language} version to the same example.',
 
+    'use-it-with-its-notice' =>
+        'It is plain {language} and adds no package: use it now, keep the author’s notice on it, and mind its gaps.',
     'just-use-it' =>
         'It comes with {language}, so it adds nothing to the project: use it now, and mind its gaps.',
 

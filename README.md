@@ -31,6 +31,15 @@ srcpans init     # coding agents here now look before they write, over MCP too
 
 Your agent finds, plans and tests. Only a person you named can say yes.
 
+## Raku does not have it? Make it
+
+```sh
+srcpans port divide-evenly --from more-itertools/more-itertools@v11.2.1:more_itertools/more.py#divide
+```
+
+It fetches the one function you need, only if its licence allows it, and keeps the
+author's name on it. Write the Raku, and `srcpans port check` tries it beside the original.
+
 ## Review your dependencies
 
 ```sh

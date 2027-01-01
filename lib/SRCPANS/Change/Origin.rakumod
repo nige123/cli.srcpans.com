@@ -14,7 +14,7 @@ use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Change::Origin;
 
-my constant LICENCE-FILES = <LICENSE LICENSE.md LICENSE.txt LICENCE LICENCE.md COPYING>;
+constant LICENCE-FILES is export = <LICENSE LICENSE.md LICENSE.txt LICENCE LICENCE.md COPYING>;
 my constant OPENS-A-FUNCTION = set <def sub method function func fn multi>;
 
 #| The parts of what somebody typed.  A branch or a tag can move, so only a
@@ -57,7 +57,7 @@ sub one-spacing(Str $text --> Str) { $text.words.join(' ') }
 
 #| A file at that commit, or nothing.  SRCPANS_SOURCE_FROM names a mirror on
 #| this machine, laid out as OWNER/REPO/COMMIT/PATH.
-sub text-at(%origin, Str $path) {
+sub text-at(%origin, Str $path) is export {
     my $place = "{%origin<repository>.split('github.com/')[1]}/%origin<commit>/$path";
     with (%*ENV<SRCPANS_SOURCE_FROM> // '').trim || Nil -> $mirror {
         my $file = $mirror.IO.add($place);
@@ -76,7 +76,7 @@ sub fetched(Str $place) {
 
 #| The first and last line of a function: from the line that opens it to the
 #| next one no deeper than it.  Two of one name is a question, not a guess.
-sub the-function(@lines, Str $symbol --> List) {
+sub the-function(@lines, Str $symbol --> List) is export {
     my @opens = (^@lines).grep({ opens(@lines[$_], $symbol) });
     stop-with('SOURCE_UNAVAILABLE', phrase('origin.not-one-function', :$symbol, count => +@opens)) unless @opens == 1;
 

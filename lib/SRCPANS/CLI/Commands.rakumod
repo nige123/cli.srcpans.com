@@ -122,8 +122,17 @@ constant @COMMANDS is export = (
         more    => '--candidate offers code you wrote. --from OWNER/REPO@COMMIT:PATH#FUNCTION says what it was made from, and checks that its licence allows it. Give --from alone to look first.',
     },
     {
+        name    => 'port',
+        group   => 'Make and share',
+        does    => 'make a Raku version of the bit you need',
+        usage   => 'srcpans port NAME --from OWNER/REPO@VERSION:PATH#FUNCTION [--into FOLDER], or port check FOLDER',
+        example => 'srcpans port chunk-evenly --from more-itertools/more-itertools@v11.2.1:more_itertools/more.py#chunked_even',
+        flags   => <from into>,
+        more    => 'For when Raku has no module and another language does. It copies nothing unless the licence is permissive, word for word. check tries your Raku on your answers.',
+    },
+    {
         name    => 'contribute',
-        group   => 'Decide',
+        group   => 'Make and share',
         does    => 'make a copy of code you own, fit to give away',
         usage   => 'srcpans contribute NAME --into FOLDER [--module MODULE], or contribute check FOLDER',
         example => 'srcpans contribute order-batches --into ../to-give --module Orders::Batches',
@@ -249,7 +258,7 @@ constant @COMMANDS is export = (
     },
     {
         name    => 'propose',
-        group   => 'More',
+        group   => 'Make and share',
         does    => 'you wrote a package: what could it offer here?',
         usage   => 'srcpans propose ARCHIVE:NAME',
         example => 'srcpans propose cpan:Text-CSV_XS',

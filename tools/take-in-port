@@ -1,0 +1,129 @@
+#!/usr/bin/env -S raku -I.
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Turns a finished port into a recipe of its own in catalogue/.  It fetches the
+# original again and stops unless it is the same one under the same licence,
+# then runs the port's checks.  A person reads the result with git diff.
+use v6.d;
+use SRCPANS::Catalogue;
+use SRCPANS::Document;
+use SRCPANS::Evidence::Trial;
+use SRCPANS::Port::Check;
+use SRCPANS::Port::Draft;
+use SRCPANS::Port::Source;
+
+my $repo = $?FILE.IO.parent.parent;
+
+my constant NOTE    = '# Copyright Nige Ltd. Author: Nigel Hamilton.';
+my constant ALLOWED = <fetch install run inspect adapt bundle redistribute>;
+
+sub MAIN(Str $folder) {
+    my %port = port-in($folder.IO);
+    my $slug = %port<recipe><slug>;
+    die "$slug is in the catalogue already\n" if $repo.add("catalogue/recipes/$slug").e;
+    check-credit(%port);
+    check-it-is-finished(%port);
+    check-the-original-is-still-that(%port<origin>);
+
+    my %files = files-for(%port, $slug);
+    write-whole($repo.add(.key), .value) for %files;
+    say "+ $_" for %files.keys.sort;
+    say "\nnext:  name $slug as the recipe of its capability in catalogue/capabilities, then\n       tools/refresh-meta && tools/gather-evidence && tools/build-index";
+}
+
+sub check-it-is-finished(%port) {
+    my @left = left-to-say(%port);
+    die "still to fill in: {@left.join(', ')}\n" if @left;
+    my @checks = checks-on(%port);
+    die "its checks say {overall(@checks)}: srcpans port check {%port<folder>}\n" if overall(@checks) ne 'pass';
+}
+
+#| What the folder says of its own origin is only what somebody wrote there.
+sub check-the-original-is-still-that(%origin) {
+    my $named = "%origin<repository>\@%origin<commit>:%origin<path>#{%origin<parts>.map(*<symbol>).join(',')}";
+    my %there = essential-part($named.subst('https://github.com/', ''), {});
+    for <digest licence notice> -> $fact {
+        die "the original's $fact is not what this port says it is\n" if %there{$fact} ne %origin{$fact};
+    }
+}
+
+sub files-for(%port, Str $slug --> Hash) {
+    my %recipe = %port<recipe>;
+    %(
+        "resources/operations/raku/$slug.raku"     => "{NOTE}\n%port<code>",
+        "catalogue/ingredients/$slug.json"         => in-full(ingredient-from(%recipe)),
+        "catalogue/providers/raku-$slug.json"      => in-full(provider-from(%port, $slug)),
+        "catalogue/recipes/$slug/recipe.json"      => in-full(recipe-from(%port, $slug)),
+        "catalogue/recipes/$slug/conformance.json" => in-full(%( cases => %recipe<cases>, invalid => %recipe<invalid> // [] )),
+        "catalogue/recipes/$slug/IZ4"              => intent-from(%recipe),
+    );
+}
+
+sub in-full(%document --> Str) { pretty-json(%document) ~ "\n" }
+
+sub ingredient-from(%recipe --> Hash) {
+    %(
+        schema => 'srcpans.ingredient/1', slug => %recipe<slug>, title => %recipe<title>, does => %recipe<problem>, status => 'ready',
+        catches => %recipe<catches>, contract => contract-of(%recipe),
+        credit => 'The contract, its cases and its promise were written by srcpans. The upstream projects have not endorsed them.',
+    );
+}
+
+#| The Raku is made from somebody's work, so it keeps that work's licence,
+#| notice and authors, and its version is the commit it was made from.
+sub provider-from(%port, Str $slug --> Hash) {
+    my %origin = %port<origin>;
+    my $name   = %origin<repository>.split('/').tail;
+    %(
+        schema => 'srcpans.provider/1', id => "raku-$slug", title => "Raku, ported from $name", package => "pkg:github/{%origin<repository>.split('github.com/')[1]}\@{%origin<commit>}",
+        archive => 'github', language => 'raku', version => %origin<commit>, authors => %origin<authors>,
+        source_url => "%origin<repository>/blob/%origin<commit>/%origin<path>", imports => '(built in)', callable => $slug, adapter => "raku-op-$slug",
+        requires => ['raku'], limits => ["Checked on this recipe's own cases, and no more"], platforms => ['linux-x86_64'], dependencies => [],
+        rights => %(
+            licence => %origin<licence>, licence_url => %origin<licence_url>, notice => %origin<notice>,
+            actions => %( |ALLOWED.map({ $_ => 'allowed' }), 'send-to-model' => 'unknown' ),
+            basis   => "Made from {%origin<parts>.map(*<symbol>).join(', ')} by srcpans, and kept under the original's licence, which was read word for word at that commit. Sending the original to a model is left undecided because the licence does not mention it.",
+        ),
+        template => template-from(%port<code>),
+    );
+}
+
+#| The same code as a module a project can keep, with the notice still on it.
+sub template-from(Str $code --> Str) {
+    my $at   = $code.index("\n\n") // 0;
+    my $body = $code.substr($at).trim.subst(/ ^^ 'sub run(' (<-[)]>*) ')' \h* '{' /, { "sub %ROUTINE%($0) is export \{" });
+    die "run.raku needs a plain 'sub run(...) \{'\n" unless $body.contains('%ROUTINE%');
+    "# %CREDIT%\n#\n{$code.substr(0, $at).trim}\nuse v6.d;\nunit module %MODULE%;\n\n$body\n";
+}
+
+sub recipe-from(%port, Str $slug --> Hash) {
+    my (%recipe, %origin) := %port<recipe origin>;
+    %(
+        schema => 'srcpans.recipe/1', :$slug, release => '1.0.0', |(%recipe<title problem terms example>:p),
+        ingredient => $slug, ingredients => [$slug], targets => %( raku => ["raku-$slug"] ), code => %( raku => %port<code>.trim ),
+        gaps    => [|(%recipe<gaps> // []).list, 'Only what its cases cover has been checked'],
+        credits => ["{%origin<parts>.map(*<symbol>).join(', ')} in {%origin<repository>.split('/').tail}, by {%origin<authors>.join(', ')}, under %origin<licence>"],
+    );
+}
+
+#| One promise of its own, and the foundation word for word as iz4 wrote it
+#| for the recipes already here.
+sub intent-from(%recipe --> Str) {
+    my $like  = $repo.add('catalogue/recipes/wrap-text/IZ4').slurp;
+    my $above = $like.substr(0, $like.index('IS FOR WHAT?')).subst('wrap-text', %recipe<slug>, :g);
+    my $below = $like.substr($like.index('# -----'));
+    qq:to/CARD/ ~ $below;
+    {$above}IS FOR WHAT?  %recipe<problem>
+
+    IS FOR WHO?   {%recipe<protects>.tc}.
+
+    PROMISE kept.%recipe<slug>.recipes.srcpans.com
+
+      WHEN      %recipe<when>
+      ALWAYS    %recipe<always>
+      PROTECTS  %recipe<protects>
+
+      CHANGES REQUIRE no approval; current promise still applies
+      CHECKED WITH    linked tests; failures warn, never block
+
+    CARD
+}

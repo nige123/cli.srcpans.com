@@ -26,6 +26,7 @@ constant REVIEW-MEDIUM-JOB   is export = 12;
 constant REVIEW-PASSES-OVER  is export = <node_modules .git .hg .svn .precomp dist build out coverage vendor local target .next .cache .venv __pycache__>;
 
 constant COMES-WITH-A-LANGUAGE is export = <perl python rakudo>;    # the archives that are a language itself
+constant ADDS-NO-PACKAGE       is export = (|COMES-WITH-A-LANGUAGE, 'github');   # and one whose code was written again here
 constant LETTERS-A-TOKEN      is export = 4;           # near enough to say about how much an agent read
 constant MAX-PAGE-SIZE       is export = 50;
 constant RANDOM-CASES        is export = 60;          # seeded, so a failure can be repeated
@@ -57,6 +58,7 @@ constant %RELEASED-FILES       is export = %(
 );
 constant SOURCE-URL            is export = 'https://raw.githubusercontent.com/';
 constant MOST-SOURCE-LINES     is export = 400;         # one function; more is a library
+constant FEWEST-CASES          is export = 3;           # answers worked out by hand before a port counts as checked
 constant MOST-SOURCE-FILE-BYTES is export = 5_000_000;
 constant REGISTRY-SECONDS      is export = 20;          # one small question to our own registry
 constant SIGNING-SECONDS       is export = 30;          # one signature, made or checked on this machine
@@ -74,12 +76,12 @@ constant CONTRIBUTIONS-GO-TO is export = 'https://github.com/nige123/cli.srcpans
 constant %EXIT-FOR is export = %(
     (<FOUND PLANNED PREPARED TESTED REVIEW_READY ACCEPTED STATUS_OK INITIALISED
       ROLLBACK_READY EXPORTED REFRESHED SHOWN UPDATED RETIRABLE NO_ALERTS ALERTS_FOUND REVIEWED
-      PROPOSED ALREADY_HERE SOURCE_READ POLICY_MET REPORTED CONTRIBUTION_MADE MAY_LEAVE
+      PROPOSED ALREADY_HERE SOURCE_READ POLICY_MET REPORTED CONTRIBUTION_MADE MAY_LEAVE PORT_STARTED PORT_READY
       EVIDENCE_MADE VERIFIED USES_FOUND> X=> 0).Slip,
     (<INVALID_ARGUMENT INVALID_DOCUMENT TOOL_UNAVAILABLE UNSUPPORTED_CONTRACT
       UNKNOWN_BINDING UNKNOWN_RECIPE UNKNOWN_CHANGE INTERNAL_ERROR> X=> 1).Slip,
     (<IZ4_REQUIRED PROMISE_REQUIRED TEST_REQUIRED REVIEW_REQUIRED
-      PROMISE_EXPLORING CHOICE_REQUIRED POLICY_REVIEW_REQUIRED> X=> 2).Slip,
+      PROMISE_EXPLORING CHOICE_REQUIRED PORT_UNFINISHED POLICY_REVIEW_REQUIRED> X=> 2).Slip,
     (<IZ4_INVALID RIGHTS_UNCLEARED PROMISE_FAILED STALE_REVIEW PROMISE_MISMATCH
       PROVIDER_CHANGED LIVE_EFFECT RUNTIME_STILL_NEEDED INVALID_COMPOSITION
       AUTHORITY_INVALID FLAW_FOUND POLICY_DENIED NOT_SIGNED_IN NOT_ALLOWED

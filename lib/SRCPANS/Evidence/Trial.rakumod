@@ -17,6 +17,7 @@ has %.cases;                       # { cases, invalid } from the recipe
 has %.provider is required;        # the candidate
 has IO::Path $.project;            # where its local code is, when it has some
 has IO::Path $.artefact;
+has &.answering;                   # how to ask it, when it is in no catalogue yet
 
 #| Run every check there is and list each with its outcome.
 method checks(:$reference --> List) {
@@ -26,7 +27,10 @@ method checks(:$reference --> List) {
     (self!conformance, self!refusals, self!guarantees, |self!comparison($reference)).List;
 }
 
-method !answers(@many) { answers-from(%!provider, @many, |(project => $_ with $!project), |(artefact => $_ with $!artefact)) }
+method !answers(@many) {
+    return &!answering(@many) if &!answering;
+    answers-from(%!provider, @many, |(project => $_ with $!project), |(artefact => $_ with $!artefact));
+}
 
 #| The recipe's own examples, whose answers were worked out independently.
 method !conformance(--> Hash) {
