@@ -44,3 +44,14 @@
 - **Checks in a sandbox share the machine's kernel.** That suits operations
   read by a person first. Unknown native code needs a stronger wall, so
   packages found by discovery are never installed or run.
+- **Our style is named and never copied here.** The 321-coding-style skill is
+  kept in a private repository with no licence, so a recipe records its name,
+  commit and digest. `resources/kit/idioms.md` is ours to publish, and adds
+  only what each language does its own way.
+- **A review is of bytes.** It names the code's digest, so it lapses when the
+  code changes, and nothing says a style was followed without one.
+- **The signature covers one digest, which covers every file.** A released
+  recipe needed no new kind of statement, so registries that read the old ones
+  read these.
+- **No image is loaded by a released recipe's papers.** A badge fetched from
+  srcpans.com would tell us who read a README.

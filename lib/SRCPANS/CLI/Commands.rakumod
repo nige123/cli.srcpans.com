@@ -133,11 +133,11 @@ constant @COMMANDS is export = (
     {
         name    => 'port',
         group   => 'Make and share',
-        does    => 'make a Raku version of the bit you need',
-        usage   => 'srcpans port NAME --from OWNER/REPO@VERSION:PATH#FUNCTION [--into FOLDER], or port check FOLDER',
+        does    => 'write the bit you need again in your language',
+        usage   => 'srcpans port NAME --from OWNER/REPO@VERSION:PATH#FUNCTION [--for LANGUAGE] [--into FOLDER], or port check FOLDER',
         example => 'srcpans port chunk-evenly --from more-itertools/more-itertools@v11.2.1:more_itertools/more.py#chunked_even',
-        flags   => <from into>,
-        more    => 'For when Raku has no module and another language does. It copies nothing unless the licence is permissive, word for word. check tries your Raku on your answers.',
+        flags   => <from into for>,
+        more    => 'For when your language has no module and another does. Raku, unless --for says otherwise. It copies nothing unless the licence is permissive, word for word. check tries your code on your answers.',
     },
     {
         name    => 'contribute',
@@ -241,11 +241,11 @@ constant @COMMANDS is export = (
     {
         name    => 'release',
         group   => 'Evidence',
-        does    => 'sign one recipe for one language, or check a signed one',
-        usage   => 'srcpans release [make RECIPE --for LANGUAGE --into FOLDER --profile WHO | verify FOLDER]',
-        example => 'srcpans release verify ../batch-orders-raku',
-        flags   => <for into profile>,
-        more    => 'A signature says who made it. Whether it works is what the checks say.',
+        does    => 'one recipe as a folder of its own, signed or checked',
+        usage   => 'srcpans release [write RECIPE --for LANGUAGE --into FOLDER [--draft] | make RECIPE --for LANGUAGE --into FOLDER --profile WHO | verify FOLDER]',
+        example => 'srcpans release verify ./make-slug',
+        flags   => <for into profile draft>,
+        more    => 'write gives you code, tests, credits and licences that need nothing from srcpans. make signs them. verify says whether a folder is still that release, offline. --draft writes one that is not ready, and says why.',
     },
     {
         name    => 'upstream',
@@ -305,7 +305,7 @@ constant @COMMANDS is export = (
 constant COMMON-FLAGS is export = <json brief plain help offline project catalogue>;
 
 #| Flags that stand alone; every other flag is followed by its value.
-constant BARE-FLAGS   is export = set <all json brief plain help offline send prepared only-say>;
+constant BARE-FLAGS   is export = set <all json brief plain help offline send prepared only-say draft>;
 
 sub command-named(Str $name) is export { @COMMANDS.first(*<name> eq $name) }
 

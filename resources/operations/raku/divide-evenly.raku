@@ -1,4 +1,3 @@
-# Copyright Nige Ltd. Author: Nigel Hamilton.
 # Made from divide in more_itertools/more.py:
 # https://github.com/more-itertools/more-itertools/blob/4aeb4338ae1407d8da9723e86da99efeb446f719/more_itertools/more.py
 #
@@ -23,12 +22,15 @@
 # SOFTWARE.
 
 sub run($count, @items) {
+    die 'INVALID_COUNT: there must be a whole number of parts, one or more' unless $count ~~ Int and $count > 0;
     my $each  = @items div $count;
     my $extra = @items mod $count;               # the first few parts take one more
     my $from  = 0;
-    [(^$count).map({
-        my $size = $_ < $extra ?? $each + 1 !! $each;
-        LEAVE $from += $size;
-        [@items[$from ..^ $from + $size]];
-    })];
+    my @parts;
+    for ^$count -> $part {
+        my $size = $part < $extra ?? $each + 1 !! $each;
+        @parts.push([@items[$from ..^ $from + $size]]);
+        $from += $size;
+    }
+    @parts;
 }

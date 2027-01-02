@@ -42,10 +42,12 @@ method sign(Str $kind, Str $name, Str $subject, %predicate --> Str) {
 # ---- A release: what it is made of, before anybody says it works
 
 #| The records of one provider for one recipe, each by its digest.
-method release(%recipe, Str $target, %provider, %rights --> Hash) {
+#|   provenance   the bytes of a kit's own record, when there is a kit
+method release(%recipe, Str $target, %provider, %rights, Blob :$provenance --> Hash) {
     my %record  = provider-record(%provider);
     my %digests = provider_sha256 => self!keep-record(%record), lineage_sha256 => self!keep-record(lineage-record(%provider, :$!trust)),
                   rights_sha256 => self!keep-record(%( schema => 'srcpans.rights/1', |%rights ));
+    %digests<provenance_sha256> = $!pack.add-object($_) with $provenance;
     self!keep-value(%recipe<cases>);
     my %promise = published-promise(%recipe);
     my $release = self!keep-record(release-record($!catalogue, %recipe, $target, %digests, [%promise,]));
@@ -63,8 +65,8 @@ method sign-release(%recipe, Str $target, %made --> Str) {
 
 #| Say that this software keeps the recipe's promise, and report the trial.
 #|   tree      where the project's own code is, when it is that
-method implementation(%recipe, Str $target, %provider, %rights, IO::Path :$tree --> Hash) {
-    my %made  = self.release(%recipe, $target, %provider, %rights);
+method implementation(%recipe, Str $target, %provider, %rights, IO::Path :$tree, Blob :$provenance --> Hash) {
+    my %made  = self.release(%recipe, $target, %provider, %rights, :$provenance);
     my %trial = self!tried(%recipe, %provider, $tree);
     my $name  = "{%recipe<slug>}-{%provider<id>}";
     my $claim = self.sign('implementation', $name, %made<provider_sha256>, %(

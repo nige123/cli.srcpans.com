@@ -6,6 +6,7 @@
 use v6.d;
 use SRCPANS::Failure;
 use SRCPANS::Document;
+use SRCPANS::Kit::Folder;
 use SRCPANS::Project::Intent;
 use SRCPANS::Proof::Book;
 use SRCPANS::Proof::Disclosure;
@@ -70,7 +71,8 @@ sub index-standing(--> Hash) {
 # ---- A release
 
 method release() {
-    given self!what-to-do('release', 'make', 'verify') {
+    given self!what-to-do('release', 'make', 'write', 'verify') {
+        when 'write'  { self.write-a-kit }
         when 'make'   { self!make-a-release  }
         when 'verify' { self!verify-a-pack(self.asked.words[1] // stop-with('INVALID_ARGUMENT', phrase('proof.which-pack'))) }
     }
@@ -87,6 +89,7 @@ method !make-a-release() {
 
     my %provider = $catalogue.provider(%mix<provider>);
     my $maker    = SRCPANS::Proof::Maker.new(pack => SRCPANS::Proof::Pack.new, profile => self!profile, trust => self!trust-list, :$catalogue);
+    return self.sign-a-kit($catalogue, %recipe, $target, $maker, $into) if has-own-way($catalogue, %recipe, $target);
     my %made     = $maker.implementation(%recipe, $target, %provider, %provider<rights>);
     my $release  = $maker.sign-release(%recipe, $target, $maker.release(%recipe, $target, %provider, %provider<rights>));
     $maker.pack.write-to($into);
@@ -96,6 +99,7 @@ method !make-a-release() {
 #| Everything in a pack, judged by the list on this machine.  One that cannot
 #| be used is said; it is never passed over.
 method !verify-a-pack(Str $folder) {
+    return self.verify-a-kit($folder.IO) if is-a-kit($folder.IO);
     my $book = SRCPANS::Proof::Book.new(pack => SRCPANS::Proof::Pack.read-from($folder.IO), trust => self!trust-list);
     my @all  = $book.statements.map({ %( |(.<kind name subject sha256 finding reason why signer about>:p) ) });
     my @bad  = (|@all.grep(*<finding> ne 'valid_trusted'), |$book.refused);
@@ -179,7 +183,7 @@ sub keep-with(SRCPANS::Proof::Pack $new) {
 #| Somebody else's pack, put with ours.  Taking it in trusts nobody new.
 method !take-evidence() {
     my $folder = self.asked.words[1] // stop-with('INVALID_ARGUMENT', phrase('proof.which-pack'));
-    my $pack   = SRCPANS::Proof::Pack.read-from($folder.IO);
+    my $pack   = SRCPANS::Proof::Pack.read-from(is-a-kit($folder.IO) ?? $folder.IO.add(EVIDENCE) !! $folder.IO);
     keep-with($pack);
     outcome('SHOWN', phrase('proof.taken-in', count => $pack.bundles.elems), bundles => $pack.bundles.elems, objects => $pack.objects.elems);
 }

@@ -13,6 +13,13 @@ use SRCPANS::Signing::Published;
 my $repo  = $?FILE.IO.parent.parent;
 my %index = SRCPANS::Catalogue::Builder.new(source => $repo.add('catalogue'), schemas => $repo.add('contracts/v1'), read-promise => &read-promise-once).build;
 write-whole($repo.add('resources/index.json'), canonical(%index) ~ "\n");
+#| A kit carries its recipe's IZ4 whole.  The foundation is the same in every
+#| one, so it is kept once.
+my %intents = $repo.add('catalogue/recipes').dir.grep(*.add('IZ4').f).map({ .basename => .add('IZ4').slurp });
+my $from    = '# ' ~ '-' x 70;
+my $foundation = %intents.values[0].substr(%intents.values[0].index($from));
+die "an IZ4 has another foundation\n" if %intents.values.first({ not .ends-with($foundation) });
+write-whole($repo.add('resources/intents.json'), canonical({ :$foundation, intents => %intents.map({ .key => .value.substr(0, .value.chars - $foundation.chars) }).hash }) ~ "\n");
 say "resources/index.json is revision %index<revision>: {%index<recipes>.elems} recipes, {%index<providers>.elems} providers, {%index<evidence>.elems} results";
 
 #| Exactly which promise each recipe makes, for evidence to point at.

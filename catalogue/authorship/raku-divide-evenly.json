@@ -1,0 +1,22 @@
+{
+  "schema": "srcpans.authorship/1",
+  "made": "raku-divide-evenly",
+  "relation": "translation",
+  "method": "The behaviour of one function was written again in Raku. Its cases were worked out separately, and the original was then asked the same questions.",
+  "origin": {
+    "repository": "https://github.com/more-itertools/more-itertools",
+    "commit": "4aeb4338ae1407d8da9723e86da99efeb446f719",
+    "path": "more_itertools/more.py",
+    "symbol": "divide",
+    "language": "python"
+  },
+  "copyright": {
+    "standing": "unresolved",
+    "holders": [],
+    "why": "Nobody has said who owns what the translation added, if anything. Nothing is claimed for it."
+  },
+  "contributions": {
+    "people": [{ "name": "Nigel Hamilton", "did": "asked for Raku versions of what Raku lacks, kept under the original's licence" }],
+    "machines": [{ "what": "an AI coding agent", "did": "chose the function, wrote the Raku and worked out the cases" }]
+  }
+}

@@ -1,0 +1,173 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# INVARIANT respect-authors.srcpans.com
+# INVARIANT honest-evidence.srcpans.com
+# INVARIANT local-use.srcpans.com
+# A recipe as a folder of its own, in each language: whose work it is stays
+# on it, it runs with nothing from srcpans and no network, and no changed
+# copy passes for the release that was signed, whatever it says of itself.
+use v6.d;
+use Test;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use Command;
+use JSON::Fast;
+use Signers;
+use SRCPANS::Catalogue;
+use SRCPANS::Document;
+use SRCPANS::Kit::Authorship;
+use SRCPANS::Provider::Worker;
+use SRCPANS::Schema;
+
+my $root = $*HOME.add(".local/share/srcpans-dev/red/kits-$*PID");
+$root.mkdir;
+END { run 'rm', '-rf', '--', ~$root if $root.defined and $root.Str.contains('/srcpans-dev/red/') }
+
+my constant MADE = ('divide-evenly', 'raku'), ('make-slug', 'perl'), ('make-slug', 'python'), ('make-slug', 'javascript');
+my %index = from-json($repo.add('resources/index.json').slurp);
+
+#| The index as it will be once people have settled everything: for a test,
+#| and only here.
+sub settled-index(--> IO::Path) {
+    my %settled = from-json(to-json(%index));
+    my %ours := %settled<authorship>;
+    %ours<made><raku-divide-evenly><copyright> = %( standing => 'resolved', holders => [], why => 'A test says nothing is claimed.' );
+    for MADE -> ($slug, $to) {
+        my $adapter = "{$to}-op-$slug";
+        my $code    = code-digest(our-code-in(%( :$adapter )));
+        %ours<reviews>{$adapter} = %( schema => 'srcpans.code-review/1', :$adapter, code_sha256 => $code, outcome => 'passed', found => [], reviewed_on => '2027-01-02',
+            style => %( skill => '321-coding-style', digest => 'a' x 64 ), by => %( kind => 'agent', independent => True, words => 'a reader in a test' ) );
+    }
+    %settled<revision> = revision-of(%settled);
+    my $file = $root.add('index.json');
+    $file.spurt(canonical(%settled));
+    $file;
+}
+
+my $settled = ~settled-index();
+my $work    = $root.add('work');                          # the project, with no key in it
+$work.mkdir;
+my $library = "file#$repo,{%*ENV<RAKULIB> // ''}";
+my %signing;
+sub release(*@words, *%env) {
+    my %its = |%*ENV, RAKULIB => $library, SRCPANS_HOME => ~$root.add('home'), |%signing, |%env;
+    my $ran = run |srcpans-command($repo), 'release', |@words, '--offline', '--json', :out, :err, env => %its, cwd => $work;
+    my $out = $ran.out.slurp(:close);
+    my $err = $ran.err.slurp(:close);
+    %( |(try from-json($out)) // %( code => 'NO_JSON', :$out, :$err ), exit => $ran.exitcode );
+}
+sub place($slug, $to, $as = 'kit') { ~$root.add("$as-$slug-$to") }
+
+# ---- What is not settled is not given out
+
+my %held = release('write', 'divide-evenly', '--for', 'raku', '--into', place('divide-evenly', 'raku', 'held'), '--catalogue', ~unsettled-index());
+is %held<code exit>, ('RIGHTS_UNCLEARED', 3), 'a translation nobody has settled the ownership of is not released' or diag %held.raku;
+ok %held<unsettled>.join(' ').contains('who owns it is not settled'), '  and it says that is why';
+nok place('divide-evenly', 'raku', 'held').IO.e, '  and nothing was written';
+my %draft = release('write', 'divide-evenly', '--for', 'raku', '--draft', '--into', place('divide-evenly', 'raku', 'draft'), '--catalogue', ~unsettled-index());
+is %draft<code draft>, ('KIT_WRITTEN', True), 'a draft can be looked at';
+ok place('divide-evenly', 'raku', 'draft').IO.add('README.md').slurp.contains('This is a draft and not a release'), '  and its README says what it is';
+is from-json(place('divide-evenly', 'raku', 'draft').IO.add('provenance.json').slurp)<standing>, 'draft', '  and so does its provenance';
+is release('write', 'parse-csv', '--for', 'raku', '--draft', '--into', ~$root.add('no'))<code>, 'NO_TARGET_MIX', 'somebody’s package is not dressed up as ours' if not %index<recipes><parse-csv><targets><raku>.first({ %index<providers>{$_}<adapter>.starts-with('raku-op-') });
+
+sub unsettled-index(--> IO::Path) {
+    my %open = from-json(to-json(%index));
+    %open<authorship><made><raku-divide-evenly><copyright> = %( standing => 'unresolved', holders => [], why => 'Nobody has said.' );
+    %open<revision> = revision-of(%open);
+    my $file = $root.add('unsettled.json');
+    $file.spurt(canonical(%open));
+    $file;
+}
+
+my $catalogue = SRCPANS::Catalogue.load(from => $settled.IO);
+my %theirs    = $catalogue.provider('raku-divide-evenly');
+my $unsaid    = SRCPANS::Catalogue.new(index => %( |$catalogue.index, authorship => %( made => %( native => $catalogue.index<authorship><made><native> ), reviews => %() ) ));
+is-deeply authorship-of($unsaid, %theirs), {}, 'a translation with no record is never taken for our own work';
+my %other = |$catalogue.index<authorship><reviews><raku-op-divide-evenly>, code_sha256 => 'b' x 64;
+my $stale = SRCPANS::Catalogue.new(index => %( |$catalogue.index, authorship => %( made => $catalogue.index<authorship><made>, reviews => %( raku-op-divide-evenly => %other ) ) ));
+is-deeply review-of($stale, %theirs), {}, 'a review of other code says nothing of this';
+
+# ---- One in each language
+
+my %schema = from-json($repo.add('contracts/v1/provenance.schema.json').slurp);
+await MADE.map(-> ($slug, $to) { start { release('write', $slug, '--for', $to, '--into', place($slug, $to), '--catalogue', $settled) } });
+for MADE -> ($slug, $to) {
+    my $kit  = place($slug, $to).IO;
+    my %said = from-json($kit.add('provenance.json').slurp);
+    is-deeply faults-in(%said, %schema), (), "$slug in $to says where it came from, in full";
+    is %said<recipe><url>, "https://srcpans.com/recipes/$slug/$to/%index<recipes>{$slug}<release>", '  with the address of exactly this release';
+    is %said<style><standing>, 'followed', '  which style it was read beside';
+    ok (%said<contributions><people machines>.map(*.elems).all > 0), '  and what people and machines did';
+    my $papers = <NOTICE README.md LICENSE>.map({ $kit.add($_).slurp }).join;
+    ok $papers.contains('Cooked with srcpans' & %said<recipe><url>), '  its papers link back';
+    nok $papers.contains('®' | '![' | '<img'), '  claim no registered mark, and load nothing from anywhere';
+    is runs-alone($kit, $to), 0, '  and its tests pass with no srcpans and no network';
+    is run('iz4', 'check', :cwd($kit), :out, :err).exitcode, 0, '  and its IZ4 is whole';
+}
+
+my $divide = place('divide-evenly', 'raku').IO;
+ok <NOTICE LICENSE lib/Recipe/DivideEvenly.rakumod>.map({ $divide.add($_).slurp.contains('Copyright (c) 2012 Erik Rose' & 'WITHOUT WARRANTY') }).all, 'the author’s notice is whole in every place it belongs';
+nok $divide.add('NOTICE').slurp.contains('Copyright Nige'), '  and no ownership is claimed of their work';
+is from-json($divide.add('META6.json').slurp)<license>, 'MIT AND Apache-2.0', 'both licences are named';
+
+#| Asked outside srcpans for a number of parts that makes no sense, it says so
+#| and does not lose the items.
+my $asked = run $*EXECUTABLE, "-I$divide/lib", '-e', 'use Recipe::DivideEvenly; say divide-evenly(-2, [1, 2])', :out, :err, env => %( PATH => %*ENV<PATH>, HOME => ~$root );
+ok $asked.err.slurp(:close).contains('INVALID_COUNT'), 'on its own it still refuses a count it cannot use';
+$asked.out.slurp(:close);
+
+#| With an empty home, no library of ours and, where there is a sandbox, no
+#| network.
+sub runs-alone(IO::Path $kit, Str $to --> Int) {
+    my @command = %( raku => (~$*EXECUTABLE, |<-Ilib t/cases.rakutest>), perl => <prove -l t>, python => <python3 -B t/test_cases.py>, javascript => <node --test> ){$to}.list;
+    my $copy    = $root.add("alone-$to");                # Raku writes what it compiles beside the code
+    run 'cp', '-r', '--', ~$kit, ~$copy;
+    my @held    = sandbox-program() ?? (~sandbox-program(), |<--ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --bind>, ~$copy, '/tmp/kit', |<--unshare-net --chdir /tmp/kit>) !! ();
+    my %its     = PATH => %*ENV<PATH>, HOME => '/tmp', LANG => 'C.UTF-8', RAKULIB => "file#/tmp/cache,inst#{$*HOME.add('.raku')}";
+    my $ran = run |@held, |@command, :out, :err, env => %its, cwd => $copy;
+    my $said = $ran.out.slurp(:close) ~ $ran.err.slurp(:close);
+    diag $said if $ran.exitcode;
+    $ran.exitcode;
+}
+
+# ---- Signed, and then meddled with
+
+unless cosign-is-here() { skip-rest 'Cosign is not kept here'; exit }
+my $signers = Signers.make($root, { recipes => %( implement => ['recipes.example'], verify => ['recipes.example'], release => <make-slug divide-evenly> ) });
+%signing = $signers.environment;
+is release('make', 'divide-evenly', '--for', 'raku', '--into', ~$root.add('no'), '--profile', 'recipes', '--catalogue', ~unsettled-index())<code>, 'RIGHTS_UNCLEARED', 'nothing unsettled is signed';
+my @made = await MADE.map(-> ($slug, $to) { start { release('make', $slug, '--for', $to, '--into', place($slug, $to, 'signed'), '--profile', 'recipes', '--catalogue', $settled) } });
+is .<code>, 'EVIDENCE_MADE', "a release is checked and signed" or diag .raku for @made;
+
+for MADE -> ($slug, $to) {
+    my $good = place($slug, $to, 'signed');
+    my %seen = release('verify', $good);
+    is %seen<code exit>, ('VERIFIED', 0), "$slug in $to is the release that was signed" or diag %seen.raku;
+    is verdict-on($good, -> $kit { my $code = a-code-file($kit); $code.spurt($code.slurp ~ "\n") }), 'KIT_CHANGED', '  one line more, and it is not';
+    is verdict-on($good, &hide-the-change), 'KIT_CHANGED', '  nor when its own list is rewritten to match';
+}
+sub a-code-file(IO::Path $kit) { from-json($kit.add('provenance.json').slurp)<portions>[0]<files>[0].&{ $kit.add($_) } }
+
+#| What somebody would do who wanted it to pass.
+sub hide-the-change(IO::Path $kit) {
+    my $code = a-code-file($kit);
+    $code.spurt($code.slurp ~ "\n");
+    my %said = from-json($kit.add('provenance.json').slurp);
+    %said<files>{$code.relative($kit)} = digest-of-file($code);
+    $kit.add('provenance.json').spurt(pretty-json(%said) ~ "\n");
+}
+
+sub verdict-on(Str $good, &meddle, *%env) {
+    my $copy = $root.add("copy-{(^1_000_000_000).pick}");
+    run 'cp', '-r', '--', $good, ~$copy;
+    meddle($copy);
+    release('verify', ~$copy, |%env)<code>;
+}
+my $good = place('make-slug', 'python', 'signed');
+is verdict-on($good, { .add('make_slug/extra.py').spurt('import os') }), 'KIT_CHANGED', 'a file slipped in is seen';
+is verdict-on($good, { .add('NOTICE').unlink }), 'KIT_CHANGED', 'so is a notice taken out';
+is verdict-on($good, { run 'rm', '-r', '--', ~.add('evidence') }), 'EVIDENCE_MISSING', 'without its signatures nobody has signed for it';
+is verdict-on($good, { run 'rm', '-r', '--', ~.add('evidence'); run 'cp', '-r', '--', place('make-slug', 'perl', 'signed') ~ '/evidence', ~$_ }), 'KIT_CHANGED', 'another release’s signatures do not fit it';
+my $strangers = $root.add('strangers.json');
+$strangers.spurt(to-json({ schema => 'srcpans.trust/1', revision => 'test', signers => [] }));
+is verdict-on($good, { ; }, SRCPANS_TRUST => ~$strangers), 'EVIDENCE_UNTRUSTED', 'and a signer nobody here trusts counts for nothing';
+done-testing;

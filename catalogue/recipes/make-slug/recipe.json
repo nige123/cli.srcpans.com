@@ -1,7 +1,7 @@
 {
   "schema": "srcpans.recipe/1",
   "slug": "make-slug",
-  "release": "1.0.0",
+  "release": "1.0.1",
   "title": "Make a URL slug from a title",
   "problem": "Turns a title into lower-case words joined by hyphens.",
   "terms": [
@@ -33,12 +33,14 @@
     ]
   },
   "code": {
-    "raku": "sub run($title) {\n    my $plain = $title.NFD.grep({ .uniprop ne 'Mn' }).map(*.chr).join.lc;\n    $plain.comb(/ <[a..z0..9]>+ /).join('-');\n}",
-    "perl": "use Unicode::Normalize qw(NFD);\n\nsub ($title) { return join '-', lc(NFD($title) =~ s/\\p{Mn}//gr) =~ /[a-z0-9]+/g };",
-    "python": "import re\nimport unicodedata\n\n\ndef run(title):\n    plain = \"\".join(letter for letter in unicodedata.normalize(\"NFD\", title) if not unicodedata.combining(letter))\n    return \"-\".join(re.findall(r\"[a-z0-9]+\", plain.lower()))",
-    "javascript": "function run(title) {\n    const plain = title.normalize(\"NFD\").replace(/\\p{Mn}/gu, \"\").toLowerCase();\n    return (plain.match(/[a-z0-9]+/g) ?? []).join(\"-\");\n}"
+    "raku": "sub run($title) {\n    # NFD splits é into e and its accent, so the accent can go and the e stay.\n    my @letters = $title.NFD.grep({ not .uniprop.starts-with('M') });\n    my $plain   = @letters.map(*.chr).join.lc;\n    $plain.comb(/ <[a..z0..9]>+ /).join('-');\n}",
+    "perl": "use Unicode::Normalize qw(NFD);\n\nsub ($title) {\n    # NFD splits an accented letter in two, so the accent can go and the letter stay.\n    my $plain = lc(NFD($title) =~ s/\\p{M}//gr);\n    my @words = $plain =~ /[a-z0-9]+/g;\n    return join '-', @words;\n};",
+    "python": "import re\nimport unicodedata\n\n\ndef run(title):\n    # NFD splits é into e and its accent, so the accent can go and the e stay.\n    letters = unicodedata.normalize(\"NFD\", title)\n    plain = \"\".join(letter for letter in letters if not is_mark(letter))\n    return \"-\".join(re.findall(r\"[a-z0-9]+\", plain.lower()))\n\n\ndef is_mark(letter):\n    return unicodedata.category(letter).startswith(\"M\")",
+    "javascript": "function run(title) {\n    // NFD splits é into e and its accent, so the accent can go and the e stay.\n    const plain = title.normalize(\"NFD\").replace(/\\p{M}/gu, \"\").toLowerCase();\n    return (plain.match(/[a-z0-9]+/g) ?? []).join(\"-\");\n}"
   },
   "gaps": [
+    "Letters with no accent to take off, such as ß and ł, are left out and split the word (Straße gives stra-e), and a title in another alphabet gives nothing",
+    "An apostrophe splits the word (Don’t gives don-t)",
     "Only what its cases cover has been checked"
   ],
   "credits": []

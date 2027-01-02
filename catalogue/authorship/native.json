@@ -1,0 +1,15 @@
+{
+  "schema": "srcpans.authorship/1",
+  "made": "native",
+  "relation": "native",
+  "method": "Written for srcpans from the recipe's contract and cases, and made from nobody else's program.",
+  "copyright": {
+    "standing": "resolved",
+    "holders": [{ "holder": "Nige Ltd", "covers": "the code, written for srcpans" }],
+    "why": "The owner's rule for this repository puts Nige Ltd's notice on every file and offers it under Apache-2.0. How far lines an AI wrote can be owned differs between countries, and nothing is claimed here beyond that rule."
+  },
+  "contributions": {
+    "people": [{ "name": "Nigel Hamilton", "did": "set the purpose, the rules for cases and licences, and the coding style, and directed the work" }],
+    "machines": [{ "what": "an AI coding agent", "did": "wrote the code and its cases to that direction. Which lines a person changed was not recorded." }]
+  }
+}

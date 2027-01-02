@@ -9,12 +9,21 @@ use JSON::Fast;
 
 my constant NOTE = 'Copyright Nige Ltd. Author: Nigel Hamilton.';
 my @files = run(<git ls-files -co --exclude-standard>, :cwd($repo), :out).out.slurp(:close).lines.grep({ $repo.add($_).f });
-my @ours  = @files.grep({ not $_ ~~ / '.json' $ | '.jsonl' $ | 'IZ4' $ | ^ 'LICENSE' $ | '.png' $ | '.gif' $ | '.whl' $ / });
+my @ours  = @files.grep({ not $_ ~~ / '.json' $ | '.jsonl' $ | 'IZ4' $ | ^ 'LICENSE' $ | ^ 'resources/licences/' | '.png' $ | '.gif' $ | '.whl' $ / });
 
 my @agents = @files.grep(/ ^ ['AGENTS.md' | 'AGENT.md' | 'CLAUDE' .* '.md' | 'GEMINI.md' | '.agents/' | '.claude/' | '.codex/' | '.cursor' | '.gemini/' | '.windsurf/' | '.mcp.json' | '.github/copilot'] /);
 is @agents.join(', '), '', 'nobody\'s agent files are in the repo';
 
-my @bare = @ours.grep({ not $repo.add($_).lines.head(3).join("\n").contains(NOTE) });
+#| Code made from somebody's work opens with their notice, and not with ours:
+#| a translation does not make it ours.
+sub is-made-from-another(Str $file --> Bool) {
+    return False unless $file.starts-with('resources/operations/');
+    so ($repo.add($file).lines[0] // '').starts-with('# Made from ' | '// Made from ');
+}
+my @theirs = @ours.grep(&is-made-from-another);
+is @theirs.grep({ $repo.add($_).slurp.contains(NOTE) or not $repo.add($_).slurp.contains('Copyright') }).join(', '), '', 'a translation names its author and claims nothing';
+
+my @bare = @ours.grep({ not is-made-from-another($_) and not $repo.add($_).lines.head(3).join("\n").contains(NOTE) });
 is @bare.join(', '), '', 'every file says whose it is';
 
 my $map     = $repo.add('SOURCE-MAP.md').slurp;

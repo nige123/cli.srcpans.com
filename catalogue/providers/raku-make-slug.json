@@ -39,5 +39,5 @@
     "linux-x86_64"
   ],
   "dependencies": [],
-  "template": "# %CREDIT%\nuse v6.d;\nunit module %MODULE%;\n\nsub %ROUTINE% ($title) is export {\n    my $plain = $title.NFD.grep({ .uniprop ne 'Mn' }).map(*.chr).join.lc;\n    $plain.comb(/ <[a..z0..9]>+ /).join('-');\n}\n"
+  "template": "# %CREDIT%\nuse v6.d;\nunit module %MODULE%;\n\nsub %ROUTINE% ($title) is export {\n    # NFD splits é into e and its accent, so the accent can go and the e stay.\n    my @letters = $title.NFD.grep({ not .uniprop.starts-with('M') });\n    my $plain   = @letters.map(*.chr).join.lc;\n    $plain.comb(/ <[a..z0..9]>+ /).join('-');\n}\n"
 }

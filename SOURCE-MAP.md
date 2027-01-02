@@ -35,7 +35,11 @@ and every source file in the repo is named here.
 | what counts as an alert for a project | `lib/SRCPANS/Project/Alerts.rakumod` | `t/26-alerts.rakutest` | `contracts/v1/alerts.schema.json`; the website makes the list |
 | what is asked of, or told to, an organisation's own registry | `lib/SRCPANS/Registry.rakumod`, `lib/SRCPANS/Registry/Papers.rakumod` | `t/34-registry.rakutest` | the registry itself is a private repository, which reads these documents |
 | what `--from` may fetch, and which licence it needs | `lib/SRCPANS/Change/Origin.rakumod` | `t/35-own-work.rakutest` | `docs/cli.md` |
-| how a Raku version is made of something in another language | `lib/SRCPANS/Port/Source.rakumod`, `lib/SRCPANS/Port/Draft.rakumod`, `lib/SRCPANS/Port/Check.rakumod` | `t/46-port.rakutest` | `docs/adding-a-recipe.md`, `tools/take-in-port` |
+| how a version is made of something in another language | `lib/SRCPANS/Port/Source.rakumod`, `lib/SRCPANS/Port/Draft.rakumod`, `lib/SRCPANS/Port/Check.rakumod` | `t/46-port.rakutest` | `docs/adding-a-recipe.md`, `tools/take-in-port` |
+| what is in a recipe's own package, in each language | `lib/SRCPANS/Kit/Folder.rakumod`, `lib/SRCPANS/Kit/Source.rakumod`, `lib/SRCPANS/Kit/Papers.rakumod`, `lib/SRCPANS/Words/EN/Kit.rakumod` | `t/48-kits.rakutest` | `contracts/v1/provenance.schema.json`, `docs/rights.md`, `docs/evidence.md` |
+| what must be settled before a recipe is given out | `lib/SRCPANS/Kit/Authorship.rakumod` | `t/48-kits.rakutest` | `docs/adding-a-recipe.md` |
+| how the 321-coding-style skill is found and named | `lib/SRCPANS/Kit/Style.rakumod`, `resources/kit/idioms.md` | `t/46-port.rakutest`, `t/48-kits.rakutest` | the skill is in another repo, which is private |
+| who made a recipe and who has read it | `catalogue/authorship`, `catalogue/reviews` | `t/48-kits.rakutest` | `contracts/v1/authorship.schema.json`, `contracts/v1/code-review.schema.json`; then `tools/build-index` |
 | which licence texts are known word for word | `lib/SRCPANS/Port/Wording.rakumod` | `t/46-port.rakutest` | |
 | how a project's own code is shared inside its organisation | `lib/SRCPANS/Registry/OwnWork.rakumod` | `t/35-own-work.rakutest` | the private registry reads and keeps the release, and tests the whole journey |
 | what may leave in a copy to give away, and what is looked for in it | `lib/SRCPANS/Change/Contribution.rakumod` | `t/36-contributing.rakutest` | `docs/cli.md`. Nothing sends it, and it stays so until a person decides otherwise |
@@ -75,6 +79,7 @@ and every source file in the repo is named here.
 
 | Module | Holds |
 |---|---|
+| `lib/SRCPANS/CLI/Kits.rakumod` | Writing, signing and checking a recipe as a folder of its own. |
 | `lib/SRCPANS/CLI/Evidence.rakumod` | The commands about signed evidence. |
 | `lib/SRCPANS/CLI/Sending.rakumod` | The commands that carry signed evidence to an organisation’s registry and back. |
 | `lib/SRCPANS/CLI/Screens/Evidence.rakumod` | Signed evidence as a person reads it. |
@@ -147,6 +152,11 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Change/Inhouse.rakumod` | Bringing one operation home: readable Raku in the project's own repository, in place of a package. |
 | `lib/SRCPANS/Change/Contribution.rakumod` | INVARIANT private-stays-private.srcpans.com lives here in code: a copy of our own code to give away, and who agreed that it may leave. |
 | `lib/SRCPANS/Change/Origin.rakumod` | One function in a public repository at one commit: where it is, its bytes, and whether its licence is the one recorded. |
+| `lib/SRCPANS/Kit/Authorship.rakumod` | Whose work a recipe's code is, who has read it, and what is not settled yet. |
+| `lib/SRCPANS/Kit/Folder.rakumod` | A recipe as a folder that needs nothing else, and whether a folder is still that one. |
+| `lib/SRCPANS/Kit/Papers.rakumod` | The papers that go with the code: licences, notice, README, tests and package file. |
+| `lib/SRCPANS/Kit/Source.rakumod` | A recipe's code as an ordinary module in its own language. |
+| `lib/SRCPANS/Kit/Style.rakumod` | Which revision of our coding style is here, and whether code may say it follows it. |
 | `lib/SRCPANS/Port/Check.rakumod` | Whether a port is finished: its words, its credit, its answers, and the original asked the same. |
 | `lib/SRCPANS/Port/Draft.rakumod` | The folder a port is written in, with the author's notice already there. |
 | `lib/SRCPANS/Port/Source.rakumod` | The essential part of public software at one commit, and the licence it is under there. |
@@ -198,7 +208,8 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Words/EN/Registry.rakumod` | In English: an organisation's own private registry. |
 | `lib/SRCPANS/Words/EN/Origin.rakumod` | In English: where a function came from, and what may be done with it. |
 | `lib/SRCPANS/Words/EN/Baseline.rakumod` | In English: tests that failed before a change, and what a yes to it covers. |
-| `lib/SRCPANS/Words/EN/Port.rakumod` | In English: making a Raku version of the essential part of something else. |
+| `lib/SRCPANS/Words/EN/Kit.rakumod` | In English: a recipe as a folder of its own. |
+| `lib/SRCPANS/Words/EN/Port.rakumod` | In English: making a version of the essential part of something else. |
 | `lib/SRCPANS/Update.rakumod` | srcpans replaces its own file with the latest release's, once that is proven. |
 | `lib/SRCPANS/Update/Release.rakumod` | The latest release: its file for this system, its sha256 and the fetching. |
 | `resources/workers/javascript-worker.mjs` | One question in, one answer out, in Node.js. |

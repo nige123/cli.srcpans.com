@@ -2,7 +2,9 @@
 # Copyright Nige Ltd. Author: Nigel Hamilton.
 # Turns a finished port into a recipe of its own in catalogue/.  It fetches the
 # original again and stops unless it is the same one under the same licence,
-# then runs the port's checks.  A person reads the result with git diff.
+# then runs the port's checks.  It names no owner for what was added: that is
+# in the port's own words, and unsettled until a person settles it.  A person
+# reads the result with git diff.
 use v6.d;
 use SRCPANS::Catalogue;
 use SRCPANS::Document;
@@ -10,21 +12,23 @@ use SRCPANS::Evidence::Trial;
 use SRCPANS::Port::Check;
 use SRCPANS::Port::Draft;
 use SRCPANS::Port::Source;
+use SRCPANS::Settings;
 
 my $repo = $?FILE.IO.parent.parent;
 
-my constant NOTE    = '# Copyright Nige Ltd. Author: Nigel Hamilton.';
 my constant ALLOWED = <fetch install run inspect adapt bundle redistribute>;
 
 sub MAIN(Str $folder) {
     my %port = port-in($folder.IO);
     my $slug = %port<recipe><slug>;
-    die "$slug is in the catalogue already\n" if $repo.add("catalogue/recipes/$slug").e;
+    my $is-new = not $repo.add("catalogue/recipes/$slug").e;
+    die "$slug is in the catalogue in {%port<to>} already\n" if not $is-new and $repo.add("catalogue/providers/{%port<to>}-$slug.json").e;
+    die "$slug is in the catalogue with other cases, so this is not the same recipe\n" unless $is-new or asks-the-same(%port, $slug);
     check-credit(%port);
     check-it-is-finished(%port);
     check-the-original-is-still-that(%port<origin>);
 
-    my %files = files-for(%port, $slug);
+    my %files = files-for(%port, $slug, :$is-new);
     write-whole($repo.add(.key), .value) for %files;
     say "+ $_" for %files.keys.sort;
     say "\nnext:  name $slug as the recipe of its capability in catalogue/capabilities, then\n       tools/refresh-meta && tools/gather-evidence && tools/build-index";
@@ -46,12 +50,45 @@ sub check-the-original-is-still-that(%origin) {
     }
 }
 
-sub files-for(%port, Str $slug --> Hash) {
+#| The same recipe in another language has to answer the same questions.
+sub asks-the-same(%port, Str $slug --> Bool) {
+    my %kept = read-json-file($repo.add("catalogue/recipes/$slug/conformance.json"));
+    canonical(%kept) eq canonical(%( cases => %port<recipe><cases>, invalid => %port<recipe><invalid> // [] ));
+}
+
+sub files-for(%port, Str $slug, Bool :$is-new --> Hash) {
+    my $to = %port<to>;
+    %(
+        "resources/operations/$to/$slug.{code-ending($to)}" => %port<code>,
+        "catalogue/providers/$to-$slug.json"  => in-full(provider-from(%port, $slug)),
+        "catalogue/authorship/$to-$slug.json" => in-full(authorship-from(%port, $slug)),
+        |($is-new ?? the-recipe-itself(%port, $slug) !! with-another-language(%port, $slug)),
+    );
+}
+
+sub with-another-language(%port, Str $slug --> Hash) {
+    my $file   = "catalogue/recipes/$slug/recipe.json";
+    my %recipe = read-json-file($repo.add($file));
+    my %new    = recipe-from(%port, $slug);
+    %recipe{$_} = %( |%recipe{$_}, |%new{$_} ) for <targets code>;
+    %recipe<credits> = [(|%recipe<credits>, |%new<credits>).unique];
+    %( $file => in-full(%recipe) );
+}
+
+#| Who made it, as the port says.  Nothing is added to it here.
+sub authorship-from(%port, Str $slug --> Hash) {
+    my (%origin, %made) := %port<origin>, %port<recipe><made>;
+    %(
+        schema => 'srcpans.authorship/1', made => "{%port<to>}-$slug", relation => 'translation', method => %made<method>,
+        origin => %( |(%origin<repository commit path language>:p), symbol => %origin<parts>.map(*<symbol>).join(', ') ),
+        copyright => %made<copyright>, contributions => %( people => %made<people> // [], machines => %made<machines> // [] ),
+    );
+}
+
+sub the-recipe-itself(%port, Str $slug --> Hash) {
     my %recipe = %port<recipe>;
     %(
-        "resources/operations/raku/$slug.raku"     => "{NOTE}\n%port<code>",
         "catalogue/ingredients/$slug.json"         => in-full(ingredient-from(%recipe)),
-        "catalogue/providers/raku-$slug.json"      => in-full(provider-from(%port, $slug)),
         "catalogue/recipes/$slug/recipe.json"      => in-full(recipe-from(%port, $slug)),
         "catalogue/recipes/$slug/conformance.json" => in-full(%( cases => %recipe<cases>, invalid => %recipe<invalid> // [] )),
         "catalogue/recipes/$slug/IZ4"              => intent-from(%recipe),
@@ -68,22 +105,23 @@ sub ingredient-from(%recipe --> Hash) {
     );
 }
 
-#| The Raku is made from somebody's work, so it keeps that work's licence,
+#| The code is made from somebody's work, so it keeps that work's licence,
 #| notice and authors, and its version is the commit it was made from.
 sub provider-from(%port, Str $slug --> Hash) {
-    my %origin = %port<origin>;
+    my (%origin, $to) := %port<origin>, %port<to>;
     my $name   = %origin<repository>.split('/').tail;
+    my $runtime = %( python => 'python3', javascript => 'node' ){$to} // $to;
     %(
-        schema => 'srcpans.provider/1', id => "raku-$slug", title => "Raku, ported from $name", package => "pkg:github/{%origin<repository>.split('github.com/')[1]}\@{%origin<commit>}",
-        archive => 'github', language => 'raku', version => %origin<commit>, authors => %origin<authors>,
-        source_url => "%origin<repository>/blob/%origin<commit>/%origin<path>", imports => '(built in)', callable => $slug, adapter => "raku-op-$slug",
-        requires => ['raku'], limits => ["Checked on this recipe's own cases, and no more"], platforms => ['linux-x86_64'], dependencies => [],
+        schema => 'srcpans.provider/1', id => "$to-$slug", title => "{%LANGUAGE-NAMES{$to}}, ported from $name", package => "pkg:github/{%origin<repository>.split('github.com/')[1]}\@{%origin<commit>}",
+        archive => 'github', language => $to, version => %origin<commit>, authors => %origin<authors>,
+        source_url => "%origin<repository>/blob/%origin<commit>/%origin<path>", imports => '(built in)', callable => $slug, adapter => "$to-op-$slug",
+        requires => [$runtime], limits => ["Checked on this recipe's own cases, and no more"], platforms => ['linux-x86_64'], dependencies => [],
         rights => %(
             licence => %origin<licence>, licence_url => %origin<licence_url>, notice => %origin<notice>,
             actions => %( |ALLOWED.map({ $_ => 'allowed' }), 'send-to-model' => 'unknown' ),
             basis   => "Made from {%origin<parts>.map(*<symbol>).join(', ')} by srcpans, and kept under the original's licence, which was read word for word at that commit. Sending the original to a model is left undecided because the licence does not mention it.",
         ),
-        template => template-from(%port<code>),
+        |(template => template-from(%port<code>) if $to eq 'raku'),
     );
 }
 
@@ -99,7 +137,7 @@ sub recipe-from(%port, Str $slug --> Hash) {
     my (%recipe, %origin) := %port<recipe origin>;
     %(
         schema => 'srcpans.recipe/1', :$slug, release => '1.0.0', |(%recipe<title problem terms example>:p),
-        ingredient => $slug, ingredients => [$slug], targets => %( raku => ["raku-$slug"] ), code => %( raku => %port<code>.trim ),
+        ingredient => $slug, ingredients => [$slug], targets => %( %port<to> => ["{%port<to>}-$slug"] ), code => %( %port<to> => %port<code>.trim ),
         gaps    => [|(%recipe<gaps> // []).list, 'Only what its cases cover has been checked'],
         credits => ["{%origin<parts>.map(*<symbol>).join(', ')} in {%origin<repository>.split('/').tail}, by {%origin<authors>.join(', ')}, under %origin<licence>"],
     );

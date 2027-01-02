@@ -72,6 +72,27 @@ Nothing is sent by these. `export` writes a folder and `preview` says what it wo
 whoever received it. Evidence about a project, and about your own code, is
 marked as staying.
 
+## A released recipe
+
+When the recipe is code of ours, `release make` writes it as a folder that
+stands on its own, runs its cases and signs the two together. The
+signature covers `provenance.json`, and that has the sha256 of every file. So
+`srcpans release verify FOLDER` answers for the whole folder, with no network
+and no account:
+
+| It says | When |
+|---|---|
+| `VERIFIED` | every file is the one that was signed, by somebody you trust |
+| `KIT_CHANGED` | a file was changed, added or taken out, or `provenance.json` was rewritten to hide it |
+| `EVIDENCE_MISSING` | nobody signed it |
+| `EVIDENCE_UNTRUSTED` | somebody did, and you have not said you trust them |
+
+You may change it: the licence says so. It is then yours, still made from a
+srcpans recipe and no longer verified. Keep the notices, and take out
+`evidence/` and `provenance.json`, which describe the other one.
+
+A badge is a picture. What it stands for is the digest of `provenance.json`.
+
 ## How a claim stands
 
 | Word | Meaning |

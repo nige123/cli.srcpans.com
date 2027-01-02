@@ -5,7 +5,17 @@ Licensed under the Apache License, Version 2.0. See LICENSE. Keep this notice
 with any copy or changed version you pass on.
 
 The licence covers the code. It gives no right to the srcpans name, logo or
-wordmark, beyond saying where the software came from.
+wordmark, beyond saying where the software came from. TRADEMARKS.md is a draft of
+what anybody may do with those.
+
+----
+
+Made from somebody else's work, and carried here under their licence:
+
+divide-evenly, in resources/operations/raku/divide-evenly.raku
+  Made from divide in more-itertools, by Erik Rose
+  MIT: https://github.com/more-itertools/more-itertools/blob/4aeb4338ae1407d8da9723e86da99efeb446f719/LICENSE
+  Copyright (c) 2012 Erik Rose. The licence is in full at the top of that file.
 
 ----
 

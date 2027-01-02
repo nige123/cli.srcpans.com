@@ -31,14 +31,15 @@ srcpans init     # coding agents here now look before they write, over MCP too
 
 Your agent finds, plans and tests. Only a person you named can say yes.
 
-## Raku does not have it? Make it
+## Your language does not have it? Make it
 
 ```sh
 srcpans port divide-evenly --from more-itertools/more-itertools@v11.2.1:more_itertools/more.py#divide
 ```
 
 It fetches the one function you need, only if its licence allows it, and keeps the
-author's name on it. Write the Raku, and `srcpans port check` tries it beside the original.
+author's name on it. Write yours in Raku, Perl, Python or JavaScript, and `srcpans port check`
+tries it beside the original.
 
 ## Review your dependencies
 
@@ -58,6 +59,17 @@ and npm projects. It reads files on your machine, runs nothing and sends nothing
 
 A passing check is about one version on one machine. What you adopt is yours to look after.
 
+## Say where it came from
+
+If you like. Nothing asks you to:
+
+```md
+[Cooked with srcpans](https://srcpans.com/recipes/make-slug)
+```
+
+`srcpans release write make-slug --for python --into ../make-slug` gives you a recipe as a
+package of its own, with its tests, its licences and its credits. It needs nothing from us to run.
+
 ## Follow along
 
 - **Watch** or star this repository to hear about new recipes and releases.
@@ -67,4 +79,4 @@ A passing check is about one version on one machine. What you adopt is yours to 
 - **Read more**: [using it](https://github.com/nige123/cli.srcpans.com/blob/main/docs/using.md), [every command](https://github.com/nige123/cli.srcpans.com/blob/main/docs/cli.md), [approving](https://github.com/nige123/cli.srcpans.com/blob/main/docs/approving.md), [adding a recipe](https://github.com/nige123/cli.srcpans.com/blob/main/docs/adding-a-recipe.md), [rights](https://github.com/nige123/cli.srcpans.com/blob/main/docs/rights.md), [the code](https://github.com/nige123/cli.srcpans.com/blob/main/SOURCE-MAP.md).
 
 Made by [Nigel Hamilton](https://nigelhamilton.com) and owned by Nige Ltd.
-[Apache License 2.0](https://github.com/nige123/cli.srcpans.com/blob/main/LICENSE); the name and logo are not part of it ([NOTICE](https://github.com/nige123/cli.srcpans.com/blob/main/NOTICE)).
+[Apache License 2.0](https://github.com/nige123/cli.srcpans.com/blob/main/LICENSE); the name and logo are not part of it ([NOTICE](https://github.com/nige123/cli.srcpans.com/blob/main/NOTICE), and a [draft policy](https://github.com/nige123/cli.srcpans.com/blob/main/TRADEMARKS.md)).

@@ -28,7 +28,7 @@ method build(--> Hash) {
     check-links(%recipes, %ingredients, %providers);
 
     my %index = schema => 'srcpans.index/1', :%ingredients, :%providers, :%recipes, evidence => self!evidence(%recipes, %providers),
-        categories => self!categories, capabilities => self!capabilities(%recipes), adapters => identities-of(%providers);
+        categories => self!categories, capabilities => self!capabilities(%recipes), adapters => identities-of(%providers), authorship => self!authorship(%providers);
     %index<revision> = revision-of(%index);
     %index;
 }
@@ -87,6 +87,18 @@ method !capabilities(%recipes --> Hash) {
         %known<recipe>:delete unless %recipes{%capability<recipe> // ''};
         %capability<slug> => %( |%known, leads => @leads.Array, |(reference => $_ with %found<reference>) );
     }).hash;
+}
+
+#| Who made the code carried here, and who read it.  A record about something
+#| that is not in this index is left out.
+method !authorship(%providers --> Hash) {
+    my %made    = self!documents('authorship', 'authorship', :key<made>);
+    my %reviews = self!documents('reviews', 'code-review', :key<adapter>);
+    my $adapters = %providers.values.map(*<adapter>).Set;
+    %(
+        made    => %made.grep({ .key eq 'native' or %providers{.key} }).hash,
+        reviews => %reviews.grep({ .key ∈ $adapters }).hash,
+    );
 }
 
 #| Evidence is kept only for a recipe and a provider that are here.

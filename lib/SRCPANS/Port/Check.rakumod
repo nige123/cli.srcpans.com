@@ -1,12 +1,13 @@
 # Copyright Nige Ltd. Author: Nigel Hamilton.
-# Is a port finished?  Its words are filled in, its credit is whole, and the
-# Raku gives the right answers.  The original is asked the same questions when
+# Is a port finished?  Its words are filled in, its credit is whole, and its
+# code gives the right answers.  The original is asked the same questions when
 # it can be, in the sandbox, and a difference is shown, not hidden.
 use v6.d;
 use SRCPANS::Contract;
 use SRCPANS::Document;
 use SRCPANS::Evidence::Trial;
 use SRCPANS::Failure;
+use SRCPANS::Kit::Source;
 use SRCPANS::Port::Draft;
 use SRCPANS::Provider::Worker;
 use SRCPANS::Rights;
@@ -36,8 +37,10 @@ sub port-in(IO::Path $folder --> Hash) is export {
     stop-with('INVALID_ARGUMENT', phrase('port.not-one', folder => ~$folder)) unless PORT-FILES.values.map({ $folder.add($_).f }).all;
     my %origin = read-json-file($folder.add(PORT-FILES<origin>));
     my $file   = %origin<file> // '';
+    my $to     = %origin<to> // 'raku';
+    stop-with('INVALID_ARGUMENT', phrase('port.not-one', folder => ~$folder)) unless has-a-kit-in($to) and $folder.add(code-file($to)).f;
     stop-with('INVALID_DOCUMENT', phrase('port.not-one', folder => ~$folder)) unless $file ~~ / ^ 'original.' \w+ $ / and $folder.add($file).f;
-    %( :$folder, :%origin, recipe => read-json-file($folder.add(PORT-FILES<recipe>)), code => $folder.add(PORT-FILES<code>).slurp, original => $folder.add($file).slurp );
+    %( :$folder, :$to, :%origin, recipe => read-json-file($folder.add(PORT-FILES<recipe>)), code => $folder.add(code-file($to)).slurp, original => $folder.add($file).slurp );
 }
 
 #| What is still to be said, in the order it is asked for.
@@ -48,8 +51,15 @@ sub left-to-say(%port --> List) is export {
         |('inputs'  if not %recipe<inputs> or %recipe<inputs>.first({ not .<name> })),
         |('example' if (%recipe<example> // {})<words input output>.grep({ not $_ })),
         |("cases (at least {FEWEST-CASES})" if (%recipe<cases> // []) < FEWEST-CASES),
-        |('run.raku' if %port<code>.contains('NOT_WRITTEN:')),
+        |('made (who wrote it, people and machines, and how)' unless says-who-made-it(%recipe<made> // {})),
+        |(code-file(%port<to>) if %port<code>.contains('NOT_WRITTEN:')),
     ).List;
+}
+
+#| Somebody or something wrote it, and the reader is told which.
+sub says-who-made-it(%made --> Bool) {
+    return False unless (%made<method> // '').trim;
+    so %made<people> || %made<machines>;
 }
 
 #| The author's notice goes wherever their work does, and the licence is
@@ -58,7 +68,7 @@ sub check-credit(%port) is export {
     my %origin = %port<origin>;
     stop-with('RIGHTS_UNCLEARED', phrase('port.original-changed')) if digest-of-text(%port<original>) ne %origin<digest>;
     stop-with('RIGHTS_UNCLEARED', phrase('checks.is-under-which', name => %origin<repository>, licence => %origin<licence>)) unless permissive-choice(%origin<licence>).defined;
-    stop-with('RIGHTS_UNCLEARED', phrase('port.credit-is-gone', file => PORT-FILES<code>)) unless %port<code>.contains(credit-for(%origin).trim);
+    stop-with('RIGHTS_UNCLEARED', phrase('port.credit-is-gone', file => code-file(%port<to>))) unless %port<code>.contains(credit-for(%origin, to => %port<to>).trim);
 }
 
 sub contract-of(%recipe --> Hash) is export {
@@ -75,7 +85,7 @@ sub checks-on(%port --> List) is export {
         contract  => SRCPANS::Contract.from-record(contract-of(%recipe)),
         cases     => %recipe<cases invalid>:p.hash,
         provider  => %( id => 'port' ),
-        answering => -> @many { ask-worker-many('raku', 'port', @many, sources => %( port => %port<code> )) },
+        answering => -> @many { ask-worker-many(%port<to>, 'port', @many, sources => %( port => %port<code> )) },
     );
     (|$trial.checks.grep(*<name> ne 'comparison' | 'guarantees'), beside-the-original(%port));
 }

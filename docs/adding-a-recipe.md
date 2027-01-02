@@ -45,26 +45,48 @@ that disagree are all unresolved, and an unresolved package cannot be adopted.
 A recipe made of sound ingredients is checked as a whole. A sound CSV parser
 followed by a careless number still turns 007 into 7.
 
-## Making a Raku version of something
+## Making a version of something in your language
 
-When another language has it and Raku does not:
+When another language has it and yours does not:
 
 1. `srcpans port NAME --from OWNER/REPO@VERSION:PATH#FUNCTION` copies only the
    functions you name, in one file. Use `#ONE,TWO` for more than one. It stops
    unless the licence at that version is, word for word, a permissive one.
+   `--for` says which language yours is in: `raku`, `perl`, `python` or
+   `javascript`. Left out, it is Raku.
 2. Fill in `recipe.json`: what it must do, and at least three answers you
-   worked out yourself.
-3. Write `run.raku`. The author's notice is at the top and has to stay.
+   worked out yourself. In `made`, say who did what, people and machines
+   both, and who owns what was added.
+3. Write the code. The author's notice is at the top and has to stay.
+   `STYLE.md` says how we write, and where the skill it comes from is on your
+   machine. Without the skill it says so, and nothing may claim to follow it.
 4. `srcpans port check NAME` tries it. A Python original is asked the same
    questions, in the sandbox, and any difference is shown. For a difference
    you chose, say why in `gaps`.
 5. To share it, attach the folder to an issue. In this repo,
    `tools/take-in-port FOLDER` makes it a recipe. It fetches the original
    again first, and stops if anything about it is not as the folder says. It
-   puts the Nige Ltd notice above the author's, so the port has to be ours.
+   adds no owner: a translation does not make one.
 
 It keeps the original's licence, because it was made from it. `divide-evenly`
 was the first, from more-itertools.
+
+## Before it is given out
+
+`srcpans release write NAME --for LANGUAGE --into FOLDER` writes a recipe as
+a package of its own, which needs nothing from srcpans. It stops until:
+
+- **its licences are settled**, the original's and the one for what was added;
+- **somebody has said who owns what was added**, or that nothing is claimed, in
+  `catalogue/authorship/ADAPTER.json`. Only the person entitled to say so may;
+- **it has been read** for how easy it is to follow, by somebody who did not
+  write it, in `catalogue/reviews/ADAPTER.json`. The review is of those exact
+  bytes: change a letter and it is for other code;
+- **its cases pass**, here and now.
+
+`--draft` writes it anyway, marked as a draft in its README, its NOTICE and its
+provenance. A draft cannot be signed. [Rights](rights.md) says what each
+paper is for, and [evidence](evidence.md) how a release is signed.
 
 ## Taking something out
 

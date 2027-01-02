@@ -1,0 +1,20 @@
+{
+  "adapter": "raku-op-divide-evenly",
+  "by": {
+    "independent": true,
+    "kind": "agent",
+    "words": "an AI reviewer that did not write it and was shown only the code, the skill and the recipe"
+  },
+  "code_sha256": "d0b32fae6455d0c9bb9c7e59a3279fe39900afba18d8011995558c17a432aa39",
+  "found": [
+    "An earlier review found that it lost every item when asked for fewer than one part. That was mended and read again."
+  ],
+  "outcome": "passed",
+  "reviewed_on": "2027-01-02",
+  "schema": "srcpans.code-review/1",
+  "style": {
+    "commit": "d5580d81a91b02a6c72471c595d8d6178d879660",
+    "digest": "c9ff7ab5fb587f7b531725eb381d68b61b7d13ab26c3bf6c955f5c55ef8316b7",
+    "skill": "321-coding-style"
+  }
+}

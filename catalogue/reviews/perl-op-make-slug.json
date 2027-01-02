@@ -1,0 +1,20 @@
+{
+  "adapter": "perl-op-make-slug",
+  "by": {
+    "independent": true,
+    "kind": "agent",
+    "words": "an AI reviewer that did not write it and was shown only the code, the skill and the recipe"
+  },
+  "code_sha256": "38958cac0034a8525ab3b21a88928334c7f0e0b0edb5746f4ba6351a6cdce77d",
+  "found": [
+    "An earlier review found that the four languages disagreed on some marks. That was mended and read again."
+  ],
+  "outcome": "passed",
+  "reviewed_on": "2027-01-02",
+  "schema": "srcpans.code-review/1",
+  "style": {
+    "commit": "d5580d81a91b02a6c72471c595d8d6178d879660",
+    "digest": "c9ff7ab5fb587f7b531725eb381d68b61b7d13ab26c3bf6c955f5c55ef8316b7",
+    "skill": "321-coding-style"
+  }
+}

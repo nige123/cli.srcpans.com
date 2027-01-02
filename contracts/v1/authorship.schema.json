@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srcpans.com/contracts/v1/authorship.schema.json",
+  "type": "object",
+  "required": [
+    "schema",
+    "made",
+    "relation",
+    "method",
+    "copyright",
+    "contributions"
+  ],
+  "properties": {
+    "schema": {
+      "const": "srcpans.authorship/1"
+    },
+    "made": {
+      "type": "string",
+      "minLength": 1
+    },
+    "relation": {
+      "type": "string",
+      "enum": [
+        "native",
+        "translation"
+      ]
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin": {
+      "type": "object",
+      "required": [
+        "repository",
+        "commit",
+        "path",
+        "symbol",
+        "language"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "copyright": {
+      "type": "object",
+      "required": [
+        "standing",
+        "holders",
+        "why"
+      ],
+      "properties": {
+        "standing": {
+          "type": "string",
+          "enum": [
+            "resolved",
+            "unresolved"
+          ]
+        },
+        "holders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "holder",
+              "covers"
+            ],
+            "properties": {
+              "holder": {
+                "type": "string",
+                "minLength": 1
+              },
+              "covers": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "contributions": {
+      "type": "object",
+      "required": [
+        "people",
+        "machines"
+      ],
+      "properties": {
+        "people": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "did"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "did": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "machines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "what",
+              "did"
+            ],
+            "properties": {
+              "what": {
+                "type": "string",
+                "minLength": 1
+              },
+              "did": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

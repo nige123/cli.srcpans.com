@@ -34,6 +34,27 @@
         "a--b_c"
       ],
       "expected": "a-b-c"
+    },
+    {
+      "id": "keycap-keeps-its-digit",
+      "inputs": [
+        "1️⃣ top"
+      ],
+      "expected": "1-top"
+    },
+    {
+      "id": "an-unseen-mark-splits-nothing",
+      "inputs": [
+        "a️b"
+      ],
+      "expected": "ab"
+    },
+    {
+      "id": "a-mark-with-width-splits-nothing",
+      "inputs": [
+        "aःb"
+      ],
+      "expected": "ab"
     }
   ],
   "invalid": []

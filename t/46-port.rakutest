@@ -85,7 +85,7 @@ is port('in-two', '--from', $from)<code>, 'INVALID_ARGUMENT', 'a port is never w
 
 my %left = port('check', 'in-two');
 is %left<code exit>, ('PORT_UNFINISHED', 2), 'an empty port is not finished';
-ok to-json(%left).contains('always' & 'example' & 'cases' & 'run.raku'), '  and it says what is left';
+ok to-json(%left).contains('always' & 'example' & 'cases' & 'run.raku' & 'who wrote it'), '  and it says what is left';
 
 my $recipe = $folder.add('recipe.json');
 my @cases  = (<odd a b c>, <even a b>, <one a>).map(-> ($id, *@items) { %( :$id, inputs => [@items.Array,], expected => [@items.head(@items.elems.succ div 2).Array, @items.skip(@items.elems.succ div 2).Array] ) });
@@ -94,6 +94,7 @@ $recipe.spurt: to-json %(
     protects => 'whoever is in the middle', catches => 'The middle one is lost.', example => %( words => 'Three make 2 and 1.', input => 'a b c', output => '[a b] [c]' ),
     inputs => [%( name => 'items', type => 'strings', error => 'INVALID_ITEMS' ),], output => 'records', :@cases,
     invalid => [%( id => 'text', inputs => ['abc'], error => 'INVALID_ITEMS' ),],
+    made => %( |from-json($recipe.slurp)<made>, method => 'Written again from what it does.', people => [%( name => 'Ann Example', did => 'wrote it' ),] ),
 );
 my $credit = $folder.add('run.raku').slurp.split("\nsub run()")[0];
 sub written(Str $body) { $folder.add('run.raku').spurt("$credit\nsub run(@items) \{ $body \}\n"); port('check', 'in-two') }
@@ -117,6 +118,41 @@ $folder.add('run.raku').spurt("$credit\nsub run(@items) \{ [] \}\n");
 $folder.add('original.py').spurt("def in_two(items): return []\n");
 is port('check', 'in-two')<code>, 'RIGHTS_UNCLEARED', '  nor with another original put in its place';
 is port('check', 'nowhere')<code>, 'INVALID_ARGUMENT', 'a folder that is no port says so';
+
+# ---- The same in the other languages
+
+my %written = python => ('py', "def run(items):\n    half = (len(items) + 1) // 2\n    return [items[:half], items[half:]]\n"),
+              perl => ('pl', "sub (\$items) \{\n    my \$half = int((\@\$items + 1) / 2);\n    return [[\@\$items[0 .. \$half - 1]], [\@\$items[\$half .. \$#\$items]]];\n\};\n"),
+              javascript => ('js', "function run(items) \{\n    const half = Math.ceil(items.length / 2);\n    return [items.slice(0, half), items.slice(half)];\n\}\n");
+@cases[0]<expected> = [['a', 'b'], ['c']];
+for %written.sort(*.key) -> (:key($to), :value(($ending, $body))) {
+    my $place = $root.add("in-two-$to");
+    my %new   = port('in-two', '--from', $from, '--for', $to, '--into', ~$place);
+    is %new<code to>, ('PORT_STARTED', $to), "a port can be to $to" or diag %new.raku;
+    my $code  = $place.add("run.$ending");
+    my $mark  = $to eq 'javascript' ?? '//' !! '#';
+    ok $code.slurp.starts-with("$mark Made from ") && $code.slurp.contains('Copyright (c) 2012 Erik Rose'), '  with the notice at the top, as its language writes one';
+    nok $code.slurp.contains('Nige Ltd'), '  and nobody else named as the owner';
+    $code.spurt($code.slurp.lines.grep(*.starts-with($mark)).join("\n") ~ "\n\n$body");
+    $place.add('recipe.json').spurt: to-json %( |from-json($recipe.slurp), :@cases );
+    my %done = port('check', ~$place);
+    is %done<code>, 'PORT_READY', '  and its answers are checked' or diag %done.raku;
+}
+is port('in-two', '--from', $from, '--for', 'ruby', '--into', ~$root.add('ruby'))<code>, 'INVALID_ARGUMENT', 'a language we write nothing in says so';
+
+# ---- How ours is written
+
+my $skill = $root.add('skill');
+given $skill.add('SKILL.md') { .parent.mkdir; .spurt("# Our style\n") }
+my %with = port('in-two', '--from', $from, '--into', ~$root.add('styled'), SRCPANS_STYLE => ~$skill);
+is %with<style><standing>, 'resolved', 'whoever writes it is told where our style is';
+ok $root.add('styled/STYLE.md').slurp.contains(~$skill & %with<style><digest> & '## Raku'), '  which revision of it, and what Raku does its own way';
+nok $root.add('styled/source.json').slurp.contains(~$skill), '  and where it was on this machine is not kept';
+$skill.add('SKILL.md').spurt("# Our style, changed\n");
+isnt port('in-two', '--from', $from, '--into', ~$root.add('styled-again'), SRCPANS_STYLE => ~$skill)<style><digest>, %with<style><digest>, '  a changed skill is another revision';
+my %without = port('in-two', '--from', $from, '--into', ~$root.add('plain'), SRCPANS_STYLE => ~$root.add('nowhere'));
+is %without<style><standing>, 'not-resolved', 'without the skill it says so';
+ok $root.add('plain/STYLE.md').slurp.contains('do not say the code follows it'), '  and to whoever writes the code';
 
 # ---- The first one in the catalogue
 

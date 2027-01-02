@@ -4,6 +4,7 @@
 use v6.d;
 use SRCPANS::Settings;
 use SRCPANS::CLI::Dress;
+use SRCPANS::Port::Draft;
 use SRCPANS::CLI::Commands;
 use SRCPANS::CLI::Screens::Evidence;
 use SRCPANS::Change::Authority;
@@ -24,7 +25,8 @@ sub screen-for(Str $command, %r --> List) is export {
         when 'deps'              { dependencies(%r) }
         when 'propose'           { proposal(%r)  }
         when 'trust'             { trusted(%r)   }
-        when 'evidence' | 'release' { evidence(%r) }
+        when 'release'  { %r<provenance> ?? kit(%r) !! evidence(%r) }
+        when 'evidence' { evidence(%r) }
         when 'promises'          { who-uses(%r)  }
         when 'upstream'          { came-from(%r) }
         when 'prompt'            { prompt(%r)    }
@@ -367,7 +369,7 @@ sub review(%r --> List) {
 
 #| A port that has begun, or how far it has come.
 sub ported(%r --> List) {
-    return (|%r<files>.map('  ' ~ *), '', phrase('port.write-it'), '', %r<ai_reading>, '', "next:  srcpans port check %r<folder>").List unless %r<checks>;
+    return (|%r<files>.map('  ' ~ *), '', phrase('port.write-it', file => "run.{code-ending(%r<to>)}"), '', phrase(%r<style><standing> eq 'resolved' ?? 'port.style-is-here' !! 'port.style-is-not', |(%r<style><skill folder>:p).grep(*.value.defined).hash), %r<ai_reading>, '', "next:  srcpans port check %r<folder>").List unless %r<checks>;
     my %bad   = %r<checks>.first({ .<required> and .<outcome> eq 'fail' }) // {};
     my $apart = %r<checks>.first(*<first_difference>);
     (

@@ -12,6 +12,7 @@ use SRCPANS::Catalogue;
 use SRCPANS::CLI::Evidence;
 use SRCPANS::Proof::Outlook;
 use SRCPANS::Signing::Published;
+use SRCPANS::CLI::Kits;
 use SRCPANS::CLI::Sending;
 use SRCPANS::Catalogue::Records;
 use SRCPANS::Project;
@@ -39,6 +40,8 @@ use SRCPANS::Discovery::Proposal;
 use SRCPANS::Evidence::Trial;
 use SRCPANS::Port::Check;
 use SRCPANS::Port::Draft;
+use SRCPANS::Kit::Source;
+use SRCPANS::Kit::Style;
 use SRCPANS::Port::Source;
 use SRCPANS::Registry;
 use SRCPANS::Registry::Compliance;
@@ -50,7 +53,7 @@ use SRCPANS::Rights;
 use SRCPANS::Update;
 use SRCPANS::Words::Dictionary;
 
-unit class SRCPANS::CLI::Actions does SRCPANS::CLI::Evidence does SRCPANS::CLI::Sending;
+unit class SRCPANS::CLI::Actions does SRCPANS::CLI::Evidence does SRCPANS::CLI::Sending does SRCPANS::CLI::Kits;
 
 has $.asked is required;
 has $!catalogue;
@@ -596,20 +599,27 @@ method export() {
 method port() {
     return self!port-as-it-stands($!asked.words[1] // '') if ($!asked.words[0] // '') eq 'check';
     my $name = $!asked.word('name');
+    my $to   = self!written-in($!asked.flag('for') // 'raku');
     stop-with('INVALID_ARGUMENT', phrase('port.not-a-name', :$name)) unless $name ~~ / ^ <[a..z]> <[a..z 0..9]>* ['-' <[a..z 0..9]>+]* $ /;
-    stop-with('INVALID_ARGUMENT', phrase('port.already-in-raku', :$name)) if self!is-in-raku($name);
+    stop-with('INVALID_ARGUMENT', phrase('port.already-there', :$name, language => %LANGUAGE-NAMES{$to})) if self!is-there-in($name, $to);
 
     my %origin = essential-part($!asked.needed-flag('from'), $.project.policy, offline => so $!asked.flag('offline'));
     my $folder = ($!asked.flag('into') // $name).IO;
-    my %files  = lay-out-port($name, %origin, $folder);
+    my %files  = lay-out-port($name, %origin, $folder, :$to);
     my $symbols = %origin<parts>.map(*<symbol>).join(', ');
     result('PORT_STARTED', phrase('port.started', :$folder, :$symbols, language => %origin<language>, licence => %origin<licence>), folder => ~$folder, files => %files.keys.sort.Array,
-        origin => %origin.grep(*.key ne 'text' | 'notice').hash, ai_reading => phrase('port.not-for-a-model'));
+        :$to, origin => %origin.grep(*.key ne 'text' | 'notice').hash, style => style-here(), ai_reading => phrase('port.not-for-a-model'));
 }
 
-method !is-in-raku(Str $name --> Bool) {
+#| The languages srcpans carries code of its own in.
+method !written-in(Str $said --> Str) {
+    my $to = self.language($said);
+    has-a-kit-in($to) ?? $to !! stop-with('INVALID_ARGUMENT', phrase('port.not-in-that', language => %LANGUAGE-NAMES{$to}));
+}
+
+method !is-there-in(Str $name, Str $to --> Bool) {
     my $recipe = $.catalogue.recipe($name) // return False;
-    so $recipe<targets><raku>;
+    so $recipe<targets>{$to};
 }
 
 method !port-as-it-stands(Str $said) {
@@ -621,9 +631,9 @@ method !port-as-it-stands(Str $said) {
 
     my @checks  = checks-on(%port);
     my $overall = overall(@checks);
-    my %about   = :$name, folder => $said, checks => @checks.Array, licence => %port<origin><licence>, send => CONTRIBUTIONS-GO-TO;
+    my %about   = :$name, to => %port<to>, style => style-here(), folder => $said, checks => @checks.Array, licence => %port<origin><licence>, send => CONTRIBUTIONS-GO-TO;
     given $overall {
-        when 'pass' { result('PORT_READY', phrase('port.ready', :$name), |%about) }
+        when 'pass' { result('PORT_READY', phrase('port.ready', :$name, language => %LANGUAGE-NAMES{%port<to>}), |%about) }
         when 'fail' { %( |result('PROMISE_FAILED', phrase('port.not-yet', :$name), |%about), :!ok ) }
         default     { %( |result('UNASSESSED', phrase('port.not-known', :$name), |%about), :!ok ) }
     }

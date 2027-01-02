@@ -51,6 +51,18 @@ sub would-go(%r --> List) {
     (|table(@each), '', "next:  srcpans evidence send %r<folder> --agree %r<would_go><agree>").List;
 }
 
+#| A recipe as a folder: what is in it, or how it stands to the signed one.
+sub kit(%r --> List) is export {
+    return (|%r<files>.map('  ' ~ *), '', |(|%r<unsettled>.map({ "still to settle: $_" }), '' if %r<unsettled>), "next:  read {%r<folder>}/README.md").List if %r<files>;
+    return (|checks-made(%r), '', "next:  srcpans release verify %r<folder>").List if %r<folder>;
+    my @apart = <changed missing added>.map(-> $how { |(%r{$how} // []).map({ ["$how", $_] }) });
+    (
+        |table((['release', "{%r<recipe><name>} {%r<recipe><version>}, {%r<recipe><target>}"], ['provenance', %r<provenance>.substr(0, 16)], |(['signed by', $_] with %r<signer>), |(['checked', .substr(0, 10)] with %r<checked_at>))), '',
+        |(|table(@apart.head(3 * MOST-SHOWN)), '' if @apart),
+        "next:  {%r<recipe><url>}",
+    ).List;
+}
+
 sub in-line(@outbox --> List) {
     my @waiting = @outbox.grep(*<state> eq 'waiting');
     (|table(@outbox.tail(3 * MOST-SHOWN).map({ [.<kind>, .<state>, .<destination>] })), '', 'next:  srcpans evidence ' ~ (@waiting ?? 'send' !! 'show')).List;
