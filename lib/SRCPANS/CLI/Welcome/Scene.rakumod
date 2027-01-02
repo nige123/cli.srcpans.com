@@ -37,7 +37,6 @@ my constant NOT-DOTS   = 3;                      # a pan's other rows: its rim, 
 my constant TALLEST    = (MOST-DOTS + NOT-DOTS) / SIZES.values.map(*<tall>).max;
 
 my constant DOT     = '•';                       # what falls, and what the pans hold
-my constant KNOB    = 35;                        # IZ4's green, as on the lid of the logo
 my constant DROP    = 7;                         # frames one lid takes to come down
 my constant TRAIL   = 5;                         # rows behind the head of a strand
 my constant FLIGHT  = 10;                        # frames an ingredient is in the air
@@ -190,7 +189,7 @@ method !draw-lid(@rows, Int $pan, Int $row) {
     my $half  = (@!inside[$pan] - 1) div 2;
     my $right = @!inside[$pan] - $half - 1;
     self!write-at(@rows, $row,     $left, '╭' ~ '─' x $half ~ '┴' ~ '─' x $right ~ '╮', @!enamel[$pan]);
-    self!write-at(@rows, $row - 1, $left + $half + 1, '◆', KNOB);
+    self!write-at(@rows, $row - 1, $left + $half + 1, '◆', LID-GREEN);
 }
 
 #| Each gift rises from one pan and lands in another, along an arc.

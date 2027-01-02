@@ -15,10 +15,13 @@ constant %MARKS is export = %(
     done => '✓', failed => '✗', waiting => '◇',
 );
 
-my constant %PLAIN-MARKS = %( '◉━' => '(o)-', '●' => '*', '◐' => '~', '○' => '-', '✓' => 'ok', '✗' => 'x', '◇' => '!' );
+my constant %PLAIN-MARKS = %( '◉━' => '(o)-', '●' => '*', '◐' => '~', '○' => '-', '✓' => 'ok', '✗' => 'x', '◇' => '!', '◆' => 'o' );
 
 #| The enamel of each language's pan.
 constant %ENAMEL is export = %( raku => 211, perl => 222, python => 117, javascript => 151, ruby => 183, rust => 173, go => 80 );
+
+#| IZ4's green: the lid on the pans, and the diamond that is its knob.
+constant LID-GREEN is export = 35;
 
 my constant %MARK-COLOURS = %( '●' => 114, '✓' => 114, '✗' => 203, '◐' => 117, '?' => 221, '◇' => 221, '○' => 245, '◉━' => 211 );
 
@@ -55,8 +58,10 @@ sub dressed(Str $line is copy --> Str) {
     speaks-utf8() ?? $line !! $line.trans(%PLAIN-MARKS.keys.sort(-*.chars).Array => %PLAIN-MARKS.keys.sort(-*.chars).map({ %PLAIN-MARKS{$_} }).Array);
 }
 
-#| The stacked pans, the lid in the colour of the pan it is on.
-sub logo-lines(--> List) is export { (LOGO.list Z <raku raku perl python>).map(-> ($line, $pan) { paint($line, %ENAMEL{$pan}) }).List }
+#| The stacked pans, each in its language's enamel, under IZ4's green lid.
+sub logo-lines(--> List) is export {
+    (LOGO.list Z (LID-GREEN, |%ENAMEL<raku perl python>)).map(-> ($line, $colour) { paint($line, $colour) }).List;
+}
 
 #| Rows in columns, the last column free to run.
 sub table(@rows, Str :$indent = '  ' --> List) is export {
