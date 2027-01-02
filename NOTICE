@@ -22,7 +22,7 @@ divide-evenly, in resources/operations/raku/divide-evenly.raku
 Inside the one-file srcpans, which is built with them. Their source is at the
 addresses given, and neither is changed.
 
-Raku++ 5.12.0
+Raku++ 6.0.0
   By Andrew Shitov
   Artistic-2.0: https://github.com/ash/rakupp
 

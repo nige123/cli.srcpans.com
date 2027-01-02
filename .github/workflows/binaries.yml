@@ -16,7 +16,7 @@ on:
     tags: ['v*']
     branches: ['release-*']
 env:
-  RAKUPP_VERSION: v5.12.0      # pinned; look at every system again when it moves
+  RAKUPP_VERSION: v6.0.0      # pinned; look at every system again when it moves
   JSON_FAST_COMMIT: a06a1f4976cd296e22a55375cf96d20f3278c799   # 0.21.0, as NOTICE says
   # The files are named srcpans-<target>, with a .sha256 beside each.
   # `srcpans update` in every copy already installed asks for those names:
