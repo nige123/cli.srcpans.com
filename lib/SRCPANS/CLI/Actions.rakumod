@@ -23,6 +23,7 @@ use SRCPANS::Project::Alerts;
 use SRCPANS::Project::Intent;
 use SRCPANS::Provider::Local;
 use SRCPANS::Provider::Worker;
+use SRCPANS::Change::Baseline;
 use SRCPANS::Change::Accept;
 use SRCPANS::Change::Authority;
 use SRCPANS::Change::Examine;
@@ -362,11 +363,27 @@ method test() {
     judged(%trial, 'TESTED', phrase('actions.passed-every-check-it-needs', :$name), next => { action => 'review', binding => $name });
 }
 
+#| Its own checks passed and some of the project's tests fail as they did
+#| before it.  That is for a person to weigh, so it is never told as done.
+sub limited(%trial, Str $good, %facts --> Hash) {
+    my %scope = %trial<checks>.first(*<scope>)<scope>;
+    %( |result($good eq 'TESTED' ?? 'TESTED_LIMITED' !! 'REVIEW_LIMITED', phrase('baseline.for-a-person', name => %facts<binding>, count => +%scope<known_failures>), |%facts, :%scope), ok => False );
+}
+
+method baseline() {
+    my %found = baseline-of($.project);
+    my $count = +%found<failures> + %found<not_run>;
+    return %( |result('UNASSESSED', %found<reason> // phrase('change.no-linked-tests'), |%found, schema => 'srcpans.result/1'), ok => False ) unless %found<linked>;
+    return result('BASELINE_PASSES', phrase('baseline.all-pass', linked => %found<linked>), |%found, schema => 'srcpans.result/1') unless $count;
+    %( |result('BASELINE_FAILS', phrase('baseline.some-fail', :$count, linked => %found<linked>), |%found, schema => 'srcpans.result/1'), ok => False );
+}
+
 #| The same facts whatever the verdict; the verdict decides the code.
 sub judged(%trial, Str $good, Str $words, *%more --> Hash) {
     my %facts = binding => %trial<binding>, promise => %trial<promise><consumer> // %trial<proposed><promise><consumer>, checks => %trial<checks>, |%more;
     given %trial<outcome> {
-        when 'pass' { return result($good, $words, |%facts) }
+        when 'pass'    { return result($good, $words, |%facts) }
+        when 'limited' { return limited(%trial, $good, %facts) }
         when 'fail' {
             my %bad = %trial<checks>.first({ .<required> and .<outcome> eq 'fail' });
             return %(
@@ -398,9 +415,9 @@ method review() {
     my %lock   = $.project.lock;
     my %after  = |%lock, bindings => %( |%lock<bindings>, $name => %change<proposed> );
     judged(%change, 'REVIEW_READY', phrase('actions.is-ready-for-a-person', :$name),
-        change => %change<outcome> eq 'pass' ?? %change<id> !! Nil, previous => %change<previous>, proposed => %change<proposed>, patch => %change<patch_text>,
+        change => may-be-decided(%change<outcome>) ?? %change<id> !! Nil, previous => %change<previous>, proposed => %change<proposed>, patch => %change<patch_text>,
         in_use => %change<previous> ?? %change<previous><provider><title> !! Nil, runtimes_after => runtimes-in-use(%after), rights => %change<proposed><rights>,
-        |(next => { action => 'approve', human_input => ['signature'], tag => tag-for(%change<id>), change => %change<id> } if %change<outcome> eq 'pass'));
+        |(next => %( action => 'approve', human_input => ['signature'], tag => tag-for(%change<id>), change => %change<id>, |(scope => scope-line($_) with %change<scope>) ) if may-be-decided(%change<outcome>)));
 }
 
 # ---- Decide

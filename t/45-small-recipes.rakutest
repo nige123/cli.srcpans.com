@@ -28,19 +28,9 @@ my @plan    = 'plan', 'batch-orders@1', '--for', 'raku', '--as', 'order-batches'
         $small.srcpans('prepare', 'wrap-words', '--plan', $small.srcpans(|@wrap, '--promise', 'recipe')<document><id>);
         $small.srcpans('test', 'wrap-words');
     };
-    $small.write('t/other.sh', "# INVARIANT $promise\nexit 1\n");
-    $small.commit('A promise of the project is broken');
-    my %broken = tried();
-    is %broken<code>, 'UNASSESSED', "  but not while a test of the project's own fails";
-    ok %broken<document><checks>.first(*<name> eq 'promise')<why>.contains('without this candidate either'), '  though the recipe is not blamed for what was broken before it';
-
     $small.write('t/other.sh', "# INVARIANT $promise\n! grep -q wrap-words srcpans.lock\n");
-    $small.write('t/always.sh', "# INVARIANT $promise\nexit 1\n");
-    $small.commit('One fails only when the recipe is in, and one always');
-    my %worse = tried();
-    is %worse<code>, 'PROMISE_FAILED', '  and it is blamed for what it breaks itself';
-    ok %worse<document><message>.contains('t/other.sh'), '  by the name of the test that changed, not one that always fails';
-    $small.folder.add('t/always.sh').unlink;
+    $small.commit('A test that fails only when the recipe is in');
+    is tried()<code>, 'PROMISE_FAILED', "  but not where a test of the project's own fails with it in";
 
     $small.write('t/other.sh', "# INVARIANT $promise\nexit 0\n");
     $small.commit('And is kept');

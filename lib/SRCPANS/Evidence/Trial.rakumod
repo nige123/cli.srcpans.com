@@ -118,10 +118,12 @@ sub omitted(Str $name, Str $why, Bool :$required = True --> Hash) is export {
 }
 
 #| One word for all the checks.  A required check that did not run is never
-#| a pass.
+#| a pass, and neither is one where tests fail: 'limited' says they failed
+#| before, the same way, and that a person has to decide.
 sub overall(@checks --> Str) is export {
     my @needed = @checks.grep(*<required>);
     return 'fail'       if @needed.first(*<outcome> eq 'fail');
-    return 'unassessed' if not @needed or @needed.first(*<outcome> ne 'pass');
+    return 'unassessed' if not @needed or @needed.first(*<outcome> ne 'pass' | 'limited');
+    return 'limited'    if @needed.first(*<outcome> eq 'limited');
     'pass';
 }

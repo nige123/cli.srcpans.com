@@ -24,6 +24,7 @@ sub sentences-of(Str $part --> Hash) is export {
         when 'proof'     { require SRCPANS::Words::EN::Proof <&proof-in-english>; proof-in-english() }
         when 'provider'  { require SRCPANS::Words::EN::Provider <&provider-in-english>; provider-in-english() }
         when 'origin'    { require SRCPANS::Words::EN::Origin <&origin-in-english>; origin-in-english() }
+        when 'baseline'  { require SRCPANS::Words::EN::Baseline <&baseline-in-english>; baseline-in-english() }
         when 'port'      { require SRCPANS::Words::EN::Port <&port-in-english>; port-in-english() }
         when 'registry'  { require SRCPANS::Words::EN::Registry <&registry-in-english>; registry-in-english() }
         when 'review'    { require SRCPANS::Words::EN::Review <&review-in-english>; review-in-english() }

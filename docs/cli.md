@@ -14,9 +14,9 @@ never text to run.
 
 | Exit | Meaning | Codes |
 |---:|---|---|
-| 0 | done | `FOUND` `SHOWN` `PLANNED` `PREPARED` `TESTED` `REVIEW_READY` `ACCEPTED` `STATUS_OK` `INITIALISED` `ROLLBACK_READY` `RETIRABLE` `EXPORTED` `REFRESHED` `UPDATED` `REVIEWED` `NO_ALERTS` `ALERTS_FOUND` `PROPOSED` `ALREADY_HERE` `POLICY_MET` `REPORTED` `SOURCE_READ` `PORT_STARTED` `PORT_READY` `CONTRIBUTION_MADE` `MAY_LEAVE` `EVIDENCE_MADE` `VERIFIED` `USES_FOUND` |
+| 0 | done | `FOUND` `SHOWN` `PLANNED` `PREPARED` `TESTED` `REVIEW_READY` `ACCEPTED` `STATUS_OK` `INITIALISED` `ROLLBACK_READY` `RETIRABLE` `EXPORTED` `REFRESHED` `UPDATED` `REVIEWED` `NO_ALERTS` `ALERTS_FOUND` `PROPOSED` `ALREADY_HERE` `POLICY_MET` `REPORTED` `SOURCE_READ` `PORT_STARTED` `PORT_READY` `CONTRIBUTION_MADE` `MAY_LEAVE` `EVIDENCE_MADE` `VERIFIED` `USES_FOUND` `BASELINE_PASSES` |
 | 1 | a tool or an input is wrong | `INVALID_ARGUMENT` `INVALID_DOCUMENT` `TOOL_UNAVAILABLE` `UNSUPPORTED_CONTRACT` `UNKNOWN_RECIPE` `UNKNOWN_BINDING` `UNKNOWN_CHANGE` `INTERNAL_ERROR` |
-| 2 | a person decides something first | `IZ4_REQUIRED` `PROMISE_REQUIRED` `TEST_REQUIRED` `PROMISE_EXPLORING` `REVIEW_REQUIRED` `POLICY_REVIEW_REQUIRED` `CHOICE_REQUIRED` `PORT_UNFINISHED` |
+| 2 | a person decides something first | `IZ4_REQUIRED` `PROMISE_REQUIRED` `TEST_REQUIRED` `PROMISE_EXPLORING` `REVIEW_REQUIRED` `POLICY_REVIEW_REQUIRED` `CHOICE_REQUIRED` `PORT_UNFINISHED` `TESTED_LIMITED` `REVIEW_LIMITED` `BASELINE_FAILS` |
 | 3 | a check or a rule says no | `IZ4_INVALID` `RIGHTS_UNCLEARED` `PROMISE_FAILED` `STALE_REVIEW` `PROMISE_MISMATCH` `PROVIDER_CHANGED` `LIVE_EFFECT` `RUNTIME_STILL_NEEDED` `INVALID_COMPOSITION` `AUTHORITY_INVALID` `FLAW_FOUND` `POLICY_DENIED` `RELEASE_REVOKED` `NOT_SIGNED_IN` `NOT_ALLOWED` `WOULD_DISCLOSE` `EVIDENCE_INVALID` `EVIDENCE_UNTRUSTED` |
 | 4 | not known | `UNASSESSED` `RUNTIME_MISSING` `NO_TARGET_MIX` `ARTEFACT_MISSING` `ADAPTER_FAILED` `SOURCE_UNAVAILABLE` `BUDGET_SPENT` `EVIDENCE_MISSING` |
 
@@ -174,10 +174,31 @@ of yours must still pass with it in, and a person still signs the change. The
 lock says `"rests_on": "recipe"`, so it never looks like a promise you made. A
 recipe that acts on the world cannot rest on its own.
 
-A linked test that fails is run again without the recipe. If it fails there
-too, the recipe is not blamed: the answer is `UNASSESSED`, and it is still
-held. Your tests run with no network and an empty `/tmp`, so one that needs
-either fails both ways until it can do without.
+## Tests that failed before
+
+srcpans compares every failing linked test with your project as it was, for any
+recipe, in any language iz4 runs. It runs each one alone, twice without the
+change and once with it, and compares the exit code and everything it printed.
+Only times, made-up names and the folder's own path are left out. Then:
+
+| What it finds | What happens |
+|---|---|
+| it passes without the change, or a new check fails | `PROMISE_FAILED`: the change is held |
+| it does not fail the same way each time, or cannot be run to its end | `UNASSESSED`: held |
+| it fails the same way, but names the operation or its code | `UNASSESSED`: held |
+| it fails the same way all three times | `TESTED_LIMITED`, then `REVIEW_LIMITED`: a person decides |
+
+A test that names the promise the change must keep always has to pass, and so do
+the recipe's own checks. `LIMITED` is never told as a pass, and exits 2.
+
+The review lists those failures and what a yes covers: this change only, at this
+commit. The reviewer signs that line too, or the change is not accepted. The
+decision keeps the commit, each failure, and a digest of the comparison. It
+does not say your project works, and it changes nothing iz4 asks for: iz4 still
+holds a commit when a test for an established promise fails.
+
+`srcpans baseline` shows which linked tests fail already, and why, before you
+try anything. Your tests run on a copy, with no network and an empty `/tmp`.
 
 ## When your tests take a while
 

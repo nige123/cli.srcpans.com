@@ -47,6 +47,7 @@ and every source file in the repo is named here.
 | what may leave in a pack | `lib/SRCPANS/Proof/Disclosure.rakumod` | `t/37-evidence.rakutest` | `docs/evidence.md` |
 | what a plan says is covered, signed and added | `lib/SRCPANS/Proof/Outlook.rakumod` | `t/42-before-you-decide.rakutest` | |
 | when an approval stops counting, and the way back | `lib/SRCPANS/Change/Authority.rakumod`, `lib/SRCPANS/Change/Accept.rakumod` | `t/43-changed-since.rakutest` | |
+| which failing tests are excused because they failed before, and what a reviewer signs for then | `lib/SRCPANS/Change/Baseline.rakumod`, `lib/SRCPANS/Project/TestRun.rakumod` | `t/47-baseline.rakutest` | `docs/cli.md` |
 | whether a small recipe may rest on its own promise, and how long a project's tests may take | `lib/SRCPANS/Change/Plan.rakumod`, `lib/SRCPANS/Project/Intent.rakumod` | `t/45-small-recipes.rakutest` | `docs/cli.md`, `contracts/v1/lock.schema.json` |
 | what may take the place of the index kept here | `lib/SRCPANS/Signing/Snapshot.rakumod` | `t/44-refresh.rakutest`, `t/38-evidence-that-lies.rakutest` | `tools/sign-index`; the website serves the signature |
 | how evidence is agreed to, sent to an organisation’s registry and stopped | `lib/SRCPANS/Proof/Outbox.rakumod`, `lib/SRCPANS/CLI/Sending.rakumod` | `t/41-sending.rakutest` | the registry’s `srcpans.evidence-offer/1`, in another repo |
@@ -141,6 +142,7 @@ and every source file in the repo is named here.
 | `tools/catalogue` | The maintainer's workbench: discover, status, queue, show, publish, withdraw. |
 | `lib/SRCPANS/Change/Accept.rakumod` | Puts an approved change into use, whole, and only while everything it was reviewed against is still so. |
 | `lib/SRCPANS/Change/Authority.rakumod` | Who may say yes. |
+| `lib/SRCPANS/Change/Baseline.rakumod` | Which failing tests are the candidate's doing, and what an approval beside known failures covers. |
 | `lib/SRCPANS/Change/Examine.rakumod` | Tests a candidate: the recipe's cases, the contract's guarantees, what is in use today, and the project's own linked tests with the candidate in. |
 | `lib/SRCPANS/Change/Inhouse.rakumod` | Bringing one operation home: readable Raku in the project's own repository, in place of a package. |
 | `lib/SRCPANS/Change/Contribution.rakumod` | INVARIANT private-stays-private.srcpans.com lives here in code: a copy of our own code to give away, and who agreed that it may leave. |
@@ -176,6 +178,7 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Words/EN/Review.rakumod` | In English: what a look at dependencies found. |
 | `lib/SRCPANS/Project/Agents.rakumod` | Tells the coding agents that work in a repository to check srcpans first. |
 | `lib/SRCPANS/Project/Alerts.rakumod` | What has happened to the original software since this project took it in, worked out on this machine. |
+| `lib/SRCPANS/Project/TestRun.rakumod` | One linked test, run once on its own and shut in, with everything it said kept. |
 | `lib/SRCPANS/Project/Intent.rakumod` | What the project says it is for, asked of the official iz4 tool. |
 | `lib/SRCPANS/Provider/Adapter.rakumod` | The fixed list of adapters. |
 | `lib/SRCPANS/Provider/Artefact.rakumod` | Brings an upstream release onto this machine once, checks it is the one that was reviewed, and keeps it. |
@@ -194,6 +197,7 @@ and every source file in the repo is named here.
 | `lib/SRCPANS/Registry/Compliance.rakumod` | Whether what a project uses is what its organisation approved. |
 | `lib/SRCPANS/Words/EN/Registry.rakumod` | In English: an organisation's own private registry. |
 | `lib/SRCPANS/Words/EN/Origin.rakumod` | In English: where a function came from, and what may be done with it. |
+| `lib/SRCPANS/Words/EN/Baseline.rakumod` | In English: tests that failed before a change, and what a yes to it covers. |
 | `lib/SRCPANS/Words/EN/Port.rakumod` | In English: making a Raku version of the essential part of something else. |
 | `lib/SRCPANS/Update.rakumod` | srcpans replaces its own file with the latest release's, once that is proven. |
 | `lib/SRCPANS/Update/Release.rakumod` | The latest release: its file for this system, its sha256 and the fetching. |

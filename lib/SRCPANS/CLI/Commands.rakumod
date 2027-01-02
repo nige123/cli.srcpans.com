@@ -96,6 +96,15 @@ constant @COMMANDS is export = (
     },
 
     {
+        name    => 'baseline',
+        group   => 'Decide',
+        does    => "which of this project's tests fail already, and why",
+        usage   => 'srcpans baseline',
+        example => 'srcpans baseline',
+        flags   => (),
+        more    => 'Each runs on a copy, with no network and an empty /tmp. One that fails is run twice more, to see whether it fails the same way.',
+    },
+    {
         name    => 'accept',
         group   => 'Decide',
         does    => 'put a change into use once a person has approved it',

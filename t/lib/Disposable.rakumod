@@ -125,8 +125,8 @@ method srcpans(*@words, :%env = {}, Bool :$json = True --> Hash) {
 }
 
 #| The fixture reviewer says yes, as a person would: a signed tag.
-method approve(Str $change, Str :$key = 'reviewer-key', Str :$saying = $change) {
-    self.shell('git', '-c', 'gpg.format=ssh', '-c', "user.signingkey={$!root.add($key)}", 'tag', '-f', '-s', "srcpans/{$change.substr(0, 16)}", '-m', "srcpans change: $saying");
+method approve(Str $change, Str :$key = 'reviewer-key', Str :$saying = $change, Str :$also) {
+    self.shell('git', '-c', 'gpg.format=ssh', '-c', "user.signingkey={$!root.add($key)}", 'tag', '-f', '-s', "srcpans/{$change.substr(0, 16)}", '-m', "srcpans change: $saying", |('-m', $also if $also));
 }
 
 #| Plan, prepare, test, review, approve and accept, as one step.

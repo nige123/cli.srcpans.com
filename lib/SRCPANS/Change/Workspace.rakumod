@@ -19,6 +19,10 @@ method for-operation($project, Str $name) {
     self.new(:$folder, :$project);
 }
 
+#| Where the project is looked at as it is, with no operation in mind.  No
+#| operation can have this name.
+method for-the-project($project) { self.new(folder => private-folder('work').add($project.key).add('.baseline'), :$project) }
+
 method tree(--> IO::Path)   { $!folder.add('tree') }
 method before(--> IO::Path) { $!folder.add('before') }
 
@@ -29,10 +33,10 @@ method lay-out(%files) {
     git-or-stop($.tree, <add -A -f --> , %files.keys.sort.List);
 }
 
-#| The project without the candidate, and without the tests nobody needs to
-#| see again: what fails here fails whatever the candidate does.
-method lay-out-before(@leave-out --> IO::Path) {
-    self!copy-the-project($.before, $!project.files.grep({ $_ eq none(@leave-out) }));
+#| The project without the candidate: what fails here fails whatever the
+#| candidate does.
+method lay-out-before(--> IO::Path) {
+    self!copy-the-project($.before, $!project.files);
     $.before;
 }
 
@@ -42,7 +46,9 @@ method !copy-the-project(IO::Path $tree, @names) {
     for @names -> $name {
         my $copy = $tree.add($name);
         $copy.parent.mkdir;
-        $!project.folder.add($name).copy($copy);
+        my $ours = $!project.folder.add($name);
+        $ours.copy($copy);
+        $copy.chmod(0o755) if $ours.x;      # Raku++ copies the words alone, and a program must still run
     }
     git-or-stop($tree, <init -q>);
     self!run-tests-as-the-project-does($tree);

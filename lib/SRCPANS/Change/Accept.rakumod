@@ -9,6 +9,7 @@ use SRCPANS::Project;
 use SRCPANS::Project::Intent;
 use SRCPANS::Provider::Adapter;
 use SRCPANS::Change::Authority;
+use SRCPANS::Change::Baseline;
 use SRCPANS::Change::Prepare;
 use SRCPANS::Change::Review;
 use SRCPANS::Change::Workspace;
@@ -23,7 +24,7 @@ sub accept-change($project, $catalogue, Str $id --> Hash) is export {
         my %kept = kept-change($project, $id);
         check-still-true($project, $catalogue, %kept);
         check-promise-is-established(%kept<evidence><checks>, %kept<change><proposed><promise>);
-        my $reviewer = approving-reviewer($project, %kept<change><id>);
+        my $reviewer = approving-reviewer($project, %kept<change><id>, |(scope => scope-line($_) with %kept<change><scope>));
         put-into-use($project, %kept, $reviewer);
     };
 }
@@ -85,7 +86,7 @@ sub put-into-use($project, %kept, Str $reviewer --> Hash) {
     write-all-or-none($project, %contents);
 
     my %decision = schema => 'srcpans.decision/1', change => %change<id>, binding => %change<binding>, :$reviewer,
-                   decided_at => DateTime.now(:0timezone).truncated-to('second').Str, files => %contents.keys.sort.Array;
+                   decided_at => DateTime.now(:0timezone).truncated-to('second').Str, files => %contents.keys.sort.Array, |(scope => $_ with %change<scope>);
     write-json(private-folder('decisions').add("%change<id>.json"), %decision);
     %decision;
 }
