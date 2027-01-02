@@ -14,7 +14,7 @@ use SRCPANS::Settings;
 use SRCPANS::Words;
 
 my @welcome = welcome-screen();
-is @welcome[0], '◉━ srcpans: Reuse software. Keep control.', 'the welcome opens with who this is';
+is @welcome[0], '◉━ srcpans: Cook software with care.', 'the welcome opens with who this is';
 ok @welcome.join("\n").contains(LOGO.join("\n")), '  shows the stacked pans';
 is LOGO.join.comb.grep({ .ord > 126 }).join, '◆', "  with IZ4's diamond on top, and nothing else a terminal may lack";
 ok LOGO.head.contains('◆'), '  where it keeps a lid on the stack';

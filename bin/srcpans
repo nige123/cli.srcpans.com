@@ -1,6 +1,6 @@
 #!/usr/bin/env raku
 # Copyright Nige Ltd. Author: Nigel Hamilton.
-# The srcpans command: reuse software, keep control.
+# The srcpans command: cook software with care.
 use v6.d;
 use SRCPANS::CLI;
 

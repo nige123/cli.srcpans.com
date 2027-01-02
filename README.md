@@ -1,7 +1,7 @@
 <!-- Copyright Nige Ltd. Author: Nigel Hamilton. -->
 <h1><a href="https://srcpans.com"><picture><source srcset="https://raw.githubusercontent.com/nige123/cli.srcpans.com/main/docs/pictures/wordmark-dark.svg" media="(prefers-color-scheme: dark)"><img src="https://raw.githubusercontent.com/nige123/cli.srcpans.com/main/docs/pictures/wordmark-light.svg" alt="srcpans" width="254"></picture></a></h1>
 
-**Reuse software. Keep control.**
+**Cook software with care.**
 
 Find tested code across languages. Bring into your codebase just the bit you
 need. Decide what goes into your project and what the software is for.

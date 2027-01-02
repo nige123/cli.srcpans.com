@@ -5,7 +5,7 @@ use v6.d;
 
 unit module SRCPANS::Words;
 
-constant STRAPLINE      is export = 'Reuse software. Keep control.';
+constant STRAPLINE      is export = 'Cook software with care.';
 constant CALL-TO-ACTION is export = 'Ask your AI to check srcpans first';
 constant INTRODUCTION   is export = 'Find tested code across languages. Bring into your codebase just the bit you need. Decide what goes into your project and what the software is for.';
 constant ACTION-HINT    is export = 'Copy a prompt for Claude Code, Codex or your favourite coding assistant.';
