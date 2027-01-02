@@ -17,7 +17,7 @@ sub review-candidate($project, Str $name --> Hash) is export {
     stop-with('UNASSESSED', phrase('change.the-candidate-changed', :$name)) if $evidence<candidate> ne digest-of($candidate);
 
     my %change = change-from($candidate, $evidence, $work.patch);
-    if $evidence<outcome> eq 'pass' {
+    if may-be-decided($evidence<outcome>) {
         write-json(
             private-folder('changes').add("%change<id>.json"),
             { change => %change, candidate => $candidate, evidence => $evidence, project => $project.key, folder => $work.folder.Str },
@@ -26,10 +26,14 @@ sub review-candidate($project, Str $name --> Hash) is export {
     %change;
 }
 
+#| Everything passed, or what fails failed the same way before.
+sub may-be-decided(Str $outcome --> Bool) is export { so $outcome eq 'pass' | 'limited' }
+
 sub change-from($candidate, $evidence, Str $patch --> Hash) {
+    my $scope = $evidence<checks>.first(*<scope>)<scope>;
     my %change =
         schema => 'srcpans.change/1', binding => $candidate<binding>, previous => $candidate<previous>, proposed => $candidate<proposed>,
-        base => $candidate<base>, files => $candidate<files>, evidence => digest-of($evidence), patch => digest-of-text($patch);
+        base => $candidate<base>, files => $candidate<files>, evidence => digest-of($evidence), patch => digest-of-text($patch), |(:$scope if $scope);
     %( |%change, id => digest-of(%change), patch_text => $patch, outcome => $evidence<outcome>, checks => $evidence<checks> );
 }
 
@@ -47,6 +51,7 @@ sub is-unaltered(%kept --> Bool) is export {
     my %change    = %kept<change>;
     my %candidate = %kept<candidate>;
     my %said = <schema binding previous proposed base files evidence patch>.map({ $_ => %change{$_} });
+    %said<scope> = $_ with %change<scope>;
     return False if digest-of(%said) ne %change<id>;
     return False if digest-of(%kept<evidence>) ne %change<evidence>;
     return False if digest-of(%candidate) ne %kept<evidence><candidate>;

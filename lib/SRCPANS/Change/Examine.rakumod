@@ -11,17 +11,33 @@ use SRCPANS::Project::Intent;
 use SRCPANS::Provider::Adapter;
 use SRCPANS::Provider::Worker;
 use SRCPANS::Provider::Runtime;
+use SRCPANS::Change::Baseline;
 use SRCPANS::Change::Prepare;
+use SRCPANS::Change::Workspace;
 use SRCPANS::Evidence::Trial;
 use SRCPANS::Proof::Assurance;
 use SRCPANS::Words::Dictionary;
 
 unit module SRCPANS::Change::Examine;
 
+#| The project's linked tests as they go here, before anything is tried in it.
+sub baseline-of($project --> Hash) is export {
+    governing-intent($project.folder);
+    my $tree = SRCPANS::Change::Workspace.for-the-project($project).lay-out-before;
+    my %gate = gate-on($tree);
+    my @runs = (%gate<checks> // []).list;
+    %(
+        schema   => 'srcpans.baseline/1', revision => $project.head, ran_at => DateTime.now(:0timezone).truncated-to('second').Str, isolation => isolation(),
+        reason   => %gate<reason> // Nil, |counted(@runs),
+        not_run  => @runs.grep(*<outcome> ne 'passed' | 'failed').map({ %( file => .<file>, why => (.<detail> // '') ) }).Array,
+        failures => failures-as-it-is($tree, @runs.grep(*<outcome> eq 'failed')).Array,
+    );
+}
+
 sub examine($project, $catalogue, Str $name, Str :$against = 'locked' --> Hash) is export {
     my ($work, $candidate) = current-candidate($project, $name);
     my %binding = $candidate<proposed>;
-    my @checks  = |provider-checks($project, $catalogue, $work, $candidate, $against), promise-check($work, %binding<promise>), |assurance-checks($project, $catalogue, %binding);
+    my @checks  = |provider-checks($project, $catalogue, $work, $candidate, $against), promise-check($project, $work, $candidate), |assurance-checks($project, $catalogue, %binding);
 
     $work.keep('evidence', {
         schema => 'srcpans.trial/1', binding => $name, outcome => overall(@checks), :@checks, candidate => digest-of($candidate),
@@ -73,37 +89,46 @@ sub reference-for($project, $catalogue, %recipe, $candidate, Str $against) {
     %( :$provider, :%where );
 }
 
-#| The project's own words on it: iz4 runs the tests that name the promise.
-#| One that rests on its recipe touches no promise by name, so every linked test
-#| must still pass with it in.
-sub promise-check($work, %promise --> Hash) {
+#| The project's own words on it: iz4 runs every linked test with the
+#| candidate in.  Those that name the promise it must keep have to pass.  Any
+#| other that fails is compared with the project as it is.
+sub promise-check($project, $work, $candidate --> Hash) {
+    my %promise = $candidate<proposed><promise>;
     my $promise = %promise<consumer>;
     return omitted('promise', phrase('change.the-candidate-folder')) unless $work.is-as-staged;
     my %gate = gate-on($work.tree);
+    my @runs = (%gate<checks> // []).list;
     my $on-recipe = rests-on-recipe(%promise);
-    my @runs = (%gate<checks> // []).grep({ $on-recipe or $promise eq any(.<invariants>.list) });
     return nothing-linked($promise) if $on-recipe and not @runs and (%gate<outcome> // 'unassessed') ne 'unassessed';
-    return omitted('promise', %gate<reason> // phrase('change.iz4-ran-no-test', :$promise)) unless @runs;
+    my @own = @runs.grep({ $promise eq any(.<invariants>.list) });
+    return omitted('promise', %gate<reason> // phrase('change.iz4-ran-no-test', :$promise)) unless $on-recipe ?? @runs !! @own;
 
-    my @bad = ($on-recipe ?? blamed-fairly($work, @runs) !! @runs).grep(*<outcome> ne 'passed');
-    my $outcome = @bad ?? (@bad.first(*<outcome> eq 'failed') ?? 'fail' !! 'unassessed') !! 'pass';
-    %( name => 'promise', required => True, :$outcome, passed => @runs - @bad, failed => +@bad.grep(*<outcome> eq 'failed'),
-       :$promise, tests => @runs.map(*<file>).Array, stage => stage-from(%gate<protection>{$promise}), gate => %gate<outcome>, proposal => %gate<proposal_digest>,
-       |(what-went-wrong(@bad.first(*<outcome> eq 'failed') // @bad[0]) if @bad) );
+    my %facts = name => 'promise', required => True, :$promise, tests => ($on-recipe ?? @runs !! @own).map(*<file>).Array,
+                stage => stage-from(%gate<protection>{$promise}), gate => %gate<outcome>, proposal => %gate<proposal_digest>, |counted(@runs);
+    return %( |%facts, outcome => 'fail', |what-went-wrong($_) ) with @own.first(*<outcome> eq 'failed');
+    my $not-run = ($on-recipe ?? @runs !! @own).first(*<outcome> ne 'passed' | 'failed');
+    return %( |%facts, outcome => 'unassessed', |what-went-wrong($_) ) with $not-run;
+    return %( |%facts, outcome => 'unassessed', why => phrase('baseline.changes-the-intent') ) if %gate<changes> or %gate<protections>;
+    %( |%facts, |the-other-failures($project, $work, $candidate, @runs) );
 }
 
-#| For a candidate that touches none of the project's promises, a test that
-#| fails without it too says nothing about it.  Each failure is tried again on
-#| the project as it is; only one that passes there is the candidate's doing.
-#| A promise the candidate is for is never excused so: its test may well fail
-#| before, because what it tests is not there yet.
-sub blamed-fairly($work, @runs --> List) {
-    my @failed = @runs.grep(*<outcome> eq 'failed').map(*<file>);
-    return @runs.List unless @failed;
-    my %before = gate-on($work.lay-out-before(@runs.map(*<file>).grep({ $_ eq none(@failed) }).List));
-    my @anyway = (%before<checks> // []).grep(*<outcome> eq 'failed').map(*<file>);
-    my $count  = +@failed.grep({ $_ eq any(@anyway) });
-    @runs.map({ .<file> eq any(@anyway) && .<outcome> eq 'failed' ?? %( |$_, outcome => 'unassessed', anyway => $count ) !! $_ }).List;
+sub counted(@runs --> Hash) { %( passed => +@runs.grep(*<outcome> eq 'passed'), failed => +@runs.grep(*<outcome> eq 'failed'), linked => +@runs ) }
+
+#| What the failures of tests for other promises mean for this candidate.
+sub the-other-failures($project, $work, $candidate, @runs --> Hash) {
+    my @failed = @runs.grep(*<outcome> eq 'failed');
+    return %( outcome => 'pass' ) unless @failed;
+    my @compared = compared-with-before($work, $candidate, @failed);
+    with @compared.first(*<finding> eq 'broken') {
+        return %( outcome => 'fail', compared => @compared.Array, discrepancy => %( words => "{.<file>}: {.<why>}", log => .<with><words>.join("\n") ) );
+    }
+    with @compared.first(*<finding> ne 'same') { return %( outcome => 'unassessed', compared => @compared.Array, why => "{.<file>}: {.<why>}" ) }
+    %(
+        outcome  => 'limited',
+        compared => @compared.Array,
+        why      => phrase('baseline.failed-before', count => +@failed, linked => +@runs),
+        scope    => limited-scope($project, @compared, passed => +@runs.grep(*<outcome> eq 'passed'), linked => +@runs),
+    );
 }
 
 sub nothing-linked(Str $promise --> Hash) {
@@ -115,7 +140,6 @@ sub nothing-linked(Str $promise --> Hash) {
 sub what-went-wrong(%run --> Hash) {
     my $detail = %run<detail> // '';
     return %( discrepancy => { words => phrase('change.does-not-pass', file => %run<file>), log => $detail } ) if %run<outcome> eq 'failed';
-    return %( why => phrase('change.fails-anyway', file => %run<file>, more => %run<anyway> > 1 ?? " and {%run<anyway> - 1} more" !! ''), log => $detail ) if %run<anyway>;
     %( why => phrase('change.could-not-be-run', file => %run<file>, why => $detail.lines.head // '').trim, log => $detail );
 }
 

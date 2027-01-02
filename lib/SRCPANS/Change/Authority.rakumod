@@ -26,18 +26,20 @@ sub reviewers-file($project --> IO::Path) is export {
 sub tag-for(Str $id --> Str) is export { "srcpans/$id.substr(0, 16)" }
 
 #| What a person types to say yes to exactly this.
-sub how-to-approve(Str $id, Str :$says = SAYS --> Str) is export { "git tag -s {tag-for($id)} -m '{$says}$id'" }
+sub how-to-approve(Str $id, Str :$says = SAYS, Str :$scope --> Str) is export { "git tag -s {tag-for($id)} -m '{$says}$id'{$scope ?? " -m '$scope'" !! ''}" }
 
-#| The reviewer who approved exactly this change, or a stop that says how.
-sub approving-reviewer($project, Str $id, Str :$says = SAYS --> Str) is export {
+#| The reviewer who approved exactly this change, or a stop that says how.  One
+#| with a limited scope needs that signed for too.
+sub approving-reviewer($project, Str $id, Str :$says = SAYS, Str :$scope --> Str) is export {
     my $file = reviewers-file($project);
-    my $ask  = { action => 'approve', human_input => ['signature'], tag => tag-for($id), message => $says ~ $id };
+    my $ask  = { action => 'approve', human_input => ['signature'], tag => tag-for($id), message => $says ~ $id, |(:$scope if $scope) };
     unless $file.f {
         stop-with('REVIEW_REQUIRED', phrase('change.nobody-is-named-as', :$file), next => $ask);
     }
     my %tag = git($project.folder, 'cat-file', 'tag', "refs/tags/{tag-for($id)}");
     stop-with('REVIEW_REQUIRED', phrase('change.this-exact-change-is-waiting'), next => $ask) if %tag<exit>;
     stop-with('REVIEW_REQUIRED', phrase('change.the-approval-is-for-something'), next => $ask) unless is-about(%tag<out>, $says ~ $id);
+    stop-with('REVIEW_REQUIRED', phrase('baseline.scope-not-signed'), next => $ask) if $scope and not is-about(%tag<out>, $scope);
 
     my %checked = git($project.folder, '-c', 'gpg.ssh.program=ssh-keygen', '-c', "gpg.ssh.allowedSignersFile=$file", '-c', 'gpg.ssh.revocationFile=', 'verify-tag', "refs/tags/{tag-for($id)}");
     stop-with('REVIEW_REQUIRED', phrase('change.the-approval-is-not-signed'), next => $ask) if %checked<exit>;

@@ -7,6 +7,7 @@ use SRCPANS::CLI::Dress;
 use SRCPANS::CLI::Commands;
 use SRCPANS::CLI::Screens::Evidence;
 use SRCPANS::Change::Authority;
+use SRCPANS::Change::Baseline;
 use SRCPANS::Catalogue::Maturity;
 use SRCPANS::Catalogue::Search;
 use SRCPANS::Review::Judge;
@@ -29,6 +30,7 @@ sub screen-for(Str $command, %r --> List) is export {
         when 'prompt'            { prompt(%r)    }
         when 'status'            { status(%r)    }
         when 'alerts'            { alerts(%r)    }
+        when 'baseline'          { baseline(%r)  }
         when 'plan'              { plan(%r)      }
         when 'test'              { trial(%r)     }
         when 'review'            { review(%r)    }
@@ -307,8 +309,27 @@ sub trial(%r --> List) {
     (
         |checks-table(%r<checks>), '',
         |what-differed($case),
-        |(phrase('screens.nothing-in-the-project'), '' unless %r<ok>),
-        %r<ok> ?? "next:  srcpans review {%r<binding>}" !! %r<code> eq 'PROMISE_FAILED' ?? phrase('screens.next-repair-it-then-prepare', binding => %r<binding>) !! "next:  srcpans test {%r<binding>}",
+        |(phrase('screens.nothing-in-the-project'), '' unless %r<ok> or %r<scope>),
+        |known-failures(%r<scope>),
+        %r<ok> || %r<scope> ?? "next:  srcpans review {%r<binding>}" !! %r<code> eq 'PROMISE_FAILED' ?? phrase('screens.next-repair-it-then-prepare', binding => %r<binding>) !! "next:  srcpans test {%r<binding>}",
+    ).List;
+}
+
+#| The tests that fail with and without it, and what a yes would not cover.
+sub known-failures($scope --> List) {
+    return () unless $scope;
+    (
+        phrase('baseline.fail-either-way'), |$scope<known_failures>.map({ |(|folded("✗ {.<file>}", :indent('  ')), "      {.<words>.head // ''}") }), '',
+        |folded(phrase('baseline.covers', revision => $scope<revision>.substr(0, 12))), '',
+    ).List;
+}
+
+sub baseline(%r --> List) {
+    (
+        "{%r<passed> // 0} of {%r<linked> // 0} linked tests pass here, at {(%r<revision> // '').substr(0, 12)}", '',
+        |(%r<failures> // []).list.map({ |("  {%MARKS<failed>} {.<file>}{.<steady> ?? '' !! "  ({.<why>})"}", |.<words>.head(3).map('      ' ~ *)) }),
+        |(%r<not_run> // []).list.map({ "  {%MARKS<needs-recheck>} {.<file>}  {.<why>}" }), |('' if %r<failures> || %r<not_run>),
+        'next:  srcpans find "what you want to do"',
     ).List;
 }
 
@@ -337,8 +358,9 @@ sub review(%r --> List) {
             [phrase('screens.in-use-now'), %r<in_use> // 'nothing yet'], ['would use', %r<proposed><provider><title>], ['promise', %r<promise>],
             ['licence', %r<rights><licence>], ['still needs', @needs.join('; ')],
         )), '', |checks-table(%r<checks>), '',
-        |(%r<ok> ?? (|%r<patch>.lines.head(60).map('  ' ~ *), '', "change        {%r<change>}", '',
-            phrase('screens.a-listed-reviewer-says-yes'), "  {how-to-approve(%r<change>)}", '', "next:  srcpans accept {%r<change>.substr(0, 16)}")
+        |known-failures(%r<scope>),
+        |(%r<change> ?? (|%r<patch>.lines.head(60).map('  ' ~ *), '', "change        {%r<change>}", '',
+            phrase('screens.a-listed-reviewer-says-yes'), "  {how-to-approve(%r<change>, |(scope => scope-line($_) with %r<scope>))}", '', "next:  srcpans accept {%r<change>.substr(0, 16)}")
           !! (phrase('screens.it-is-held-stays', in-use => (%r<in_use> // 'Nothing')), '', phrase('screens.next-repair-it-then-prepare', binding => %r<binding>))),
     ).List;
 }

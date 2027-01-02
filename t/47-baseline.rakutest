@@ -1,0 +1,113 @@
+# Copyright Nige Ltd. Author: Nigel Hamilton.
+# Tests that failed before a change: which are excused, which never are, and
+# what a person signs for when some are.
+use v6.d;
+use Test;
+use JSON::Fast;
+use lib $?FILE.IO.parent.add('lib');
+use DevSetup;
+use Disposable;
+
+my $promise = 'every-order.dispatch.example';
+my $shop    = Disposable.make(:$repo);
+LEAVE $shop.remove;
+
+my &plan-it = { $shop.srcpans('plan', 'wrap-text@1', '--for', 'raku', '--as', 'wrap-words', '--promise', 'recipe') };
+my &tried   = -> Str $why {
+    $shop.commit($why);
+    $shop.srcpans('prepare', 'wrap-words', '--plan', plan-it()<document><id>);
+    $shop.srcpans('test', 'wrap-words');
+};
+my &check = -> %r { %r<document><checks>.first(*<name> eq 'promise') };
+my $names = "# INVARIANT $promise\n";
+
+# ---- What is never excused
+
+$shop.write('t/runs.sh', $names ~ "exec bin/tool\n");
+$shop.write('bin/tool', "#!/bin/sh\nexit 0\n");
+$shop.folder.add('bin/tool').chmod(0o755);
+$shop.write('t/mixed.sh', $names ~ "echo 'not ok 1 - the old one'\ngrep -q wrap-words srcpans.lock && echo 'not ok 2 - the new one'\nexit 1\n");
+my %new = tried('It fails more with the recipe in');
+is %new<code>, 'PROMISE_FAILED', 'a test that failed before, and fails in a new way, is the recipe\'s doing';
+ok %new<document><message>.contains('the new one'), '  and the new failure is named';
+
+$shop.write('t/mixed.sh', $names ~ "head -c 9 /dev/urandom | od -An -tu1\nexit 1\n");
+is tried('It says something else each time')<code>, 'UNASSESSED', 'one that fails differently each time is not known to be the same';
+
+$shop.write('t/mixed.sh', $names ~ "# wrap-words is what this is about\necho broken\nexit 1\n");
+my %about = tried('It is about the operation');
+is %about<code>, 'UNASSESSED', 'one that names the operation is not excused, for it may be what would show a fault';
+ok check(%about)<why>.contains('wrap-words'), '  and that is why';
+
+# ---- What was there before
+
+$shop.write('t/mixed.sh', $names ~ "echo \"at \$(date +%Y-%m-%dT%H:%M:%S) in \$PWD and \$(mktemp)\"\necho 'the shelf is missing' >&2\nexit 3\n");
+$shop.write('t/other.sh', $names ~ "echo 'not ok 1 - no shelf'\nexit 1\n");
+my %base = do { $shop.commit('Two that always fail'); $shop.srcpans('baseline') };
+is %base<code>, 'BASELINE_FAILS', 'the project can be looked at before anything is tried';
+is %base<exit>, 2, '  and failing tests are not told as done';
+is-deeply %base<document><failures>.map(*<file>).sort.List, <t/mixed.sh t/other.sh>, '  with each one that fails';
+ok %base<document><failures>.all<steady>.so, '  the same way each time, though times and made-up names differ';
+ok %base<document><failures>.first(*<file> eq 't/mixed.sh')<words>.first(*.contains('the shelf is missing')), '  and what it said';
+is %base<document><passed>, 1, '  while a program the tests run can still be run in the copy';
+
+my %known = tried('The same two');
+is %known<code>, 'TESTED_LIMITED', 'failures that were there before are for a person to weigh';
+is %known<exit>, 2, '  and never told as a pass';
+is %known<document><ok>, False, '  to a program either';
+is check(%known)<outcome>, 'limited', '  nor is the check itself';
+is check(%known)<failed>, 2, '  which still counts them as failed';
+
+# ---- What a person signs for
+
+my %review = $shop.srcpans('review', 'wrap-words');
+is %review<code>, 'REVIEW_LIMITED', 'the review says so too';
+my %scope = %review<document><scope>;
+is %scope<revision>, $shop.shell('git', 'rev-parse', 'HEAD').trim, '  at the exact commit';
+is-deeply %scope<known_failures>.map(*<file>).sort.List, <t/mixed.sh t/other.sh>, '  naming each failure';
+is %scope<whole_project>, 'not verified', '  and saying what a yes does not cover';
+ok %scope<comparison> ~~ / ^ <[0..9 a..f]> ** 64 $ /, '  with a digest of the comparison';
+my $seen = $shop.srcpans('review', 'wrap-words', :!json)<out>;
+ok $seen.contains('t/other.sh') && $seen.contains('covers this change only'), '  a person reads both on the screen';
+
+my $change = %review<document><change>;
+$shop.approve($change);
+my %short = $shop.srcpans('accept', $change);
+is %short<code>, 'REVIEW_REQUIRED', 'a signature that leaves the failures out is not enough';
+ok %short<document><message>.contains('does not say'), '  and says what is missing';
+$shop.shell('git', 'tag', '-d', "srcpans/{$change.substr(0, 16)}");
+$shop.approve($change, also => %review<document><next><scope>);
+is $shop.srcpans('accept', $change)<exit>, 0, 'one that names them is';
+my %decision = from-json($shop.home.add("decisions/$change.json").slurp);
+is-deeply %decision<scope>, %scope, '  and the decision keeps all of it';
+
+# ---- In other languages, and where a project runs its tests its own way
+
+{
+    my $many = Disposable.make(:$repo);
+    LEAVE $many.remove;
+    $many.write('t/old.t', $names ~ "print \"not ok 1 - perl has no shelf\\n\"; exit 1;\n");
+    $many.write('t/old.rakutest', $names ~ "use Test; plan 1; is 1, 2, 'raku has no shelf';\n");
+    $many.commit('Two languages');
+    my %each = $many.srcpans('baseline');
+    is-deeply %each<document><failures>.map({ .<failures>[0], .<steady> }).sort.List, (('perl has no shelf', True), ('raku has no shelf', True)), 'a failure is known for what it is in Perl and in Raku';
+
+    $many.write('t/old.js', '// ' ~ $names ~ "nobody knows how to run this\n");
+    $many.write('bin/any', "#!/bin/sh\necho \"not ok 1 - \$1 has no shelf\"\nexit 1\n");
+    $many.folder.add('bin/any').chmod(0o755);
+    $many.shell('git', 'config', 'iz4.checkCmd', 'bin/any {file}');
+    $many.commit('And any other');
+    my %own-way = $many.srcpans('baseline');
+    is-deeply %own-way<document><failures>.map(*<failures>[0]).sort.List, ('t/old.js has no shelf', 't/old.rakutest has no shelf', 't/old.t has no shelf'), '  and in any language the project says how to run';
+}
+
+# ---- A promise of the project's own is never excused
+
+$shop.test-promise('order-batches', $promise);
+$shop.write('t/every-order-too.sh', $names ~ "exit 1\n");
+$shop.commit('Its own promise is broken');
+my %own = $shop.srcpans('plan', 'batch-orders@1', '--for', 'raku', '--as', 'order-batches', '--promise', $promise);
+$shop.srcpans('prepare', 'order-batches', '--plan', %own<document><id>);
+is $shop.srcpans('test', 'order-batches')<code>, 'PROMISE_FAILED', 'a failing test for the promise a recipe must keep holds it, whenever it began';
+
+done-testing;

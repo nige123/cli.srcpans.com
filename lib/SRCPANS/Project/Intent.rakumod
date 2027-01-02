@@ -93,7 +93,7 @@ sub is-a-gate-answer($gate --> Bool) {
 
 #| How long this project's tests may take: its clone's own setting, or ours.
 #| SRCPANS_GATE_SECONDS can make the wait shorter, never longer.
-sub patience(IO::Path $project --> Int) {
+sub patience(IO::Path $project --> Int) is export {
     my $own = git($project, <config --get srcpans.testSeconds>)<out>.trim;
     stop-with('INVALID_ARGUMENT', phrase('project.test-seconds', :$own, most => MOST-GATE-SECONDS)) if $own and not is-a-wait($own);
     my $wait = $own ?? $own.Int !! GATE-SECONDS;
@@ -102,7 +102,7 @@ sub patience(IO::Path $project --> Int) {
 
 sub is-a-wait(Str $said --> Bool) { so $said ~~ / ^ \d ** 1..5 $ / and 1 <= $said.Int <= MOST-GATE-SECONDS }
 
-sub around-the-gate(IO::Path $tree --> List) {
+sub around-the-gate(IO::Path $tree --> List) is export {
     my $bwrap = sandbox-program();
     return () without $bwrap;
     my @hidden = <.ssh .gnupg .aws .netrc .config/srcpans>.map({ $*HOME.add($_) }).grep(*.d).map({ |('--tmpfs', .Str) });
@@ -121,7 +121,7 @@ sub libraries-in-tmp(--> List) {
     library-folders('raku').grep({ .starts-with('/tmp/') and .IO.d }).map({ |('--ro-bind', $_, $_) }).List;
 }
 
-sub gate-environment(IO::Path $tree --> Hash) {
+sub gate-environment(IO::Path $tree --> Hash) is export {
     %( |clean-environment(), RAKULIB => with-a-cache(%*ENV<RAKULIB> // ''), SRCPANS_HOME => srcpans-home.Str, SRCPANS_PROJECT => $tree.Str );
 }
 
