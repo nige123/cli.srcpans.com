@@ -12,9 +12,10 @@ constant ACTION-HINT    is export = 'Copy a prompt for Claude Code, Codex or you
 
 constant CHECK-FIRST    is export = 'Before writing new code or adding a dependency, check srcpans for an existing recipe. Show me what it does, where it comes from, what it guarantees and whether it fits this project. Ask me before adopting it.';
 
-#| The stacked pans in plain characters.  The website draws the same stack.
+#| The stacked pans.  The diamond on top is IZ4's: it keeps a lid on them.
+#| The website draws the same stack.
 constant LOGO           is export = (
-    '      _o_',
+    '      _◆_',
     '     [___]==',
     '  ==[_____]',
     '   [_______]==',
